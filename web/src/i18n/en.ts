@@ -2136,7 +2136,6 @@ export default {
   'Muitas vozes': 'Many voices',
   'Músicas diferentes cantadas.': 'Different songs sung.',
   'Novo': 'New',
-  'O maior Lobisomem da turma, em jogadores.': 'The group’s biggest Werewolf game, in players.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'The most people in a call at the same time.',
   'O que a turma fez junta': 'What the group did together',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'What the group did together. Nothing here expires or gets lost.',
@@ -2159,7 +2158,6 @@ export default {
   'Setlist': 'Setlist',
   'Todo mundo joga': 'Everyone plays',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Times someone sang karaoke with the group in the room.',
-  'Vila completa': 'Full village',
   'Voz e conversa': 'Voice and chat',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'The key stays only on the devices of the people on the call.',

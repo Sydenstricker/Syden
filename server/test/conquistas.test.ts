@@ -82,7 +82,7 @@ test('o minigolfe (20/11/2026): o lugar do da toca é do 3D, as partidas antigas
   const { CONQUISTAS, JOGOS_DAS_CONQUISTAS } = await import('../src/conquistas.js');
   assert.ok(!(JOGOS_DAS_CONQUISTAS as readonly string[]).includes('golfe'));
   assert.ok((JOGOS_DAS_CONQUISTAS as readonly string[]).includes('golfe3d'));
-  assert.equal(JOGOS_DAS_CONQUISTAS.length, 21, 'o Repertório completo continua de 21');
+  assert.equal(JOGOS_DAS_CONQUISTAS.length, 20, 'o Repertório completo: os 21 de antes, menos o Lobisomem (30/11/2026)');
   const turma = CONQUISTAS.find((c) => c.id === 'turma-golfe');
   assert.equal(turma?.jogo, 'golfe3d');
   assert.ok(!CONQUISTAS.some((c) => c.id === 'turma-golfe3d'));
@@ -113,7 +113,7 @@ test('jogos, karaokê e marcos', () => {
     dados({
       membros: [1, 2].map((userId) => ({ userId, entrou: AGORA - 100 * D })),
       partidas: [
-        { jogo: 'lobisomem', jogadores: 7, em: AGORA - H, quem: [1, 2] },
+        { jogo: 'damas', jogadores: 2, em: AGORA - H, quem: [1, 2] },
         { jogo: 'stop', jogadores: 2, em: AGORA - 2 * H, quem: [1, 2] },
         { jogo: 'stop', jogadores: 2, em: AGORA - 40 * D, quem: [2] },
       ],
@@ -131,7 +131,6 @@ test('jogos, karaokê e marcos', () => {
   );
   assert.equal(m['mesa-de-jogo'].valor, 3);
   assert.equal(m.repertorio.valor, 2);
-  assert.equal(m['vila-completa'].valor, 7);
   assert.equal(m['todo-mundo-joga'].valor, 2);
   assert.equal(m['turma-stop'].valor, 2);
   // nos últimos 30 dias, os dois jogaram uma vez cada um de Stop: o empate fica estável
@@ -176,5 +175,5 @@ test('a rota: membro vê, quem não participa recebe 404, e o degrau fica gravad
     cresce.alcancados.map((a: { degrau: number }) => a.degrau),
     [5],
   );
-  assert.equal(r.json().conquistas.length, 41); // 20 + uma "A turma do jogo" por jogo (21)
+  assert.equal(r.json().conquistas.length, 39); // 19 + uma "A turma do jogo" por jogo (20); o Lobisomem saiu em 30/11/2026
 });

@@ -2157,7 +2157,6 @@ export default {
   'Muitas vozes': 'Ħafna vuċijiet',
   'Músicas diferentes cantadas.': 'Kanzunetti differenti mkantaw.',
   'Novo': 'Ġdid',
-  'O maior Lobisomem da turma, em jogadores.': 'L-akbar logħba ta’ Lupu mannar tal-grupp, f’numru ta’ plejers.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'L-akbar numru ta’ nies f’sejħa waħda fl-istess ħin.',
   'O que a turma fez junta': 'Dak li għamel il-grupp flimkien',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Dak li għamel il-grupp flimkien. Xejn hawn ma jiskadi u ma jintilef.',
@@ -2180,7 +2179,6 @@ export default {
   'Setlist': 'Lista ta’ kanzunetti',
   'Todo mundo joga': 'Kulħadd jilgħab',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Kemm-il darba xi ħadd kanta karaoke bil-grupp fil-kamra.',
-  'Vila completa': 'Raħal sħiħ',
   'Voz e conversa': 'Vuċi u konversazzjoni',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Iċ-ċavetta tibqa’ biss fuq l-apparati ta’ min hu fis-sejħa.',

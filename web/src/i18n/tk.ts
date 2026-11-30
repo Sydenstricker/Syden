@@ -2210,7 +2210,6 @@ export default {
   'Muitas vozes': 'Köp ses',
   'Músicas diferentes cantadas.': 'Aýdylan dürli aýdymlar.',
   'Novo': 'Täze',
-  'O maior Lobisomem da turma, em jogadores.': 'Toparyň iň uly Möjekadam oýny, oýunçy sany boýunça.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Bir wagtda bir jaňdaky iň köp adam.',
   'O que a turma fez junta': 'Toparyň bile eden işleri',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Toparyň bile eden işleri. Bu ýerde hiç zadyň möhleti geçmeýär we hiç zat ýitmeýär.',
@@ -2233,7 +2232,6 @@ export default {
   'Setlist': 'Aýdym sanawy',
   'Todo mundo joga': 'Hemmeler oýnaýar',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Topar otagda wagty kimdir biriniň karaokede aýdym aýdan gezekleri.',
-  'Vila completa': 'Tutuş oba',
   'Voz e conversa': 'Ses we söhbet',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Açar diňe jaňdakylaryň enjamlarynda bolýar.',

@@ -78,7 +78,6 @@ export const GENEROS_DOS_JOGOS: Partial<Record<IdDoJogo | string, Genero[]>> = {
   festa: ['festa'],
   tabuleiro: ['festa'],
   cidades: ['festa', 'estrategia'],
-  lobisomem: ['festa'],
   tocas: ['estrategia'],
 };
 

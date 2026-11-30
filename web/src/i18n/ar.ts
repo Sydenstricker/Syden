@@ -2161,7 +2161,6 @@ export default {
   'Muitas vozes': 'أصوات كثيرة',
   'Músicas diferentes cantadas.': 'أغانٍ مختلفة غُنّيت.',
   'Novo': 'جديد',
-  'O maior Lobisomem da turma, em jogadores.': 'أكبر جولة مستذئب في المجموعة، بعدد اللاعبين.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'أكبر عدد من الأشخاص في مكالمة في الوقت نفسه.',
   'O que a turma fez junta': 'ما فعلته المجموعة معًا',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'ما فعلته المجموعة معًا. لا شيء هنا ينتهي أو يضيع.',
@@ -2184,7 +2183,6 @@ export default {
   'Setlist': 'قائمة الأغاني',
   'Todo mundo joga': 'الجميع يلعب',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'عدد مرات الغناء في الكاريوكي والمجموعة في الغرفة.',
-  'Vila completa': 'قرية مكتملة',
   'Voz e conversa': 'صوت وحديث',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'يبقى المفتاح فقط على أجهزة الموجودين في المكالمة.',

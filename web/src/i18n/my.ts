@@ -2178,7 +2178,6 @@ export default {
   'Muitas vozes': 'အသံများစွာ',
   'Músicas diferentes cantadas.': 'သီဆိုခဲ့တဲ့ မတူညီသော သီချင်းများ။',
   'Novo': 'အသစ်',
-  'O maior Lobisomem da turma, em jogadores.': 'အဖွဲ့ရဲ့ အကြီးဆုံး ဝံပုလွေလူ ပွဲ၊ ကစားသူ အရေအတွက်အလိုက်။',
   'O máximo de pessoas numa call ao mesmo tempo.': 'တစ်ချိန်တည်းမှာ ခေါ်ဆိုမှုတစ်ခုထဲ အများဆုံး လူဦးရေ။',
   'O que a turma fez junta': 'အဖွဲ့ အတူတကွ လုပ်ခဲ့တာတွေ',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'အဖွဲ့ အတူတကွ လုပ်ခဲ့တာတွေ။ ဒီမှာ ဘာမှ သက်တမ်းမကုန်၊ မပျောက်ပါ။',
@@ -2201,7 +2200,6 @@ export default {
   'Setlist': 'သီချင်းစာရင်း',
   'Todo mundo joga': 'လူတိုင်း ကစားတယ်',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'အဖွဲ့ အခန်းထဲရှိနေစဉ် တစ်ယောက်ယောက် ကာရာအိုကေ သီဆိုခဲ့တဲ့ အကြိမ်ရေ။',
-  'Vila completa': 'ပြည့်စုံတဲ့ ရွာ',
   'Voz e conversa': 'အသံနဲ့ စကားဝိုင်း',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'ကီးက ခေါ်ဆိုမှုထဲရှိသူတွေရဲ့ စက်တွေထဲမှာပဲ ရှိပါတယ်။',

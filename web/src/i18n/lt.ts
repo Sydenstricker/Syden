@@ -2210,7 +2210,6 @@ export default {
   'Muitas vozes': 'Daug balsų',
   'Músicas diferentes cantadas.': 'Skirtingos sudainuotos dainos.',
   'Novo': 'Naujas',
-  'O maior Lobisomem da turma, em jogadores.': 'Didžiausias kompanijos Vilkolakio žaidimas pagal dalyvių skaičių.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Daugiausia žmonių viename skambutyje vienu metu.',
   'O que a turma fez junta': 'Ką kompanija nuveikė kartu',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Ką kompanija nuveikė kartu. Čia niekas nepasibaigia ir niekas nedingsta.',
@@ -2233,7 +2232,6 @@ export default {
   'Setlist': 'Dainų sąrašas',
   'Todo mundo joga': 'Visi žaidžia',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Kartai, kai kas nors dainavo karaoke, kol kompanija buvo kambaryje.',
-  'Vila completa': 'Visas kaimas',
   'Voz e conversa': 'Balsas ir pokalbis',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Raktas yra tik skambučio dalyvių įrenginiuose.',

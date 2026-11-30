@@ -2210,7 +2210,6 @@ export default {
   'Muitas vozes': 'Sok hang',
   'Músicas diferentes cantadas.': 'Elénekelt különböző dalok.',
   'Novo': 'Új',
-  'O maior Lobisomem da turma, em jogadores.': 'A csapat legnagyobb Vérfarkas-játszmája, játékosszámban.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'A legtöbb ember egyszerre egy hívásban.',
   'O que a turma fez junta': 'Amit a csapat együtt csinált',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Amit a csapat együtt csinált. Itt semmi sem jár le, és semmi sem vész el.',
@@ -2233,7 +2232,6 @@ export default {
   'Setlist': 'Dallista',
   'Todo mundo joga': 'Mindenki játszik',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Hányszor énekelt valaki karaokét, miközben a csapat a szobában volt.',
-  'Vila completa': 'Teljes falu',
   'Voz e conversa': 'Hang és beszélgetés',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'A kulcs csak a hívásban lévők eszközein van meg.',

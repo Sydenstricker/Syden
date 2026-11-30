@@ -269,7 +269,7 @@ export function criarMasmorra({
     comecar(ctx: Contexto, { naSala, corpo }) {
       const inscritos = [...naSala].slice(0, 4);
       if (inscritos.length === 0) return 'Ninguém para jogar.';
-      const solo = ctx.comunidade === 0 || ctx.comunidade === undefined;
+      const solo = ctx.solo ?? (ctx.comunidade === 0 || ctx.comunidade === undefined);
       const evento = `masmorra-${ctx.comunidade ?? 0}-${agora()}`;
       const inicio = agora();
       const n = inscritos.length;

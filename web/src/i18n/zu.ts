@@ -2209,7 +2209,6 @@ export default {
   'Muitas vozes': 'Amazwi amaningi',
   'Músicas diferentes cantadas.': 'Izingoma ezihlukene ezaculwa.',
   'Novo': 'Okusha',
-  'O maior Lobisomem da turma, em jogadores.': 'Umdlalo omkhulu we-Umuntu-mpisi weqembu, ngenani labadlali.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Inani elikhulu labantu ocingweni olulodwa ngesikhathi esisodwa.',
   'O que a turma fez junta': 'Lokho iqembu elikwenze ndawonye',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Lokho iqembu elikwenze ndawonye. Akukho lutho lapha oluphelelwa yisikhathi noma olulahlekayo.',
@@ -2232,7 +2231,6 @@ export default {
   'Setlist': 'Uhlu lwezingoma',
   'Todo mundo joga': 'Wonke umuntu uyadlala',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Izikhathi umuntu acule ngazo i-karaoke iqembu likhona egumbini.',
-  'Vila completa': 'Isigodi esiphelele',
   'Voz e conversa': 'Izwi nengxoxo',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Ukhiye usemadivayisini alabo abasocingweni kuphela.',

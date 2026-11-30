@@ -2226,7 +2226,6 @@ export default {
   'Muitas vozes': 'ბევრი ხმა',
   'Músicas diferentes cantadas.': 'ნამღერი სხვადასხვა სიმღერა.',
   'Novo': 'ახალი',
-  'O maior Lobisomem da turma, em jogadores.': 'ჯგუფის ყველაზე დიდი მგელკაცას თამაში, მოთამაშეების რაოდენობით.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'ყველაზე მეტი ადამიანი ერთ ზარში ერთდროულად.',
   'O que a turma fez junta': 'რა გააკეთა ჯგუფმა ერთად',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'რა გააკეთა ჯგუფმა ერთად. აქ არაფერს ვადა არ გასდის და არაფერი იკარგება.',
@@ -2249,7 +2248,6 @@ export default {
   'Setlist': 'სიმღერების სია',
   'Todo mundo joga': 'ყველა თამაშობს',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'რამდენჯერ იმღერა ვინმემ კარაოკე, როცა ჯგუფი ოთახში იყო.',
-  'Vila completa': 'მთელი სოფელი',
   'Voz e conversa': 'ხმა და საუბარი',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'გასაღები მხოლოდ ზარის მონაწილეების მოწყობილობებზეა.',

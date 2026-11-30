@@ -2137,7 +2137,6 @@ export default {
   'Muitas vozes': 'অনেক কণ্ঠ',
   'Músicas diferentes cantadas.': 'গাওয়া বিভিন্ন গান।',
   'Novo': 'নতুন',
-  'O maior Lobisomem da turma, em jogadores.': 'দলের সবচেয়ে বড় নেকড়ে-মানব খেলা, খেলোয়াড়ের সংখ্যায়।',
   'O máximo de pessoas numa call ao mesmo tempo.': 'একই সময়ে একটি কলে সর্বোচ্চ মানুষ।',
   'O que a turma fez junta': 'দল একসঙ্গে যা করেছে',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'দল একসঙ্গে যা করেছে। এখানে কিছুই মেয়াদোত্তীর্ণ হয় না, হারায়ও না।',
@@ -2160,7 +2159,6 @@ export default {
   'Setlist': 'সেটলিস্ট',
   'Todo mundo joga': 'সবাই খেলে',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'দল রুমে থাকা অবস্থায় কেউ কারাওকেতে যতবার গেয়েছে।',
-  'Vila completa': 'পুরো গ্রাম',
   'Voz e conversa': 'কণ্ঠ আর আলাপ',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'চাবিটি শুধু কলে থাকা মানুষদের যন্ত্রেই থাকে।',

@@ -32,9 +32,10 @@ const ENCONTRO_DEPOIS = HORA;
 // a Copa da turma. Os quizzes também (ver CLAUDE.md).
 // O MINIGOLFE (20/11/2026, decisão dele: "o minigolfe que fica é o 3D"): o da toca saiu da estante, e o lugar dele na lista é do
 // 3D. As partidas antigas do da toca contam como do 3D (NO_LUGAR_DE), então quem já tinha o lugar não o perde, e quem começa agora
-// o alcança pelo 3D: o Repertório completo continua de 21. "A turma do jogo" do minigolfe guarda o id antigo, 'turma-golfe'
+// o alcança pelo 3D. O LOBISOMEM saiu em 30/11/2026 (decisão dele; ninguém o tinha jogado): o Repertório passou de 21 a 20, e a
+// "Vila completa" e "A turma do jogo" dele sumiram. "A turma do jogo" do minigolfe guarda o id antigo, 'turma-golfe'
 // (ID_DA_CONQUISTA), para os degraus já alcançados manterem a data.
-export const JOGOS_DAS_CONQUISTAS = ['tamanho', 'stop', 'sudoku', 'gomoku', 'mancala', 'xadrez', 'lobisomem', 'desenho', 'palavra', 'festa', 'golfe3d', 'tabuleiro', 'cidades', 'blocos', 'plataforma', 'briga', 'caca', 'domino', 'truco', 'damas', 'naval'] as const;
+export const JOGOS_DAS_CONQUISTAS = ['tamanho', 'stop', 'sudoku', 'gomoku', 'mancala', 'xadrez', 'desenho', 'palavra', 'festa', 'golfe3d', 'tabuleiro', 'cidades', 'blocos', 'plataforma', 'briga', 'caca', 'domino', 'truco', 'damas', 'naval'] as const;
 
 /** O jogo que saiu da estante conta pelo que ficou no lugar dele. */
 const NO_LUGAR_DE: Record<string, string> = { golfe: 'golfe3d' };
@@ -59,7 +60,6 @@ export const CONQUISTAS: Conquista[] = [
   { id: 'mesa-de-jogo', grupo: 'jogos', degraus: [10, 50, 200, 500] },
   // (o 9 era o topo antes dos jogos do fliperama: continua um degrau, para quem o alcançou não o ver sumir)
   { id: 'repertorio', grupo: 'jogos', degraus: [3, 6, 9, JOGOS_DAS_CONQUISTAS.length] },
-  { id: 'vila-completa', grupo: 'jogos', degraus: [6, 8, 10] },
   { id: 'todo-mundo-joga', grupo: 'jogos', degraus: [5, 15, 30] },
   // O TROFÉU COLETIVO DA CORRIDA (03/11/2026, decisão dele): cada Copa da Cenoura que a turma correu até o fim, com 2 ou mais
   { id: 'copa-da-turma', grupo: 'jogos', degraus: [1, 5, 20] },
@@ -188,11 +188,9 @@ export function medir(d: DadosDasConquistas, agora = Date.now()): Record<string,
   const porJogo = new Map<string, number>();
   const porJogoRecente = new Map<string, Map<number, number>>();
   const novatosQueJogaram = new Set<number>();
-  let vila = 0;
   for (const p0 of d.partidas) {
     const p = NO_LUGAR_DE[p0.jogo] ? { ...p0, jogo: NO_LUGAR_DE[p0.jogo] } : p0;
     porJogo.set(p.jogo, (porJogo.get(p.jogo) ?? 0) + 1);
-    if (p.jogo === 'lobisomem' && p.jogadores > vila) vila = p.jogadores;
     const veteranos = p.quem.filter((id) => !novatoEm(id, p.em));
     for (const id of p.quem) {
       jogaram.add(id);
@@ -208,7 +206,6 @@ export function medir(d: DadosDasConquistas, agora = Date.now()): Record<string,
   }
   m['mesa-de-jogo'] = { valor: d.partidas.length, exemplos: maiores(jogouRecente, membros) };
   m.repertorio = { valor: [...porJogo.keys()].filter((j) => (JOGOS_DAS_CONQUISTAS as readonly string[]).includes(j)).length };
-  m['vila-completa'] = { valor: vila };
   m['todo-mundo-joga'] = { valor: jogaram.size };
   m['copa-da-turma'] = { valor: d.copas ?? 0 };
   for (const jogo of JOGOS_DAS_CONQUISTAS) {

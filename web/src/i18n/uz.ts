@@ -2217,7 +2217,6 @@ export default {
   'Muitas vozes': 'Koʻp ovozlar',
   'Músicas diferentes cantadas.': 'Kuylangan turli qoʻshiqlar.',
   'Novo': 'Yangi',
-  'O maior Lobisomem da turma, em jogadores.': 'Guruhdagi eng katta Boʻriodam oʻyini, oʻyinchilar soni boʻyicha.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Bir vaqtda bitta qoʻngʻiroqdagi eng koʻp kishi.',
   'O que a turma fez junta': 'Guruh birga qilgan ishlar',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Guruh birga qilgan ishlar. Bu yerda hech narsaning muddati tugamaydi va hech narsa yoʻqolmaydi.',
@@ -2240,7 +2239,6 @@ export default {
   'Setlist': 'Qoʻshiqlar roʻyxati',
   'Todo mundo joga': 'Hamma oʻynaydi',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Guruh xonada boʻlganida kimdir karaokeda kuylagan martalar.',
-  'Vila completa': 'Butun qishloq',
   'Voz e conversa': 'Ovoz va suhbat',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Kalit faqat qoʻngʻiroqdagilarning qurilmalarida boʻladi.',

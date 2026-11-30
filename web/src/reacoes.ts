@@ -38,3 +38,17 @@ export const imagemDaReacao = (r: Reacao) => `${import.meta.env.BASE_URL}reacoes
 
 /** Quanto tempo o balão fica em cima do quadro. */
 export const DURACAO_DA_REACAO_MS = 3500;
+
+/**
+ * AS REAÇÕES TAMBÉM VÃO À JANELA DESTACADA (30/11/2026, relato de quem usa: "os emojis que aparecem por cima da câmera não
+ * aparecem na janela flutuante"). A janela é aberta fora do React (janelaDestacada.ts), então ela as ouve por aqui: cada
+ * reação mostrada na chamada (de qualquer pessoa, a minha também) passa por `avisarReacao`.
+ */
+const ouvintesDeReacao = new Set<(reacao: Reacao, quem: string) => void>();
+export function aoReagirNaChamada(f: (reacao: Reacao, quem: string) => void): () => void {
+  ouvintesDeReacao.add(f);
+  return () => ouvintesDeReacao.delete(f);
+}
+export function avisarReacao(reacao: Reacao, quem: string) {
+  for (const f of ouvintesDeReacao) f(reacao, quem);
+}

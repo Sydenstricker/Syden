@@ -269,7 +269,7 @@ export function comecarRelampago(ctx: Contexto, naSala: number[], { agora, aleat
   const ficaram = new Set(inscritos);
   const folga = ATRASO_MAXIMO + FOLGA_DA_REDE;
   /** O recorde do Solo (20/11/2026): de quem joga sozinho. */
-  const soloDe = inscritos.length === 1 && inscritos[0] > 0 && (ctx.solo === true || !ctx.comunidade) ? inscritos[0] : null;
+  const soloDe = inscritos.length === 1 && inscritos[0] > 0 && (ctx.solo ?? !ctx.comunidade) ? inscritos[0] : null;
   let recordeAntes: number | null = null;
   if (soloDe !== null) {
     try {

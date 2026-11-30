@@ -2141,7 +2141,6 @@ export default {
   'Muitas vozes': 'ብዙ ድምፆች',
   'Músicas diferentes cantadas.': 'የተዘመሩ የተለያዩ ዘፈኖች።',
   'Novo': 'አዲስ',
-  'O maior Lobisomem da turma, em jogadores.': 'የቡድኑ ትልቁ የተኩላ ሰው ጨዋታ፣ በተጫዋቾች ብዛት።',
   'O máximo de pessoas numa call ao mesmo tempo.': 'በአንድ ጊዜ በአንድ ጥሪ ላይ የነበሩ ከፍተኛው የሰዎች ብዛት።',
   'O que a turma fez junta': 'ቡድኑ በጋራ ያደረገው',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'ቡድኑ በጋራ ያደረገው። እዚህ ምንም ነገር ጊዜው አያልፍም፣ አይጠፋም።',
@@ -2164,7 +2163,6 @@ export default {
   'Setlist': 'የዘፈን ዝርዝር',
   'Todo mundo joga': 'ሁሉም ይጫወታል',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'ቡድኑ ክፍሉ ውስጥ እያለ አንድ ሰው በካራኦኬ የዘመረባቸው ጊዜያት።',
-  'Vila completa': 'ሙሉ መንደር',
   'Voz e conversa': 'ድምፅ እና ውይይት',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'ቁልፉ በጥሪው ውስጥ ባሉ ሰዎች መሣሪያዎች ላይ ብቻ ይቀመጣል።',

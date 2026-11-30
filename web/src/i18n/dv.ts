@@ -2218,7 +2218,6 @@ export default {
   'Muitas vozes': 'ގިނަ އަޑުތައް',
   'Músicas diferentes cantadas.': 'ކިޔުނު ތަފާތު ލަވަތައް.',
   'Novo': 'އާ',
-  'O maior Lobisomem da turma, em jogadores.': 'ގްރޫޕްގެ އެންމެ ބޮޑު ވެއަރވުލްފް ގޭމް، ކުޅުންތެރިންގެ އަދަދުން.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'އެއް ވަގުތެއްގައި ކޯލެއްގައި އެންމެ ގިނައިން ތިބި މީހުން.',
   'O que a turma fez junta': 'ގްރޫޕުން އެކުގައި ކުރި ކަންތައްތައް',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'ގްރޫޕުން އެކުގައި ކުރި ކަންތައްތައް. މިތާނގައި އެއްވެސް އެއްޗެއް ހަމަނުވޭ، ގެއްލިވެސް ނުދޭ.',
@@ -2241,7 +2240,6 @@ export default {
   'Setlist': 'ލަވަތަކުގެ ލިސްޓު',
   'Todo mundo joga': 'އެންމެން ކުޅޭ',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'ގްރޫޕް ރޫމުގައި ހުރިއިރު މީހަކު ކަރައޯކޭގައި ލަވަ ކިޔި ފަހަރުތައް.',
-  'Vila completa': 'ފުރިހަމަ ރަށް',
   'Voz e conversa': 'އަޑާއި ވާހަކަ',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'ކީ އޮންނަނީ ހަމައެކަނި ކޯލުގައި ތިބި މީހުންގެ ޑިވައިސްތަކުގައި.',

@@ -2123,7 +2123,6 @@ export default {
   'Muitas vozes': 'ఎన్నో గొంతులు',
   'Músicas diferentes cantadas.': 'పాడిన వేర్వేరు పాటలు.',
   'Novo': 'కొత్తది',
-  'O maior Lobisomem da turma, em jogadores.': 'బృందం ఆడిన అతి పెద్ద తోడేలు ఆట, ఆటగాళ్ల సంఖ్యలో.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'ఒకేసారి ఒక కాల్‌లో ఉన్న గరిష్ఠ మంది.',
   'O que a turma fez junta': 'బృందం కలిసి చేసినవి',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'బృందం కలిసి చేసినవి. ఇక్కడ ఏదీ గడువు తీరదు, పోదు.',
@@ -2146,7 +2145,6 @@ export default {
   'Setlist': 'పాటల జాబితా',
   'Todo mundo joga': 'అందరూ ఆడతారు',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'బృందం గదిలో ఉన్నప్పుడు ఎవరైనా కరోకేలో పాడిన సార్లు.',
-  'Vila completa': 'పూర్తి గ్రామం',
   'Voz e conversa': 'గొంతు, సంభాషణ',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'కీ కాల్‌లో ఉన్నవారి పరికరాల్లో మాత్రమే ఉంటుంది.',

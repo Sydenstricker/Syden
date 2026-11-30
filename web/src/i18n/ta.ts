@@ -2126,7 +2126,6 @@ export default {
   'Muitas vozes': 'பல குரல்கள்',
   'Músicas diferentes cantadas.': 'பாடப்பட்ட வெவ்வேறு பாடல்கள்.',
   'Novo': 'புதியது',
-  'O maior Lobisomem da turma, em jogadores.': 'குழுவின் மிகப் பெரிய ஓநாய் ஆட்டம், விளையாடியவர்களின் எண்ணிக்கையில்.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'ஒரே நேரத்தில் ஒரு அழைப்பில் இருந்த அதிகபட்ச நபர்கள்.',
   'O que a turma fez junta': 'குழு சேர்ந்து செய்தவை',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'குழு சேர்ந்து செய்தவை. இங்கே எதுவும் காலாவதியாகாது, தொலையாது.',
@@ -2149,7 +2148,6 @@ export default {
   'Setlist': 'பாடல் பட்டியல்',
   'Todo mundo joga': 'எல்லாரும் விளையாடுகிறார்கள்',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'குழு அறையில் இருக்கும்போது யாராவது கரோக்கேயில் பாடிய முறைகள்.',
-  'Vila completa': 'முழு கிராமம்',
   'Voz e conversa': 'குரலும் உரையாடலும்',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'சாவி அழைப்பில் உள்ளவர்களின் சாதனங்களில் மட்டுமே இருக்கும்.',

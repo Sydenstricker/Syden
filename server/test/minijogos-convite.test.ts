@@ -86,13 +86,15 @@ test('a largada: só quem aceitou joga, e a rodada não espera quem está na sal
   assert.equal((await ana('DELETE', rota)).statusCode, 200);
 });
 
-test('o mínimo: o Lobisomem não larga com menos de 4 jogadores', async () => {
-  const p = (await ana('POST', rota, { jogo: 'lobisomem', convidar: true })).json().partida;
-  assert.deepEqual(p.convite, { minimo: 4, presentes: 1 });
+test('o mínimo: o Desenha e adivinha não larga com uma pessoa só', async () => {
+  // (era o Lobisomem, com o mínimo de 4; ele saiu da estante em 30/11/2026, e o servidor o recusa)
+  assert.equal((await ana('POST', rota, { jogo: 'lobisomem', convidar: true })).statusCode, 400, 'o Lobisomem saiu da estante');
+  const p = (await ana('POST', rota, { jogo: 'desenho', convidar: true })).json().partida;
+  assert.deepEqual(p.convite, { minimo: 2, presentes: 1 });
+  assert.equal((await ana('POST', `${rota}/largada`)).statusCode, 409, 'uma pessoa só não basta');
+  assert.ok((await ana('GET', rota)).json().partida.convite, 'o convite continua de pé');
   await bia('POST', `${rota}/convite`, { resposta: 'jogar' });
   await caio('POST', `${rota}/convite`, { resposta: 'jogar' });
-  assert.equal((await ana('POST', `${rota}/largada`)).statusCode, 409, 'três não bastam');
-  assert.ok((await ana('GET', rota)).json().partida.convite, 'o convite continua de pé');
   // Sair antes da largada tira da lista; quem começou não sai do próprio convite.
   const saiu = (await caio('POST', `${rota}/convite`, { resposta: 'sair' })).json().partida;
   assert.deepEqual(nomes(saiu.jogadores), ['ana-convite', 'bia-convite']);

@@ -2204,7 +2204,6 @@ export default {
   'Muitas vozes': 'Moltes veus',
   'Músicas diferentes cantadas.': 'Cançons diferents cantades.',
   'Novo': 'Nou',
-  'O maior Lobisomem da turma, em jogadores.': 'La partida de Home llop més gran de la colla, en nombre de participants.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'El màxim de persones en una trucada alhora.',
   'O que a turma fez junta': 'El que la colla ha fet plegada',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'El que la colla ha fet plegada. Aquí res no caduca ni es perd.',
@@ -2227,7 +2226,6 @@ export default {
   'Setlist': 'Setlist',
   'Todo mundo joga': 'Tothom juga',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Vegades que algú ha cantat al karaoke amb la colla a la sala.',
-  'Vila completa': 'Poble complet',
   'Voz e conversa': 'Veu i conversa',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'La clau només és als dispositius de qui és a la trucada.',

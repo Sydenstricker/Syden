@@ -2209,7 +2209,6 @@ export default {
   'Muitas vozes': 'Овозҳои зиёд',
   'Músicas diferentes cantadas.': 'Сурудҳои гуногуни хондашуда.',
   'Novo': 'Нав',
-  'O maior Lobisomem da turma, em jogadores.': 'Бузургтарин бозии Гургодам дар гурӯҳ, аз рӯи шумораи бозингарон.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Ҳадди аксари одамон дар як занг ҳамзамон.',
   'O que a turma fez junta': 'Он чи гурӯҳ якҷоя кард',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Он чи гурӯҳ якҷоя кард. Дар ин ҷо мӯҳлати ҳеҷ чиз намегузарад ва ҳеҷ чиз гум намешавад.',
@@ -2232,7 +2231,6 @@ export default {
   'Setlist': 'Рӯйхати сурудҳо',
   'Todo mundo joga': 'Ҳама бозӣ мекунанд',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Шумораи дафъаҳое, ки касе ҳангоми дар утоқ будани гурӯҳ дар караоке суруд хондааст.',
-  'Vila completa': 'Тамоми деҳа',
   'Voz e conversa': 'Овоз ва сӯҳбат',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Калид танҳо дар дастгоҳҳои онҳое аст, ки дар занг ҳастанд.',

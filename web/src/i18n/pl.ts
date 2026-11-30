@@ -2204,7 +2204,6 @@ export default {
   'Muitas vozes': 'Wiele głosów',
   'Músicas diferentes cantadas.': 'Różne zaśpiewane piosenki.',
   'Novo': 'Nowe',
-  'O maior Lobisomem da turma, em jogadores.': 'Największa gra w Wilkołaka w ekipie, według liczby osób.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Najwięcej osób w jednej rozmowie naraz.',
   'O que a turma fez junta': 'Co ekipa zrobiła razem',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Co ekipa zrobiła razem. Nic tu nie wygasa ani nie przepada.',
@@ -2227,7 +2226,6 @@ export default {
   'Setlist': 'Setlista',
   'Todo mundo joga': 'Wszyscy grają',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Ile razy ktoś śpiewał karaoke, gdy ekipa była w pokoju.',
-  'Vila completa': 'Pełna wioska',
   'Voz e conversa': 'Głos i czat',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Klucz jest tylko na urządzeniach osób w rozmowie.',

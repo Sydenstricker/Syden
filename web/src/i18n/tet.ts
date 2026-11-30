@@ -2143,7 +2143,6 @@ export default {
   'Muitas vozes': 'Lian barak',
   'Músicas diferentes cantadas.': 'Múzika oioin ne\'ebé kanta ona.',
   'Novo': 'Foun',
-  'O maior Lobisomem da turma, em jogadores.': 'Jogu Lobizomen boot liu grupu nian, tuir jogadór sira-nia númeru.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Ema barak liu iha xamada ida iha tempu hanesan.',
   'O que a turma fez junta': 'Saida mak grupu halo hamutuk',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Saida mak grupu halo hamutuk. Iha ne\'e la iha buat ida mak remata ka lakon.',
@@ -2166,7 +2165,6 @@ export default {
   'Setlist': 'Lista múzika',
   'Todo mundo joga': 'Ema hotu halimar',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Dala hira ema ida kanta karaoké ho grupu iha sala.',
-  'Vila completa': 'Knua kompletu',
   'Voz e conversa': 'Lian no konversa',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Xave hela de\'it iha aparellu sira husi ema ne\'ebé iha xamada.',

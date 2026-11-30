@@ -118,51 +118,12 @@ test('xadrez pela sala: quem joga a solução acerta e ganha o ponto extra; o la
   assert.equal((await ana('DELETE', rota)).statusCode, 200);
 });
 
-test('Lobisomem pela sala: cada um vê só o próprio papel, a noite acaba quando todos agiram, e o dia vota', async () => {
-  assert.equal((await ana('POST', rota, { jogo: 'lobisomem' })).statusCode, 400, 'com dois na sala, não dá');
+// O Lobisomem saiu da estante em 30/11/2026 (decisão dele): a máquina e as regras ficam (os testes de cima e os de
+// minijogos-lobisomem.test.ts), mas a sala não começa partida nova.
+test('Lobisomem pela sala: saiu da estante, e o servidor recusa partida nova', async () => {
   await entrarNaVoz(await ligar(contas[2].token), sala.id);
   await entrarNaVoz(await ligar(contas[3].token), sala.id);
-
-  const p0 = (await ana('POST', rota, { jogo: 'lobisomem' })).json().partida;
-  // o preparo (19/11/2026): quem começou escolhe a composição e dá a largada
-  assert.equal(p0.fase, 'preparo');
-  assert.equal((await bia('POST', `${rota}/acao`, { tipo: 'comecar' })).statusCode, 409, 'só quem começou dá a largada');
-  assert.equal((await ana('POST', `${rota}/acao`, { tipo: 'comecar' })).json().partida.fase, 'noite');
-  const pessoas = [ana, bia, caio, davi];
-  const estados = await Promise.all(pessoas.map(async (p) => (await p('GET', rota)).json().partida));
-  const papelDe = new Map(estados.map((e, i) => [contas[i].user.id, e.meuPapel as string]));
-  assert.deepEqual([...papelDe.values()].sort(), ['aldeao', 'aldeao', 'lobisomem', 'vidente']);
-  for (const e of estados) {
-    const visiveis = e.jogadores.filter((j: { papel: string | null }) => j.papel !== null);
-    assert.equal(visiveis.length, 1, 'com um lobisomem só, cada um vê apenas o próprio papel');
-  }
-
-  const id = (papel: string) => [...papelDe.entries()].find(([, p]) => p === papel)![0];
-  const quem = (userId: number) => pessoas[contas.findIndex((c) => c.user.id === userId)];
-  const lobo = id('lobisomem');
-  const vidente = id('vidente');
-  const vitima = [...papelDe.entries()].find(([, p]) => p === 'aldeao')![0];
-
-  assert.equal((await quem(vitima)('POST', `${rota}/acao`, { tipo: 'noite', alvo: lobo })).statusCode, 409, 'aldeão dorme');
-  const visao = (await quem(vidente)('POST', `${rota}/acao`, { tipo: 'noite', alvo: lobo })).json().partida;
-  assert.deepEqual(visao.visoes, [{ alvo: lobo, lobisomem: true }]);
-  const manha = (await quem(lobo)('POST', `${rota}/acao`, { tipo: 'noite', alvo: vitima })).json().partida;
-  assert.equal(manha.fase, 'amanhecer', 'todos com ação agiram: amanhece na hora');
-  assert.deepEqual(manha.mortosDaNoite, [vitima]);
-  assert.equal(manha.jogadores.find((j: { userId: number }) => j.userId === vitima).papel, 'aldeao', 'o papel de quem morre fica aberto');
-  assert.equal((await quem(vitima)('POST', `${rota}/acao`, { tipo: 'voto', alvo: lobo })).statusCode, 409, 'quem morreu só assiste');
-
-  // O amanhecer dura alguns segundos; depois a turma vota.
-  await new Promise((ok) => setTimeout(ok, 7300));
-  const vivos = [...papelDe.keys()].filter((u) => u !== vitima);
-  let fim;
-  for (const u of vivos) await quem(u)('POST', `${rota}/acao`, { tipo: 'voto', alvo: u === lobo ? vivos.find((x) => x !== lobo) : lobo });
-  // a defesa: o acusado termina antes do tempo, e a turma julga
-  assert.equal((await quem(lobo)('POST', `${rota}/acao`, { tipo: 'pronto' })).json().partida.fase, 'julgamento');
-  for (const u of vivos) if (u !== lobo) fim = (await quem(u)('POST', `${rota}/acao`, { tipo: 'julgamento', sim: true })).json().partida;
-  assert.equal(fim.fase, 'fim');
-  assert.equal(fim.vencedor, 'vila');
-  assert.equal(fim.eliminado, lobo);
-  assert.ok(fim.jogadores.every((j: { papel: string | null }) => j.papel !== null), 'no fim, todos os papéis aparecem');
-  assert.equal((await ana('DELETE', rota)).statusCode, 200);
+  const r = await ana('POST', rota, { jogo: 'lobisomem' });
+  assert.equal(r.statusCode, 400);
+  assert.equal(r.json().error, 'Este jogo saiu da estante.');
 });

@@ -2227,7 +2227,6 @@ export default {
   'Muitas vozes': 'Շատ ձայներ',
   'Músicas diferentes cantadas.': 'Երգված տարբեր երգեր։',
   'Novo': 'Նոր',
-  'O maior Lobisomem da turma, em jogadores.': 'Խմբի ամենամեծ Մարդագայլ խաղը՝ ըստ խաղացողների թվի։',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Մեկ զանգում միաժամանակ եղած ամենաշատ մարդիկ։',
   'O que a turma fez junta': 'Ինչ արեց խումբը միասին',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Ինչ արեց խումբը միասին։ Այստեղ ոչինչ չի սպառվում և չի կորչում։',
@@ -2250,7 +2249,6 @@ export default {
   'Setlist': 'Երգացանկ',
   'Todo mundo joga': 'Բոլորը խաղում են',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Քանի անգամ է ինչ-որ մեկը կարաոկե երգել, երբ խումբը սենյակում էր։',
-  'Vila completa': 'Ամբողջ գյուղը',
   'Voz e conversa': 'Ձայն և զրույց',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Բանալին միայն զանգի մասնակիցների սարքերում է։',

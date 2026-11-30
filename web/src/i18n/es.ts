@@ -2136,7 +2136,6 @@ export default {
   'Muitas vozes': 'Muchas voces',
   'Músicas diferentes cantadas.': 'Canciones distintas cantadas.',
   'Novo': 'Nuevo',
-  'O maior Lobisomem da turma, em jogadores.': 'La partida de Hombre lobo más grande del grupo, en número de participantes.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'El máximo de personas en una llamada a la vez.',
   'O que a turma fez junta': 'Lo que el grupo hizo en conjunto',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Lo que el grupo hizo en conjunto. Nada aquí caduca ni se pierde.',
@@ -2159,7 +2158,6 @@ export default {
   'Setlist': 'Setlist',
   'Todo mundo joga': 'Todo el mundo juega',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Veces que alguien cantó en el karaoke con el grupo en la sala.',
-  'Vila completa': 'Aldea completa',
   'Voz e conversa': 'Voz y charla',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'La clave solo está en los dispositivos de quienes están en la llamada.',

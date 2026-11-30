@@ -2140,7 +2140,6 @@ export default {
   'Muitas vozes': 'Domo e vuqa',
   'Músicas diferentes cantadas.': 'Sere duidui e lagati.',
   'Novo': 'Vou',
-  'O maior Lobisomem da turma, em jogadores.': 'Na qito Koli-tamata levu duadua ni ilawalawa, ena iwiliwili ni daulaqito.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Iwiliwili levu duadua ni tamata ena dua na veiqiri ena gauna vata.',
   'O que a turma fez junta': 'Na ka e cakava vata na ilawalawa',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Na ka e cakava vata na ilawalawa. E sega ni dua na ka eke e oti se yali.',
@@ -2163,7 +2162,6 @@ export default {
   'Setlist': 'Lisi ni sere',
   'Todo mundo joga': 'Era qito kece',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Na vica na gauna e lagasere karaoke kina e dua ni ra tiko na ilawalawa ena rumu.',
-  'Vila completa': 'Koro taucoko',
   'Voz e conversa': 'Domo kei na veitalanoa',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Na ki e tiko ga ena misini ni ira era tiko ena veiqiri.',

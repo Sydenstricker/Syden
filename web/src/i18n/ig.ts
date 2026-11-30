@@ -2149,7 +2149,6 @@ export default {
   'Muitas vozes': 'Ọtụtụ olu',
   'Músicas diferentes cantadas.': 'Abụ dị iche iche a bụrụ.',
   'Novo': 'Ọhụrụ',
-  'O maior Lobisomem da turma, em jogadores.': 'Egwuregwu Mmadụ nkịta ọhịa kachasị ukwuu nke otu, n’ọnụ ọgụgụ ndị egwuregwu.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Ọnụ ọgụgụ mmadụ kachasị n’otu oku n’otu oge.',
   'O que a turma fez junta': 'Ihe otu mere ọnụ',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Ihe otu mere ọnụ. Ọ dịghị ihe ebe a na-agwụ ma ọ bụ na-efu.',
@@ -2172,7 +2171,6 @@ export default {
   'Setlist': 'Ndepụta abụ',
   'Todo mundo joga': 'Onye ọ bụla na-egwu',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Ugboro mmadụ bụrụ abụ karaoke mgbe otu nọ n’ime ụlọ.',
-  'Vila completa': 'Obodo zuru ezu',
   'Voz e conversa': 'Olu na mkparịta ụka',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Igodo ahụ dị naanị na ngwaọrụ ndị nọ n’oku ahụ.',

@@ -2165,7 +2165,6 @@ export default {
   'Muitas vozes': 'Viele Stimmen',
   'Músicas diferentes cantadas.': 'Verschiedene gesungene Lieder.',
   'Novo': 'Neu',
-  'O maior Lobisomem da turma, em jogadores.': 'Das größte Werwolf-Spiel der Gruppe, nach Anzahl der Personen.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Die meisten Personen gleichzeitig in einem Anruf.',
   'O que a turma fez junta': 'Was die Gruppe zusammen gemacht hat',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Was die Gruppe zusammen gemacht hat. Hier verfällt nichts und geht nichts verloren.',
@@ -2188,7 +2187,6 @@ export default {
   'Setlist': 'Setlist',
   'Todo mundo joga': 'Alle spielen mit',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Wie oft jemand Karaoke gesungen hat, während die Gruppe im Raum war.',
-  'Vila completa': 'Volles Dorf',
   'Voz e conversa': 'Stimme und Chat',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Der Schlüssel liegt nur auf den Geräten der Leute im Anruf.',

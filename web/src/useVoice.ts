@@ -29,7 +29,7 @@ import { api } from './api';
 import { getDirectory } from './directory';
 import { type ScreenQuality, getSettings, updateSettings } from './settings';
 import { playSoundboard, stopAllSounds } from './soundboard';
-import { DURACAO_DA_REACAO_MS, ehReacao, type Reacao } from './reacoes';
+import { avisarReacao, DURACAO_DA_REACAO_MS, ehReacao, type Reacao } from './reacoes';
 import { nomeDaTransmissao } from './streamName';
 import { aoMudarEconomia, aplicarTetoEmTodas, definirAperto } from './qualidadeQueRecebo';
 import { ESTADO_INICIAL, fracaoPerdida, proximoApertoDeQuemAssiste, type Pressao } from './apertoDeQuemAssiste';
@@ -739,6 +739,7 @@ export function useVoice(socket: Socket | null) {
   const mostrarReacao = useCallback((identity: string, reacao: Reacao) => {
     const key = Date.now() + Math.random();
     setReacoes((map) => new Map(map).set(identity, { reacao, key }));
+    avisarReacao(reacao, identity);
     setTimeout(() => {
       setReacoes((map) => {
         if (map.get(identity)?.key !== key) return map;

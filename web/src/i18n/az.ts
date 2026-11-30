@@ -2173,7 +2173,6 @@ export default {
   'Muitas vozes': 'Çoxlu səs',
   'Músicas diferentes cantadas.': 'Oxunan müxtəlif mahnılar.',
   'Novo': 'Yeni',
-  'O maior Lobisomem da turma, em jogadores.': 'Qrupun ən böyük Qurdadam oyunu, oyunçu sayına görə.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Eyni anda bir zəngdə ən çox nəfər.',
   'O que a turma fez junta': 'Qrupun birlikdə etdikləri',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Qrupun birlikdə etdikləri. Burada heç nəyin vaxtı keçmir və heç nə itmir.',
@@ -2196,7 +2195,6 @@ export default {
   'Setlist': 'Mahnı siyahısı',
   'Todo mundo joga': 'Hamı oynayır',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Qrup otaqda ikən kiminsə karaokedə oxuduğu dəfələr.',
-  'Vila completa': 'Bütün kənd',
   'Voz e conversa': 'Səs və söhbət',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Açar yalnız zəngdə olanların cihazlarında olur.',

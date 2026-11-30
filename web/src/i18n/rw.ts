@@ -2152,7 +2152,6 @@ export default {
   'Muitas vozes': 'Amajwi menshi',
   'Músicas diferentes cantadas.': 'Indirimbo zitandukanye zaririmbwe.',
   'Novo': 'Gishya',
-  'O maior Lobisomem da turma, em jogadores.': 'Umukino munini w\'Impyisi-muntu w\'itsinda, mu mubare w\'abakinnyi.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Umubare munini w\'abantu mu ihamagara rimwe icyarimwe.',
   'O que a turma fez junta': 'Ibyo itsinda ryakoze hamwe',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Ibyo itsinda ryakoze hamwe. Nta kintu hano kirangira cyangwa gitakara.',
@@ -2175,7 +2174,6 @@ export default {
   'Setlist': 'Urutonde rw\'indirimbo',
   'Todo mundo joga': 'Bose barakina',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Inshuro umuntu yaririmbye karaoke itsinda riri mu cyumba.',
-  'Vila completa': 'Umudugudu wuzuye',
   'Voz e conversa': 'Ijwi n\'ikiganiro',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Urufunguzo ruba ku bikoresho by\'abari mu ihamagara gusa.',

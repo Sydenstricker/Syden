@@ -2222,7 +2222,6 @@ export default {
   'Muitas vozes': 'Олон дуу хоолой',
   'Músicas diferentes cantadas.': 'Дуулсан өөр өөр дуунууд.',
   'Novo': 'Шинэ',
-  'O maior Lobisomem da turma, em jogadores.': 'Багийн хамгийн том Чоно хүн тоглоом, тоглогчдын тоогоор.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Нэг дуудлагад нэгэн зэрэг байсан хамгийн олон хүн.',
   'O que a turma fez junta': 'Багийн хамтдаа хийсэн зүйлс',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Багийн хамтдаа хийсэн зүйлс. Энд юу ч хугацаа нь дуусахгүй, юу ч алга болохгүй.',
@@ -2245,7 +2244,6 @@ export default {
   'Setlist': 'Дууны жагсаалт',
   'Todo mundo joga': 'Бүгд тоглоно',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Баг өрөөнд байхад хэн нэгэн караоке дуулсан удаа.',
-  'Vila completa': 'Бүтэн тосгон',
   'Voz e conversa': 'Дуу хоолой ба яриа',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Түлхүүр зөвхөн дуудлагад байгаа хүмүүсийн төхөөрөмж дээр байна.',

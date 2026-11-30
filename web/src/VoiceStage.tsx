@@ -1348,7 +1348,7 @@ export function Stage({
   const [karaokeOpen, setKaraokeOpen] = useState(false);
   // O mini-game: o painel abre sozinho para quem JOGA (quem começou, quem aceitou o convite) e fecha quando a partida
   // acaba. Quem não respondeu recebe o convite pequeno; quem não joga pode abrir pelo botão e assistir.
-  const minijogo = usarMinijogo(privada ? null : channelId, socket);
+  const minijogo = usarMinijogo(channelId, socket);
   // A partida SOLO (a aba Solo): só minha, não ocupa a sala. Enquanto ela existe, é ela que o painel mostra; o convite
   // de um jogo da turma continua chegando pelo aviso pequeno.
   const solo = usarMinijogoSolo(socket);
@@ -1663,7 +1663,7 @@ export function Stage({
         </IconButton>
         {!simples && <ScreenShareButton voice={voice} />}
         {!simples && <BotaoDeReacao voice={voice} />}
-        {!simples && !privada && <BotaoMinijogo partida={solo.partida ?? minijogo.partida} aberto={minijogoAberto} aoAlternar={() => setMinijogoAberto(!minijogoAberto)} />}
+        {!simples && <BotaoMinijogo partida={solo.partida ?? minijogo.partida} aberto={minijogoAberto} aoAlternar={() => setMinijogoAberto(!minijogoAberto)} />}
         {/*
           Ver lado a lado fica FORA do menu: só aparece quando há mais de uma transmissão aberta, e
           nesse momento é exatamente o que a pessoa quer fazer. Botão que só existe quando é útil não

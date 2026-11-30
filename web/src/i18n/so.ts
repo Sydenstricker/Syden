@@ -2208,7 +2208,6 @@ export default {
   'Muitas vozes': 'Codad badan',
   'Músicas diferentes cantadas.': 'Heeso kala duwan oo la qaaday.',
   'Novo': 'Cusub',
-  'O maior Lobisomem da turma, em jogadores.': 'Ciyaarta Yeey ee ugu weyn kooxda, tirada ciyaartoyda.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Tirada ugu badan ee dadka ku jira hal wicitaan isku mar.',
   'O que a turma fez junta': 'Waxa kooxdu wada qabatay',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Waxa kooxdu wada qabatay. Halkan waxba kama dhacaan mana lumaan.',
@@ -2231,7 +2230,6 @@ export default {
   'Setlist': 'Liiska heesaha',
   'Todo mundo joga': 'Qof walba wuu ciyaarayaa',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Inta jeer ee qof karaoke ku heesay iyadoo kooxdu qolka joogto.',
-  'Vila completa': 'Tuulo dhammaystiran',
   'Voz e conversa': 'Cod iyo sheeko',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Furaha wuxuu ku jiraa oo keliya qalabka dadka wicitaanka ku jira.',

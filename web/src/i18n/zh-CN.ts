@@ -2127,7 +2127,6 @@ export default {
   'Muitas vozes': '人声鼎沸',
   'Músicas diferentes cantadas.': '唱过的不同歌曲。',
   'Novo': '新',
-  'O maior Lobisomem da turma, em jogadores.': '大家玩过的最大一局狼人，按玩家人数计。',
   'O máximo de pessoas numa call ao mesmo tempo.': '同时在一个通话中的最多人数。',
   'O que a turma fez junta': '大家一起做过的事',
   'O que a turma fez junta. Nada aqui vence nem se perde.': '大家一起做过的事。这里的一切都不会过期，也不会丢失。',
@@ -2150,7 +2149,6 @@ export default {
   'Setlist': '歌单',
   'Todo mundo joga': '人人都玩',
   'Vezes que alguém cantou no karaokê com a turma na sala.': '大家在房间里时，有人唱卡拉OK的次数。',
-  'Vila completa': '满村',
   'Voz e conversa': '语音与聊天',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': '密钥只保存在通话中各人的设备上。',

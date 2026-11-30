@@ -2209,7 +2209,6 @@ export default {
   'Muitas vozes': 'ຫຼາຍສຽງ',
   'Músicas diferentes cantadas.': 'ເພງຕ່າງໆທີ່ໄດ້ຮ້ອງ.',
   'Novo': 'ໃໝ່',
-  'O maior Lobisomem da turma, em jogadores.': 'ເກມມະນຸດໝາປ່າທີ່ໃຫຍ່ທີ່ສຸດຂອງກຸ່ມ, ນັບຕາມຈຳນວນຜູ້ຫຼິ້ນ.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'ຈຳນວນຄົນສູງສຸດໃນການໂທພ້ອມກັນ.',
   'O que a turma fez junta': 'ສິ່ງທີ່ກຸ່ມເຮັດນຳກັນ',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'ສິ່ງທີ່ກຸ່ມເຮັດນຳກັນ. ບໍ່ມີຫຍັງຢູ່ນີ້ໝົດອາຍຸ ຫຼື ເສຍໄປ.',
@@ -2232,7 +2231,6 @@ export default {
   'Setlist': 'ລາຍການເພງ',
   'Todo mundo joga': 'ທຸກຄົນໄດ້ຫຼິ້ນ',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'ຈຳນວນເທື່ອທີ່ມີຄົນຮ້ອງຄາລາໂອເກະຕອນທີ່ກຸ່ມຢູ່ໃນຫ້ອງ.',
-  'Vila completa': 'ໝູ່ບ້ານຄົບ',
   'Voz e conversa': 'ສຽງ ແລະ ການລົມກັນ',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'ກະແຈຢູ່ໃນອຸປະກອນຂອງຄົນທີ່ຢູ່ໃນການໂທເທົ່ານັ້ນ',

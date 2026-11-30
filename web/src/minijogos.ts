@@ -737,10 +737,12 @@ export const JOGOS: { id: IdDoJogo; nome: string; dica: string; abas: GrupoDoJog
     abas: ['coletivo'],
   },
   {
+    // FORA DA ESTANTE desde 30/11/2026 (decisão dele: "nunca foi jogado e achei complicado"), como o Minigolfe da toca: sem
+    // aba, o servidor recusa partida nova (JOGOS_APOSENTADOS), e a linha fica para o nome nas partidas antigas.
     id: 'lobisomem',
     nome: chave('Lobisomem'),
     dica: chave('Cada um recebe um papel em segredo. À noite os lobisomens atacam; de dia a vila conversa e vota em quem tirar do jogo. Precisa de 4 pessoas ou mais.'),
-    abas: ['coletivo'],
+    abas: [],
   },
   {
     // O primeiro quiz de adivinhar (quiz.ts): o formato dos "-dle", com os monstros do SRD 5.1, que é livre.

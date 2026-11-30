@@ -2147,7 +2147,6 @@ export default {
   'Muitas vozes': 'Πολλές φωνές',
   'Músicas diferentes cantadas.': 'Διαφορετικά τραγούδια που τραγουδήθηκαν.',
   'Novo': 'Νέο',
-  'O maior Lobisomem da turma, em jogadores.': 'Η μεγαλύτερη παρτίδα Λυκανθρώπου της παρέας, σε παίκτες.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Τα περισσότερα άτομα σε μια κλήση ταυτόχρονα.',
   'O que a turma fez junta': 'Τι έκανε μαζί η παρέα',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Τι έκανε μαζί η παρέα. Τίποτα εδώ δεν λήγει ούτε χάνεται.',
@@ -2170,7 +2169,6 @@ export default {
   'Setlist': 'Λίστα τραγουδιών',
   'Todo mundo joga': 'Όλοι παίζουν',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Φορές που κάποιος τραγούδησε καραόκε με την παρέα στο δωμάτιο.',
-  'Vila completa': 'Ολόκληρο το χωριό',
   'Voz e conversa': 'Φωνή και κουβέντα',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Το κλειδί υπάρχει μόνο στις συσκευές όσων είναι στην κλήση.',

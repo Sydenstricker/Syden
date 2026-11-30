@@ -2209,7 +2209,6 @@ export default {
   'Muitas vozes': 'Margar raddir',
   'Músicas diferentes cantadas.': 'Ólík lög sungin.',
   'Novo': 'Nýtt',
-  'O maior Lobisomem da turma, em jogadores.': 'Stærsti Varúlfsleikur hópsins, talið í þátttakendum.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Flestar manneskjur í einu símtali samtímis.',
   'O que a turma fez junta': 'Það sem hópurinn gerði saman',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Það sem hópurinn gerði saman. Hér rennur ekkert út og ekkert glatast.',
@@ -2232,7 +2231,6 @@ export default {
   'Setlist': 'Lagalisti',
   'Todo mundo joga': 'Allir spila',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Skipti sem einhver söng karókí með hópinn í herberginu.',
-  'Vila completa': 'Fullt þorp',
   'Voz e conversa': 'Rödd og spjall',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Lykillinn er aðeins í tækjum þeirra sem eru í símtalinu.',

@@ -2210,7 +2210,6 @@ export default {
   'Muitas vozes': 'Veliko glasov',
   'Músicas diferentes cantadas.': 'Različne zapete pesmi.',
   'Novo': 'Novo',
-  'O maior Lobisomem da turma, em jogadores.': 'Največja igra Volkodlaka v druščini po številu oseb.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Največ oseb v enem klicu hkrati.',
   'O que a turma fez junta': 'Kaj je druščina naredila skupaj',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Kaj je druščina naredila skupaj. Tu nič ne poteče in nič se ne izgubi.',
@@ -2233,7 +2232,6 @@ export default {
   'Setlist': 'Seznam pesmi',
   'Todo mundo joga': 'Vsi igrajo',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Kolikokrat je nekdo pel karaoke, ko je bila druščina v sobi.',
-  'Vila completa': 'Polna vas',
   'Voz e conversa': 'Glas in klepet',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Ključ je samo v napravah ljudi v klicu.',

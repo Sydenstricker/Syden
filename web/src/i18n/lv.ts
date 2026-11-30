@@ -2210,7 +2210,6 @@ export default {
   'Muitas vozes': 'Daudz balsu',
   'Músicas diferentes cantadas.': 'Dažādas nodziedātas dziesmas.',
   'Novo': 'Jauns',
-  'O maior Lobisomem da turma, em jogadores.': 'Kompānijas lielākā Vilkača spēle pēc dalībnieku skaita.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Lielākais cilvēku skaits vienā zvanā vienlaikus.',
   'O que a turma fez junta': 'Ko kompānija paveica kopā',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Ko kompānija paveica kopā. Šeit nekas nebeidzas un nekas nezūd.',
@@ -2233,7 +2232,6 @@ export default {
   'Setlist': 'Dziesmu saraksts',
   'Todo mundo joga': 'Visi spēlē',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Reizes, kad kāds dziedāja karaoke, kamēr kompānija bija istabā.',
-  'Vila completa': 'Pilns ciems',
   'Voz e conversa': 'Balss un saruna',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Atslēga ir tikai zvana dalībnieku ierīcēs.',

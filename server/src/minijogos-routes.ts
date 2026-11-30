@@ -51,7 +51,7 @@ import { gomoku, mancala } from './minijogo-tabuleiro.js';
 import { tabuleiroDaTurma } from './minijogo-tabuleiro-da-turma.js';
 import { criarXadrez } from './minijogo-xadrez.js';
 import { PLACAR_MS, tamanho } from './minijogos.js';
-import { communityRoom, emitToUser, quemEstaNaSala, salaDeVozDe } from './realtime.js';
+import { channelRoom, emitToUser, quemEstaNaSala, salaDeVozDe } from './realtime.js';
 import { manages, requireUser } from './routes.js';
 import { conferirFliperama } from './presentes.js';
 
@@ -172,12 +172,16 @@ export const JOGOS_SOLO = new Set([
  * JOGOS (o código e os testes dela ficam, e o nome segue nos troféus, recordes e partidas antigas), mas partida NOVA não
  * começa, nem na sala nem no Solo: um site antigo que ainda mostre o jogo recebe o erro, e não uma partida.
  */
-export const JOGOS_APOSENTADOS = new Set(['golfe']);
+// O Lobisomem saiu em 30/11/2026 (decisão dele: "nunca foi jogado e achei complicado").
+export const JOGOS_APOSENTADOS = new Set(['golfe', 'lobisomem']);
 const SAIU_DA_ESTANTE = 'Este jogo saiu da estante.';
 
 interface Partida {
   channelId: number;
+  /** A comunidade da sala; 0 na chamada PRIVADA (30/11/2026, pedido de quem usa) e na partida solo. */
   communityId: number;
+  /** A sala é a chamada de uma conversa privada: o aviso vai a quem está na conversa, e não a uma comunidade. */
+  privada?: boolean;
   /** A partida solo: de quem a começou (`criadaPor`), sem sala; channelId e communityId valem 0. */
   solo: boolean;
   jogo: string;
@@ -221,7 +225,11 @@ export function registerMinijogosRoutes(app: FastifyInstance, io: IOServer) {
     return p.jogadores ? naSala.filter((id) => p.jogadores!.has(id)) : naSala;
   };
   const avisar = (p: Partida) =>
-    p.solo ? emitToUser(io, p.criadaPor, 'minijogo-solo:mudou', {}) : io.to(communityRoom(p.communityId)).emit('minijogo:mudou', { channelId: p.channelId });
+    p.solo
+      ? emitToUser(io, p.criadaPor, 'minijogo-solo:mudou', {})
+      : io
+          .to(channelRoom({ id: p.channelId, communityId: p.privada ? null : p.communityId }))
+          .emit('minijogo:mudou', { channelId: p.channelId });
 
   /**
    * O ERRO DE UM JOGO ACABA SÓ AQUELA PARTIDA (auditoria de 12/11/2026). O relógio, a conferência e o socket chamam o
@@ -405,14 +413,20 @@ export function registerMinijogosRoutes(app: FastifyInstance, io: IOServer) {
   app.register(async (authed) => {
     authed.addHook('preHandler', requireUser);
 
-    /** A sala de voz e se quem pede participa da comunidade; senão a resposta de recusa já vai. */
+    /**
+     * A sala de voz e se quem pede participa da comunidade; senão a resposta de recusa já vai. A CHAMADA PRIVADA também é
+     * sala (30/11/2026, pedido de quem usa: "jogar os joguinhos em call privada"): o canal da conversa, para quem está nela,
+     * com a comunidade 0 (as conquistas da turma, que são de uma comunidade, não a contam).
+     */
     function sala(id: string, userId: number, reply: FastifyReply) {
       const canal = db.findChannel(Number(id));
-      if (!canal || canal.type !== 'voice' || canal.communityId === null || !db.memberRole(canal.communityId, userId)) {
+      const daComunidade = canal?.type === 'voice' && canal.communityId !== null && !!db.memberRole(canal.communityId, userId);
+      const privada = canal?.type === 'dm' && canal.communityId === null && db.isChannelMember(canal.id, userId);
+      if (!canal || (!daComunidade && !privada)) {
         void reply.code(404).send({ error: 'Sala de voz não encontrada.' });
         return undefined;
       }
-      return { ...canal, communityId: canal.communityId };
+      return { ...canal, communityId: canal.communityId ?? 0, privada };
     }
 
     const estaNaSala = (userId: number, channelId: number) => salaDeVozDe(userId)?.channelId === channelId;
@@ -515,6 +529,7 @@ export function registerMinijogosRoutes(app: FastifyInstance, io: IOServer) {
         const p: Partida = {
           channelId: canal.id,
           communityId: canal.communityId,
+          privada: canal.privada,
           solo: false,
           jogo: request.body!.jogo!,
           criadaPor: request.user.id,
@@ -618,7 +633,7 @@ export function registerMinijogosRoutes(app: FastifyInstance, io: IOServer) {
       // Fecha quem começou, quem administra, ou qualquer um da sala depois do placar final.
       const pode =
         p.criadaPor === request.user.id ||
-        manages(db.memberRole(canal.communityId, request.user.id)) ||
+        (!canal.privada && manages(db.memberRole(canal.communityId, request.user.id))) ||
         (p.terminada && estaNaSala(request.user.id, canal.id)) ||
         // o convite de quem saiu da sala: qualquer um que está nela o desfaz
         (p.convite !== null && !estaNaSala(p.criadaPor, canal.id) && estaNaSala(request.user.id, canal.id));

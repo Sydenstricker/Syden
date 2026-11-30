@@ -2128,7 +2128,6 @@ export default {
   'Muitas vozes': 'بہت سی آوازیں',
   'Músicas diferentes cantadas.': 'گائے گئے مختلف گانے۔',
   'Novo': 'نیا',
-  'O maior Lobisomem da turma, em jogadores.': 'ٹولی کا سب سے بڑا بھیڑیا انسان کھیل، کھلاڑیوں کی تعداد میں۔',
   'O máximo de pessoas numa call ao mesmo tempo.': 'ایک ہی وقت میں کال میں سب سے زیادہ لوگ۔',
   'O que a turma fez junta': 'ٹولی نے مل کر کیا کیا',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'ٹولی نے مل کر کیا کیا۔ یہاں کچھ بھی ختم یا ضائع نہیں ہوتا۔',
@@ -2151,7 +2150,6 @@ export default {
   'Setlist': 'گانوں کی فہرست',
   'Todo mundo joga': 'سب کھیلتے ہیں',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'جتنی بار کسی نے ٹولی کے کمرے میں ہوتے ہوئے کراوکے میں گایا۔',
-  'Vila completa': 'پورا گاؤں',
   'Voz e conversa': 'آواز اور گفتگو',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'کی صرف کال میں موجود لوگوں کے آلات پر رہتی ہے۔',

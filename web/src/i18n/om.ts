@@ -2179,7 +2179,6 @@ export default {
   'Muitas vozes': 'Sagalee hedduu',
   'Músicas diferentes cantadas.': 'Weedduuwwan adda addaa weeddifaman.',
   'Novo': 'Haaraa',
-  'O maior Lobisomem da turma, em jogadores.': 'Taphni Nama-jeedala garee isa guddaan, baay’ina taphattootaatiin.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Baay’ina namootaa isa olaanaa bilbila tokko irratti yeroo tokkotti.',
   'O que a turma fez junta': 'Waan gareen waliin hojjete',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Waan gareen waliin hojjete. Asitti wanti yeroon isaa darbu ykn badu hin jiru.',
@@ -2202,7 +2201,6 @@ export default {
   'Setlist': 'Tarree weedduu',
   'Todo mundo joga': 'Namni hundi ni taphata',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Yeroo namni tokko garee kutaa keessa jiru waliin karaookee weeddise.',
-  'Vila completa': 'Ganda guutuu',
   'Voz e conversa': 'Sagalee fi haasaa',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Furtaan meeshaalee warra bilbila irra jiranii qofa irra jira.',

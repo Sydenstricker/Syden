@@ -2154,7 +2154,6 @@ export default {
   'Muitas vozes': 'หลายเสียง',
   'Músicas diferentes cantadas.': 'เพลงต่าง ๆ ที่ร้องไปแล้ว',
   'Novo': 'ใหม่',
-  'O maior Lobisomem da turma, em jogadores.': 'เกมมนุษย์หมาป่าที่ใหญ่ที่สุดของแก๊ง นับตามจำนวนผู้เล่น',
   'O máximo de pessoas numa call ao mesmo tempo.': 'จำนวนคนสูงสุดในคอลพร้อมกัน',
   'O que a turma fez junta': 'สิ่งที่แก๊งทำด้วยกัน',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'สิ่งที่แก๊งทำด้วยกัน ไม่มีอะไรที่นี่หมดอายุหรือหายไป',
@@ -2177,7 +2176,6 @@ export default {
   'Setlist': 'เซ็ตลิสต์',
   'Todo mundo joga': 'ทุกคนได้เล่น',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'จำนวนครั้งที่มีคนร้องคาราโอเกะตอนที่แก๊งอยู่ในห้อง',
-  'Vila completa': 'หมู่บ้านครบ',
   'Voz e conversa': 'เสียงและบทสนทนา',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'กุญแจอยู่แค่ในอุปกรณ์ของคนที่อยู่ในสายเท่านั้น',

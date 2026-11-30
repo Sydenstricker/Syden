@@ -2111,7 +2111,6 @@ export default {
   'Muitas vozes': 'Nhiều giọng nói',
   'Músicas diferentes cantadas.': 'Số bài hát khác nhau đã được hát.',
   'Novo': 'Mới',
-  'O maior Lobisomem da turma, em jogadores.': 'Ván Ma sói lớn nhất của cả nhóm, tính theo số người chơi.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Số người nhiều nhất trong một cuộc gọi cùng lúc.',
   'O que a turma fez junta': 'Những gì cả nhóm đã làm cùng nhau',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Những gì cả nhóm đã làm cùng nhau. Không gì ở đây hết hạn hay mất đi.',
@@ -2134,7 +2133,6 @@ export default {
   'Setlist': 'Danh sách bài hát',
   'Todo mundo joga': 'Ai cũng chơi',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Số lần có người hát karaoke khi cả nhóm đang trong phòng.',
-  'Vila completa': 'Làng đầy đủ',
   'Voz e conversa': 'Giọng nói và trò chuyện',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Khóa chỉ nằm trên thiết bị của những người trong cuộc gọi.',

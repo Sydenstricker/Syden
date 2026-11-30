@@ -2208,7 +2208,6 @@ export default {
   'Muitas vozes': 'බොහෝ හඬ',
   'Músicas diferentes cantadas.': 'ගැයූ විවිධ ගීත.',
   'Novo': 'නව',
-  'O maior Lobisomem da turma, em jogadores.': 'කණ්ඩායමේ විශාලතම වෘකයා ක්‍රීඩාව, ක්‍රීඩකයින් ගණනින්.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'එකවර ඇමතුමක සිටි උපරිම පුද්ගලයින් ගණන.',
   'O que a turma fez junta': 'කණ්ඩායම එකට කළ දේ',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'කණ්ඩායම එකට කළ දේ. මෙහි කිසිවක් කල් ඉකුත් නොවේ, නැති නොවේ.',
@@ -2231,7 +2230,6 @@ export default {
   'Setlist': 'ගීත ලැයිස්තුව',
   'Todo mundo joga': 'හැමෝම ක්‍රීඩා කරයි',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'කණ්ඩායම කාමරයේ සිටියදී කවුරුන් හෝ කැරෝකේ ගායනා කළ වාර ගණන.',
-  'Vila completa': 'සම්පූර්ණ ගම',
   'Voz e conversa': 'හඬ සහ කතාබහ',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'යතුර තිබෙන්නේ ඇමතුමේ සිටින අයගේ උපාංගවල පමණයි.',

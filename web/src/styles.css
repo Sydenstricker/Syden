@@ -22143,3 +22143,29 @@ body.arrastando-barra {
   color: var(--text-muted);
   font-size: calc(13px * var(--escala-do-texto));
 }
+
+/* As reações por cima da janela destacada (30/11/2026; ver janelaDestacada.ts): os balões sobem no pé da imagem. */
+.janela-destacada-reacoes {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.janela-reacao {
+  position: absolute;
+  bottom: 14%;
+  width: clamp(32px, 16vh, 72px);
+  height: auto;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+  transform-origin: bottom center;
+  animation: reacao-pop 3.5s ease forwards;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.35));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .janela-reacao {
+    animation: none;
+  }
+}

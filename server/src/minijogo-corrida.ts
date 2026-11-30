@@ -331,7 +331,7 @@ export function criarCorrida(agora: () => number = Date.now): Definicao {
         const turma = correramTodas ?? new Set<number>();
         darTrofeus(pedida, placarDaCopa().map((l) => ({ userId: l.userId, posicao: l.posicao, tempoMs: l.soma, pontos: l.pontos, chegou: l.pontos > 0 })));
         const pessoas = [...turma].filter((id) => id > 0).length;
-        if (pessoas >= 2) db.registrarCopa(ctx.comunidade ?? 0, pessoas);
+        if (pessoas >= 2 && ctx.comunidade) db.registrarCopa(ctx.comunidade, pessoas);
         fase = 'fim';
         ctx.terminar();
       };

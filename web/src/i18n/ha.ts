@@ -2143,7 +2143,6 @@ export default {
   'Muitas vozes': 'Muryoyi da yawa',
   'Músicas diferentes cantadas.': 'Waƙoƙi daban-daban da aka rera.',
   'Novo': 'Sabo',
-  'O maior Lobisomem da turma, em jogadores.': 'Mafi girman wasan Mutum-kyarkeci na abokai, a yawan ’yan wasa.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Mafi yawan mutane a cikin kira ɗaya a lokaci guda.',
   'O que a turma fez junta': 'Abin da abokai suka yi tare',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Abin da abokai suka yi tare. Babu abin da ke ƙarewa ko ɓacewa a nan.',
@@ -2166,7 +2165,6 @@ export default {
   'Setlist': 'Jerin waƙoƙi',
   'Todo mundo joga': 'Kowa yana wasa',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Sau nawa wani ya rera karaoke tare da abokai a ɗakin.',
-  'Vila completa': 'Ƙauye cikakke',
   'Voz e conversa': 'Murya da hira',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Makullin yana kan na’urorin waɗanda ke cikin kiran ne kawai.',

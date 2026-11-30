@@ -2140,7 +2140,6 @@ export default {
   'Muitas vozes': 'Banyak suara',
   'Músicas diferentes cantadas.': 'Lagu berbeza yang dinyanyikan.',
   'Novo': 'Baharu',
-  'O maior Lobisomem da turma, em jogadores.': 'Serigala jadian terbesar kumpulan, dari segi pemain.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Bilangan orang paling ramai dalam satu panggilan serentak.',
   'O que a turma fez junta': 'Apa yang kumpulan lakukan bersama',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Apa yang kumpulan lakukan bersama. Tiada apa di sini yang luput atau hilang.',
@@ -2163,7 +2162,6 @@ export default {
   'Setlist': 'Senarai lagu',
   'Todo mundo joga': 'Semua bermain',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Kali seseorang menyanyi karaoke dengan kumpulan di dalam bilik.',
-  'Vila completa': 'Kampung lengkap',
   'Voz e conversa': 'Suara dan perbualan',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Kunci hanya berada pada peranti orang yang ada dalam panggilan.',

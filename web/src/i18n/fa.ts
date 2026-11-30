@@ -2129,7 +2129,6 @@ export default {
   'Muitas vozes': 'صداهای بسیار',
   'Músicas diferentes cantadas.': 'آهنگ‌های مختلفی که خوانده شد.',
   'Novo': 'جدید',
-  'O maior Lobisomem da turma, em jogadores.': 'بزرگ‌ترین بازی گرگینهٔ جمع، بر اساس تعداد بازیکنان.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'بیشترین تعداد افراد در یک تماس به‌طور هم‌زمان.',
   'O que a turma fez junta': 'کارهایی که جمع با هم کرد',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'کارهایی که جمع با هم کرد. هیچ‌چیز اینجا منقضی یا گم نمی‌شود.',
@@ -2152,7 +2151,6 @@ export default {
   'Setlist': 'فهرست آهنگ‌ها',
   'Todo mundo joga': 'همه بازی می‌کنند',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'دفعاتی که کسی با حضور جمع در اتاق کارائوکه خواند.',
-  'Vila completa': 'روستای کامل',
   'Voz e conversa': 'صدا و گفت‌وگو',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'کلید فقط روی دستگاه‌های کسانی است که در تماس هستند.',

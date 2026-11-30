@@ -2156,7 +2156,6 @@ export default {
   'Muitas vozes': 'Ohùn púpọ̀',
   'Músicas diferentes cantadas.': 'Àwọn orin oríṣiríṣi tí a kọ.',
   'Novo': 'Tuntun',
-  'O maior Lobisomem da turma, em jogadores.': 'Ìkookò-ènìyàn tó tóbi jù lọ àwọn ọ̀rẹ́, ní iye àwọn olùkópa.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Iye ènìyàn tó pọ̀ jù lọ nínú ìpè kan náà ní àkókò kan.',
   'O que a turma fez junta': 'Ohun tí àwọn ọ̀rẹ́ ṣe papọ̀',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Ohun tí àwọn ọ̀rẹ́ ṣe papọ̀. Kò sí ohun tó ń parí tàbí tó ń sọnù níbí.',
@@ -2179,7 +2178,6 @@ export default {
   'Setlist': 'Àtòjọ orin',
   'Todo mundo joga': 'Gbogbo ènìyàn ń ṣeré',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Iye ìgbà tí ẹnìkan kọ karáókè pẹ̀lú àwọn ọ̀rẹ́ nínú yàrá.',
-  'Vila completa': 'Abúlé pípé',
   'Voz e conversa': 'Ohùn àti ìjíròrò',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Kọ́kọ́rọ́ náà wà lórí ẹ̀rọ àwọn tó wà nínú ìpè nìkan.',

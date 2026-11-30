@@ -2208,7 +2208,6 @@ export default {
   'Muitas vozes': 'Mange stemmer',
   'Músicas diferentes cantadas.': 'Ulike sanger sunget.',
   'Novo': 'Ny',
-  'O maior Lobisomem da turma, em jogadores.': 'Gjengens største runde Varulv, målt i spillere.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Flest personer i en samtale samtidig.',
   'O que a turma fez junta': 'Det gjengen har gjort sammen',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Det gjengen har gjort sammen. Her utløper ingenting, og ingenting går tapt.',
@@ -2231,7 +2230,6 @@ export default {
   'Setlist': 'Setliste',
   'Todo mundo joga': 'Alle spiller',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Ganger noen har sunget karaoke med gjengen i rommet.',
-  'Vila completa': 'Full landsby',
   'Voz e conversa': 'Stemme og prat',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Nøkkelen finnes bare på enhetene til dem i samtalen.',

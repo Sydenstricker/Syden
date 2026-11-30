@@ -1,4 +1,5 @@
 import { desktopBridge } from './desktop';
+import { aoReagirNaChamada, DURACAO_DA_REACAO_MS, imagemDaReacao, type Reacao } from './reacoes';
 
 // Põe um vídeo da chamada numa janela separada, para quem tem dois monitores.
 //
@@ -172,12 +173,14 @@ async function abrirDestacado(
   rotulo.textContent = titulo;
 
   janela.document.body.append(video, rotulo);
+  const pararReacoes = reacoesNoDocumento(janela.document);
   void video.play().catch(() => {
     // Alguns navegadores recusam tocar sem gesto; o autoplay de vídeo mudo costuma passar, e se não
     // passar a pessoa clica no vídeo. Travar a abertura por causa disso seria pior.
   });
 
   janela.addEventListener('pagehide', () => {
+    pararReacoes();
     if (faixa) faixa.detach(video);
     video.srcObject = null;
     aoFechar?.();
@@ -207,9 +210,12 @@ async function destacarNoPipDeVideo(origem: HTMLVideoElement, aoFechar?: () => v
   else video.srcObject = origem.srcObject;
 
   let fechada = false;
+  // As reações por cima (ver compositorDeReacoes): só trocam a imagem da janelinha enquanto há uma no ar.
+  const reacoes = compositorDeReacoes(video);
   const limpar = () => {
     if (fechada) return;
     fechada = true;
+    reacoes.parar();
     if (faixa) faixa.detach(video);
     video.srcObject = null;
     video.remove();
@@ -233,6 +239,145 @@ async function destacarNoPipDeVideo(origem: HTMLVideoElement, aoFechar?: () => v
     fechar() {
       if (document.pictureInPictureElement === video) void document.exitPictureInPicture().catch(() => {});
       limpar();
+    },
+  };
+}
+
+/** Menos movimento no sistema: o balão aparece e some, sem pular nem subir. */
+const menosMovimento = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
+
+/**
+ * AS REAÇÕES NA JANELA DESTACADA (30/11/2026, relato de quem usa: "os emojis que aparecem por cima da câmera não aparecem na
+ * janela flutuante"). Quem destaca uma transmissão para ver por cima do jogo deixava de ver a turma reagindo. Chegam as
+ * reações de TODA a chamada (não só de quem está na janela), como balões subindo no pé da imagem.
+ *
+ * Na Document PiP (Chrome e Edge) é HTML por cima do vídeo, com a mesma animação do quadro.
+ */
+function reacoesNoDocumento(doc: Document): () => void {
+  const camada = doc.createElement('div');
+  camada.className = 'janela-destacada-reacoes';
+  camada.setAttribute('aria-hidden', 'true');
+  doc.body.append(camada);
+  return aoReagirNaChamada((reacao) => {
+    const img = doc.createElement('img');
+    // a janela nasce em about:blank: o endereço vai inteiro
+    img.src = new URL(imagemDaReacao(reacao), location.href).href;
+    img.alt = '';
+    img.className = 'janela-reacao';
+    img.style.left = `${6 + Math.random() * 70}%`;
+    camada.append(img);
+    setTimeout(() => img.remove(), DURACAO_DA_REACAO_MS);
+  });
+}
+
+/**
+ * No PiP de VÍDEO (o do app), nada se desenha por cima: a janela só mostra um <video>. Então, ENQUANTO HÁ UMA REAÇÃO NO AR,
+ * a janelinha passa a mostrar um canvas com a imagem da transmissão e os balões por cima, e volta à faixa de sempre quando
+ * o último some. Medido no Chrome: trocar o srcObject do vídeo em PiP não fecha a janela, nos dois sentidos.
+ *
+ * O elemento continua o mesmo, ligado à faixa pelo LiveKit e em PiP: ele segue baixando a camada certa e não pausa. A
+ * imagem do canvas vem de um <video> à parte com a MESMA faixa (o LiveKit não o conhece, e não precisa). Fora das reações,
+ * nada roda: o custo é só o dos 3,5 s de cada balão.
+ */
+export function compositorDeReacoes(video: HTMLVideoElement): { parar(): void } {
+  const imagens = new Map<Reacao, HTMLImageElement>();
+  const imagem = (r: Reacao) => {
+    let img = imagens.get(r);
+    if (!img) {
+      img = new Image();
+      img.src = imagemDaReacao(r);
+      imagens.set(r, img);
+    }
+    return img;
+  };
+  const vivas: { img: HTMLImageElement; nasceu: number; x: number }[] = [];
+  let canvas: HTMLCanvasElement | null = null;
+  let ctx: CanvasRenderingContext2D | null = null;
+  let saida: MediaStream | null = null;
+  let original: MediaStream | null = null;
+  let fonte: HTMLVideoElement | null = null;
+  let laco = 0;
+
+  function desligar() {
+    window.clearInterval(laco);
+    laco = 0;
+    // se o LiveKit religou a faixa no meio (ela recomeçou), o vídeo já não é o nosso: fica como ele deixou
+    if (saida && video.srcObject === saida) {
+      video.srcObject = original;
+      void video.play().catch(() => {});
+    }
+    saida?.getTracks().forEach((faixa) => faixa.stop());
+    saida = null;
+    if (fonte) fonte.srcObject = null;
+    fonte = null;
+    original = null;
+    canvas = null;
+    ctx = null;
+  }
+
+  function desenhar() {
+    if (!canvas || !ctx) return;
+    const agora = performance.now();
+    for (let i = vivas.length - 1; i >= 0; i--) if (agora - vivas[i].nasceu >= DURACAO_DA_REACAO_MS) vivas.splice(i, 1);
+    if (vivas.length === 0) return desligar();
+    // a imagem de baixo: a da faixa à parte, assim que tiver quadro; até lá, a do próprio vídeo (ainda a original)
+    const base = fonte && fonte.readyState >= 2 ? fonte : video.srcObject === original && video.readyState >= 2 ? video : null;
+    if (!base) return; // sem quadro novo, o canvas fica com o último
+    const { width: w, height: h } = canvas;
+    ctx.drawImage(base, 0, 0, w, h);
+    ctx.imageSmoothingEnabled = false;
+    const lado = Math.round(h * 0.16);
+    const parado = menosMovimento();
+    for (const v of vivas) {
+      if (!v.img.complete || v.img.naturalWidth === 0) continue;
+      const t = (agora - v.nasceu) / DURACAO_DA_REACAO_MS;
+      // a mesma curva do balão no quadro (reacao-pop, styles.css): entra pulando, fica, sobe um pouco e some
+      const escala = parado ? 1 : t < 0.1 ? 0.3 + (t / 0.1) * 0.85 : t < 0.18 ? 1.15 - ((t - 0.1) / 0.08) * 0.15 : 1;
+      const sobe = parado ? 0 : t * h * 0.08;
+      const alfa = t < 0.08 ? t / 0.08 : t > 0.85 ? (1 - t) / 0.15 : 1;
+      const tam = lado * escala;
+      ctx.globalAlpha = Math.max(0, Math.min(1, alfa));
+      ctx.drawImage(v.img, v.x * w - tam / 2, h * 0.86 - sobe - tam, tam, tam);
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  function ligar(): boolean {
+    if (saida) return true;
+    const stream = video.srcObject;
+    if (!(stream instanceof MediaStream) || video.videoWidth === 0) return false;
+    const escala = Math.min(1, 1280 / video.videoWidth);
+    const tela = document.createElement('canvas');
+    tela.width = Math.round(video.videoWidth * escala);
+    tela.height = Math.round(video.videoHeight * escala);
+    const contexto = tela.getContext('2d');
+    if (!contexto || typeof tela.captureStream !== 'function') return false;
+    canvas = tela;
+    ctx = contexto;
+    original = stream;
+    fonte = document.createElement('video');
+    fonte.muted = true;
+    fonte.playsInline = true;
+    fonte.srcObject = new MediaStream(stream.getVideoTracks());
+    void fonte.play().catch(() => {});
+    saida = tela.captureStream(30);
+    desenhar(); // o primeiro quadro antes da troca, para a janelinha não piscar preta
+    // por intervalo, e não por quadro de animação: a janela principal pode estar escondida atrás do jogo
+    laco = window.setInterval(desenhar, 33);
+    video.srcObject = saida;
+    void video.play().catch(() => {});
+    return true;
+  }
+
+  const pararDeOuvir = aoReagirNaChamada((reacao) => {
+    vivas.push({ img: imagem(reacao), nasceu: performance.now(), x: 0.1 + Math.random() * 0.7 });
+    if (!ligar()) vivas.length = 0;
+  });
+  return {
+    parar() {
+      pararDeOuvir();
+      vivas.length = 0;
+      desligar();
     },
   };
 }

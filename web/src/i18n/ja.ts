@@ -2122,7 +2122,6 @@ export default {
   'Muitas vozes': 'たくさんの声',
   'Músicas diferentes cantadas.': '歌われた曲の種類。',
   'Novo': 'NEW',
-  'O maior Lobisomem da turma, em jogadores.': '仲間で遊んだいちばん大きな人狼の参加人数。',
   'O máximo de pessoas numa call ao mesmo tempo.': '同時に通話にいた最大人数。',
   'O que a turma fez junta': '仲間で一緒にやったこと',
   'O que a turma fez junta. Nada aqui vence nem se perde.': '仲間で一緒にやったこと。ここにあるものは期限切れにも、なくなることもありません。',
@@ -2145,7 +2144,6 @@ export default {
   'Setlist': 'セットリスト',
   'Todo mundo joga': 'みんなで遊ぶ',
   'Vezes que alguém cantou no karaokê com a turma na sala.': '仲間がルームにいるときにカラオケで誰かが歌った回数。',
-  'Vila completa': '村がいっぱい',
   'Voz e conversa': '声と会話',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': '鍵は通話にいる人の端末にだけあります。',

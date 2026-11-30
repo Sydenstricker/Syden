@@ -2208,7 +2208,6 @@ export default {
   'Muitas vozes': 'Feo maro',
   'Músicas diferentes cantadas.': 'Hira samihafa nohiraina.',
   'Novo': 'Vaovao',
-  'O maior Lobisomem da turma, em jogadores.': 'Lalao Olona-amboadia lehibe indrindra tamin’ny vondrona, araka ny isan’ny mpilalao.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Isan’ny olona betsaka indrindra tao anaty antso iray niaraka.',
   'O que a turma fez junta': 'Izay nataon’ny vondrona niaraka',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Izay nataon’ny vondrona niaraka. Tsy misy lany daty na very eto.',
@@ -2231,7 +2230,6 @@ export default {
   'Setlist': 'Lisitry ny hira',
   'Todo mundo joga': 'Milalao ny rehetra',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Isan’ny nihiran’olona karaoke teo anatrehan’ny vondrona tao amin’ny efitrano.',
-  'Vila completa': 'Tanàna feno',
   'Voz e conversa': 'Feo sy resaka',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Ao amin’ny fitaovan’ireo ao amin’ny antso ihany ny lakile.',

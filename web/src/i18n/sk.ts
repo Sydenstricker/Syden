@@ -2208,7 +2208,6 @@ export default {
   'Muitas vozes': 'Veľa hlasov',
   'Músicas diferentes cantadas.': 'Rôzne zaspievané piesne.',
   'Novo': 'Nové',
-  'O maior Lobisomem da turma, em jogadores.': 'Najväčšia hra na Vlkolaka v partii podľa počtu osôb.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Najviac osôb v jednom hovore naraz.',
   'O que a turma fez junta': 'Čo partia urobila spolu',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Čo partia urobila spolu. Nič tu nevyprší ani sa nestratí.',
@@ -2231,7 +2230,6 @@ export default {
   'Setlist': 'Setlist',
   'Todo mundo joga': 'Hrajú všetci',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Koľkokrát niekto spieval karaoke, keď bola partia v miestnosti.',
-  'Vila completa': 'Celá dedina',
   'Voz e conversa': 'Hlas a chat',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Kľúč je len v zariadeniach ľudí v hovore.',

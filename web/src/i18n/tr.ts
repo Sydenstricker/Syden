@@ -2134,7 +2134,6 @@ export default {
   'Muitas vozes': 'Çok ses',
   'Músicas diferentes cantadas.': 'Söylenen farklı şarkılar.',
   'Novo': 'Yeni',
-  'O maior Lobisomem da turma, em jogadores.': 'Grubun en kalabalık Kurt adam oyunu, oyuncu sayısıyla.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Aynı anda bir aramadaki en fazla kişi.',
   'O que a turma fez junta': 'Grubun birlikte yaptıkları',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Grubun birlikte yaptıkları. Burada hiçbir şeyin süresi dolmaz, hiçbir şey kaybolmaz.',
@@ -2157,7 +2156,6 @@ export default {
   'Setlist': 'Şarkı listesi',
   'Todo mundo joga': 'Herkes oynuyor',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Grup odadayken birinin karaokede şarkı söylediği seferler.',
-  'Vila completa': 'Tüm köy',
   'Voz e conversa': 'Ses ve sohbet',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Anahtar yalnızca aramadakilerin cihazlarında bulunur.',

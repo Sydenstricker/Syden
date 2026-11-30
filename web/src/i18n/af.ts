@@ -2202,7 +2202,6 @@ export default {
   'Muitas vozes': 'Baie stemme',
   'Músicas diferentes cantadas.': 'Verskillende liedjies gesing.',
   'Novo': 'Nuut',
-  'O maior Lobisomem da turma, em jogadores.': 'Die groep se grootste Weerwolf, in spelers.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Die meeste mense op een slag in ’n oproep.',
   'O que a turma fez junta': 'Wat die groep saam gedoen het',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Wat die groep saam gedoen het. Niks hier verval of gaan verlore nie.',
@@ -2225,7 +2224,6 @@ export default {
   'Setlist': 'Snitlys',
   'Todo mundo joga': 'Almal speel',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Kere wat iemand karaoke gesing het met die groep in die kamer.',
-  'Vila completa': 'Volledige dorp',
   'Voz e conversa': 'Stem en gesels',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Die sleutel bly net op die toestelle van dié wat in die oproep is.',

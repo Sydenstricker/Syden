@@ -414,7 +414,7 @@ export function criarBriga({
       const etapas = escolha === CAMPANHA ? FASES_DA_BRIGA.map((f) => f.id) : [escolha];
       let etapa = 0;
       let ondas = ondasDa(etapas[0]);
-      const solo = ctx.comunidade === 0 || ctx.comunidade === undefined;
+      const solo = ctx.solo ?? (ctx.comunidade === 0 || ctx.comunidade === undefined);
       // a dificuldade (20/11/2026): só no Solo; na sala, o normal
       const dificuldade: DificuldadeDaBriga =
         solo && typeof corpo?.dificuldade === 'string' && (DIFICULDADES_DA_BRIGA as readonly string[]).includes(corpo.dificuldade)

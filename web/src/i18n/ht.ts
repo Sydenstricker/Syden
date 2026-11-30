@@ -2218,7 +2218,6 @@ export default {
   'Muitas vozes': 'Anpil vwa',
   'Músicas diferentes cantadas.': 'Diferan chante yo chante.',
   'Novo': 'Nouvo',
-  'O maior Lobisomem da turma, em jogadores.': 'Pi gwo pati Lougawou gwoup la, an kantite jwè.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Pi plis moun nan yon sèl apèl an menm tan.',
   'O que a turma fez junta': 'Sa gwoup la fè ansanm',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Sa gwoup la fè ansanm. Anyen isit la pa ekspire ni pa pèdi.',
@@ -2241,7 +2240,6 @@ export default {
   'Setlist': 'Lis chante',
   'Todo mundo joga': 'Tout moun jwe',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Kantite fwa yon moun chante karaoke ak gwoup la nan sal la.',
-  'Vila completa': 'Vilaj konplè',
   'Voz e conversa': 'Vwa ak konvèsasyon',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Kle a rete sèlman sou aparèy moun ki nan apèl la.',

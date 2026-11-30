@@ -2128,7 +2128,6 @@ export default {
   'Muitas vozes': '많은 목소리',
   'Músicas diferentes cantadas.': '부른 서로 다른 노래 수.',
   'Novo': 'NEW',
-  'O maior Lobisomem da turma, em jogadores.': '친구들이 한 가장 큰 늑대인간 판의 참가 인원.',
   'O máximo de pessoas numa call ao mesmo tempo.': '한 통화에 동시에 있었던 최대 인원.',
   'O que a turma fez junta': '친구들이 함께한 것',
   'O que a turma fez junta. Nada aqui vence nem se perde.': '친구들이 함께한 것. 여기 있는 건 만료되지도, 사라지지도 않아요.',
@@ -2151,7 +2150,6 @@ export default {
   'Setlist': '세트리스트',
   'Todo mundo joga': '모두가 플레이',
   'Vezes que alguém cantou no karaokê com a turma na sala.': '친구들이 방에 있을 때 누군가 노래방에서 노래한 횟수.',
-  'Vila completa': '마을이 가득',
   'Voz e conversa': '목소리와 대화',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': '키는 통화에 있는 사람들의 기기에만 있어요.',

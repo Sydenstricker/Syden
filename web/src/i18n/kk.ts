@@ -2205,7 +2205,6 @@ export default {
   'Muitas vozes': 'Көп дауыс',
   'Músicas diferentes cantadas.': 'Айтылған түрлі әндер.',
   'Novo': 'Жаңа',
-  'O maior Lobisomem da turma, em jogadores.': 'Топтағы ең үлкен Қасқыр-адам ойыны, ойыншылар саны бойынша.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Бір мезгілде бір қоңыраудағы ең көп адам.',
   'O que a turma fez junta': 'Топтың бірге істегені',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Топтың бірге істегені. Мұнда ештеңенің мерзімі өтпейді, ештеңе жоғалмайды.',
@@ -2228,7 +2227,6 @@ export default {
   'Setlist': 'Ән тізімі',
   'Todo mundo joga': 'Бәрі ойнайды',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Топ бөлмеде болғанда біреудің караокеде ән айтқан саны.',
-  'Vila completa': 'Бүкіл ауыл',
   'Voz e conversa': 'Дауыс пен әңгіме',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Кілт тек қоңыраудағылардың құрылғыларында болады.',

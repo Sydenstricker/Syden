@@ -2141,7 +2141,6 @@ export default {
   'Muitas vozes': 'Multe voci',
   'Músicas diferentes cantadas.': 'Cântece diferite cântate.',
   'Novo': 'Nou',
-  'O maior Lobisomem da turma, em jogadores.': 'Cea mai mare partidă de Vârcolac a găștii, în jucători.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Cele mai multe persoane într-un apel în același timp.',
   'O que a turma fez junta': 'Ce a făcut gașca împreună',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Ce a făcut gașca împreună. Nimic de aici nu expiră și nu se pierde.',
@@ -2164,7 +2163,6 @@ export default {
   'Setlist': 'Setlist',
   'Todo mundo joga': 'Toată lumea joacă',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'De câte ori cineva a cântat karaoke cu gașca în cameră.',
-  'Vila completa': 'Satul complet',
   'Voz e conversa': 'Voce și conversație',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Cheia rămâne doar pe dispozitivele celor din apel.',

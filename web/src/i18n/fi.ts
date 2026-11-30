@@ -2208,7 +2208,6 @@ export default {
   'Muitas vozes': 'Monta ääntä',
   'Músicas diferentes cantadas.': 'Eri kappaleet, joita on laulettu.',
   'Novo': 'Uusi',
-  'O maior Lobisomem da turma, em jogadores.': 'Porukan suurin Ihmissusi-peli pelaajamäärältään.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Eniten ihmisiä samassa puhelussa yhtä aikaa.',
   'O que a turma fez junta': 'Mitä porukka teki yhdessä',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Mitä porukka teki yhdessä. Mikään täällä ei vanhene eikä katoa.',
@@ -2231,7 +2230,6 @@ export default {
   'Setlist': 'Settilista',
   'Todo mundo joga': 'Kaikki pelaavat',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Kerrat, kun joku lauloi karaokea porukan ollessa huoneessa.',
-  'Vila completa': 'Täysi kylä',
   'Voz e conversa': 'Ääni ja keskustelu',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Avain on vain puhelussa olevien laitteilla.',

@@ -2145,7 +2145,6 @@ export default {
   'Muitas vozes': 'Leo e tele',
   'Músicas diferentes cantadas.': 'Pese eseese na usuina.',
   'Novo': 'Fou',
-  'O maior Lobisomem da turma, em jogadores.': 'Le taʻaloga Luko tagata sili ona tele a le ʻau, i le aofaʻi o tagata taʻalo.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Le aofaʻi sili o tagata i se valaʻau e tasi i le taimi e tasi.',
   'O que a turma fez junta': 'Mea na faia faʻatasi e le ʻau',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Mea na faia faʻatasi e le ʻau. E leai se mea iinei e muta pe leiloa.',
@@ -2168,7 +2167,6 @@ export default {
   'Setlist': 'Lisi pese',
   'Todo mundo joga': 'E taʻalo uma tagata',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Taimi na pese ai se tasi i le karaoke a o i ai le ʻau i le potu.',
-  'Vila completa': 'Nuʻu atoa',
   'Voz e conversa': 'Leo ma talanoaga',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'O le ki e na o masini o ē o loʻo i le valaʻau.',

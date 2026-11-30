@@ -2163,7 +2163,6 @@ export default {
   'Muitas vozes': 'Plein de voix',
   'Músicas diferentes cantadas.': 'Chansons différentes chantées.',
   'Novo': 'Nouveau',
-  'O maior Lobisomem da turma, em jogadores.': 'La plus grande partie de Loup-garou de la bande, en nombre de participants.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Le plus de personnes dans un appel en même temps.',
   'O que a turma fez junta': 'Ce que la bande a fait ensemble',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Ce que la bande a fait ensemble. Rien ici n’expire ni ne se perd.',
@@ -2186,7 +2185,6 @@ export default {
   'Setlist': 'Setlist',
   'Todo mundo joga': 'Tout le monde joue',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Fois où quelqu’un a chanté au karaoké avec la bande dans le salon.',
-  'Vila completa': 'Village au complet',
   'Voz e conversa': 'Voix et discussion',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'La clé reste uniquement sur les appareils des personnes dans l’appel.',

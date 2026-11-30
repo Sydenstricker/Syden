@@ -2147,7 +2147,6 @@ export default {
   'Muitas vozes': 'Go leor guthanna',
   'Músicas diferentes cantadas.': 'Amhráin éagsúla a canadh.',
   'Novo': 'Nua',
-  'O maior Lobisomem da turma, em jogadores.': 'An cluiche Conriocht is mó sa ghrúpa, de réir imreoirí.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'An líon is mó daoine i nglao amháin ag an am céanna.',
   'O que a turma fez junta': 'An méid a rinne an grúpa le chéile',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'An méid a rinne an grúpa le chéile. Ní théann aon rud anseo in éag ná amú.',
@@ -2170,7 +2169,6 @@ export default {
   'Setlist': 'Liosta amhrán',
   'Todo mundo joga': 'Imríonn gach duine',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'An líon uaireanta a chan duine karaoke leis an ngrúpa sa seomra.',
-  'Vila completa': 'Sráidbhaile iomlán',
   'Voz e conversa': 'Guth agus comhrá',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Níl an eochair ach ar ghléasanna na ndaoine sa ghlao.',

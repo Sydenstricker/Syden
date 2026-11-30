@@ -2210,7 +2210,6 @@ export default {
   'Muitas vozes': 'धेरै आवाजहरू',
   'Músicas diferentes cantadas.': 'गाइएका फरक-फरक गीतहरू।',
   'Novo': 'नयाँ',
-  'O maior Lobisomem da turma, em jogadores.': 'टोलीको सबैभन्दा ठूलो ब्वाँसो-मानव खेल, खेलाडीको सङ्ख्यामा।',
   'O máximo de pessoas numa call ao mesmo tempo.': 'एकै समयमा कलमा सबैभन्दा धेरै मानिस।',
   'O que a turma fez junta': 'टोलीले सँगै गरेका कुरा',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'टोलीले सँगै गरेका कुरा। यहाँ केही पनि म्याद सकिँदैन, हराउँदैन।',
@@ -2233,7 +2232,6 @@ export default {
   'Setlist': 'सेटलिस्ट',
   'Todo mundo joga': 'सबै खेल्छन्',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'टोली कोठामा हुँदा कसैले कराओकेमा गाएको पटक।',
-  'Vila completa': 'पूरा गाउँ',
   'Voz e conversa': 'आवाज र कुराकानी',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'कुञ्जी कलमा भएकाहरूको उपकरणमा मात्र रहन्छ।',

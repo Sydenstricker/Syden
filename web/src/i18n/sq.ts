@@ -2200,7 +2200,6 @@ export default {
   'Muitas vozes': 'Shumë zëra',
   'Músicas diferentes cantadas.': 'Këngë të ndryshme të kënduara.',
   'Novo': 'E re',
-  'O maior Lobisomem da turma, em jogadores.': 'Loja më e madhe e Njeriujkut në shoqëri, në lojtarë.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Më së shumti njerëz në një telefonatë njëkohësisht.',
   'O que a turma fez junta': 'Çfarë bëri shoqëria bashkë',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Çfarë bëri shoqëria bashkë. Asgjë këtu nuk skadon e as humbet.',
@@ -2223,7 +2222,6 @@ export default {
   'Setlist': 'Lista e këngëve',
   'Todo mundo joga': 'Të gjithë luajnë',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Herë që dikush këndoi karaoke me shoqërinë në dhomë.',
-  'Vila completa': 'Fshati i plotë',
   'Voz e conversa': 'Zë dhe bisedë',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Çelësi ndodhet vetëm në pajisjet e atyre që janë në telefonatë.',

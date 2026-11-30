@@ -2205,7 +2205,6 @@ export default {
   'Muitas vozes': 'Palju hääli',
   'Músicas diferentes cantadas.': 'Erinevad lauldud laulud.',
   'Novo': 'Uus',
-  'O maior Lobisomem da turma, em jogadores.': 'Seltskonna suurim Libahundi mäng mängijate arvult.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Kõige rohkem inimesi korraga ühes kõnes.',
   'O que a turma fez junta': 'Mida seltskond koos tegi',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Mida seltskond koos tegi. Siin ei aegu ega kao miski.',
@@ -2228,7 +2227,6 @@ export default {
   'Setlist': 'Lugude nimekiri',
   'Todo mundo joga': 'Kõik mängivad',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Kordi, kui keegi laulis karaoket, kui seltskond oli toas.',
-  'Vila completa': 'Täis küla',
   'Voz e conversa': 'Hääl ja vestlus',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Võti on ainult kõnes olijate seadmetes.',

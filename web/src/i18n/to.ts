@@ -2147,7 +2147,6 @@ export default {
   'Muitas vozes': 'Ngaahi leʻo lahi',
   'Músicas diferentes cantadas.': 'Ngaahi hiva kehekehe naʻe hivaʻi.',
   'Novo': 'Foʻou',
-  'O maior Lobisomem da turma, em jogadores.': 'Ko e vaʻinga ʻUlofi lahi taha ʻa e kulupu, ʻi he lahi ʻo e kau vaʻinga.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Ko e lahi taha ʻo e kakai ʻi ha ui ʻe taha ʻi he taimi tatau.',
   'O que a turma fez junta': 'Ko e meʻa naʻe fai fakataha ʻe he kulupu',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Ko e meʻa naʻe fai fakataha ʻe he kulupu. ʻOku ʻikai ha meʻa heni ʻe ngata pe mole.',
@@ -2170,7 +2169,6 @@ export default {
   'Setlist': 'Lisi hiva',
   'Todo mundo joga': 'Vaʻinga kotoa',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Ngaahi taimi naʻe hiva ai ha taha ʻi he kalaoke lolotonga ʻoku ʻi he loki ʻa e kulupu.',
-  'Vila completa': 'Kolo kakato',
   'Voz e conversa': 'Leʻo mo e talanoa',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'ʻOku ʻi he ngaahi naunau pē ʻo kinautolu ʻoku ʻi he ui ʻa e kī.',

@@ -2205,7 +2205,6 @@ export default {
   'Muitas vozes': 'Много гласова',
   'Músicas diferentes cantadas.': 'Различите отпеване песме.',
   'Novo': 'Ново',
-  'O maior Lobisomem da turma, em jogadores.': 'Највећа партија Вукодлака у екипи, по броју играча.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Највише људи у позиву у исто време.',
   'O que a turma fez junta': 'Шта је екипа урадила заједно',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Шта је екипа урадила заједно. Овде ништа не истиче нити се губи.',
@@ -2228,7 +2227,6 @@ export default {
   'Setlist': 'Сетлиста',
   'Todo mundo joga': 'Сви играју',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Колико је пута неко певао караоке док је екипа била у соби.',
-  'Vila completa': 'Цело село',
   'Voz e conversa': 'Глас и разговор',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Кључ је само на уређајима људи у позиву.',

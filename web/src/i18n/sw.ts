@@ -2140,7 +2140,6 @@ export default {
   'Muitas vozes': 'Sauti nyingi',
   'Músicas diferentes cantadas.': 'Nyimbo tofauti zilizoimbwa.',
   'Novo': 'Mpya',
-  'O maior Lobisomem da turma, em jogadores.': 'Mtu-mbwamwitu mkubwa zaidi wa kundi, kwa idadi ya wachezaji.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Idadi kubwa zaidi ya watu kwenye simu moja kwa wakati mmoja.',
   'O que a turma fez junta': 'Kile ambacho kundi limefanya pamoja',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Kile ambacho kundi limefanya pamoja. Hakuna kitu hapa kinachoisha muda wala kupotea.',
@@ -2163,7 +2162,6 @@ export default {
   'Setlist': 'Orodha ya nyimbo',
   'Todo mundo joga': 'Kila mtu anacheza',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Mara ambazo mtu aliimba karaoke kundi likiwa chumbani.',
-  'Vila completa': 'Kijiji kamili',
   'Voz e conversa': 'Sauti na mazungumzo',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Ufunguo uko kwenye vifaa vya walio kwenye simu pekee.',

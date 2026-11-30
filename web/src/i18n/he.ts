@@ -2189,7 +2189,6 @@ export default {
   'Muitas vozes': 'הרבה קולות',
   'Músicas diferentes cantadas.': 'שירים שונים שהושרו.',
   'Novo': 'חדש',
-  'O maior Lobisomem da turma, em jogadores.': 'משחק איש הזאב הגדול ביותר של החבורה, לפי מספר שחקנים.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'המספר הגבוה ביותר של אנשים בשיחה בו־זמנית.',
   'O que a turma fez junta': 'מה שהחבורה עשתה ביחד',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'מה שהחבורה עשתה ביחד. שום דבר כאן לא פג ולא הולך לאיבוד.',
@@ -2212,7 +2211,6 @@ export default {
   'Setlist': 'סט־ליסט',
   'Todo mundo joga': 'כולם משחקים',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'הפעמים שמישהו שר בקריוקי כשהחבורה בחדר.',
-  'Vila completa': 'כפר מלא',
   'Voz e conversa': 'קול ושיחה',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'המפתח נשאר רק במכשירים של מי שנמצא בשיחה.',

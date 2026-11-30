@@ -2189,7 +2189,6 @@ export default {
   'Muitas vozes': 'Багато голосів',
   'Músicas diferentes cantadas.': 'Різні заспівані пісні.',
   'Novo': 'Нове',
-  'O maior Lobisomem da turma, em jogadores.': 'Найбільша партія в Перевертня в компанії, за кількістю гравців.',
   'O máximo de pessoas numa call ao mesmo tempo.': 'Найбільше людей у дзвінку одночасно.',
   'O que a turma fez junta': 'Що компанія зробила разом',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'Що компанія зробила разом. Тут ніщо не згорає і не губиться.',
@@ -2212,7 +2211,6 @@ export default {
   'Setlist': 'Сет-лист',
   'Todo mundo joga': 'Грають усі',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'Скільки разів хтось співав у караоке, поки компанія була в кімнаті.',
-  'Vila completa': 'Усе село',
   'Voz e conversa': 'Голос і розмова',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'Ключ є лише на пристроях тих, хто в дзвінку.',

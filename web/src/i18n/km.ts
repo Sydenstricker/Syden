@@ -2207,7 +2207,6 @@ export default {
   'Muitas vozes': 'សំឡេងច្រើន',
   'Músicas diferentes cantadas.': 'បទចម្រៀងផ្សេងៗដែលបានច្រៀង។',
   'Novo': 'ថ្មី',
-  'O maior Lobisomem da turma, em jogadores.': 'ល្បែងមនុស្សចចកធំបំផុតរបស់ក្រុម គិតតាមចំនួនអ្នកលេង។',
   'O máximo de pessoas numa call ao mesmo tempo.': 'ចំនួនមនុស្សច្រើនបំផុតក្នុងការហៅក្នុងពេលតែមួយ។',
   'O que a turma fez junta': 'អ្វីដែលក្រុមបានធ្វើជាមួយគ្នា',
   'O que a turma fez junta. Nada aqui vence nem se perde.': 'អ្វីដែលក្រុមបានធ្វើជាមួយគ្នា។ គ្មានអ្វីនៅទីនេះផុតកំណត់ ឬបាត់បង់ទេ។',
@@ -2230,7 +2229,6 @@ export default {
   'Setlist': 'បញ្ជីបទចម្រៀង',
   'Todo mundo joga': 'គ្រប់គ្នាលេង',
   'Vezes que alguém cantou no karaokê com a turma na sala.': 'ចំនួនដងដែលនរណាម្នាក់ច្រៀងខារ៉ាអូខេ ខណៈក្រុមនៅក្នុងបន្ទប់។',
-  'Vila completa': 'ភូមិពេញលេញ',
   'Voz e conversa': 'សំឡេង និងការសន្ទនា',
   // O que a chamada de ponta a ponta faz (20/10/2026)
   'A chave fica só nos aparelhos de quem está na chamada.': 'សោនៅតែលើឧបករណ៍របស់អ្នកដែលនៅក្នុងការហៅប៉ុណ្ណោះ។',
