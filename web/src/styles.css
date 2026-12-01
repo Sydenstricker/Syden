@@ -22175,3 +22175,60 @@ body.arrastando-barra {
     animation: none;
   }
 }
+
+/* A DIVISÓRIA ENTRE A CHAMADA E A CONVERSA PRIVADA (DivisoriaDaChamada.tsx): arrasta para mudar a altura da chamada, e o
+   botão do meio recolhe a conversa. Recolhida, a chamada ocupa a coluna inteira e a conversa some (a divisória fica no pé). */
+.main > .divisoria-da-chamada {
+  flex: 0 0 auto;
+  height: 10px;
+  margin-top: -5px;
+  margin-bottom: -5px;
+  position: relative;
+  z-index: 3;
+  cursor: row-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+.main > .divisoria-da-chamada:hover::before,
+.main > .divisoria-da-chamada:focus-visible::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4px;
+  height: 2px;
+  background: var(--accent);
+}
+.main > .divisoria-da-chamada.recolhida {
+  cursor: default;
+  margin-top: 0;
+  margin-bottom: 0;
+  height: 28px;
+  border-top: 1px solid var(--border);
+}
+.divisoria-da-chamada-botao {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 20px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-secondary, #2b2d31);
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0;
+}
+.divisoria-da-chamada-botao:hover {
+  color: var(--text);
+}
+.main.conversa-recolhida > .chamada-da-conversa {
+  flex: 1 1 auto;
+  height: auto;
+}
+.main.conversa-recolhida > .channel-layout {
+  display: none;
+}

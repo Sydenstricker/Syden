@@ -1,0 +1,3 @@
+Altura da chamada
+Esconder a conversa
+Mostrar a conversa

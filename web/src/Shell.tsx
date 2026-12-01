@@ -1,6 +1,7 @@
 import { RoomAudioRenderer, RoomContext } from '@livekit/components-react';
 import { JanelaCelularComoCamera } from './CelularComoCamera';
 import { UserX, Users } from 'lucide-react';
+import { DivisoriaDaChamada, useChamadaDaConversa } from './DivisoriaDaChamada';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { type Socket, io } from 'socket.io-client';
 import { API_URL, ApiError, api, loadToken } from './api';
@@ -367,6 +368,8 @@ export function Shell({
     const achada = Object.entries(voiceByCommunity).find(([, gente]) => gente.some((m) => m.channelId === voice.channelId));
     return achada ? ([Number(achada[0]), achada[1].filter((m) => m.channelId === voice.channelId)] as const) : [null, []] as const;
   })();
+  // Há um palco de chamada em cima da conversa privada aberta (o da própria conversa, ou o da sala de voz em que estou).
+  const chamadaNaConversa = Boolean(directAsChannel) && (voice.channelId === directAsChannel?.id || (comunidadeDaSala !== null && voice.channelId !== null));
   // Quem está na sala de voz em que estou, para a janela dos dados oferecer "quem começa?" e "times" (pessoasNaSala.ts).
   useEffect(() => {
     definirPessoasNaSala(genteDaSala.map((m) => nomeDe({ userId: m.userId, username: m.username, nomeDeExibicao: m.nomeDeExibicao })));
@@ -949,6 +952,7 @@ export function Shell({
    * conversa aparece ao lado. Dentro do palco só daria para mexer no que está dentro do palco.
    */
   const [sessao, setSessao] = useState(false);
+  const chamadaDaConversa = useChamadaDaConversa();
   // AS PESSOAS NO CELULAR (20/11/2026): abaixo de 900 px a coluna de membros vira gaveta, aberta pelo botão do cabeçalho.
   const [pessoasNoCelular, setPessoasNoCelular] = useState(false);
   const telaEstreita = () => typeof matchMedia === 'function' && matchMedia('(max-width: 900px)').matches;
@@ -1320,7 +1324,7 @@ export function Shell({
             />
           )
         )}
-        <main className="main">
+        <main className={`main${view === 'direct' && chamadaNaConversa && chamadaDaConversa.recolhida ? ' conversa-recolhida' : ''}`}>
           {modoSala && (
             <div className="faixa-aula">
               <Mascote nome="ocioso" tamanho={56} className="faixa-aula-mascote" />
@@ -1395,7 +1399,7 @@ export function Shell({
               )}
               {/* A CHAMADA DA CONVERSA, em cima dela, como no Discord: a conversa continua embaixo (pedido dele, 02/11/2026). */}
               {voice.channelId === directAsChannel.id && (
-                <div className="chamada-da-conversa">
+                <div className="chamada-da-conversa" style={chamadaDaConversa.recolhida ? undefined : { height: `${chamadaDaConversa.altura}%` }}>
                   <Stage
                     voice={voice}
                     members={chamadas[directAsChannel.id] ?? []}
@@ -1412,7 +1416,7 @@ export function Shell({
                 </div>
               )}
               {comunidadeDaSala !== null && voice.channelId !== null && (
-                <div className="chamada-da-conversa">
+                <div className="chamada-da-conversa" style={chamadaDaConversa.recolhida ? undefined : { height: `${chamadaDaConversa.altura}%` }}>
                   <Stage
                     voice={voice}
                     members={genteDaSala}
@@ -1427,6 +1431,14 @@ export function Shell({
                     aoEditarPerfil={() => setSettingsOpen('guarda-roupa')}
                   />
                 </div>
+              )}
+              {chamadaNaConversa && (
+                <DivisoriaDaChamada
+                  altura={chamadaDaConversa.altura}
+                  recolhida={chamadaDaConversa.recolhida}
+                  aoMudarAltura={chamadaDaConversa.mudarAltura}
+                  aoAlternar={chamadaDaConversa.alternar}
+                />
               )}
               <TextChannel
                 key={`dm-${directAsChannel.id}`}

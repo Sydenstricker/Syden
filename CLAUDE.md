@@ -1819,6 +1819,13 @@ relatório (a explosão da granada, a fumaça atrasada) esperam a decisão dele.
 leva, os e2e de briga, plataforma, tabuleiro, lobisomem-microfone, estelar (`ROTA=gelo`) e quiz, antes "escritos, não rodados",
 PASSARAM; o que falhava eram os testes, não os jogos.
 
+**A ALTURA DA CHAMADA NA CONVERSA PRIVADA (30/11/2026, relato de quem usa: "a sala privada tem que poder abaixar o chat, senão
+fica travada no meio da tela e corta as coisas, até a câmera e os jogos").** A chamada ficava presa em 46% da altura, com o
+painel dos mini-games e as câmeras cortados. Agora, como no Discord, a divisória entre a chamada e a conversa se arrasta (ou se
+move com as setas, de 20% a 85%), e o botão no meio dela recolhe a conversa, deixando a chamada com a altura toda
+(`DivisoriaDaChamada.tsx`). As duas escolhas ficam no aparelho; sem chamada, a conversa aparece sempre. As frases novas, só em
+português por enquanto, em `docs/frases-novas/chamada-da-conversa.txt`. Teste: `e2e/chamada-privada-altura.mjs`.
+
 **OS MINI-GAMES NA CHAMADA PRIVADA (30/11/2026, pedido de quem usa).** A chamada da conversa é sala como a de uma comunidade:
 o botão de videogame aparece nela, e o servidor aceita o canal `dm` para quem é da conversa (`sala()` em minijogos-routes.ts,
 com a comunidade 0 e `privada` na partida; o aviso vai para a sala da conversa, `channelRoom`). A partida entra na estatística
