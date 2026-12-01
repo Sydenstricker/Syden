@@ -1,0 +1,80 @@
+/**
+ * A TELA QUE NÃO ABRE EM QUEM ASSISTE SE CONSERTA SOZINHA (01/12/2026, relato: "a tela está preta na live desde a
+ * atualização", de quem assiste pelo navegador).
+ *
+ * A causa, reproduzida: desde 30/11 a tela de quem tem placa sai em H.264 HIGH (perfilDoH264.ts), e o Firefox que
+ * decodifica pelo OpenH264 (sem o decodificador do sistema) só abre o baseline: os pacotes chegam (564 quadros) e nenhum
+ * sai (0 decodificados). Esse Firefox anuncia as MESMAS capacidades do que abre o high, então não dá para saber antes.
+ *
+ * O conserto não depende de ninguém testar nada: quem assiste percebe ("chega mas não decodifica", oQueChega.ts) e pede,
+ * pelo canal de dados da chamada, só a quem transmite; quem transmite republica a imagem em VP8, que todo navegador abre,
+ * e continua em VP8 nas transmissões seguintes por algumas horas (a mesma pessoa provavelmente continua na sala). Os dois
+ * lados contam ao diário: o pedido, a troca, e se a imagem voltou a aparecer.
+ */
+
+export const TOPICO_DA_TROCA = 'tela-codec';
+
+/** Depois de um pedido, as transmissões seguintes já saem em VP8 por este tempo. */
+export const SO_VP8_MS = 3 * 60 * 60_000;
+
+export interface PedidoDeTroca {
+  pede: 'vp8';
+  /** o codec que não abriu, como quem assiste o viu ("H264 64001f") */
+  codec: string | null;
+  /** o navegador de quem pediu ("Firefox 155") */
+  onde: string;
+}
+
+export function pedidoValido(dado: unknown): PedidoDeTroca | null {
+  if (!dado || typeof dado !== 'object') return null;
+  const d = dado as Record<string, unknown>;
+  if (d.pede !== 'vp8') return null;
+  const limpo = (v: unknown) => (typeof v === 'string' ? v.replace(/[^\w .-]/g, '').slice(0, 24) : null);
+  return { pede: 'vp8', codec: limpo(d.codec), onde: limpo(d.onde) ?? '?' };
+}
+
+/** Pedir troca só faz sentido quando a imagem não é VP8 (VP8 é o que todo navegador abre; não há para onde ir). */
+export function valeAPenaPedir(codec: string | null): boolean {
+  return codec === null || !/^VP8\b/i.test(codec);
+}
+
+// ---------- quem transmite ----------
+
+let soVp8Ate = 0;
+
+export function lembrarSoVp8(agora: number) {
+  soVp8Ate = agora + SO_VP8_MS;
+}
+
+/** O codec com que a próxima tela sai: o escolhido, ou VP8 se alguém da sala já não abriu o H.264. */
+export function codecDaProximaTela<C extends string>(escolhido: C, agora: number): C | 'vp8' {
+  return escolhido === 'h264' && agora < soVp8Ate ? 'vp8' : escolhido;
+}
+
+export function esquecerSoVp8() {
+  soVp8Ate = 0;
+}
+
+// ---------- quem assiste ----------
+
+/** Pedidos em aberto, por quem transmite: para contar ao diário se a imagem voltou depois da troca. */
+const pedidos = new Map<string, { quando: number; codec: string | null }>();
+const PEDIDO_VALE_MS = 2 * 60_000;
+
+export function anotarPedido(identidade: string, codec: string | null, agora: number) {
+  pedidos.set(identidade, { quando: agora, codec });
+}
+
+/** O pedido em aberto para quem transmite (e o tira da lista), ou null. */
+export function pedidoAtendido(identidade: string, agora: number): { segundos: number; codec: string | null } | null {
+  const p = pedidos.get(identidade);
+  if (!p) return null;
+  pedidos.delete(identidade);
+  if (agora - p.quando > PEDIDO_VALE_MS) return null;
+  return { segundos: Math.round((agora - p.quando) / 1000), codec: p.codec };
+}
+
+export function jaPediu(identidade: string, agora: number): boolean {
+  const p = pedidos.get(identidade);
+  return Boolean(p && agora - p.quando <= PEDIDO_VALE_MS);
+}

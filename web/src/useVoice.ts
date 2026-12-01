@@ -279,6 +279,7 @@ function erroDaTransmissao(error: unknown) {
 import { criarVigiaDePicote } from './vigiaDePicote';
 import { definirPing, pingDoRelatorio } from './ping';
 import { preferirH264DaPlaca } from './perfilDoH264';
+import { codecDaProximaTela, lembrarSoVp8, pedidoValido, TOPICO_DA_TROCA } from './trocaDoCodec';
 
 // O H.264 baseline sai pelo processador; com main ou high, a placa codifica (ver perfilDoH264.ts).
 preferirH264DaPlaca();
@@ -404,6 +405,8 @@ export function useVoice(socket: Socket | null) {
   const [connecting, setConnecting] = useState(false);
   // O que está sendo transmitido agora, em palavras ("League of Legends"), para os outros verem.
   const nomeDaTelaRef = useRef<string | null>(null);
+  /** O codec com que a tela no ar foi publicada: a troca para VP8 a pedido de quem assiste (trocaDoCodec.ts) o confere. */
+  const codecDaTelaRef = useRef<string | null>(null);
   // O GÊNERO do jogo transmitido (18/10/2026): o que vai para os outros, no lugar do nome do programa.
   const generoDaTelaRef = useRef<Genero | null>(null);
   /** O filtro de HDR está mesmo corrigindo a tela que sai agora? Quem assiste vê o selo (correcaoHdr.ts). */
@@ -1902,7 +1905,10 @@ export function useVoice(socket: Socket | null) {
           const pedido = lp.createScreenTracks(captura);
           const codecPedido = escolherCodecDaTela(preset.width, preset.height, preset.encoding.maxFramerate ?? 30);
           const faixas = await pedido;
-          const { codec } = await codecPedido.catch(() => ({ codec: 'vp8' as const }));
+          const { codec: escolhido } = await codecPedido.catch(() => ({ codec: 'vp8' as const }));
+          // Alguém desta sessão não abriu o H.264 há pouco (trocaDoCodec.ts): a tela já sai em VP8, sem os 12 s pretos.
+          const codec = codecDaProximaTela(escolhido, Date.now());
+          codecDaTelaRef.current = codec;
           const opcoes = {
             // valem só para a faixa de SOM da tela (a de imagem não as lê)
             ...SOM_DA_TELA,
@@ -1981,6 +1987,72 @@ export function useVoice(socket: Socket | null) {
     },
     [room, startAppAudio, stopAppAudio, trocarATela],
   );
+
+  /**
+   * QUEM ASSISTE NÃO ABRIU A IMAGEM (trocaDoCodec.ts): a tela é republicada em VP8, com o mesmo modo e as mesmas
+   * versões, e quem assiste a recebe sozinho (o "assistindo" é guardado por quem transmite, não pela publicação). O
+   * som da tela não é tocado. Uma vez por transmissão; depois, as seguintes já saem em VP8 por algumas horas.
+   */
+  const trocandoCodecRef = useRef(false);
+  useEffect(() => {
+    const aoReceber = (payload: Uint8Array, participante?: RemoteParticipant, _tipo?: unknown, topico?: string) => {
+      if (topico !== TOPICO_DA_TROCA || !participante) return;
+      let pedido: ReturnType<typeof pedidoValido> = null;
+      try {
+        pedido = pedidoValido(JSON.parse(new TextDecoder().decode(payload)));
+      } catch {
+        return;
+      }
+      if (!pedido) return;
+      const lp = room.localParticipant;
+      const faixa = lp.getTrackPublication(Track.Source.ScreenShare)?.videoTrack;
+      if (!faixa || codecDaTelaRef.current === 'vp8' || trocandoCodecRef.current) return;
+      trocandoCodecRef.current = true;
+      const antes = codecDaTelaRef.current;
+      lembrarSoVp8(Date.now());
+      void (async () => {
+        try {
+          const { preset, hints, camadas } = configDaTela(modoNoArRef.current);
+          // UMA FAIXA NOVA, clone da mesma captura. Tirar e pôr de volta a MESMA faixa deixava estado para trás: no teste,
+          // as transmissões SEGUINTES às vezes não chegavam ao Firefox (2 de 5). O clone mantém a captura viva quando a
+          // antiga é parada; o filtro de HDR é posto de novo ao publicar (o efeito de LocalTrackPublished).
+          if (faixa.getProcessor()) await faixa.stopProcessor().catch(() => {});
+          const bruta = faixa.mediaStreamTrack.clone();
+          bruta.contentHint = faixa.mediaStreamTrack.contentHint;
+          const nova = new LocalVideoTrack(bruta, undefined, false);
+          nova.source = Track.Source.ScreenShare;
+          await lp.unpublishTrack(faixa, true);
+          await lp.publishTrack(nova, {
+            screenShareEncoding: preset.encoding,
+            degradationPreference: hints.degradation,
+            videoCodec: 'vp8',
+            screenShareSimulcastLayers: camadas,
+          });
+          codecDaTelaRef.current = 'vp8';
+          if (channelRef.current !== null) {
+            socketRef.current?.emit('voice:update', {
+              ...readLocalMedia(lp),
+              screenName: nomeDaTelaRef.current,
+              screenGenero: generoDaTelaRef.current,
+              screenHdr: hdrDaTelaRef.current,
+            });
+          }
+          reportProblem(
+            'transmissão',
+            `tela trocada de ${antes ?? '?'} para VP8: ${participante.name || participante.identity} (${pedido.onde}) não abria ${pedido.codec ?? 'a imagem'} · ${onde()}`,
+          );
+        } catch (erro) {
+          reportProblem('transmissão', `a troca para VP8 falhou: ${erro instanceof Error ? erro.message : String(erro)} · ${onde()}`.slice(0, 200));
+        } finally {
+          trocandoCodecRef.current = false;
+        }
+      })();
+    };
+    room.on(RoomEvent.DataReceived, aoReceber);
+    return () => {
+      room.off(RoomEvent.DataReceived, aoReceber);
+    };
+  }, [room]);
 
   const stopScreen = useCallback(async () => {
     stopAppAudio();

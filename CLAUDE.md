@@ -3062,6 +3062,21 @@ qual — o sinal de que havia escolha demais. O que saiu, e por quê:
   do Syden com a cifra, o Chrome COM JANELA, que é o único que usa a placa: `abrirNavegador({ comJanela: true })`);
   `SEM_TROCA=1` mostra o antes (OpenH264). `localStorage['syden.h264Placa'] = 'nao'` desliga a troca. Não testado: AMD
   e Intel. É código do site: chega ao app sem versão nova (o app carrega syden.chat/app/).
+- **A TELA PRETA DO H.264 HIGH, E O CONSERTO SOZINHO (01/12/2026, relato: "a tela está preta na live desde a
+  atualização", de quem assistia pelo navegador; ele não quis que ela ficasse testando).** A troca de cima tinha um preço:
+  o **Firefox que decodifica pelo OpenH264** (sem o decodificador do sistema) só abre o baseline. Recebia os quadros e não
+  decodificava nenhum (medido: 564 recebidos, 0 decodificados). Esse Firefox anuncia as MESMAS capacidades do que abre o
+  high, e por isso não dá para prever. **O Syden se conserta sozinho** (`trocaDoCodec.ts`): quem assiste e fica ~12 s com
+  a imagem chegando sem abrir pede, pelo canal de dados da chamada e só a quem transmite, a troca para VP8. Quem transmite
+  republica a tela em VP8 numa FAIXA NOVA, clone da mesma captura (tirar e pôr de volta a MESMA faixa estragava as
+  transmissões seguintes: 2 de 5 não chegavam ao Firefox). Por 3 horas, as telas seguintes dessa pessoa já nascem em VP8.
+  Quem assiste não clica em nada: o "assistindo" é guardado por quem transmite, não pela publicação. O VP9 não muda (o
+  LiveKit já tem a reserva em VP8 para ele). **O diário de quem assiste ganhou a TELA PRETA** (`useRegistroDaTelaPreta` em
+  oQueChega.ts), que antes só falava da imagem embaçada: "não chega nada", "chega mas não decodifica", "decodifica mas não
+  aparece" e "chega toda preta", com de quem é a live, o codec e o decodificador. O conserto deixa três linhas: o pedido, a
+  troca e "voltou a aparecer N s depois". Testes: `e2e/tela-preta-conserto.mjs` (Chrome com a placa + Firefox com o
+  OpenH264; precisa do Firefox do Playwright), `e2e/tela-preta-no-diario.mjs` e `web/test/trocaDoCodec.test.ts`. Não
+  conferido: o "parar compartilhamento" da barra do navegador depois de uma troca, e a troca com o filtro de HDR ligado.
 - **O RETRATO E A RECONEXÃO (30/11/2026, o mesmo caso).** Aos 60 s e aos 5 min de cada transmissão, o diário ganha um
   "retrato": quantos quadros a CAPTURA entrega, quantos cada versão codifica, o limite, a estimativa, o modo e se o jogo foi
   reconhecido. Foi ele que mostrou o resto do caso do saibot: a captura do LoL entregava 4 q/s (0 pela janela) com o jogo a

@@ -7,6 +7,7 @@ import {
   useIsSpeaking,
   useLocalParticipant,
   useParticipantTracks,
+  useRoomContext,
   useTracks,
   VideoTrack,
 } from '@livekit/components-react';
@@ -47,10 +48,12 @@ import {
   X,
 } from 'lucide-react';
 import { AVISO_DO_SILENCIO, ROTULO_DO_SILENCIO } from './silencioDoJogo';
-import { useMemo, type CSSProperties, type ReactNode, type RefObject, useEffect, useRef, useState } from 'react';
+import { useCallback, useMemo, type CSSProperties, type ReactNode, type RefObject, useEffect, useRef, useState } from 'react';
 import { api, mediaUrl } from './api';
 import { Avatar } from './Avatar';
 import { desktopBridge } from './desktop';
+import { ondeRoda } from './ondeRoda';
+import { type PedidoDeTroca, TOPICO_DA_TROCA } from './trocaDoCodec';
 import { PersonMenu, usePersonMenu } from './PersonMenu';
 import { ProfileCard } from './ProfileCard';
 import { nomeNaComunidade, reloadSounds, useDirectory } from './directory';
@@ -78,7 +81,7 @@ import { MaisNaChamada } from './MaisNaChamada';
 import { VoiceEffectButton } from './VoiceEffectButton';
 import { updateSettings, useSettings } from './settings';
 import { describeStats, useStreamStats } from './streamStats';
-import { useRegistroDoQueChega } from './oQueChega';
+import { useRegistroDaTelaPreta, useRegistroDoQueChega } from './oQueChega';
 import { prepareSound } from './upload';
 
 import { alternarMudoDaTela, setScreenVolume, TETO_DA_TRANSMISSAO, useVolumeDaTela } from './voiceVolumes';
@@ -1016,6 +1019,25 @@ function ScreenTile({ trackRef, membro, plateia }: { trackRef: TrackReferenceOrP
   useDirectory();
   // Chegando embaçada para quem assiste, uma linha vai ao diário de saúde (oQueChega.ts).
   useRegistroDoQueChega(trackRef.publication, isTrackReference(trackRef) && !trackRef.participant.isLocal);
+  // E a imagem que nunca aparece (tela preta), dizendo em que ponto ela parou. Se chega e não abre, pede a quem
+  // transmite a troca para VP8, só a ele, pelo canal de dados da chamada (trocaDoCodec.ts).
+  const sala = useRoomContext();
+  const identidade = trackRef.participant.identity;
+  const pedirTroca = useCallback(
+    (codec: string | null) => {
+      const pedido: PedidoDeTroca = { pede: 'vp8', codec, onde: ondeRoda(navigator.userAgent, desktopBridge !== undefined) };
+      void sala.localParticipant
+        .publishData(new TextEncoder().encode(JSON.stringify(pedido)), { reliable: true, topic: TOPICO_DA_TROCA, destinationIdentities: [identidade] })
+        .catch(() => {});
+    },
+    [sala, identidade],
+  );
+  useRegistroDaTelaPreta(
+    trackRef.publication,
+    isTrackReference(trackRef) && !trackRef.participant.isLocal,
+    { identidade, nome: membro?.username ?? trackRef.participant.name ?? null },
+    pedirTroca,
+  );
   return (
     <ParticipantTile trackRef={trackRef}>
       {/* A guarda estreita o tipo: um quadro pode ser um lugar reservado, ainda sem faixa. */}
