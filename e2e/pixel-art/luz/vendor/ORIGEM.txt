@@ -1,0 +1,6 @@
+Pixel Art Lighter v3.6.1, de Red Hat Sprite (https://www.moonfell-rpg.com/), licença MIT (o texto está no topo de
+pixel-art-lighter.cjs, copiado do próprio arquivo da ferramenta).
+
+Copiado em 01/12/2026 de https://www.moonfell-rpg.com/Pixel-Art-Lighter-v3.6.1.html: só a função createImageProcessor
+(a geração dos mapas de normais e de máscara e a conta da luz da prévia), sem a interface. Nada disto vai ao site:
+é ferramenta de preparo de arte, usada pelo piloto em ../piloto-masmorra.mjs.
