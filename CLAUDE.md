@@ -3062,6 +3062,22 @@ qual — o sinal de que havia escolha demais. O que saiu, e por quê:
   do Syden com a cifra, o Chrome COM JANELA, que é o único que usa a placa: `abrirNavegador({ comJanela: true })`);
   `SEM_TROCA=1` mostra o antes (OpenH264). `localStorage['syden.h264Placa'] = 'nao'` desliga a troca. Não testado: AMD
   e Intel. É código do site: chega ao app sem versão nova (o app carrega syden.chat/app/).
+- **O RETRATO E A RECONEXÃO (30/11/2026, o mesmo caso).** Aos 60 s e aos 5 min de cada transmissão, o diário ganha um
+  "retrato": quantos quadros a CAPTURA entrega, quantos cada versão codifica, o limite, a estimativa, o modo e se o jogo foi
+  reconhecido. Foi ele que mostrou o resto do caso do saibot: a captura do LoL entregava 4 q/s (0 pela janela) com o jogo a
+  60 e a internet folgada; o porquê está pendente. E a reconexão não recomeça do máximo: o Fluido que caiu para 30 e o
+  degrau de tamanho ficam guardados por 10 minutos (`lembrancaValida`), e a transmissão seguinte no mesmo modo começa dali.
+- **PENDÊNCIAS DO CASO SAIBOT (30/11/2026, para evoluir outro dia):**
+  1. **A captura do LoL a 4 q/s** (0 capturando a janela), com o jogo a 60, a placa codificando e a internet folgada. O
+     "sem bordas" no LoL não mudou nada. Próximo passo, sem incomodar o saibot: o dono transmitir o LoL no app pela tela
+     inteira, no Padrão, numa RTX 3070, e ler o retrato. Se reproduzir, investigar aqui (o método de captura do Chromium:
+     DXGI ou WGC, a chave `AllowWgcScreenCapturer`; o teste do Electron no scratchpad de 30/11, com uma janela comum num
+     monitor 4K, deu ~23 q/s visível e ~9–16 coberto, sem reproduzir). Se não reproduzir, comparar com ele transmitindo pelo
+     Chrome ou Edge, e olhar o G-Sync, as "otimizações para jogos em janela" do Windows 11 e a taxa do monitor dele.
+  2. **A CPU do próprio Syden no retrato** (`app.getAppMetrics` por processo, mais a taxa e a resolução do monitor). Pede
+     uma versão nova do APP, não só do site.
+  3. **As quedas da sala dele** seguiram com a conexão por UDP e o servidor folgado; o "processador critical" sumiu ao tirar
+     a supressão de ruído. Ver se a herança da reconexão (acima) as diminui.
 - **A pergunta à placa MENTIA na NVIDIA (12/11/2026, relato dele com uma RTX 3070).** No Chrome e no Edge 157, o
   `mediaCapabilities.encodingInfo` responde "não é pela placa" para tudo, e a transmissão de verdade sai pelo
   codificador da NVIDIA: quem tinha NVIDIA transmitia em VP8 pelo processador. Quando ela diz não, o Syden pergunta ao

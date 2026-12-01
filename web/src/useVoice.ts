@@ -37,6 +37,8 @@ import { applyAllVolumes, idsComVolumeAjustado, trocarSaidaDoReforco } from './v
 import { type Fonte, lembrarFalantes, quemOuvir, queroEstaFaixa } from './quemOuvir';
 import {
   SCALE_STEPS,
+  lembrancaValida,
+  type LembrancaDaTransmissao,
   type AutoQuality,
   type Fluido,
   type Parada,
@@ -193,6 +195,8 @@ function configDaTela(modo: ScreenQuality): { preset: VideoPreset; hints: { cont
 
 // De quanto em quanto tempo a otimização dinâmica confere como a transmissão está indo.
 const SCREEN_CHECK_MS = 4000;
+/** O que a última transmissão aprendeu, para a seguinte (uma reconexão) começar dali: ver lembrancaValida. */
+let lembrancaDaTransmissao: LembrancaDaTransmissao | null = null;
 
 const SOUNDBOARD_TOPIC = 'soundboard';
 /** Avisos do karaokê: começar e parar a música, para todos ao mesmo tempo. */
@@ -2056,6 +2060,13 @@ export function useVoice(socket: Socket | null) {
     let busy = false;
     let fluido: Fluido = { apertos: 0, em30: false };
     let parada: Parada = { paradas: 0, nitida: false };
+    // A transmissão anterior, se acabou há pouco (uma queda e a volta), deixa o que aprendeu.
+    const herdada = lembrancaValida(lembrancaDaTransmissao, Date.now(), modoNoArRef.current);
+    if (herdada) {
+      fluido = { apertos: 0, em30: herdada.em30 && modoNoArRef.current === 'smooth' };
+      quality = { step: herdada.degrau, comfortable: 0 };
+    }
+    let herancaAplicada = herdada === null;
     let leve: Leve = LEVE_INICIAL;
     // O teto de quadros e de taxa de cada versão, para o leve devolver ao sair dele.
     let deFabrica: { fps?: number; kbps?: number }[] | null = null;
@@ -2157,6 +2168,25 @@ export function useVoice(socket: Socket | null) {
       if (!sender) return;
       busy = true;
       try {
+        if (!herancaAplicada && modoNoArRef.current !== 'custom') {
+          herancaAplicada = true;
+          const parameters = sender.getParameters();
+          base ??= parameters.encodings.map((encoding) => encoding.scaleResolutionDownBy);
+          if (quality.step > 0) {
+            parameters.degradationPreference = 'maintain-framerate';
+            parameters.encodings.forEach((encoding, index) => {
+              encoding.scaleResolutionDownBy = (base?.[index] ?? 1) * SCALE_STEPS[quality.step];
+            });
+          }
+          if (fluido.em30) {
+            const grande = parameters.encodings[parameters.encodings.length - 1];
+            if (grande) {
+              grande.maxFramerate = 30;
+              grande.maxBitrate = SCREEN_PRESETS.standard.encoding.maxBitrate;
+            }
+          }
+          await sender.setParameters(parameters).catch(console.error);
+        }
         let fps = 0;
         let limitedBy: StreamStats['limitedBy'] = 'none';
         const quadrosAgora = new Map<string, number>();
@@ -2167,6 +2197,7 @@ export function useVoice(socket: Socket | null) {
         let bytes = 0;
         let estimativa: number | null = null;
         let fonteAgora: number | null = null;
+        let fonteFps: number | null = null;
         const versoes: { rid: string; w: number; h: number; quadros: number; bytes: number; ativa: boolean }[] = [];
         const codecs = new Map<string, string>();
         // A soma dos tetos das versões ligadas: com a internet estimada acima dela, "banda" é o teto (motivoDoAperto).
@@ -2175,6 +2206,7 @@ export function useVoice(socket: Socket | null) {
         const relatorio = await sender.getStats();
         relatorio.forEach((entry: Record<string, unknown>) => {
           if (entry.type === 'media-source' && entry.kind === 'video' && typeof entry.frames === 'number') fonteAgora = Math.max(fonteAgora ?? 0, entry.frames);
+          if (entry.type === 'media-source' && entry.kind === 'video' && typeof entry.framesPerSecond === 'number') fonteFps = Math.max(fonteFps ?? 0, entry.framesPerSecond);
           if (entry.type === 'codec' && typeof entry.mimeType === 'string') codecs.set(String(entry.id), entry.mimeType.replace(/^video\//i, '').toUpperCase());
           if (entry.type === 'candidate-pair' && entry.nominated && typeof entry.availableOutgoingBitrate === 'number') {
             estimativa = Math.round(entry.availableOutgoingBitrate / 1000);
@@ -2197,14 +2229,21 @@ export function useVoice(socket: Socket | null) {
         });
         const segundos = (agora - quandoAntes) / 1000;
         const decorrido = (agora - inicio) / 1000;
-        const fonteNoIntervalo = fonteAgora !== null && fonteNoCheckAntes !== null && quandoAntes > 0 ? (fonteAgora - fonteNoCheckAntes) / segundos : null;
+        // A diferença dos contadores é a medida certa; se ela não serve (a captura recomeçou e o contador voltou), fica o
+        // framesPerSecond da própria fonte. O retrato de 01:19 do saibot saiu com "-10 q/s" por isso.
+        const fonteNoIntervalo =
+          fonteAgora !== null && fonteNoCheckAntes !== null && quandoAntes > 0 && fonteAgora >= fonteNoCheckAntes
+            ? (fonteAgora - fonteNoCheckAntes) / segundos
+            : fonteFps;
         if (retratosFeitos < RETRATOS_S.length && decorrido >= RETRATOS_S[retratosFeitos] && quandoAntes > 0) {
           retratosFeitos++;
           const porVersao = versoes
             .map((v) => {
               const antes = quadrosAntes.get(v.rid);
-              const q = antes !== undefined ? Math.round((v.quadros - antes) / segundos) : '?';
-              return `${v.rid} ${v.w}×${v.h} ${v.ativa ? q + ' q/s' : 'pausada'}`;
+              const q = antes !== undefined && v.quadros >= antes ? Math.round((v.quadros - antes) / segundos) : '?';
+              // sem quadro codificado ainda, o navegador não diz o tamanho
+              const tamanho = v.w > 0 ? `${v.w}×${v.h}` : 'sem tamanho';
+              return `${v.rid} ${tamanho} ${v.ativa ? q + ' q/s' : 'pausada'}`;
             })
             .join(', ');
           const primeira = (maior ?? null) as Record<string, unknown> | null;
@@ -2230,6 +2269,7 @@ export function useVoice(socket: Socket | null) {
         bytesAntes = bytes;
 
         const motivo = motivoDoAperto(limitedBy, estimativa, somaDosTetosKbps);
+        lembrancaDaTransmissao = { quando: Date.now(), modo: modoNoArRef.current, em30: fluido.em30, degrau: quality.step };
         const contado = proximoAperto(aperto, motivo, fpsCodificado !== null);
         aperto = contado.aperto;
         const camada = maior as Record<string, unknown> | null;

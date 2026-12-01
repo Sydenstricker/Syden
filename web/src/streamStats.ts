@@ -211,6 +211,29 @@ export function nextQuality(current: AutoQuality, sample: { fps: number; limited
   return { step: current.step, comfortable: 0 };
 }
 
+// ---------- A transmissão que cai e volta ----------
+
+/**
+ * A RECONEXÃO NÃO RECOMEÇA DO MÁXIMO (30/11/2026, o caso do saibot: a chamada caía a cada poucos minutos, e cada volta
+ * republicava a tela no Fluido a 60 quadros e no tamanho cheio, apertando de novo o que já tinha apertado). O que a
+ * transmissão aprendeu (o Fluido que caiu para 30, o degrau de tamanho em que estava) fica guardado por 10 minutos depois
+ * da última medida, e a transmissão seguinte no mesmo modo começa dali. O degrau continua descendo sozinho com folga
+ * (nextQuality); os 30 do Fluido, não (proximoFluido nunca volta), e é por isso que a memória vence.
+ */
+export interface LembrancaDaTransmissao {
+  quando: number;
+  modo: string;
+  em30: boolean;
+  degrau: number;
+}
+export const LEMBRANCA_VALE_MS = 10 * 60_000;
+
+export function lembrancaValida(l: LembrancaDaTransmissao | null, agora: number, modo: string): LembrancaDaTransmissao | null {
+  if (!l || l.modo !== modo || agora - l.quando > LEMBRANCA_VALE_MS || agora < l.quando) return null;
+  if (!l.em30 && l.degrau <= 0) return null;
+  return { ...l, degrau: Math.min(Math.max(0, Math.round(l.degrau)), SCALE_STEPS.length - 1) };
+}
+
 // ---------- O Fluido que não aguenta os 60 ----------
 
 /** Abaixo disto, com o computador ou a internet apertando, os 60 quadros não estão acontecendo. */
