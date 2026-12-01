@@ -274,6 +274,10 @@ function erroDaTransmissao(error: unknown) {
 
 import { criarVigiaDePicote } from './vigiaDePicote';
 import { definirPing, pingDoRelatorio } from './ping';
+import { preferirH264DaPlaca } from './perfilDoH264';
+
+// O H.264 baseline sai pelo processador; com main ou high, a placa codifica (ver perfilDoH264.ts).
+preferirH264DaPlaca();
 
 /**
  * Conta ao servidor um problema que só acontece no computador da pessoa (microfone bloqueado, voz barrada
@@ -2205,6 +2209,7 @@ export function useVoice(socket: Socket | null) {
               estimativaKbps: estimativa,
               codec: codecs.get(String(camada.codecId ?? '')) ?? null,
               naPlaca: typeof camada.powerEfficientEncoder === 'boolean' ? camada.powerEfficientEncoder : null,
+              codificador: typeof camada.encoderImplementation === 'string' ? camada.encoderImplementation : null,
               modo: modoNoArRef.current === 'smooth' ? 'Fluido' : modoNoArRef.current === 'custom' ? 'Personalizado' : leve.ligado ? 'Padrão, no leve' : 'Padrão',
             }),
           );

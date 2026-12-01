@@ -392,6 +392,21 @@ export function proximoAperto(atual: Aperto, limitedBy: MotivoDoAperto, codifica
 }
 
 /** A linha do diário (cabe nos 200 caracteres que o servidor guarda). */
+/**
+ * O nome curto do codificador, entre parênteses: "SimulcastEncoderAdapter (OpenH264, OpenH264)" vira "(OpenH264)", e
+ * "MediaFoundationVideoEncodeAccelerator (NVIDIA H.264 Encoder MFT)" vira "(NVIDIA H.264 Encoder MFT)". Foi a falta deste
+ * nome que escondeu por semanas que o H.264 de todo mundo saía pelo OpenH264 (ver perfilDoH264.ts).
+ */
+export function nomeDoCodificador(impl: string | null | undefined): string | null {
+  if (!impl) return null;
+  let nome = impl.trim();
+  const adaptador = /^SimulcastEncoderAdapter\s*\((.*)\)$/.exec(nome);
+  if (adaptador) nome = [...new Set(adaptador[1].split(',').map((p) => p.trim()))].join(', ');
+  const acelerador = /^\w+VideoEncodeAccelerator\s*\((.*)\)$/.exec(nome);
+  if (acelerador) nome = acelerador[1];
+  return nome ? `(${nome.slice(0, 40)})` : null;
+}
+
 export function resumoDoAperto(m: {
   motivo: MotivoRegistrado;
   segundos: number;
@@ -402,6 +417,8 @@ export function resumoDoAperto(m: {
   estimativaKbps: number | null;
   codec: string | null;
   naPlaca: boolean | null;
+  /** O encoderImplementation do navegador (OpenH264, D3D12VideoEncodeAccelerator…), para o diário dizer QUAL. */
+  codificador?: string | null;
   modo: string;
 }): string {
   const partes = [
@@ -409,7 +426,9 @@ export function resumoDoAperto(m: {
     `sai ${m.largura}×${m.altura} a ${Math.round(m.fps)} fps` +
       (m.kbps !== null ? `, ${m.kbps} kbps` : '') +
       (m.estimativaKbps !== null ? ` (a internet estima ${m.estimativaKbps})` : ''),
-    [m.codec ?? 'codec ?', m.naPlaca === true ? 'pela placa' : m.naPlaca === false ? 'pelo processador' : null].filter(Boolean).join(' '),
+    [m.codec ?? 'codec ?', m.naPlaca === true ? 'pela placa' : m.naPlaca === false ? 'pelo processador' : null, nomeDoCodificador(m.codificador)]
+      .filter(Boolean)
+      .join(' '),
     m.modo,
   ];
   return partes.join(' · ').slice(0, 200);

@@ -34,14 +34,15 @@ export const resumo = (nome) => {
   console.log(falhas === 0 ? `\n✔ ${nome}: tudo certo` : `\n✘ ${nome}: ${falhas} problema(s)`);
 };
 
-export async function abrirNavegador({ viewport = { width: 1500, height: 950 }, permissoes = [], audioFalso = null, argsExtras = [] } = {}) {
+// `comJanela`: o Chrome sem janela não usa a placa de vídeo, e o teste que mede o codificador da placa precisa dela.
+export async function abrirNavegador({ viewport = { width: 1500, height: 950 }, permissoes = [], audioFalso = null, argsExtras = [], comJanela = false } = {}) {
   const executablePath = CAMINHOS_DO_CHROME.find((caminho) => existsSync(caminho));
   if (!executablePath) {
     throw new Error('Não achei o Chrome. Aponte com a variável CHROME_PATH.');
   }
   const browser = await chromium.launch({
     executablePath,
-    headless: true,
+    headless: !comJanela,
     args: [
       '--autoplay-policy=no-user-gesture-required',
       // O MICROFONE FALSO, que toca um bipe conhecido. Sem isto o Chrome dos testes abria o microfone

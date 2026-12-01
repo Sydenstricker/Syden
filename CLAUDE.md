@@ -3041,6 +3041,20 @@ qual — o sinal de que havia escolha demais. O que saiu, e por quê:
   e por isso nunca. **Ele sai com `scalabilityMode: 'L1T3'`**: sem isso o LiveKit publica VP9 de tela
   numa camada só e força `motion`, e somem a camada pequena e a nitidez da tela parada. Exige servidor
   acima da 1.13.6. Teste de tela: `e2e/vp9-pela-placa.mjs`.
+- **O H.264 NUNCA TINHA SAÍDO PELA PLACA (30/11/2026, relato: o LoL do saibot travava nas lutas, com uma RTX 4060 Ti
+  parada; "no Discord ele transmitia Monster Hunter sem problema").** O diário de 7 dias não tinha UMA transmissão "pela
+  placa", de ninguém. Medido (Chrome 158 e o app, Electron 44, numa RTX 3070): o LiveKit aceita do H.264 só o
+  constrained baseline (`42e01f`) e o high (`64001f`), com o `42e01f` na frente, e o `42e01f` sai pelo **OpenH264, por
+  software**, nas duas versões; o `42001f`, o main e o high saem pela placa (D3D12 ou o codificador da NVIDIA).
+  Simulcast e a cifra de ponta a ponta não mudam isso (medido caso a caso). No app, sem a troca, quem assistia recebia
+  8 quadros; com ela, 30. **A troca** (`perfilDoH264.ts`): quando o navegador oferece main ou high (o OpenH264 só faz
+  baseline, então isso só acontece com a placa), a oferta de vídeo que envia vai sem os perfis `42…`, e o servidor fica
+  com o high; quem assiste decodifica pela placa também. VP8 e VP9 não mudam. O diário passou a dizer QUAL codificador
+  (`nomeDoCodificador`: "(OpenH264)", "(NVIDIA H.264 Encoder MFT)"). A pergunta do `escolherCodec` não mentia: o
+  caminho da chamada é que pedia um perfil que a placa não pega. Teste: `e2e/transmissao-pela-placa.mjs` (uma chamada
+  do Syden com a cifra, o Chrome COM JANELA, que é o único que usa a placa: `abrirNavegador({ comJanela: true })`);
+  `SEM_TROCA=1` mostra o antes (OpenH264). `localStorage['syden.h264Placa'] = 'nao'` desliga a troca. Não testado: AMD
+  e Intel. É código do site: chega ao app sem versão nova (o app carrega syden.chat/app/).
 - **A pergunta à placa MENTIA na NVIDIA (12/11/2026, relato dele com uma RTX 3070).** No Chrome e no Edge 157, o
   `mediaCapabilities.encodingInfo` responde "não é pela placa" para tudo, e a transmissão de verdade sai pelo
   codificador da NVIDIA: quem tinha NVIDIA transmitia em VP8 pelo processador. Quando ela diz não, o Syden pergunta ao
