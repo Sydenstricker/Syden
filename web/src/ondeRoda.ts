@@ -8,7 +8,13 @@
  * Lê só o que o navegador já manda para todo site (o userAgent); nada de impressão digital. A ordem
  * importa: o Edge e o Opera dizem "Chrome" também, e o Chrome diz "Safari".
  */
-export function ondeRoda(userAgent: string, noApp: boolean): string {
+export function ondeRoda(
+  userAgent: string,
+  noApp: boolean,
+  // O BRAVE SE DIZ CHROME no userAgent, de propósito (01/12/2026: o relato da tela preta era de quem usava o Brave, e o
+  // diário diria "Chrome"). Ele se denuncia só por navigator.brave, que é o que se lê aqui.
+  ehBrave: boolean = typeof navigator !== 'undefined' && 'brave' in navigator,
+): string {
   if (noApp) {
     // O Electron põe o nome e a versão do app no texto sozinho ("Syden/0.1.7").
     const versao = /\bSyden\/([\d.]+)/i.exec(userAgent)?.[1];
@@ -18,7 +24,7 @@ export function ondeRoda(userAgent: string, noApp: boolean): string {
     ['Edge', /\bEdg(?:e|A|iOS)?\/(\d+)/],
     ['Opera', /\bOPR\/(\d+)/],
     ['Firefox', /\bFirefox\/(\d+)/],
-    ['Chrome', /\bChrome\/(\d+)/],
+    [ehBrave ? 'Brave' : 'Chrome', /\bChrome\/(\d+)/],
     ['Safari', /\bVersion\/(\d+)[\d.]* .*Safari\//],
   ];
   for (const [nome, padrao] of navegadores) {

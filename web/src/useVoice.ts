@@ -234,7 +234,9 @@ function onde() {
     ['Edg', 'OPR', 'Firefox', 'Chrome', 'Version']
       .map((nome) => ua.match(new RegExp(`${nome}/\\d+`))?.[0])
       .find(Boolean)
-      ?.replace('Version', 'Safari') ?? '?';
+      ?.replace('Version', 'Safari')
+      // o Brave se diz Chrome (ver ondeRoda.ts)
+      .replace(/^Chrome/, 'brave' in navigator ? 'Brave' : 'Chrome') ?? '?';
   const sistema = /Android/.test(ua)
     ? 'Android'
     : /iPhone|iPad/.test(ua)

@@ -10,7 +10,8 @@ const APP = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML
 
 describe('onde o Syden roda, para o diário de saúde', () => {
   it('reconhece os navegadores, com o Edge antes do Chrome que ele também diz ser', () => {
-    assert.equal(ondeRoda(CHROME, false), 'Chrome 154');
+    assert.equal(ondeRoda(CHROME, false, false), 'Chrome 154');
+    assert.equal(ondeRoda(CHROME, false, true), 'Brave 154', 'o Brave se diz Chrome no userAgent');
     assert.equal(ondeRoda(EDGE, false), 'Edge 154');
     assert.equal(ondeRoda(FIREFOX, false), 'Firefox 131');
     assert.equal(ondeRoda(SAFARI, false), 'Safari 18');
