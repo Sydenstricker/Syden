@@ -2072,6 +2072,12 @@ export function useVoice(socket: Socket | null) {
     // anterior, para a taxa de verdade.
     let aperto: Aperto = APERTO_INICIAL;
     let bytesAntes: number | null = null;
+    // O RETRATO DA TRANSMISSÃO (30/11/2026, o caso do saibot: o jogo a 60, quem assiste vendo slides, e o diário calado
+    // porque nada "apertou"). Aos 60 s e aos 5 min vai ao diário onde os quadros estão: quantos a CAPTURA entrega, quantos
+    // cada versão CODIFICA, quanto sai e o que o navegador diz que segura. Sem isso, cada caso pedia um print do "i".
+    const RETRATOS_S = [60, 300];
+    let retratosFeitos = 0;
+    let fonteNoCheckAntes: number | null = null;
     // O LAÇO DO LEVE (proximoLeve, em streamStats.ts), de segundo em segundo, à parte da conferência geral de 4 s: a
     // transição para dentro e para fora do leve não pode esperar duas conferências (até 8 s de jogo a 15 quadros).
     // Ele lê os quadros que a CAPTURA entregou (media-source): o navegador só captura quando a tela muda, e é isso que
@@ -2160,12 +2166,15 @@ export function useVoice(socket: Socket | null) {
         let maior: Record<string, unknown> | null = null;
         let bytes = 0;
         let estimativa: number | null = null;
+        let fonteAgora: number | null = null;
+        const versoes: { rid: string; w: number; h: number; quadros: number; bytes: number; ativa: boolean }[] = [];
         const codecs = new Map<string, string>();
         // A soma dos tetos das versões ligadas: com a internet estimada acima dela, "banda" é o teto (motivoDoAperto).
         const somaDosTetosKbps =
           sender.getParameters().encodings?.reduce((soma, e) => soma + (e.active === false ? 0 : (e.maxBitrate ?? 0)), 0) / 1000 || 0;
         const relatorio = await sender.getStats();
         relatorio.forEach((entry: Record<string, unknown>) => {
+          if (entry.type === 'media-source' && entry.kind === 'video' && typeof entry.frames === 'number') fonteAgora = Math.max(fonteAgora ?? 0, entry.frames);
           if (entry.type === 'codec' && typeof entry.mimeType === 'string') codecs.set(String(entry.id), entry.mimeType.replace(/^video\//i, '').toUpperCase());
           if (entry.type === 'candidate-pair' && entry.nominated && typeof entry.availableOutgoingBitrate === 'number') {
             estimativa = Math.round(entry.availableOutgoingBitrate / 1000);
@@ -2174,6 +2183,7 @@ export function useVoice(socket: Socket | null) {
         relatorio.forEach((entry: Record<string, unknown>) => {
           if (entry.type !== 'outbound-rtp' || entry.kind !== 'video') return;
           fps = Math.max(fps, Number(entry.framesPerSecond ?? 0));
+          versoes.push({ rid: String(entry.rid ?? entry.ssrc ?? ''), w: Number(entry.frameWidth ?? 0), h: Number(entry.frameHeight ?? 0), quadros: Number(entry.framesEncoded ?? 0), bytes: Number(entry.bytesSent ?? 0), ativa: entry.active !== false });
           if (entry.active === false) return; // camada pausada (ninguém assistindo): não diz nada da tela
           const reason = String(entry.qualityLimitationReason ?? 'none');
           if (reason === 'cpu' || reason === 'bandwidth') limitedBy = reason;
@@ -2186,6 +2196,33 @@ export function useVoice(socket: Socket | null) {
           if (antes !== undefined) quadrosNoIntervalo = Math.max(quadrosNoIntervalo ?? 0, quadros - antes);
         });
         const segundos = (agora - quandoAntes) / 1000;
+        const decorrido = (agora - inicio) / 1000;
+        const fonteNoIntervalo = fonteAgora !== null && fonteNoCheckAntes !== null && quandoAntes > 0 ? (fonteAgora - fonteNoCheckAntes) / segundos : null;
+        if (retratosFeitos < RETRATOS_S.length && decorrido >= RETRATOS_S[retratosFeitos] && quandoAntes > 0) {
+          retratosFeitos++;
+          const porVersao = versoes
+            .map((v) => {
+              const antes = quadrosAntes.get(v.rid);
+              const q = antes !== undefined ? Math.round((v.quadros - antes) / segundos) : '?';
+              return `${v.rid} ${v.w}×${v.h} ${v.ativa ? q + ' q/s' : 'pausada'}`;
+            })
+            .join(', ');
+          const primeira = (maior ?? null) as Record<string, unknown> | null;
+          reportProblem(
+            'transmissão',
+            [
+              `retrato aos ${Math.round(decorrido)} s`,
+              `captura ${fonteNoIntervalo !== null ? Math.round(fonteNoIntervalo) : '?'} q/s`,
+              porVersao,
+              `limite ${limitedBy}`,
+              `estima ${estimativa ?? '?'} kbps`,
+              [primeira ? codecs.get(String(primeira.codecId ?? '')) : null, primeira?.powerEfficientEncoder === true ? 'placa' : primeira?.powerEfficientEncoder === false ? 'processador' : null].filter(Boolean).join(' '),
+              modoNoArRef.current === 'smooth' ? (fluido.em30 ? 'Fluido em 30' : 'Fluido') : modoNoArRef.current === 'custom' ? 'Personalizado' : leve.ligado ? 'Padrão, no leve' : parada.nitida ? 'Padrão, nítida' : 'Padrão',
+              generoDaTelaRef.current ? 'jogo: ' + generoDaTelaRef.current : 'jogo: não reconhecido',
+            ].join(' · '),
+          );
+        }
+        fonteNoCheckAntes = fonteAgora;
         const fpsCodificado = quadrosNoIntervalo !== null && quandoAntes > 0 ? quadrosNoIntervalo / segundos : null;
         const kbps = bytesAntes !== null && quandoAntes > 0 && bytes >= bytesAntes ? Math.round(((bytes - bytesAntes) * 8) / segundos / 1000) : null;
         quadrosAntes = quadrosAgora;

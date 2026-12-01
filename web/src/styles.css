@@ -4415,6 +4415,12 @@ textarea {
   position: relative;
 }
 
+/* O cartão do "i" por cima do que vem depois na fileira: o aviso de "sem som" e o botão dele cobriam a linha dos
+   quadros (print do saibot, 30/11/2026). */
+.stream-info {
+  z-index: 2;
+}
+
 .stream-audio-volume {
   display: flex;
   flex-direction: column;
