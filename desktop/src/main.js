@@ -7,6 +7,7 @@ const { setupRuido, pararRuido } = require('./ruido');
 const { vigiarAVista } = require('./a-vista');
 const { setupRecorte, pararRecorte } = require('./recorte');
 const { setupFundoCamera, pararFundoCamera } = require('./fundo-camera');
+const { medirUso } = require('./metricas');
 const { anotarQuemAbriu, lerQuemAbriu, mesmaInstalacao, recadoDeDoisSydens } = require('./duas-instalacoes');
 
 // O app carrega o próprio site: melhorias publicadas no GitHub Pages chegam sem reinstalar.
@@ -352,6 +353,12 @@ ipcMain.on('app:abrir-fora', (event, url) => {
 // A versão do app, para a barra de título mostrar (15/11/2026, pedido dele: "seria útil ter a versão do app em algum lugar").
 ipcMain.on('app:versao', (event) => {
   event.returnValue = app.getVersion();
+});
+
+// Quanto o próprio Syden gasta do computador, para o retrato da transmissão no diário (01/12/2026; ver metricas.js).
+ipcMain.handle('app:uso', (event) => {
+  if (!mainWindow || event.sender !== mainWindow.webContents) return null;
+  return medirUso(mainWindow);
 });
 
 ipcMain.on('app:focus', (event) => {

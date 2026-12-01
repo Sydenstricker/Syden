@@ -63,7 +63,7 @@ import {
 import { lembrarDoFluido } from './recomendarModo';
 import { presetPersonalizado, tamanhoNativo } from './telaPersonalizada';
 import { filaUltimaVale } from './fila';
-import { desktopBridge } from './desktop';
+import { desktopBridge, resumoDoUso } from './desktop';
 import { aoMudarDestacadas, haJanelaDestacada } from './janelaDestacada';
 import { escolherCodecDaTela } from './escolherCodec';
 import { ehEfeitoVisual, type EfeitoVisualId } from './efeitosVisuais';
@@ -2321,9 +2321,7 @@ export function useVoice(socket: Socket | null) {
             })
             .join(', ');
           const primeira = (maior ?? null) as Record<string, unknown> | null;
-          reportProblem(
-            'transmissão',
-            [
+          const linhaDoRetrato = [
               `retrato aos ${Math.round(decorrido)} s`,
               `captura ${fonteNoIntervalo !== null ? Math.round(fonteNoIntervalo) : '?'} q/s`,
               porVersao,
@@ -2332,8 +2330,18 @@ export function useVoice(socket: Socket | null) {
               [primeira ? codecs.get(String(primeira.codecId ?? '')) : null, primeira?.powerEfficientEncoder === true ? 'placa' : primeira?.powerEfficientEncoder === false ? 'processador' : null].filter(Boolean).join(' '),
               modoNoArRef.current === 'smooth' ? (fluido.em30 ? 'Fluido em 30' : 'Fluido') : modoNoArRef.current === 'custom' ? 'Personalizado' : leve.ligado ? 'Padrão, no leve' : parada.nitida ? 'Padrão, nítida' : 'Padrão',
               generoDaTelaRef.current ? 'jogo: ' + generoDaTelaRef.current : 'jogo: não reconhecido',
-            ].join(' · '),
-          );
+            ].join(' · ');
+          // No app a partir da 0.1.14, o retrato diz também quanto o próprio Syden gasta (medido em 2 s; ver
+          // desktop/src/metricas.js), numa linha à parte: o servidor corta cada linha em 200 caracteres, e o retrato já
+          // chega perto disso. Com o app antigo ou no navegador, só o retrato.
+          reportProblem('transmissão', linhaDoRetrato);
+          const segundoDoRetrato = Math.round(decorrido);
+          void desktopBridge
+            ?.uso?.()
+            .then((uso) => {
+              if (uso) reportProblem('transmissão', `uso aos ${segundoDoRetrato} s: ${resumoDoUso(uso)}`);
+            })
+            .catch(() => {});
         }
         fonteNoCheckAntes = fonteAgora;
         const fpsCodificado = quadrosNoIntervalo !== null && quandoAntes > 0 ? quadrosNoIntervalo / segundos : null;

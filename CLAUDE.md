@@ -3112,8 +3112,12 @@ qual — o sinal de que havia escolha demais. O que saiu, e por quê:
      DXGI ou WGC, a chave `AllowWgcScreenCapturer`; o teste do Electron no scratchpad de 30/11, com uma janela comum num
      monitor 4K, deu ~23 q/s visível e ~9–16 coberto, sem reproduzir). Se não reproduzir, comparar com ele transmitindo pelo
      Chrome ou Edge, e olhar o G-Sync, as "otimizações para jogos em janela" do Windows 11 e a taxa do monitor dele.
-  2. **A CPU do próprio Syden no retrato** (`app.getAppMetrics` por processo, mais a taxa e a resolução do monitor). Pede
-     uma versão nova do APP, não só do site.
+  2. ~~A CPU do próprio Syden no retrato~~: **feito em 01/12/2026, no app 0.1.14.** Junto com cada retrato (60 s e 5 min),
+     o app mede 2 s pela diferença do `cumulativeCPUUsage` de `app.getAppMetrics()` (`desktop/src/metricas.js`, a ponte
+     `sydenDesktop.uso()`), e o diário ganha uma linha à parte (o servidor corta em 200 caracteres): "uso aos 60 s: Syden
+     X% da máquina (N de M núcleos: página, placa, ruído, principal…) · memória · monitor L×A a Hz, escala". Em NÚCLEOS
+     (1 = um núcleo inteiro). Com app antigo ou no navegador, só o retrato. Testes: `e2e/uso-do-syden-no-app.mjs` (a página
+     ocupada de propósito lê ~0,9 núcleo) e `web/test/usoDoSyden.test.ts`. Falta o saibot (ou alguém com o LoL) usar a 0.1.14.
   3. **As quedas da sala dele** seguiram com a conexão por UDP e o servidor folgado; o "processador critical" sumiu ao tirar
      a supressão de ruído. Ver se a herança da reconexão (acima) as diminui.
 - **A pergunta à placa MENTIA na NVIDIA (12/11/2026, relato dele com uma RTX 3070).** No Chrome e no Edge 157, o

@@ -1,5 +1,35 @@
 // Recursos que só existem quando o site roda dentro do app de desktop (ver desktop/src/preload.js).
 
+export interface UsoDoSyden {
+  /** Núcleos ocupados pelo Syden inteiro (1 = um núcleo inteiro). */
+  nucleos: number;
+  /** A fração da máquina (nucleos / núcleos lógicos). */
+  maquina: number;
+  nucleosDaMaquina: number;
+  /** Núcleos por grupo: 'página', 'placa', 'principal', 'ruído', 'fundo da câmera', 'som', 'rede'… */
+  grupos: Record<string, number>;
+  memoriaMb: number;
+  monitor: { largura: number; altura: number; escala: number; hz: number | null; monitores: number } | null;
+}
+
+/** A linha do diário: "Syden 6% da máquina (16 núcleos): página 0,9, placa 0,3 · 1200 MB · monitor 2560×1440 a 144 Hz". */
+export function resumoDoUso(u: UsoDoSyden): string {
+  const n = (x: number) => x.toFixed(1).replace('.', ',');
+  const grupos = Object.entries(u.grupos)
+    .filter(([, v]) => v >= 0.05)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5) // a linha do diário tem 200 caracteres
+    .map(([k, v]) => `${k} ${n(v)}`)
+    .join(', ');
+  const partes = [
+    `Syden ${Math.round(u.maquina * 100)}% da máquina (${n(u.nucleos)} de ${u.nucleosDaMaquina} núcleos${grupos ? ': ' + grupos : ''})`,
+    `${u.memoriaMb} MB`,
+  ];
+  const m = u.monitor;
+  if (m) partes.push(`monitor ${m.largura}×${m.altura}${m.hz ? ` a ${m.hz} Hz` : ''}${m.escala !== 1 ? `, escala ${String(m.escala).replace('.', ',')}` : ''}${m.monitores > 1 ? `, ${m.monitores} monitores` : ''}`);
+  return partes.join(' · ');
+}
+
 interface DesktopBridge {
   focus(): void;
   /**
@@ -15,6 +45,11 @@ interface DesktopBridge {
   /** A versão do app ("0.1.11"); só nos apps a partir da 0.1.11 (antes, undefined). */
   versao?: string;
   aoMudarAVista?(callback: (aVista: boolean, motivo?: { motivo: 'minimizado' | 'escondido' | 'coberto'; exe?: string } | null) => void): () => void;
+  /**
+   * Quanto o Syden gasta do computador, medido em 2 s (desktop/src/metricas.js). Só nos apps a partir da 0.1.14; null
+   * se quem pede não é a janela principal.
+   */
+  uso?(): Promise<UsoDoSyden | null>;
   /** Abre um endereço no navegador do sistema, fora do app. */
   abrirFora?(url: string): void;
   /** Avisa quando a pessoa volta do Google pelo endereço syden://. Devolve como parar de escutar. */

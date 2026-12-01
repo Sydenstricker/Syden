@@ -114,6 +114,11 @@ contextBridge.exposeInMainWorld('sydenDesktop', {
       return '';
     }
   })(),
+  /**
+   * Quanto o Syden gasta do computador, medido em 2 s: núcleos por grupo de processo (página, placa, ruído…), a fração
+   * da máquina, a memória e o monitor da janela. Só nos apps a partir da 0.1.14; para o retrato da transmissão.
+   */
+  uso: () => ipcRenderer.invoke('app:uso'),
   focus: () => ipcRenderer.send('app:focus'),
   /** Pisca (true) ou para de piscar (false) o ícone na barra de tarefas, sem trazer a janela — ex.: alguém ligando. */
   piscar: (ligado) => ipcRenderer.send('app:piscar', Boolean(ligado)),
