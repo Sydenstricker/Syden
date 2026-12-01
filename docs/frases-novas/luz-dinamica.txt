@@ -1,0 +1,5 @@
+Frases novas da iluminação dinâmica (Configurações → Gráficos, 01/12/2026), só em português por enquanto.
+
+Iluminação dinâmica
+De noite, as luzes do quarto e do salão iluminam cada móvel pelo relevo dele. Ligue só se o computador tiver placa de vídeo: sem ela, fica pesado.
+Este computador está desenhando sem placa de vídeo, e aqui a iluminação dinâmica não funciona.

@@ -475,6 +475,11 @@ capa no quadro) e <b>Recado</b> (o balão do coelho atrás do balcão; clicar no
 app</b> para ver o nome de cada objeto ao passar o mouse. A arrumação fica guardada neste navegador.</p>`;
 const PACOTE = fecharPacote();
 const A_PARTE = fecharPacotesAParte();
+// O GERADOR DE MAPAS DO PIXEL ART LIGHTER (MIT; e2e/pixel-art/luz/vendor, com a licença), para a iluminação dinâmica
+// (01/12/2026): ele roda na própria página, na primeira vez que um móvel aparece com a opção ligada. Sem as linhas
+// "<!--"/"-->" do topo (dentro de um <script> elas mudariam o jeito de o navegador ler o resto) e sem o module.exports.
+const LIGHTER_JS = fs.readFileSync(path.join(AQUI, '..', '..', '..', 'luz', 'vendor', 'pixel-art-lighter.cjs'), 'utf8')
+  .split('\n').filter((l) => !/^\/\/ (<!--|-->)/.test(l) && !/^module\.exports/.test(l)).join('\n');
 const html = `<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${CENA === 'salao' ? 'Salão da comunidade' : 'Quarto do coelho'}</title>
@@ -594,7 +599,7 @@ pelo chão (o pufe usa a versão pintada mais perto e a intensidade da luz do lu
   <button id="opcao-poster" hidden>Pôster</button>
 </div>
 <div class="barra" id="graficos">
-  <button id="graf-particulas">Partículas</button><button id="graf-sombras">Sombras</button><button id="graf-telas">Telas animadas</button>
+  <button id="graf-particulas">Partículas</button><button id="graf-sombras">Sombras</button><button id="graf-telas">Telas animadas</button><button id="graf-luz">Luz dinâmica</button>
 </div>
 <div class="barra" id="enfeites"></div>
 <div class="barra" id="moveis"></div>
@@ -797,7 +802,7 @@ if (CENA === 'salao') document.body.classList.add('salao');
   // e no salão; no app, quem as escolhe são as Configurações (Aparência), e a página percebe na hora pelo evento storage
   // (é o mesmo site). TODAS DESLIGADAS DE FÁBRICA (decisão dele, mesmo dia: o uso principal é com um jogo aberto, e quem
   // quiser o enfeite liga); o "ajustar sozinho" saiu, também por decisão dele.
-  const GRAFICOS_PADRAO = { particulas: false, sombras: false, telas: false };
+  const GRAFICOS_PADRAO = { particulas: false, sombras: false, telas: false, luz: false };
   const lerGraficos = () => { try { return { ...GRAFICOS_PADRAO, ...JSON.parse(localStorage.getItem('syden:graficos') ?? '{}') }; } catch { return { ...GRAFICOS_PADRAO }; } };
   let GRAFICOS = lerGraficos();
   const liga = (k) => !!GRAFICOS[k];
@@ -4780,6 +4785,43 @@ if (CENA === 'salao') document.body.classList.add('salao');
   const D = new Float32Array(W * W * 3), fundoNoite = new Float32Array(W * W * 3);
   const eMovel = new Uint8Array(W * W), acesa = new Uint8Array(W * W), peY = new Int16Array(W * W);
   const baseD = new Float32Array(W * W * 3), baseEMovel = new Uint8Array(W * W), basePeY = new Int16Array(W * W);
+  // A ILUMINAÇÃO DINÂMICA (01/12/2026; a opção em Gráficos, só com placa de vídeo): o mapa de normais de cada móvel na cena
+  // (rgb, como o Pixel Art Lighter grava) e a máscara de luz no alfa. Fora dos móveis, plano e com a luz cheia.
+  const NM = new Uint8Array(W * W * 4), baseNM = new Uint8Array(W * W * 4);
+  const LIGHTER = (() => {
+${LIGHTER_JS}
+    return createImageProcessor();
+  })();
+  /** O mapa de normais e de luz de uma vista, só na caixa dela; feito uma vez, na primeira vez que ela vai à cena. */
+  function normaisDaPeca(p) {
+    if (p._nm) return p._nm;
+    const [x0, y0, x1, y1] = caixaDaPeca(p), w = Math.max(1, x1 - x0), h = Math.max(1, y1 - y0);
+    const img = { w, h, data: new Uint8ClampedArray(w * h * 4) };
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const k = ((y0 + y) * W + x0 + x) * 4, j = (y * w + x) * 4; for (let c = 0; c < 4; c++) img.data[j + c] = p.movel[k + c]; }
+    const opc = (kind) => ({ kind, preset: 'object', strength: 100, normalStrength: 100, edgeWidth: 3, facets: 35, floor: 20, ceiling: 255, cavity: 35, ...LIGHTER.presetDefaults.object, hints: null, merge: true, bg: [0, 0, 0], hide: false });
+    const n = LIGHTER.generateTexture(img, opc('normal')), m = LIGHTER.generateTexture(img, opc('mask'));
+    // SEM A INCLINAÇÃO MÉDIA DA PEÇA (medido no vídeo de 01/12/2026): a ferramenta tira as normais do sombreado PINTADO, e o
+    // móvel inteiro sai "virado" para o lado de onde a pintura foi iluminada (a mesa, para a esquerda e para baixo). Aí uma
+    // lâmpada do outro lado escurecia a peça toda por igual. Tirada a média, sobra o relevo de cada parte (cantos, gavetas).
+    let mx = 0, my = 0, q = 0;
+    for (let i = 0; i < w * h; i++) if (img.data[i * 4 + 3]) { mx += n.data[i * 4] / 127.5 - 1; my += n.data[i * 4 + 1] / 127.5 - 1; q++; }
+    if (q) { mx /= q; my /= q; }
+    const d = new Uint8Array(w * h * 4);
+    for (let i = 0; i < w * h; i++) {
+      let nx = n.data[i * 4] / 127.5 - 1 - mx, ny = n.data[i * 4 + 1] / 127.5 - 1 - my, nz = n.data[i * 4 + 2] / 127.5 - 1;
+      const len = Math.hypot(nx, ny, nz) || 1;
+      d[i * 4] = Math.round((nx / len + 1) * 127.5); d[i * 4 + 1] = Math.round((ny / len + 1) * 127.5); d[i * 4 + 2] = Math.round((nz / len + 1) * 127.5);
+      d[i * 4 + 3] = m.data[i * 4];
+    }
+    return (p._nm = { x0, y0, w, h, d });
+  }
+  const PLANO_NM = [128, 128, 255, 255];
+  // Só na placa de vídeo DE VERDADE (o WebGL por software, como o SwiftShader, seria pior que o processador): a GPU lá embaixo
+  // diz se é. Sem ela, a opção é ignorada e a luz é a de sempre.
+  let placaDeVerdade = false;
+  const luzDinamica = () => liga('luz') && placaDeVerdade;
+  window.luzDinamicaDoTeste = () => ({ ligada: liga('luz'), placa: placaDeVerdade, ativa: luzDinamica() }); // para o teste
+  window.normalDoTeste = (x, y) => Array.from(NM.slice((y * W + x) * 4, (y * W + x) * 4 + 4)); // para o teste
   const baseDono = new Array(W * W).fill(''), baseChao = new Int32Array(W * W), baseAltura = new Float32Array(W * W), baseTipo = new Int8Array(W * W), baseChave = new Float32Array(W * W);
   let imagem = null, assinaturaCena = '', assinaturaQuadro = '', regiaoAnterior = null, lista = [], variante = null;
   const unir = (a, b) => (!a ? b : !b ? a : [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]);
@@ -4789,6 +4831,7 @@ if (CENA === 'salao') document.body.classList.add('salao');
     for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
       const k = y * W + x;
       D[k * 3] = baseD[k * 3]; D[k * 3 + 1] = baseD[k * 3 + 1]; D[k * 3 + 2] = baseD[k * 3 + 2];
+      NM[k * 4] = baseNM[k * 4]; NM[k * 4 + 1] = baseNM[k * 4 + 1]; NM[k * 4 + 2] = baseNM[k * 4 + 2]; NM[k * 4 + 3] = baseNM[k * 4 + 3];
       eMovel[k] = baseEMovel[k]; peY[k] = basePeY[k]; dono[k] = baseDono[k]; donoObj[k] = baseDonoObj[k]; chaoPx[k] = baseChao[k]; alturaPx[k] = baseAltura[k]; tipoPx[k] = baseTipo[k]; chaveDoPixel[k] = baseChave[k];
     }
   }
@@ -5033,7 +5076,7 @@ if (CENA === 'salao') document.body.classList.add('salao');
   const naOrigem = (id) => !!origemPintada(id) && Math.abs(ARR[id].c[0] - origemPintada(id).c[0]) < 0.01 && Math.abs(ARR[id].c[1] - origemPintada(id).c[1]) < 0.01 && ARR[id].lado === origemPintada(id).lado;
   // (nas outras plantas, com o criado-mudo no lugar de fábrica DELA: noite-abajur-plantas.mjs)
   const noLugarDaPlanta = () => { const m = ABAJUR_DAS_PLANTAS[PLANTA]?.abajur; return !!m && Math.abs(ARR.abajur.c[0] - m.c[0]) < 0.01 && Math.abs(ARR.abajur.c[1] - m.c[1]) < 0.01 && ARR.abajur.lado === m.lado; };
-  const luzPintadaAgora = () => CENA === 'quarto' && modo === 'noite' && luzPintada && !abajurApagado && ARR.abajur && (PLANTA === 'quadrado' ? naOrigem('abajur') : noLugarDaPlanta());
+  const luzPintadaAgora = () => CENA === 'quarto' && modo === 'noite' && luzPintada && !abajurApagado && !luzDinamica() && ARR.abajur && (PLANTA === 'quadrado' ? naOrigem('abajur') : noLugarDaPlanta());
   // A pintura da noite sem a silhueta do criado-mudo: o buraco é preenchido com a luz em volta, de fora para dentro
   // (cada pixel vira a média dos vizinhos já preenchidos), feito uma vez.
   function noiteAbajurSemMovel() {
@@ -5063,6 +5106,8 @@ if (CENA === 'salao') document.body.classList.add('salao');
   }
   function montarCena() {
     D.fill(0); fundoNoite.fill(0); eMovel.fill(0); acesa.fill(0); peY.fill(0); dono.fill(''); donoObj.fill('');
+    for (let k = 0; k < W * W; k++) NM.set(PLANO_NM, k * 4);
+    const dinamicaNaCena = luzDinamica();
     VENTS = [];
     const pintada = luzPintadaAgora(), fundoN = pintada ? noiteAbajur : noite;
     for (let k = 0; k < W * W; k++) for (let c = 0; c < 3; c++) { D[k * 3 + c] = base[k * 4 + c]; fundoNoite[k * 3 + c] = fundoN[k * 4 + c]; }
@@ -5176,6 +5221,11 @@ if (CENA === 'salao') document.body.classList.add('salao');
           // (igual ao chão de lá, ou da cor da madeira: o tapete é verde e o pufe cinza, e a madeira na borda deles é chão)
           if (recorte && ehChao[k] && (Math.abs(p.movel[k * 4] - semDia[k * 4]) + Math.abs(p.movel[k * 4 + 1] - semDia[k * 4 + 1]) + Math.abs(p.movel[k * 4 + 2] - semDia[k * 4 + 2]) < 30 || (p.movel[k * 4] > p.movel[k * 4 + 1] + 12 && p.movel[k * 4] - p.movel[k * 4 + 2] > 40))) for (let c = 0; c < 3; c++) D[d * 3 + c] = Math.min(255, D[d * 3 + c] * fcPiso[c]);
           eMovel[d] = 1; peY[d] = p.peColuna[k % W] + dy; dono[d] = it.dono ?? p.id; donoObj[d] = p.objPx ? p.objPx[k] : '';
+          if (dinamicaNaCena) {
+            const nm = normaisDaPeca(p), lx2 = (k % W) - nm.x0, ly2 = ((k / W) | 0) - nm.y0;
+            if (lx2 >= 0 && ly2 >= 0 && lx2 < nm.w && ly2 < nm.h) { const j = (ly2 * nm.w + lx2) * 4; NM[d * 4] = nm.d[j]; NM[d * 4 + 1] = nm.d[j + 1]; NM[d * 4 + 2] = nm.d[j + 2]; NM[d * 4 + 3] = nm.d[j + 3]; }
+            else NM.set(PLANO_NM, d * 4);
+          }
           // A altura visível (da forma) dá o ponto do chão embaixo dele e a profundidade; fora da forma, o pé da coluna.
           const h = hs.h(k);
           // O que fica DEITADO (o tapete) nunca está na frente de nada: com a profundidade do próprio pixel, a borda da
@@ -5204,7 +5254,7 @@ if (CENA === 'salao') document.body.classList.add('salao');
     for (const r of VENTS) { let j = 0; for (let y = r.box[1]; y < r.box[3]; y++) for (let x = r.box[0]; x < r.box[2]; x++, j++) if (dono[y * W + x] !== r.depois[j]) r.depois[j] = '#frente'; }
     chaveDosVentiladores = tempoDoVentiladorAgora().join(',');
     // A fotografia da cena, sem o coelho: a cada quadro, a região dele volta a ela.
-    baseD.set(D); baseEMovel.set(eMovel); basePeY.set(peY); baseChao.set(chaoPx); baseAltura.set(alturaPx); baseTipo.set(tipoPx); baseChave.set(chaveDoPixel);
+    baseD.set(D); baseNM.set(NM); baseEMovel.set(eMovel); basePeY.set(peY); baseChao.set(chaoPx); baseAltura.set(alturaPx); baseTipo.set(tipoPx); baseChave.set(chaveDoPixel);
     for (let k = 0; k < W * W; k++) { baseDono[k] = dono[k]; baseDonoObj[k] = donoObj[k]; }
     telasAgora = [];
     for (const [id, vs] of Object.entries(TELAS_DO_MOVEL)) {
@@ -5432,15 +5482,18 @@ if (CENA === 'salao') document.body.classList.add('salao');
     const cv = document.createElement('canvas'); cv.width = W; cv.height = W;
     const gl = cv.getContext('webgl2', { antialias: false, depth: false, stencil: false, alpha: true, premultipliedAlpha: false, preserveDrawingBuffer: false, powerPreference: 'low-power' });
     if (!gl) return null;
+    // A placa é de verdade? (o WebGL por software dá o nome dele aqui: SwiftShader, llvmpipe, o "Basic Render" do Windows)
+    { const info = gl.getExtension('WEBGL_debug_renderer_info'), nome = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
+      placaDeVerdade = !/swiftshader|llvmpipe|software|basic render/i.test(nome); }
     const MAX_B = 32, MAX_F = 8, MAX_L = 32;
     const vs = \`#version 300 es
 in vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }\`;
     const fs = \`#version 300 es
 precision highp float; precision highp int; precision highp sampler2D; precision highp isampler2D; precision highp usampler2D;
-uniform sampler2D tD, tFN, tBase, tRaz, tDiaPe, tSom, tUV;
+uniform sampler2D tD, tFN, tBase, tRaz, tDiaPe, tSom, tUV, tNM;
 uniform usampler2D tEM, tAc, tFora;
 uniform isampler2D tPeY, tChao, tCasa;
-uniform int W, N, noite, pintada, fechadaDia, grade, temAlvo, alvoOcupado, nB, nF;
+uniform int W, N, noite, pintada, fechadaDia, grade, temAlvo, alvoOcupado, nB, nF, luzDinamica;
 uniform float lx, ly, forcaSombra; uniform vec4 pa;
 uniform vec4 bPos[\${MAX_B}]; uniform vec3 bCor[\${MAX_B}];
 uniform vec4 lPos[\${MAX_L}]; uniform vec3 lCor[\${MAX_L}]; uniform int nL;
@@ -5448,6 +5501,19 @@ uniform vec4 fA[\${MAX_F}]; uniform vec4 fB[\${MAX_F}]; uniform vec4 fCx[\${MAX_
 out vec4 cor;
 vec3 grava(vec3 v) { return roundEven(clamp(v, 0.0, 255.0)); }
 float sq(float a) { return a * a; }
+// A ILUMINAÇÃO DINÂMICA (01/12/2026): quanto a superfície deste pixel de móvel está virada para a lâmpada em L, pelo mapa de
+// normais (x para a direita, y para cima, como o Pixel Art Lighter grava), e a máscara de luz (as frestas pegam menos). Plano
+// dá 1: o móvel liso fica igual ao de sempre.
+float relevo(vec3 n, float mk, float fx, float fy, vec2 L) {
+  vec2 dl = vec2(L.x - fx, fy - L.y); float len = length(dl);
+  vec2 dir = len > 0.5 ? dl / len : vec2(0.0);
+  // O RELEVO SÓ SOMA, E TIRA POUCO (medido no vídeo de 01/12/2026): a ferramenta estima as normais pelo sombreado PINTADO no
+  // sprite, e o lado escuro de cada móvel vira "de costas". Com a conta cheia (1 + 1,5·cos, até 0,2), o abajur do lado da
+  // sombra pintada apagava o móvel inteiro. Agora o lado virado para a luz ganha até o dobro e o de costas perde no máximo 30%;
+  // a máscara de luz (que sai baixa na madeira escura) é só um ajuste leve.
+  float c = dot(n.xy, dir);
+  return clamp(1.0 + (c > 0.0 ? 1.4 * c : 0.5 * c), 0.7, 2.0) * (0.9 + 0.2 * mk);
+}
 int casaEm(int x, int y) { return (x < 0 || y < 0 || x >= W || y >= W) ? -1 : texelFetch(tCasa, ivec2(x, y), 0).r; }
 void main() {
   int x = int(gl_FragCoord.x), y = int(gl_FragCoord.y); ivec2 q = ivec2(x, y);
@@ -5457,7 +5523,10 @@ void main() {
   int peY = texelFetch(tPeY, q, 0).r; float som = texelFetch(tSom, q, 0).r;
   int casa = texelFetch(tCasa, q, 0).r;
   bool nt = noite != 0, pin = pintada != 0;
-  float brilho = nt && !pin ? floor(0.85 * exp(-(sq(fx - lx) + sq((fy - ly) * 1.4)) / (2.0 * 85.0 * 85.0)) * 12.0) / 12.0 : 0.0;
+  bool dn = luzDinamica != 0 && emv == 1u && nt;
+  vec4 nmv = dn ? texelFetch(tNM, q, 0) : vec4(0.5, 0.5, 1.0, 1.0);
+  vec3 nrm = normalize(nmv.rgb * 2.0 - 1.0);
+  float brilho = nt && !pin ? floor(0.85 * exp(-(sq(fx - lx) + sq((fy - ly) * 1.4)) / (2.0 * 85.0 * 85.0)) * (dn ? relevo(nrm, nmv.a, fx, fy, vec2(lx, ly)) : 1.0) * 12.0) / 12.0 : 0.0;
   float pertoBase = nt && pin && em ? 0.75 * exp(-(sq(fx - lx) + sq((fy - ly) * 1.3)) / (2.0 * 60.0 * 60.0)) : 0.0;
   vec3 v = d;
   if (nt) {
@@ -5465,7 +5534,7 @@ void main() {
     for (int i = 0; i < nL; i++) {
       vec4 L = lPos[i]; float dx = fx - L.x, dy = (fy - L.y) * 1.4, al = L.z * 3.0;
       if (abs(dx) > al || abs(dy) > al) continue;
-      float b = floor(L.w * exp(-(dx * dx + dy * dy) / (2.0 * L.z * L.z)) * 12.0) / 12.0;
+      float b = floor(L.w * exp(-(dx * dx + dy * dy) / (2.0 * L.z * L.z)) * (dn ? relevo(nrm, nmv.a, fx, fy, L.xy) : 1.0) * 12.0) / 12.0;
       if (b > 0.0) extra += lCor[i] * b;
     }
     vec3 quente = vec3(1.0, 0.72, 0.42) * brilho + extra;
@@ -5537,7 +5606,7 @@ void main() {
       tRaz: [gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE], tDiaPe: [gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE], tSom: [gl.R32F, gl.RED, gl.FLOAT],
       tUV: [gl.RG32F, gl.RG, gl.FLOAT], tEM: [gl.R8UI, gl.RED_INTEGER, gl.UNSIGNED_BYTE], tAc: [gl.R8UI, gl.RED_INTEGER, gl.UNSIGNED_BYTE],
       tFora: [gl.R8UI, gl.RED_INTEGER, gl.UNSIGNED_BYTE], tPeY: [gl.R16I, gl.RED_INTEGER, gl.SHORT], tChao: [gl.R32I, gl.RED_INTEGER, gl.INT],
-      tCasa: [gl.R16I, gl.RED_INTEGER, gl.SHORT],
+      tCasa: [gl.R16I, gl.RED_INTEGER, gl.SHORT], tNM: [gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE],
     };
     const T = {};
     Object.entries(FORMATOS).forEach(([nome, [interno]], i) => {
@@ -5568,7 +5637,7 @@ void main() {
       if (w <= 0 || h <= 0) return true;
       const tudo = w === W && h === W;
       // O que muda a cada quadro (o coelho, o móvel vivo, a cadeira, a sombra): só a região deste passe.
-      subir('tD', D, r); subir('tEM', eMovel, r); subir('tPeY', peY, r); subir('tSom', sombraFinal, r); subir('tChao', chaoPx, r);
+      subir('tD', D, r); subir('tEM', eMovel, r); if (luzDinamica()) subir('tNM', NM, r); subir('tPeY', peY, r); subir('tSom', sombraFinal, r); subir('tChao', chaoPx, r);
       // O que só muda com a cena montada de novo (ou com a janela): inteiro, quando muda ou no passe da cena.
       // (a noite, o que acende e a razão de luz só são lidos de noite: de dia, ficam para quando a noite chegar)
       if (tudo) sujo = true;
@@ -5579,7 +5648,7 @@ void main() {
       const fora = modo === 'dia' ? foraDia : foraNoite;
       for (const [nome, dados] of noiteAgora ? [['tBase', baseDaLuz], ['tRaz', P.razaoPe], ['tDiaPe', diaPe], ['tFora', fora]] : [['tFora', fora]]) if (dados && ((tudo && nome !== 'tFora') || T[nome].dados !== dados)) subir(nome, dados);
       gl.uniform1i(u('W'), W); gl.uniform1i(u('N'), N);
-      gl.uniform1i(u('noite'), modo === 'noite' ? 1 : 0); gl.uniform1i(u('pintada'), P.pintada ? 1 : 0);
+      gl.uniform1i(u('noite'), modo === 'noite' ? 1 : 0); gl.uniform1i(u('pintada'), P.pintada ? 1 : 0); gl.uniform1i(u('luzDinamica'), luzDinamica() ? 1 : 0);
       gl.uniform1i(u('fechadaDia'), fechada && modo === 'dia' ? 1 : 0); gl.uniform1i(u('grade'), grade ? 1 : 0);
       gl.uniform1i(u('temAlvo'), alvo && P.paAlvo ? 1 : 0); gl.uniform1i(u('alvoOcupado'), P.alvoOcupado ? 1 : 0);
       gl.uniform4fv(u('pa'), P.paAlvo ?? [0, 0, 0, 0]);
@@ -5717,6 +5786,7 @@ void main() {
         if (iv.deitado ? eMovel[d] : eMovel[d] && chaveDoPixel[d] > chave) continue;
         for (let c = 0; c < 3; c++) D[d * 3 + c] = iv.p.movel[s4 + c] * iv.fator;
         VISTO[d] = 1; desenhados.push(d);
+        NM.set(PLANO_NM, d * 4);
         eMovel[d] = 1; dono[d] = viva.id; donoObj[d] = iv.p.objPx ? iv.p.objPx[y * W + x] : ''; chaveDoPixel[d] = chave; peY[d] = Math.round(gy); chaoPx[d] = -1; tipoPx[d] = 0;
       }
       // O CONTORNO BRANCO do móvel pego: em volta do que APARECE dele, e nunca por cima do que está na frente (relato de
@@ -7679,13 +7749,13 @@ void main() {
   window.portaDoBanheiroDoTeste = () => { let sx = 0, sy = 0, n = 0; for (let k = 0; k < W * W; k++) if (portaDoBanheiroEm(k)) { sx += k % W; sy += (k / W) | 0; n++; } return n ? [Math.round(sx / n), Math.round(sy / n)] : null; }; // para o teste: o meio da porta
   // Os gráficos: os botões da página de teste, e o que o app mudar nas Configurações.
   function botoesDosGraficos() {
-    for (const [k, nome] of [['particulas', 'Partículas'], ['sombras', 'Sombras'], ['telas', 'Telas animadas']]) {
+    for (const [k, nome] of [['particulas', 'Partículas'], ['sombras', 'Sombras'], ['telas', 'Telas animadas'], ['luz', 'Luz dinâmica']]) {
       const b = document.getElementById('graf-' + k); if (!b) continue;
       b.setAttribute('aria-pressed', String(!!GRAFICOS[k]));
       b.textContent = nome + ': ' + (GRAFICOS[k] ? 'sim' : 'não');
     }
   }
-  for (const k of ['particulas', 'sombras', 'telas']) {
+  for (const k of ['particulas', 'sombras', 'telas', 'luz']) {
     const b = document.getElementById('graf-' + k);
     if (b) b.onclick = () => { GRAFICOS = { ...GRAFICOS, [k]: !GRAFICOS[k] }; try { localStorage.setItem('syden:graficos', JSON.stringify(GRAFICOS)); } catch { /* só nesta visita */ } botoesDosGraficos(); assinaturaCena = ''; desenhar(); };
   }

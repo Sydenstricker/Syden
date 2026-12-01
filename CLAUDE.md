@@ -2007,6 +2007,10 @@ ficou combinado:
   06/11: "anote no projeto para retomar essa demanda técnica"): retomar por esta lista e pela ordem do plano acima (os 5 da
   parede, o pufe e o tapete, as janelas, os objetos de cima no tamanho final), registrando cada geração no `custos.jsonl`.**
   - **Um ventilador ou um ar-condicionado** (16/10/2026).
+  - **A LANTERNA DO COELHO (01/12/2026, ideia dele, aprovada para os créditos de 02/12):** de noite, o coelho pega uma lanterna
+    para ver melhor o quarto. É a luz que ANDA, que é onde a iluminação dinâmica aparece de verdade (ver "A ILUMINAÇÃO DINÂMICA"):
+    pede o coelho segurando a lanterna nas poses que andam e param (4 diagonais) e o lugar onde ela fica guardada; a luz em si é
+    código. Junto, o ABAJUR como fonte que segue o móvel já existe (a luz calculada).
   - **A porta de entrada do salão** (aprovada em 20/10/2026): o membro novo chega por ela, e o coelho do balcão acena.
   - **Os giros das camas 1, 3 e 4** (20/10/2026), para elas entrarem liberadas no quarto (~75 gerações).
   - **Um gatinho olhando a janela** (16/10/2026): deitado, dormindo; clicado, ele se espreguiça e senta. Precisa das
@@ -2140,6 +2144,25 @@ código da 8 × 8 (`salao/casca16.py`: a mesma casa de 27 × 14,25 px, os cantos
 imagem tem 1024 px; a vista mostra um pedaço, abre no canto da TV, e arrastar onde não há nada para pegar leva a câmera.
 O pixel acompanha a largura da vista, para o coelho ficar do tamanho de sempre. O servidor aceita até 16 casas no salão
 (o quarto segue em 8).
+
+**A ILUMINAÇÃO DINÂMICA (01/12/2026, pedido dele, depois do piloto em `e2e/pixel-art/luz/` com o Pixel Art Lighter, MIT: "os
+resultados deles parecem melhores que os nossos").** Configurações → Gráficos → "Iluminação dinâmica", desligada de fábrica, e
+**SÓ DA PLACA DE VÍDEO** (decisão dele: "no processador não funciona e não quero frustrar o usuário"): no processador a conta
+custa 29 ms por quadro no quarto; na placa, ~0,7 ms numa cena de 1024 (RTX 3070). Sem WebGL2 de verdade (o SwiftShader, o
+"Basic Render"), a opção aparece TRAVADA com o aviso (`temPlacaDeVideo` em Graficos.tsx) e a página a ignora (`placaDeVerdade`).
+Ligada, de noite: a luz do abajur passa a ser a CALCULADA (segue o abajur aonde ele for; a pintada sai), e a luz que cai em cada
+móvel (o abajur no quarto; as luzinhas, a TV e a jukebox no salão) é multiplicada pelo quanto a superfície está virada para a
+lâmpada, pelo mapa de normais (`relevo` no shader de montar.mjs). Os mapas são feitos NA PÁGINA, pelo gerador da ferramenta
+(embutido de `e2e/pixel-art/luz/vendor/`), uma vez por vista, na primeira vez que ela vai à cena (`normaisDaPeca`). Duas lições
+medidas no vídeo: a ferramenta tira as normais do SOMBREADO PINTADO, e o móvel inteiro sai virado para o lado da pintura (uma
+lâmpada do outro lado o apagava): **a inclinação média de cada peça é tirada**; e o relevo **só soma e tira pouco** (o lado de
+costas perde no máximo 30%). Chão e paredes não mudam. Com a opção desligada, placa e processador continuam iguais (o teste
+cobra). **Limitada ao quarto e ao salão** (decisão dele: num mini-game que passa rápido ninguém percebe). Na luz parada do
+abajur o ganho é pequeno (contorno de relevo); o que a faz aparecer é a luz que ANDA (a lanterna, na dívida de arte). Crédito
+nos termos, seção 10; a licença em `web/public/licencas/pixel-art-lighter.txt`. Testes: `e2e/pixel-art/luz-dinamica.mjs` (as
+duas cenas, com a placa e com o SwiftShader), `e2e/graficos-luz-dinamica.mjs` (a opção nas Configurações); o vídeo,
+`e2e/pixel-art/luz/video-pagina.mjs`. As frases novas, só em português, em `docs/frases-novas/luz-dinamica.txt`. Ninguém olhou
+no app de verdade.
 
 **Gráficos e o jogo (15/10/2026):** o quarto e o salão são desenhados pelo PROCESSADOR (a luz e as sombras pixel a pixel;
 a placa só mostra a imagem pronta). Por isso: (1) **param de desenhar quando a janela do Syden perde o foco ou fica

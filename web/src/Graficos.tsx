@@ -18,7 +18,30 @@ import { useT } from './i18n';
  * chegou em 06/11/2026 (QuartoComEstilo.tsx), e o padrão DELE é o pixel art até essa decisão (`estiloDoQuarto`, abaixo).
  */
 export type EstiloVisual = '2d' | '3d';
-const GRAFICOS_PADRAO = { particulas: false, sombras: false, telas: false, estilo: '3d' as EstiloVisual };
+const GRAFICOS_PADRAO = { particulas: false, sombras: false, telas: false, luz: false, estilo: '3d' as EstiloVisual };
+/**
+ * A ILUMINAÇÃO DINÂMICA (01/12/2026, pedido dele, depois do piloto em e2e/pixel-art/luz/): de noite, a luz do abajur (no salão, as
+ * luzinhas, a TV, a jukebox) passa a iluminar cada móvel pelo relevo dele, com os mapas do Pixel Art Lighter feitos na própria
+ * página. É SÓ DA PLACA DE VÍDEO: no processador a conta não cabe num quadro (medido: 29 ms no quarto), e por isso a página a
+ * ignora sem WebGL2 de verdade, e aqui ela fica travada quando o navegador desenha por software ("não quero frustrar o usuário").
+ * Desligada de fábrica, como as outras.
+ */
+let placaMedida: boolean | null = null;
+export function temPlacaDeVideo(): boolean {
+  if (placaMedida !== null) return placaMedida;
+  try {
+    const gl = document.createElement('canvas').getContext('webgl2');
+    if (!gl) return (placaMedida = false);
+    const info = gl.getExtension('WEBGL_debug_renderer_info');
+    const nome = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    // (o desenho por software: SwiftShader no Chrome, llvmpipe no Linux, o "Basic Render" do Windows sem driver)
+    placaMedida = !/swiftshader|llvmpipe|software|basic render|microsoft basic/i.test(nome);
+  } catch {
+    placaMedida = false;
+  }
+  return placaMedida;
+}
 /**
  * `estiloEscolhido`: a pessoa escolheu o estilo (aqui ou no botão do quarto). Até 06/11/2026 a seção gravava o objeto inteiro a
  * cada mudança, com o '3d' de fábrica junto: um '3d' guardado sem a marca pode não ter sido escolha. Um '2d' guardado sempre foi.
@@ -108,6 +131,7 @@ export function GraficosSection() {
           ))}
         </span>
       </div>
+      <IluminacaoDinamica ligada={g.luz} mudar={(v) => mudar('luz', v)} />
       {opcoes.map(({ k, nome }) => (
         <label key={k} className="toggle-row">
           <span>
@@ -118,5 +142,28 @@ export function GraficosSection() {
         </label>
       ))}
     </section>
+  );
+}
+
+/** A iluminação dinâmica, com o aviso de que é só da placa de vídeo, e travada onde não há placa. */
+function IluminacaoDinamica({ ligada, mudar }: { ligada: boolean; mudar: (v: boolean) => void }) {
+  const t = useT();
+  const [placa] = useState(temPlacaDeVideo);
+  return (
+    <label className="toggle-row">
+      <span>
+        <span className="toggle-label">{t('Iluminação dinâmica')}</span>
+        <span className="toggle-description">
+          {t('De noite, as luzes do quarto e do salão iluminam cada móvel pelo relevo dele. Ligue só se o computador tiver placa de vídeo: sem ela, fica pesado.')}
+        </span>
+        {!placa && (
+          <span className="toggle-description toggle-nota toggle-nota-alerta">
+            {t('Este computador está desenhando sem placa de vídeo, e aqui a iluminação dinâmica não funciona.')}
+          </span>
+        )}
+      </span>
+      <input type="checkbox" role="switch" checked={ligada && placa} disabled={!placa} onChange={(e) => mudar(e.target.checked)} />
+      <span className="switch" aria-hidden="true" />
+    </label>
   );
 }

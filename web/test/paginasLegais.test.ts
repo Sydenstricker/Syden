@@ -25,9 +25,9 @@ import { describe, it } from 'node:test';
 const PAGINAS = [
   {
     arquivo: 'termos.html',
-    data: '25 de novembro de 2026',
-    resumo: '02d2cc2127568e3a',
-    traducao: { arquivo: 'en/terms.html', data: 'November 25, 2026', resumo: '8eade696691584fb' },
+    data: '1º de dezembro de 2026',
+    resumo: '5b4dbd6f16f6da34',
+    traducao: { arquivo: 'en/terms.html', data: 'December 1, 2026', resumo: '86a6a53cd8964c3b' },
   },
   {
     arquivo: 'privacidade.html',
