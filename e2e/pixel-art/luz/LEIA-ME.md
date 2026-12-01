@@ -24,3 +24,21 @@ de frente: a que dá para fazer sem mapa nenhum) e **com os mapas**.
   o quarto) ou no processador; os mapas de cada peça saem deste script, sem trabalho à mão.
 
 Ninguém olhou isto num jogo de verdade: é a conta da prévia da ferramenta numa cena montada.
+
+## O vídeo e o quarto (01/12/2026, pedido dele: "não consigo avaliar em foto, preciso de vídeo")
+
+    node e2e/pixel-art/luz/capturar-quarto.mjs   (a cena do quarto de fábrica: dia, a noite de hoje, a noite escura, as peças)
+    node e2e/pixel-art/luz/video.mjs quarto      → saida/video-quarto.mp4
+    node e2e/pixel-art/luz/video.mjs masmorra    → saida/video-masmorra.mp4
+    node e2e/pixel-art/luz/custo-na-placa.mjs    (o custo da conta num shader WebGL2, no Chrome com janela)
+
+Três quadros lado a lado, 8 s, uma luz quente dando a volta: **hoje** | **a luz que anda, sem mapas** | **com os mapas**. No
+quarto, os mapas são gerados PEÇA POR PEÇA (os pixels de cada móvel que a página de teste dá), a partir da cor de noite
+desfeita (a foto de dia tem o coelho em pé no tapete, que virava um coelho fantasma no relevo do pufe); paredes e chão ficam
+planos. A luz soma à noite com o abajur apagado.
+
+**O custo, medido:** em JavaScript no processador, 29 ms por quadro no quarto (512 × 512) e 6 ms na masmorra: não serve a 60
+por segundo. Na placa (WebGL2, como o passe da luz do quarto já faz), numa cena de 1024 × 1024 (o salão), numa RTX 3070:
+~0,02 ms o passe sem luz, ~0,7 ms com a luz (1, 4 ou 8 luzes custam quase o mesmo: o preço é ler as texturas). O quarto tem
+um quarto disso. Placa integrada fraca: chute de 5 a 10× mais, não medido. Os mapas são imagens a mais na memória da placa
+(duas por cena).
