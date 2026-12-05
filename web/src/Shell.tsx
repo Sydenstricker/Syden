@@ -1,7 +1,8 @@
 import { RoomAudioRenderer, RoomContext } from '@livekit/components-react';
 import { JanelaCelularComoCamera } from './CelularComoCamera';
 import { ModoLan } from './JanelaDoModoLan';
-import { lanDoEndereco } from './modoLan';
+import { EVENTO_DO_LAN, lanDoEndereco, type PedidoDoLan } from './modoLan';
+import { ConviteParaLan, type ConviteDeLan } from './ConviteParaLan';
 import { UserX, Users } from 'lucide-react';
 import { DivisoriaDaChamada, useChamadaDaConversa } from './DivisoriaDaChamada';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -215,14 +216,27 @@ export function Shell({
   const openRef = useRef<number | null>(null);
   const voice = useVoice(socket);
   // O Modo LAN abre pelo endereço ('#modo-lan' ou o link '#lan=<id>' que um amigo mandou; ver modoLan.ts).
-  const [pedidoLan, setPedidoLan] = useState(() => lanDoEndereco());
+  // Desde 04/12/2026, também pelo botão da sala de voz (o convite direto, EVENTO_DO_LAN) e pelo cartão do convite.
+  const [pedidoLan, setPedidoLan] = useState<PedidoDoLan | null>(() => lanDoEndereco());
+  /** Cada pedido novo remonta a janela, mesmo chamando a mesma pessoa de novo. */
+  const [vezDoLan, setVezDoLan] = useState(0);
+  const [conviteLan, setConviteLan] = useState<ConviteDeLan | null>(null);
   useEffect(() => {
+    const pedir = (p: PedidoDoLan) => {
+      setPedidoLan(p);
+      setVezDoLan((v) => v + 1);
+    };
     const aoMudar = () => {
       const p = lanDoEndereco();
-      if (p) setPedidoLan(p);
+      if (p) pedir(p);
     };
+    const doBotao = (e: Event) => pedir((e as CustomEvent<PedidoDoLan>).detail);
     window.addEventListener('hashchange', aoMudar);
-    return () => window.removeEventListener('hashchange', aoMudar);
+    window.addEventListener(EVENTO_DO_LAN, doBotao);
+    return () => {
+      window.removeEventListener('hashchange', aoMudar);
+      window.removeEventListener(EVENTO_DO_LAN, doBotao);
+    };
   }, []);
   const fecharLan = useCallback(() => {
     setPedidoLan(null);
@@ -653,6 +667,10 @@ export function Shell({
     // traz o Syden para a frente; entrar é no botão do cartão, de propósito (a voz precisa do clique para tocar o som).
     // Em "ocupado", só o cartão.
     // Convidaram você para um quarto privado: o cartão no canto, e a tela de Amigos relê (é lá que o convite fica).
+    // Chamaram você para o Modo LAN pela sala de voz: o cartão no canto; ele some se quem chamou desistir ou se você
+    // respondeu noutro aparelho.
+    s.on('lan:convite', (convite: ConviteDeLan) => setConviteLan(convite));
+    s.on('lan:convite-fim', ({ id }: { id: string }) => setConviteLan((c) => (c?.id === id ? null : c)));
     s.on('quarto:convite', (convite: ConviteDeQuarto) => {
       setConviteQuarto(convite);
       window.dispatchEvent(new Event('syden:amigos'));
@@ -1674,7 +1692,21 @@ export function Shell({
 
       {/* A janela do QR code do celular como câmera: uma só para o app, aberta pelo "Mais" da chamada ou pelas Configurações (por cima delas). */}
       <JanelaCelularComoCamera voice={voice} />
-      {socket && pedidoLan && <ModoLan key={pedidoLan.papel === 'convidado' ? pedidoLan.id : 'dono'} socket={socket} eu={user.id} pedido={pedidoLan} aoFechar={fecharLan} />}
+      {conviteLan && socket && !(pedidoLan?.papel === 'convidado' && pedidoLan.id === conviteLan.id) && (
+        <ConviteParaLan
+          convite={conviteLan}
+          aoAceitar={() => {
+            setPedidoLan({ papel: 'convidado', id: conviteLan.id });
+            setVezDoLan((v) => v + 1);
+            setConviteLan(null);
+          }}
+          aoRecusar={() => {
+            socket.emit('lan:recusar', { id: conviteLan.id });
+            setConviteLan(null);
+          }}
+        />
+      )}
+      {socket && pedidoLan && <ModoLan key={vezDoLan} socket={socket} eu={user.id} pedido={pedidoLan} aoFechar={fecharLan} />}
       {settingsOpen !== null && (
         <SettingsModal
           secaoInicial={settingsOpen}

@@ -2,7 +2,7 @@ import { Copy, Gamepad2, Network } from 'lucide-react';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
 import { lerControle } from './controleDosJogos';
-import { controleDoTeclado, type EstadoDoLan, MedidaDoLan, resultadoEmTexto } from './modoLan';
+import { controleDoTeclado, type EstadoDoLan, MedidaDoLan, type PedidoDoLan, resultadoEmTexto } from './modoLan';
 import { useT } from './i18n';
 
 // A Corrida só carrega quando o anfitrião começa a jogar (o pedaço dela é grande).
@@ -13,12 +13,15 @@ const CorridaContraRobos = lazy(() => import('./JogoCorrida').then((m) => ({ def
  * botão na lista "Para baixar e jogar junto" do computador do quarto), '#lan=<id>' para o amigo que recebeu o link.
  * Hoje só mede a ligação direta entre os dois computadores; é um TESTE, e a tela diz isso.
  */
-export function ModoLan({ socket, eu, pedido, aoFechar }: { socket: Socket; eu: number; pedido: { papel: 'dono' } | { papel: 'convidado'; id: string }; aoFechar: () => void }) {
+export function ModoLan({ socket, eu, pedido, aoFechar }: { socket: Socket; eu: number; pedido: PedidoDoLan; aoFechar: () => void }) {
   const t = useT();
   const [estado, setEstado] = useState<EstadoDoLan>({ fase: 'abrindo' });
   const [copiado, setCopiado] = useState<'link' | 'resultado' | null>(null);
   const medida = useRef<MedidaDoLan | null>(null);
   const idDoConvite = pedido.papel === 'convidado' ? pedido.id : undefined;
+  const para = pedido.papel === 'dono' ? pedido.para : undefined;
+  const paraId = para?.id;
+  const paraNome = para?.nome;
   /** O teste de jogar junto: no anfitrião, a Corrida rodando; no convidado, a imagem que chega. */
   const [jogando, setJogando] = useState(false);
   const [video, setVideo] = useState<MediaStream | null>(null);
@@ -30,9 +33,9 @@ export function ModoLan({ socket, eu, pedido, aoFechar }: { socket: Socket; eu: 
       setJogando(ativo);
       setVideo(ativo ? v : null);
     };
-    void m.comecar(idDoConvite);
+    void m.comecar(idDoConvite, paraId !== undefined && paraNome !== undefined ? { id: paraId, nome: paraNome } : undefined);
     return () => m.fechar();
-  }, [socket, pedido.papel, idDoConvite]);
+  }, [socket, pedido.papel, idDoConvite, paraId, paraNome]);
 
   useEffect(() => {
     const esc = (e: KeyboardEvent) => e.key === 'Escape' && !jogando && aoFechar();
@@ -50,7 +53,8 @@ export function ModoLan({ socket, eu, pedido, aoFechar }: { socket: Socket; eu: 
   const ms = (v: number | null) => (v === null ? '—' : `${Math.round(v)} ms`);
 
   return (
-    <div className="dialog-backdrop" onClick={() => !jogando && aoFechar()}>
+    // Fora do jogo, a janela NÃO prende o resto do Syden: dá para ir à conversa colar o link com ela aberta.
+    <div className={jogando ? 'dialog-backdrop' : 'dialog-backdrop modo-lan-fundo'}>
       <div className={jogando ? 'dialog modo-lan jogando' : 'dialog modo-lan'} role="dialog" aria-label={t('Modo LAN')} onClick={(e) => e.stopPropagation()}>
         <h2>
           <Network size={20} aria-hidden="true" /> {t('Modo LAN')} <span className="modo-lan-selo">{t('teste')}</span>
@@ -59,7 +63,11 @@ export function ModoLan({ socket, eu, pedido, aoFechar }: { socket: Socket; eu: 
 
         {estado.fase === 'abrindo' && <p role="status">{t('Preparando…')}</p>}
 
-        {estado.fase === 'esperando' && (
+        {estado.fase === 'esperando' && estado.para && (
+          <p role="status">{t('Convite mandado a {nome}. Quando aceitar, a medida começa sozinha.', { nome: estado.para })}</p>
+        )}
+
+        {estado.fase === 'esperando' && !estado.para && (
           <>
             <p>{t('Mande este link a um amigo. Quando ele abrir, a medida começa sozinha.')}</p>
             <div className="modo-lan-link">
@@ -135,6 +143,8 @@ export function ModoLan({ socket, eu, pedido, aoFechar }: { socket: Socket; eu: 
         )}
 
         {estado.fase === 'saiu' && <p>{t('{nome} saiu antes de terminar.', { nome: estado.outro })}</p>}
+
+        {estado.fase === 'recusou' && <p>{t('{nome} disse agora não.', { nome: estado.outro })}</p>}
 
         {estado.fase === 'erro' && (
           <p className="modo-lan-ruim" role="alert">

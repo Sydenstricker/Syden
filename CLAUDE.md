@@ -3003,6 +3003,16 @@ vídeo, o próximo degrau. "Copiar o resultado" dá o texto para colar na conver
   relatório com algo de cara de IP (`temEndereco`). Só quem esteve na sessão manda (o servidor lembra as sessões por 6 h); 7
   dias e some com a conta; na política. Quem administra lê em Uso do servidor → Saúde → **Modo LAN** (`RelatoriosDoLan.tsx`):
   uma linha por sessão e, aberta, o texto dos dois lados com as médias, o pior e cada retrato.
+- **O PRIMEIRO TESTE ENTRE DUAS CASAS (04/12/2026, ele e o momond):** ligou direto por IPv4 pelo roteador, 9 ms de ida e volta,
+  0% perdidos; jogando, 30 quadros, 19 ms de espera do vídeo, **62 ms do botão à tela**. O STUN só responde por IPv4 (a
+  `live.syden.chat` não tem AAAA, e a 3478 do IPv6 foi FECHADA no ufw): quem tem IPv6 público liga sem STUN. Pondo um AAAA, reabrir.
+- **O CONVITE PELA SALA DE VOZ (04/12/2026, relato dele no teste: o link abriu no navegador e não no app, e o amigo fechou a
+  janela ao ir mandá-lo):** o botão de rede na barra da chamada (`BotaoModoLan.tsx`) lista quem está NA SALA e é amigo aceito;
+  um clique é `lan:abrir` com `para`, e o amigo recebe um cartão no canto (`ConviteParaLan.tsx`, `lan:convite`) no aparelho em
+  que está; só ele entra naquela sala, "Agora não" fecha a sala e avisa quem chamou (`lan:recusar`, motivo `recusou`), e o
+  cartão some dos outros aparelhos dele (`lan:convite-fim`). O link continua no "Por link" e no computador do quarto. Fora do
+  jogo, a janela NÃO prende o resto do Syden (o fundo deixa o clique passar) e o clique fora não a fecha; jogando, continua
+  presa. Testes: `server/test/modo-lan.test.ts`, `e2e/modo-lan-convite.mjs` (o botão da barra em si não foi fotografado: pede o LiveKit).
 
 ## O som da transmissão pega o Discord junto, e isso não é defeito do Syden
 
@@ -3364,6 +3374,13 @@ fica no aparelho, reduzida a 1280 × 720). Vale na hora, com a câmera ligada. *
   imagem nenhuma já abre o seletor de arquivos. O e2e enche o localStorage antes de escolher (com o código antigo, falha). **E a causa de verdade, no ar, era outra:** a imagem era aberta por
   `fetch(data:…)`, e a política de segurança do site (connect-src, sem `data:`) a barrava; o site de desenvolvimento não tem a
   política, e o e2e passava. Agora o base64 é aberto sem fetch. **Regra: nada de fetch em endereço data: ou blob: no site.**
+- **O COELHO BRANCO NOS JOGOS 3D ERA A MESMA COISA (04/12/2026, relato dele: "no quarto do amigo e no golfe o coelho aparece
+  branco; é recorrente").** No Chrome e no app, o GLTFLoader abre a textura EMBUTIDA no .glb por fetch de um `blob:`; a
+  política barrava, e todo modelo com a pintura dentro do arquivo saía branco (o coelho em todo lugar). Medido numa página com a
+  política do ar: o carregador de antes não carrega a textura, o novo carrega. **Todo modelo 3D carrega por `novoCarregador()`
+  (`web/src/carregadorDeModelos.ts`)**, que troca o leitor de imagem pelo TextureLoader (um `<img>`, que o img-src permite; é
+  o mesmo que o three.js usa no Firefox e no Safari). A política não mudou. `web/test/carregador-de-modelos.test.ts` falha se
+  alguém criar `new GLTFLoader()` direto.
 
 **O FILTRO GUIADO E O COMPLETO (17/11/2026, relato dele: "não fica tão refinado quanto o do NVIDIA Broadcast"; "pode fazer os 3").**
 A franja clara em volta do cabelo saiu com o FILTRO GUIADO na placa (`fundoDaCamera.ts`: perto da borda, a máscara segue o brilho do

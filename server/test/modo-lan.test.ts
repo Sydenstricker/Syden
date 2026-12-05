@@ -137,6 +137,49 @@ test('o aperto de mão vai só entre os dois, e sair fecha a sala dos dois lados
   assert.equal(salasAbertas(), 0);
 });
 
+test('o convite direto: chega só a quem foi chamado, só ele entra, e o "Agora não" avisa quem chamou', async () => {
+  const convites: { id: string; de: { username: string } }[] = [];
+  const convitesFim: string[] = [];
+  const finsDaAna: { id: string; motivo: string }[] = [];
+  const noCai: unknown[] = [];
+  daBia.on('lan:convite', (x) => convites.push(x));
+  daBia.on('lan:convite-fim', ({ id }) => convitesFim.push(id));
+  daAna.on('lan:fim', (x) => finsDaAna.push(x));
+  doCai.on('lan:convite', (x) => noCai.push(x));
+
+  // Só amigo aceito pode ser chamado, e não a si mesmo.
+  assert.deepEqual(await pedir(daAna, 'lan:abrir', { para: cai.user.id }), { erro: 'amigo' });
+  assert.deepEqual(await pedir(daAna, 'lan:abrir', { para: ana.user.id }), { erro: 'voce' });
+
+  const sala = await pedir<{ id: string }>(daAna, 'lan:abrir', { para: bia.user.id });
+  await esperar();
+  assert.equal(convites.at(-1)?.id, sala.id);
+  assert.equal(convites.at(-1)?.de.username, 'ana-lan');
+  assert.deepEqual(noCai, []);
+  // A sala do convite é só da bia (o cai nem é amigo; o teste é que o id não abre para mais ninguém).
+  assert.deepEqual(await pedir(doCai, 'lan:entrar', { id: sala.id }), { erro: 'sala' });
+  // Quem não foi chamado não recusa por ninguém.
+  doCai.emit('lan:recusar', { id: sala.id });
+  await esperar();
+  assert.equal(salasAbertas(), 1);
+  // A bia diz "Agora não": a ana fica sabendo, e a sala fecha.
+  daBia.emit('lan:recusar', { id: sala.id });
+  await esperar();
+  assert.deepEqual(finsDaAna.at(-1), { id: sala.id, motivo: 'recusou' });
+  assert.ok(convitesFim.includes(sala.id));
+  assert.equal(salasAbertas(), 0);
+
+  // Outro convite, aceito: entra, e o cartão some dos outros aparelhos dela.
+  const outra = await pedir<{ id: string }>(daAna, 'lan:abrir', { para: bia.user.id });
+  const entrou = await pedir<{ id: string }>(daBia, 'lan:entrar', { id: outra.id });
+  assert.equal(entrou.id, outra.id);
+  await esperar();
+  assert.ok(convitesFim.includes(outra.id));
+  daAna.emit('lan:fechar', { id: outra.id });
+  await esperar();
+  assert.equal(salasAbertas(), 0);
+});
+
 const http = (token: string, metodo: string, caminho: string, corpo?: unknown) =>
   fetch(endereco + caminho, {
     method: metodo,

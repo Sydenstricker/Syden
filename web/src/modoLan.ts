@@ -46,13 +46,15 @@ export interface Rede {
 
 export type EstadoDoLan =
   | { fase: 'abrindo' }
-  | { fase: 'esperando'; link: string }
+  | { fase: 'esperando'; link: string; para: string | null }
   | { fase: 'conectando'; outro: string }
   | { fase: 'medindo'; outro: string; etapa: 'atraso' | 'envio' }
   | { fase: 'pronto'; outro: string; resultado: Resultado; minhaRede: Rede }
   | { fase: 'falhou'; outro: string; minhaRede: Rede }
   | { fase: 'erro'; motivo: 'barreira' | 'sala' | 'amigo' | 'voce' | 'servidor' }
-  | { fase: 'saiu'; outro: string };
+  | { fase: 'saiu'; outro: string }
+  /** O amigo chamado pela sala de voz disse "Agora não". */
+  | { fase: 'recusou'; outro: string };
 
 type Sinal = { t: 'oferta'; sdp: string } | { t: 'resposta'; sdp: string } | { t: 'ice'; c: RTCIceCandidateInit };
 
@@ -69,7 +71,18 @@ export function linkDoLan(id: string, origem = window.location.origin): string {
 }
 
 /** O que o endereço pede: abrir uma sala ('#modo-lan'), entrar numa ('#lan=<id>'), ou nada. */
-export function lanDoEndereco(hash = window.location.hash): { papel: 'dono' } | { papel: 'convidado'; id: string } | null {
+/**
+ * O que a janela recebe: abrir a sala (com `para`, o convite direto a alguém da sala de voz) ou entrar na de um amigo.
+ */
+export type PedidoDoLan = { papel: 'dono'; para?: { id: number; nome: string } } | { papel: 'convidado'; id: string };
+
+/** O botão da sala de voz pede a janela ao Shell por este evento (o Shell é quem a mostra). */
+export const EVENTO_DO_LAN = 'syden:modo-lan';
+export function abrirModoLan(pedido: PedidoDoLan) {
+  window.dispatchEvent(new CustomEvent<PedidoDoLan>(EVENTO_DO_LAN, { detail: pedido }));
+}
+
+export function lanDoEndereco(hash = window.location.hash): PedidoDoLan | null {
   if (hash === '#modo-lan') return { papel: 'dono' };
   const m = /^#lan=([\w-]{8,40})$/.exec(hash);
   return m ? { papel: 'convidado', id: m[1] } : null;
@@ -200,15 +213,19 @@ export class MedidaDoLan {
   }
 
   /** O dono abre a sala; o convidado entra na do link. */
-  async comecar(idDoConvite?: string) {
+  async comecar(idDoConvite?: string, para?: { id: number; nome: string }) {
     this.aoMudar({ fase: 'abrindo' });
     await this.destravarEnderecos();
     if (this.fechado) return;
     this.ouvir<{ id: string; dados: string }>('lan:sinal', ({ id, dados }) => {
       if (id === this.id) void this.receber(dados);
     });
-    this.ouvir<{ id: string }>('lan:fim', ({ id }) => {
+    this.ouvir<{ id: string; motivo?: string }>('lan:fim', ({ id, motivo }) => {
       if (id !== this.id || this.fechado) return;
+      if (motivo === 'recusou') {
+        this.limpar();
+        return this.aoMudar({ fase: 'recusou', outro: this.outro });
+      }
       const jaTinha = this.medindo || this.pc?.connectionState === 'connected';
       this.pararJogoLocal();
       this.limpar();
@@ -220,7 +237,8 @@ export class MedidaDoLan {
       }
     });
     if (this.papel === 'dono') {
-      const r = await this.pedir<{ id: string; stun: string[] }>('lan:abrir', null);
+      if (para) this.outro = para.nome;
+      const r = await this.pedir<{ id: string; stun: string[] }>('lan:abrir', para ? { para: para.id } : null);
       if (!r || 'erro' in r) return this.aoMudar({ fase: 'erro', motivo: r && 'erro' in r ? r.erro : 'servidor' });
       this.id = r.id;
       this.stun = r.stun;
@@ -229,7 +247,7 @@ export class MedidaDoLan {
         this.outro = nome;
         void this.ligar();
       });
-      this.aoMudar({ fase: 'esperando', link: linkDoLan(r.id) });
+      this.aoMudar({ fase: 'esperando', link: linkDoLan(r.id), para: para?.nome ?? null });
     } else {
       const r = await this.pedir<{ id: string; stun: string[]; dono: string }>('lan:entrar', { id: idDoConvite });
       if (!r || 'erro' in r) return this.aoMudar({ fase: 'erro', motivo: r && 'erro' in r ? r.erro : 'servidor' });

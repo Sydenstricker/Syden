@@ -44,3 +44,9 @@ pelo menos {n} Mbps
 teste
 {nome} dirige o kart. Deixe esta janela em primeiro plano: sem foco, a Corrida pausa.
 {nome} saiu antes de terminar.
+Convite mandado a {nome}. Quando aceitar, a medida começa sozinha.
+{nome} disse agora não.
+{quem} chama você para o Modo LAN
+Chamar para o Modo LAN
+Ninguém nesta sala é seu amigo aceito.
+Por link

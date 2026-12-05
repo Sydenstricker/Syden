@@ -30,6 +30,8 @@ interface SalaLan {
   criadaEm: number;
   convidado: number | null;
   socketDoConvidado: string | null;
+  /** O convite direto, pela sala de voz: só esta pessoa entra (sem ele, quem tiver o link e for amigo). */
+  para: number | null;
 }
 
 const salas = new Map<string, SalaLan>();
@@ -62,12 +64,17 @@ function freio() {
   };
 }
 
+/** Os aparelhos da pessoa (a sala dela no socket.io; a mesma de salaDaPessoa, em realtime.ts, que importa este arquivo). */
+const daPessoa = (id: number) => `user:${id}`;
+
 function fechar(id: string, motivo: string) {
   const sala = salas.get(id);
   if (!sala) return;
   salas.delete(id);
   ioDoServidor?.to(sala.socketDoDono).emit('lan:fim', { id, motivo });
   if (sala.socketDoConvidado) ioDoServidor?.to(sala.socketDoConvidado).emit('lan:fim', { id, motivo });
+  // O convite que ninguém respondeu some dos aparelhos de quem foi chamado.
+  else if (sala.para !== null) ioDoServidor?.to(daPessoa(sala.para)).emit('lan:convite-fim', { id });
 }
 
 export function ligarModoLan(io: IOServer) {
@@ -87,15 +94,37 @@ type Resposta = { id: string; stun: string[] } | { erro: 'barreira' | 'sala' | '
 export function eventosDoModoLan(socket: Socket, userId: number) {
   const pode = freio();
 
-  socket.on('lan:abrir', (_: unknown, ack?: (r: Resposta) => void) => {
+  /**
+   * Abrir a sala. Com `para` (04/12/2026, pedido dele: "a solução ideal seria dentro da sala"), é o CONVITE DIRETO: o
+   * amigo recebe um cartão no aparelho em que está (o app ou o navegador), e só ele entra, sem link nenhum.
+   */
+  socket.on('lan:abrir', (payload: { para?: unknown } | null, ack?: (r: Resposta) => void) => {
     if (typeof ack !== 'function') return;
     if (barreiraDe(userId)) return ack({ erro: 'barreira' });
+    const para = payload?.para === undefined || payload?.para === null ? null : Number(payload.para);
+    if (para !== null) {
+      if (!Number.isInteger(para) || para <= 0) return ack({ erro: 'amigo' });
+      if (para === userId) return ack({ erro: 'voce' });
+      if (db.amizadeEntre(userId, para)?.situacao !== 'aceita') return ack({ erro: 'amigo' });
+    }
     // Uma sala por pessoa: abrir outra fecha a anterior.
     for (const [id, s] of salas) if (s.dono === userId) fechar(id, 'substituida');
     const id = randomBytes(12).toString('base64url');
-    salas.set(id, { dono: userId, socketDoDono: socket.id, criadaEm: Date.now(), convidado: null, socketDoConvidado: null });
+    salas.set(id, { dono: userId, socketDoDono: socket.id, criadaEm: Date.now(), convidado: null, socketDoConvidado: null, para });
     sessoes.set(id, { dono: userId, convidado: null, ate: Date.now() + GUARDA_DA_SESSAO_MS });
+    if (para !== null) {
+      const u = db.findUserById(userId);
+      io().to(daPessoa(para)).emit('lan:convite', { id, de: { id: userId, username: u?.username ?? '', nomeDeExibicao: u?.nomeDeExibicao ?? null } });
+    }
     ack({ id, stun: enderecoDoStun() });
+  });
+
+  /** "Agora não" no cartão do convite: quem chamou fica sabendo, e a sala fecha. */
+  socket.on('lan:recusar', (payload: { id?: unknown }) => {
+    const id = String(payload?.id ?? '');
+    const sala = salas.get(id);
+    if (!sala || sala.para !== userId || sala.convidado !== null) return;
+    fechar(id, 'recusou');
   });
 
   socket.on('lan:entrar', (payload: { id?: unknown }, ack?: (r: Resposta & { dono?: string }) => void) => {
@@ -106,12 +135,16 @@ export function eventosDoModoLan(socket: Socket, userId: number) {
     // A recusa de sala inexistente, vencida ou já ocupada é a mesma: quem chuta ids não aprende nada.
     if (!sala || sala.convidado !== null || Date.now() - sala.criadaEm >= VALIDADE_DA_SALA_MS) return ack({ erro: 'sala' });
     if (sala.dono === userId) return ack({ erro: 'voce' });
+    // A sala do convite direto é só de quem foi chamado.
+    if (sala.para !== null && sala.para !== userId) return ack({ erro: 'sala' });
     // A conexão direta mostra o endereço de internet de um ao outro: só entre amigos aceitos.
     if (db.amizadeEntre(sala.dono, userId)?.situacao !== 'aceita') return ack({ erro: 'amigo' });
     sala.convidado = userId;
     const sessao = sessoes.get(id);
     if (sessao) sessao.convidado = userId;
     sala.socketDoConvidado = socket.id;
+    // O convite respondido some dos OUTROS aparelhos da pessoa (quem tem o app e o navegador abertos).
+    if (sala.para !== null) io().to(daPessoa(userId)).emit('lan:convite-fim', { id });
     io().to(sala.socketDoDono).emit('lan:chegou', { id, nome: nomeDe(userId) });
     ack({ id, stun: enderecoDoStun(), dono: nomeDe(sala.dono) });
   });

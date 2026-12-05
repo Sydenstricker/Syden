@@ -71,6 +71,7 @@ import { BotaoApresentacao, FaixaDoPalco, usarPalco } from './Palco';
 import { quemAssiste } from './assistindo';
 import { Karaoke, pegarPedidoDeKaraoke } from './Karaoke';
 import { ScreenShareButton } from './ScreenShareButton';
+import { BotaoModoLan } from './BotaoModoLan';
 import { BotaoMinijogo, ConviteDoMinijogo, PainelDoMinijogo } from './Minijogo';
 import { SiteNoPalco } from './SiteEmbutido';
 import { convitePendente, pegarPedidoDeAbrir, souJogador, usarMinijogo, usarMinijogoSolo } from './minijogos';
@@ -1685,6 +1686,8 @@ export function Stage({
         </IconButton>
         {!simples && <ScreenShareButton voice={voice} />}
         {!simples && <BotaoDeReacao voice={voice} />}
+        {/* O Modo LAN: chamar alguém desta sala para a ligação direta e jogar junto (BotaoModoLan.tsx). */}
+        {!simples && <BotaoModoLan members={members} eu={eu} />}
         {!simples && <BotaoMinijogo partida={solo.partida ?? minijogo.partida} aberto={minijogoAberto} aoAlternar={() => setMinijogoAberto(!minijogoAberto)} />}
         {/*
           Ver lado a lado fica FORA do menu: só aparece quando há mais de uma transmissão aberta, e
