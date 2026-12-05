@@ -429,6 +429,8 @@ export function rodarCorrida(o: OpcoesDoLaco): () => void {
       }
       if (!jaTinhaChegado) {
         amostrar(kart, caminho);
+        // Só no site de desenvolvimento: o quanto o meu kart andou, para os e2e conferirem que ele se mexe (e2e/modo-lan.mjs).
+        if (import.meta.env.DEV) (window as { corridaProgresso?: number }).corridaProgresso = progresso(kart, p);
         if ((kart.passos - 1) % AMOSTRA === 0) {
           o.aoPosicao?.({ n: kart.passos, x: +kart.x.toFixed(1), y: +kart.y.toFixed(1), a: +kart.angulo.toFixed(3), andou: +progresso(kart, p).toFixed(3) });
         }

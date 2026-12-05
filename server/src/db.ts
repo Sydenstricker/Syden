@@ -9036,3 +9036,59 @@ export function rolagensDe(userId: number) {
       return { ...linha, secreta: linha.secreta === 1, dados: JSON.parse(linha.dados) as Dado };
     });
 }
+
+/* ===================================================================================================================
+ * O RELATÓRIO DO MODO LAN (04/12/2026, modo-lan.ts): os números da ligação direta de cada lado (o atraso, os quadros, se
+ * tem IPv6, o que travou), para quem cuida do Syden avaliar a qualidade sem perguntar nada ao amigo. NUNCA um endereço IP.
+ * Uma linha por pessoa por sessão, reescrita a cada envio; some em 7 dias (como o diário de saúde) e com a conta.
+ * =================================================================================================================== */
+db.exec(`
+  CREATE TABLE IF NOT EXISTS lan_relatorios (
+    sessao        TEXT NOT NULL,
+    user_id       INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    papel         TEXT NOT NULL,
+    dados         TEXT NOT NULL,
+    criado_em     TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+    atualizado_em TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+    PRIMARY KEY (sessao, user_id)
+  );
+  CREATE INDEX IF NOT EXISTS idx_lan_relatorios_quando ON lan_relatorios(atualizado_em);
+`);
+
+export function guardarRelatorioDoLan(sessao: string, userId: number, papel: string, dados: string) {
+  db.prepare(
+    `INSERT INTO lan_relatorios (sessao, user_id, papel, dados) VALUES (?, ?, ?, ?)
+     ON CONFLICT(sessao, user_id) DO UPDATE SET dados = excluded.dados, atualizado_em = strftime('%Y-%m-%dT%H:%M:%fZ','now')`,
+  ).run(sessao, userId, papel, dados);
+}
+
+/** As sessões mais recentes, com os dois lados juntos (para o painel de saúde). */
+export function relatoriosDoLan(limite = 40) {
+  const linhas = db
+    .prepare(
+      `SELECT r.sessao, r.papel, r.dados, r.criado_em AS criadoEm, r.atualizado_em AS atualizadoEm,
+              COALESCE(u.nome_exibicao, u.username) AS nome
+       FROM lan_relatorios r JOIN users u ON u.id = r.user_id
+       WHERE r.sessao IN (SELECT sessao FROM lan_relatorios GROUP BY sessao ORDER BY MAX(atualizado_em) DESC LIMIT ?)
+       ORDER BY r.atualizado_em DESC`,
+    )
+    .all(limite) as unknown as { sessao: string; papel: string; dados: string; criadoEm: string; atualizadoEm: string; nome: string }[];
+  const sessoes = new Map<string, { sessao: string; quando: string; lados: { papel: string; nome: string; atualizadoEm: string; dados: unknown }[] }>();
+  for (const l of linhas) {
+    const s = sessoes.get(l.sessao) ?? { sessao: l.sessao, quando: l.criadoEm, lados: [] };
+    if (l.criadoEm < s.quando) s.quando = l.criadoEm;
+    let dados: unknown = null;
+    try {
+      dados = JSON.parse(l.dados);
+    } catch {
+      /* fica null */
+    }
+    s.lados.push({ papel: l.papel, nome: l.nome, atualizadoEm: l.atualizadoEm, dados });
+    sessoes.set(l.sessao, s);
+  }
+  return [...sessoes.values()].sort((a, b) => (a.quando < b.quando ? 1 : -1));
+}
+
+export function limparRelatoriosDoLan(antesDe: string) {
+  db.prepare('DELETE FROM lan_relatorios WHERE atualizado_em < ?').run(antesDe);
+}

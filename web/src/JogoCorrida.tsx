@@ -1001,7 +1001,8 @@ function EscolhaContraRobos({
   );
 }
 
-function CorridaContraRobos({
+/** Também o teste de jogar junto do Modo LAN (JanelaDoModoLan.tsx): o anfitrião a roda e o convidado dirige. */
+export function CorridaContraRobos({
   opcoes,
   eu,
   meuAvatar,

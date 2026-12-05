@@ -11,6 +11,7 @@ import type {
   ProviderMetrics,
 } from './types';
 import { useT } from './i18n';
+import { RelatoriosDoLan } from './RelatoriosDoLan';
 
 const REFRESH_MS = 60_000;
 
@@ -137,6 +138,7 @@ export function HealthPanel() {
       <ProviderActionsPanel />
       <ProviderPanel />
       <HostDiagnosticPanel />
+      <RelatoriosDoLan />
 
       <section className="usage-card">
         <h2>{t('Acontecimentos')}</h2>

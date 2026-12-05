@@ -1,0 +1,46 @@
+./JogoCorrida
+Atraso de ida e volta
+Atualizar
+Copiar o resultado
+Dirija com o controle ou com as setas: Espaço derrapa, E usa o item.
+Do botão à tela (estimado)
+Envio de quem abriu
+Espera do vídeo
+Este link não vale mais. Peça um novo.
+Este link é seu: mande a um amigo.
+Jogar a Corrida juntos
+Ligando direto com {nome}…
+Ligou direto com {nome}, pela mesma rede.
+Ligou direto com {nome}, por IPv4.
+Ligou direto com {nome}, por IPv6.
+Link do Modo LAN
+Mande este link a um amigo. Quando ele abrir, a medida começa sozinha.
+Mede se o seu computador e o de um amigo conseguem se ligar direto, sem passar pelo servidor, e com que atraso.
+Medindo o atraso com {nome}…
+Medindo quanto dá para mandar…
+Modo LAN
+Nenhuma sessão ainda.
+Nos piores momentos
+Não deu para abrir o Modo LAN agora. Tente de novo.
+Não deu para ligar direto com {nome}.
+Não deu para mandar a imagem do jogo.
+Não ligou direto com {nome}.
+O Modo LAN é só entre amigos aceitos.
+O navegador escondeu os endereços: libere o microfone e tente de novo.
+O servidor achou o seu endereço de fora.
+O servidor não achou o seu endereço de fora.
+Os números de cada ligação direta, mandados pelos dois computadores. Sem endereços; ficam 7 dias.
+Pacotes perdidos
+Para ver os endereços de verdade, o navegador pede o microfone. Nada é gravado.
+Parar o jogo
+Preparando…
+Quando {nome} começar a Corrida, a imagem aparece aqui e você dirige.
+Seu computador não tem IPv6.
+Seu computador tem IPv6.
+Só amigos aceitos podem entrar. Deixe esta janela aberta.
+Teste: liga o seu computador direto ao de um amigo
+Variação
+pelo menos {n} Mbps
+teste
+{nome} dirige o kart. Deixe esta janela em primeiro plano: sem foco, a Corrida pausa.
+{nome} saiu antes de terminar.

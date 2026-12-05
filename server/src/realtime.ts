@@ -9,6 +9,8 @@ import { pontuarMensagem, pontuarMinutoDeVoz } from './niveis.js';
 import { barreiraDe, hojeEmBrasilia, podeConversarNoParticular, podeVerVideo, regrasDe } from './protecao.js';
 import { motivoDoSilencio } from './silencio-do-jogo.js';
 import { eventosDaCameraDoCelular, ligarCameraDoCelular } from './camera-do-celular.js';
+import { eventosDoModoLan, ligarModoLan } from './modo-lan.js';
+import { ligarStun } from './stun.js';
 import { definirStatusDaSala, esquecerStatusDaSala, statusDaComunidade } from './status-da-sala.js';
 
 /** Os gêneros que a TV do salão sabe desenhar (a mesma lista de web/src/generoDoJogo.ts). */
@@ -568,10 +570,14 @@ export function setupRealtime(io: IOServer) {
   setInterval(() => void vigiarVideoDosMenores(), 10_000).unref();
   // O celular como câmera tem o namespace dele (/celular), fora do da conta (ver camera-do-celular.ts).
   ligarCameraDoCelular(io);
+  // O Modo LAN (modo-lan.ts) e o STUN nosso, que diz a cada computador o seu endereço na internet (stun.ts).
+  ligarModoLan(io);
+  ligarStun();
 
   io.on('connection', (socket: Socket) => {
     const user = socket.data.user as db.User;
     eventosDaCameraDoCelular(socket, user.id);
+    eventosDoModoLan(socket, user.id);
 
     // Nova aba de quem já estava online mantém o status escolhido; a primeira conexão começa "online".
     const online = onlineSockets.get(user.id) ?? { username: user.username, sockets: new Set<string>(), status: 'online' as PresenceStatus };

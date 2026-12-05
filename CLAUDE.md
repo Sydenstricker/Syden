@@ -2948,6 +2948,62 @@ fica sem o Syden aberto por duas varreduras seguidas (recarregar não apaga). Mo
 segurança". O Syden não oferece controle remoto (teclado, mouse ou controle de um mandando no computador de outro), nem para
 jogo. Transmitir continua sendo só mostrar.
 
+**EM REAVALIAÇÃO desde 04/12/2026** (os colegas querem jogar cooperativo local pela internet, "como no Parsec", com o
+anfitrião liberando controle, teclado e mouse por pessoa). A regra acima continua valendo até ele decidir. O que foi medido:
+- **O `InputInjector` da Microsoft NÃO cria um controle que os jogos vejam** (fora do pacote: XInput, Windows.Gaming.Input e o
+  Chrome não viram nada; dentro do pacote, com a permissão restrita, não testado). O controle virtual pede driver (ViGEmBus,
+  arquivado, ou um nosso), e o pacote da Store não instala driver. Teclado e mouse pelo `SendInput` não pedem driver, mas o
+  Windows tem UM cursor: os mouses de todos mexem o mesmo.
+- **A ligação tem de ser DIRETA entre as casas**: pelo servidor na Alemanha seriam 250–400 ms de comando e imagem. Por isso o
+  primeiro degrau é o **MODO LAN** (abaixo), que mede isso.
+- O desenho proposto, se ele reabrir: só amigos, um "sim" por sessão, o controle preso à JANELA do jogo (só com ela em
+  primeiro plano, o cursor preso nela, sem tecla Windows, Alt+Tab nem botão Xbox, a tecla de emergência só do anfitrião).
+
+## O Modo LAN: o teste da ligação direta entre dois amigos
+
+**Feito em 04/12/2026, pedido dele ("no site cria um Modo LAN para evoluirmos isso e testar").** Hoje ele só MEDE; passar o
+controle não existe (ver acima). No computador do quarto, em "Para baixar e jogar junto", o "Modo LAN" abre a janela
+(`#modo-lan` no endereço) com um link; o amigo abre o link (`#lan=<id>`), e os dois computadores se ligam direto (WebRTC de um
+ao outro, sem relay) e medem: por onde ligou (IPv6, IPv4 pelo roteador, a mesma rede, ou não ligou), o atraso de ida e volta
+(mediana, 95%, variação, perdidos; 12 s de pings sem reenvio) e o envio de quem abriu. **O envio é um PISO** ("pelo menos X
+Mbps"): o canal de dados do navegador para em ~12 Mbps até dentro do mesmo computador; o teto de verdade se mede mandando
+vídeo, o próximo degrau. "Copiar o resultado" dá o texto para colar na conversa.
+- **O servidor só apresenta** (`server/src/modo-lan.ts`, pelo socket da conta): uma sala por pessoa, vale 30 min, SÓ AMIGO
+  ACEITO entra (a ligação direta mostra o endereço de internet de um ao outro), a barreira da proteção vale, e a sala some
+  quando um sai. Sem a assinatura do aperto de mão da câmera do celular: os dois têm conta, e o código de verificação fica
+  para quando houver controle de verdade.
+- **O STUN é NOSSO** (`server/src/stun.ts`, só o Binding da RFC 5389, UDP 3478, IPv4 e IPv6 juntos): nenhum terceiro fica
+  sabendo o endereço de ninguém. O endereço vai ao navegador como `stun:<domínio do LiveKit>:3478` (o do LiveKit é o que não
+  passa pela Cloudflare, que não repassa UDP); `STUN_ENDERECO`, `STUN_PORTA` e `STUN_DESLIGADO=sim` mudam isso. **Precisa da
+  porta UDP 3478 aberta no firewall do servidor.**
+- **O microfone só destrava o endereço:** sem a permissão, o navegador esconde o endereço real atrás de um ".local", e a ligação
+  direta pela internet falha. A página pede o microfone, solta na hora e diz que nada é gravado.
+- Na política (Segurança, `#modo-lan`) desde o mesmo dia. As frases, só em português, em `docs/frases-novas/modo-lan.txt`.
+- Testes: `server/test/modo-lan.test.ts` (o STUN contra a RFC, só amigos, o aperto de mão só entre os dois) e `e2e/modo-lan.mjs`
+  (ana e bia na mesma máquina: ligou direto por IPv6, 1 ms; o cai, que não é amigo, recusado). **Ninguém mediu entre duas casas.**
+- **O PASSO 1 DE JOGAR JUNTO (04/12/2026, pedido dele: "faz o passo 1 com a corrida dos coelhos")**: depois da medida, se
+  ligou direto, o anfitrião tem "Jogar a Corrida juntos". A Corrida contra o computador (`CorridaContraRobos`, na Horta, robôs
+  fáceis) roda NA JANELA DO ANFITRIÃO; a imagem do canvas vai ao convidado pela mesma ligação direta (`captureStream`, 30
+  quadros, até 3 Mbps, num transceptor que já vai na oferta: começar só troca a faixa); o convidado manda o controle ou o
+  teclado (setas/WASD, Espaço derrapa, E o item, Q olha para trás) a cada quadro, num canal sem reenvio, e o anfitrião o põe
+  no `lerControle()` (`definirControleRemoto` em `controleDosJogos.ts`): **todo jogo que lê o controle por ali já obedece ao
+  convidado**. O comando entra SÓ NA PÁGINA, nunca no Windows: por isso não esbarra na regra de 23/11. Defesas: o que chega
+  passa por `controleValido` (números na faixa; o Start e o Select do convidado não valem), e sem comando por 500 ms o controle
+  solta. O anfitrião precisa da janela na FRENTE (sem foco a Corrida pausa). O convidado vê o atraso de ida e volta, a espera do
+  vídeo, os quadros e o "do botão à tela (estimado)": atraso + um quadro + espera + decodificação (sem o monitor e o controle).
+  Medido na mesma máquina: ~61 ms estimados, 30 quadros, 26 ms de espera do vídeo. Um convidado só, e só a Corrida. O e2e
+  confere que o kart anda com o acelerador do convidado (`window.corridaProgresso` e `window.lanControles`, só em desenvolvimento).
+- **O RELATÓRIO DA SESSÃO (04/12/2026, pedido dele: "não quero ficar perguntando mil coisas para o amigo")**: cada computador
+  manda sozinho os números dele (`relatorio` em modoLan.ts → `POST /api/modo-lan/relatorio`, tabela `lan_relatorios`, uma
+  linha por pessoa por sessão, reescrita a cada envio): onde roda, a rede (IPv6, STUN, endereços liberados, os CAMINHOS ACHADOS
+  por tipo e família, só contagem), a ligação (por onde, o par de candidatos, em quantos ms ligou, os estados do ICE; na falha,
+  como acabou cada par tentado), a medida e, no jogo, um RETRATO a cada 10 s (anfitrião: quadros, kbps, resolução, o que segura
+  o codificador, reenvios, comandos por segundo e a maior folga entre eles; convidado: quadros, kbps, espera do vídeo,
+  decodificação, perda, congelamentos, descartados, o estimado do botão à tela). **NUNCA um endereço**: o servidor recusa o
+  relatório com algo de cara de IP (`temEndereco`). Só quem esteve na sessão manda (o servidor lembra as sessões por 6 h); 7
+  dias e some com a conta; na política. Quem administra lê em Uso do servidor → Saúde → **Modo LAN** (`RelatoriosDoLan.tsx`):
+  uma linha por sessão e, aberta, o texto dos dois lados com as médias, o pior e cada retrato.
+
 ## O som da transmissão pega o Discord junto, e isso não é defeito do Syden
 
 **Diagnosticado em 02/10/2026; consertado para JANELA em 13/10/2026.** A turma usa Discord para voz e Syden para tela; quem

@@ -1,4 +1,4 @@
-import { ExternalLink, Gamepad2, Lightbulb, Send, Volume2 } from 'lucide-react';
+import { ExternalLink, Gamepad2, Lightbulb, Network, Send, Volume2 } from 'lucide-react';
 import { Mascote } from './Mascote';
 import { emOrdemAlfabetica, FicharioDeGeneros, naFicha, useFicha } from './FicharioDeGeneros';
 import { type IdDoJogo, JOGOS, JOGOS_PARA_BAIXAR, nomeDoIdioma, pedirParaAbrirAoEntrar, sitesParaMim, usarMinijogoSolo } from './minijogos';
@@ -431,6 +431,14 @@ export function Home({
                     </a>
                   </li>
                 ))}
+                {/* O Modo LAN (modoLan.ts): por enquanto, o teste da ligação direta entre dois amigos. Abre pelo endereço, como o link do amigo. */}
+                <li>
+                  <button type="button" onClick={() => (window.location.hash = '#modo-lan')}>
+                    <Network size={14} aria-hidden="true" />
+                    <span className="vila-sala-nome">{t('Modo LAN')}</span>
+                    <span className="vila-sala-gente">{t('Teste: liga o seu computador direto ao de um amigo')}</span>
+                  </button>
+                </li>
               </ul>
             </section>
             </TelaDoComputador>

@@ -15,7 +15,7 @@
   <body>
     <main>
       <h1>Syden privacy policy</h1>
-      <p class="updated">Last updated November 23, 2026</p>
+      <p class="updated">Last updated December 4, 2026</p>
       <p class="traducao">
         This is a translation of the <a href="../privacidade.html">original in Portuguese</a>. Syden is run from
         Brazil, and if the two ever differ, the Portuguese version is the one that applies.
@@ -429,7 +429,12 @@
         sees the same one, nobody is in the middle. The image in a stream report comes from the device of the person
         reporting it. With <em>phone as camera</em>, the picture goes from the phone straight to your computer, encrypted by the connection
         between the two, and only then enters the call as your camera; the server only relays the handshake between the
-        devices, and the code in the QR has a part that never goes through it. None of this is stored.
+        devices, and the code in the QR has a part that never goes through it. In <em id="modo-lan">LAN Mode</em>, only between
+        accepted friends, the two computers connect directly, without going through the server: so each one learns the other's
+        internet address. To find that path, Syden's own server tells each computer its address (STUN, no third party). Each
+        computer sends Syden the connection's numbers (delay, frames per second, whether it has IPv6, how many paths it found),
+        <strong>with no addresses</strong>, so whoever runs Syden can judge the quality; they're kept for 7 days and go away
+        sooner with the account.
         <strong>Messages are not end-to-end encrypted:</strong> Syden stores them to show, search, moderate
         and answer legal requests, as described above.
       </p>
@@ -468,6 +473,11 @@
         receiving anything appears here before it is turned on.
       </p>
       <ul class="historico">
+        <li>
+          <strong>December 4, 2026</strong> — in <a href="#modo-lan">Security</a>: LAN Mode, the direct connection between two
+          friends' computers (each sees the other's internet address) and the connection's numbers, with no addresses, for 7
+          days. No new third party.
+        </li>
         <li>
           <strong>November 23, 2026</strong> — in <em>Inside each community</em>: invites with an expiry or a use limit (who
           created each one).

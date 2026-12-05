@@ -1,0 +1,185 @@
+/**
+ * O MODO LAN (04/12/2026, pedido dele: "no site cria um Modo LAN para evoluirmos isso e testar"). É o primeiro degrau do
+ * "jogar cooperativo local pela internet, como no Parsec": hoje ele só MEDE se dois amigos conseguem ligar os computadores
+ * DIRETO (sem passar pela Alemanha) e com que atraso. Passar o controle é decisão dele e ainda não existe.
+ *
+ * O servidor faz duas coisas, as mesmas da câmera do celular (camera-do-celular.ts):
+ * - APRESENTA os dois: quem abre ganha uma sala com um id; o amigo entra pelo link; o servidor repassa o aperto de mão
+ *   (oferta, resposta, candidatos) entre os dois sockets da conta. Só amigos aceitos, e a barreira da proteção vale.
+ * - Diz a cada um o SEU endereço na internet, pelo STUN (stun.ts), para a ligação passar pelo roteador de casa.
+ * Depois disso a conversa é de computador para computador: o servidor não vê nada, e a conexão já vem cifrada (DTLS).
+ *
+ * Tudo mora na memória: a sala some quando qualquer um sai.
+ */
+import { randomBytes } from 'node:crypto';
+import type { FastifyInstance } from 'fastify';
+import type { Server as IOServer, Socket } from 'socket.io';
+import * as db from './db.js';
+import { barreiraDe } from './protecao.js';
+import { requireUser } from './routes.js';
+import { enderecoDoStun } from './stun.js';
+
+/** Quanto o amigo tem para entrar depois de o link sair. */
+export const VALIDADE_DA_SALA_MS = 30 * 60_000;
+const TAMANHO_MAXIMO = 16_384;
+const MENSAGENS_POR_SEGUNDO = 40;
+
+interface SalaLan {
+  dono: number;
+  socketDoDono: string;
+  criadaEm: number;
+  convidado: number | null;
+  socketDoConvidado: string | null;
+}
+
+const salas = new Map<string, SalaLan>();
+/**
+ * As sessões que existiram nas últimas horas (quem abriu e quem entrou): o relatório só é aceito de quem esteve nela, mesmo
+ * depois de a sala fechar (o último retrato chega quando um dos dois já saiu).
+ */
+const sessoes = new Map<string, { dono: number; convidado: number | null; ate: number }>();
+const GUARDA_DA_SESSAO_MS = 6 * 3_600_000;
+/** O relatório de um lado cabe folgado nisso (60 retratos de jogo); maior que isso não é relatório. */
+const TAMANHO_DO_RELATORIO = 48_000;
+const DIAS_DO_RELATORIO = 7;
+let ioDoServidor: IOServer | null = null;
+
+const nomeDe = (id: number) => {
+  const u = db.findUserById(id);
+  return u ? (u.nomeDeExibicao ?? u.username) : '';
+};
+
+function freio() {
+  let janela = 0;
+  let contagem = 0;
+  return () => {
+    const agora = Math.floor(Date.now() / 1000);
+    if (agora !== janela) {
+      janela = agora;
+      contagem = 0;
+    }
+    return ++contagem <= MENSAGENS_POR_SEGUNDO;
+  };
+}
+
+function fechar(id: string, motivo: string) {
+  const sala = salas.get(id);
+  if (!sala) return;
+  salas.delete(id);
+  ioDoServidor?.to(sala.socketDoDono).emit('lan:fim', { id, motivo });
+  if (sala.socketDoConvidado) ioDoServidor?.to(sala.socketDoConvidado).emit('lan:fim', { id, motivo });
+}
+
+export function ligarModoLan(io: IOServer) {
+  ioDoServidor = io;
+  setInterval(() => {
+    const agora = Date.now();
+    for (const [id, s] of salas) if (s.convidado === null && agora - s.criadaEm >= VALIDADE_DA_SALA_MS) fechar(id, 'expirou');
+    for (const [id, s] of sessoes) if (s.ate < agora) sessoes.delete(id);
+  }, 60_000).unref();
+  const limpar = () => db.limparRelatoriosDoLan(new Date(Date.now() - DIAS_DO_RELATORIO * 86_400_000).toISOString());
+  limpar();
+  setInterval(limpar, 6 * 3_600_000).unref();
+}
+
+type Resposta = { id: string; stun: string[] } | { erro: 'barreira' | 'sala' | 'amigo' | 'voce' };
+
+export function eventosDoModoLan(socket: Socket, userId: number) {
+  const pode = freio();
+
+  socket.on('lan:abrir', (_: unknown, ack?: (r: Resposta) => void) => {
+    if (typeof ack !== 'function') return;
+    if (barreiraDe(userId)) return ack({ erro: 'barreira' });
+    // Uma sala por pessoa: abrir outra fecha a anterior.
+    for (const [id, s] of salas) if (s.dono === userId) fechar(id, 'substituida');
+    const id = randomBytes(12).toString('base64url');
+    salas.set(id, { dono: userId, socketDoDono: socket.id, criadaEm: Date.now(), convidado: null, socketDoConvidado: null });
+    sessoes.set(id, { dono: userId, convidado: null, ate: Date.now() + GUARDA_DA_SESSAO_MS });
+    ack({ id, stun: enderecoDoStun() });
+  });
+
+  socket.on('lan:entrar', (payload: { id?: unknown }, ack?: (r: Resposta & { dono?: string }) => void) => {
+    if (typeof ack !== 'function') return;
+    const id = String(payload?.id ?? '');
+    const sala = salas.get(id);
+    if (barreiraDe(userId)) return ack({ erro: 'barreira' });
+    // A recusa de sala inexistente, vencida ou já ocupada é a mesma: quem chuta ids não aprende nada.
+    if (!sala || sala.convidado !== null || Date.now() - sala.criadaEm >= VALIDADE_DA_SALA_MS) return ack({ erro: 'sala' });
+    if (sala.dono === userId) return ack({ erro: 'voce' });
+    // A conexão direta mostra o endereço de internet de um ao outro: só entre amigos aceitos.
+    if (db.amizadeEntre(sala.dono, userId)?.situacao !== 'aceita') return ack({ erro: 'amigo' });
+    sala.convidado = userId;
+    const sessao = sessoes.get(id);
+    if (sessao) sessao.convidado = userId;
+    sala.socketDoConvidado = socket.id;
+    io().to(sala.socketDoDono).emit('lan:chegou', { id, nome: nomeDe(userId) });
+    ack({ id, stun: enderecoDoStun(), dono: nomeDe(sala.dono) });
+  });
+
+  socket.on('lan:sinal', (payload: { id?: unknown; dados?: unknown }) => {
+    const sala = salas.get(String(payload?.id ?? ''));
+    if (!sala || !sala.socketDoConvidado || !pode()) return;
+    if (typeof payload.dados !== 'string' || payload.dados.length > TAMANHO_MAXIMO) return;
+    const para = socket.id === sala.socketDoDono ? sala.socketDoConvidado : socket.id === sala.socketDoConvidado ? sala.socketDoDono : null;
+    if (para) io().to(para).emit('lan:sinal', { id: payload.id, dados: payload.dados });
+  });
+
+  socket.on('lan:fechar', (payload: { id?: unknown }) => {
+    const id = String(payload?.id ?? '');
+    const sala = salas.get(id);
+    if (sala && (sala.socketDoDono === socket.id || sala.socketDoConvidado === socket.id)) fechar(id, 'saiu');
+  });
+
+  socket.on('disconnect', () => {
+    for (const [id, s] of salas) if (s.socketDoDono === socket.id || s.socketDoConvidado === socket.id) fechar(id, 'saiu');
+  });
+}
+
+function io() {
+  if (!ioDoServidor) throw new Error('modo LAN sem o socket.io');
+  return ioDoServidor;
+}
+
+/** Para os testes. */
+export function salasAbertas() {
+  return salas.size;
+}
+
+/**
+ * O RELATÓRIO DA SESSÃO (04/12/2026, pedido dele: "não quero ficar perguntando mil coisas para o amigo"). Cada lado manda os
+ * números dele (web/src/modoLan.ts, `relatorio`): a rede (se tem IPv6, se o STUN respondeu, quantos caminhos achou, por
+ * tipo), a ligação (por onde saiu, ou por que falhou), a medida, e durante o jogo um retrato a cada 10 s. NUNCA um endereço:
+ * o servidor recusa o relatório que traz algo com cara de IP. Quem cuida do Syden lê em Uso do servidor → Saúde.
+ */
+export function registerModoLanRoutes(app: FastifyInstance) {
+  app.register(async (authed) => {
+    authed.addHook('preHandler', requireUser);
+
+    authed.post<{ Body: { sessao?: unknown; dados?: unknown } }>('/api/modo-lan/relatorio', async (request, reply) => {
+      const sessao = String(request.body?.sessao ?? '');
+      const s = sessoes.get(sessao);
+      const eu = request.user.id;
+      if (!s || (s.dono !== eu && s.convidado !== eu)) return reply.code(404).send({ error: 'Sessão não encontrada.' });
+      const texto = JSON.stringify(request.body?.dados ?? null);
+      if (texto.length > TAMANHO_DO_RELATORIO) return reply.code(413).send({ error: 'Relatório grande demais.' });
+      if (temEndereco(texto)) return reply.code(400).send({ error: 'O relatório não leva endereços.' });
+      db.guardarRelatorioDoLan(sessao, eu, s.dono === eu ? 'anfitriao' : 'convidado', texto);
+      return { ok: true };
+    });
+
+    authed.get('/api/modo-lan/relatorios', async (request, reply) => {
+      if (!request.user.isAdmin) return reply.code(403).send({ error: 'Só quem administra o Syden vê os relatórios.' });
+      return { sessoes: db.relatoriosDoLan() };
+    });
+  });
+}
+
+/** Algo com cara de endereço IPv4 (1.2.3.4) ou IPv6 (dois grupos hexadecimais com ':' e um '::' ou 4+ grupos). */
+export function temEndereco(texto: string): boolean {
+  return /\b\d{1,3}(\.\d{1,3}){3}\b/.test(texto) || /\b[0-9a-f]{1,4}(:[0-9a-f]{0,4}){3,7}\b/i.test(texto) || /[0-9a-f]{1,4}::[0-9a-f]{0,4}/i.test(texto);
+}
+
+/** Para os testes. */
+export function abrirSessaoDeTeste(id: string, dono: number, convidado: number) {
+  sessoes.set(id, { dono, convidado, ate: Date.now() + GUARDA_DA_SESSAO_MS });
+}

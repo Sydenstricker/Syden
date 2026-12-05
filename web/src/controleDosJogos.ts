@@ -67,8 +67,18 @@ const valor = (p: Gamepad, i: number) => {
   return !b ? 0 : b.value > 0 ? Math.min(1, b.value) : b.pressed ? 1 : 0;
 };
 
+/**
+ * O CONTROLE QUE VEM DE OUTRO COMPUTADOR (04/12/2026, o teste do Modo LAN, ver modoLan.ts): enquanto houver um, ele É o
+ * controle que os jogos leem, no lugar do aparelho daqui. Só existe dentro da página: nada chega ao Windows.
+ */
+let remoto: Controle | null = null;
+export function definirControleRemoto(c: Controle | null) {
+  remoto = c;
+}
+
 /** O primeiro controle conectado, já lido; null sem controle (ou sem a API, ou fora do navegador). */
 export function lerControle(zona = ZONA_MORTA): Controle | null {
+  if (remoto) return remoto;
   if (typeof navigator === 'undefined' || typeof navigator.getGamepads !== 'function') return null;
   let pads: (Gamepad | null)[];
   try {

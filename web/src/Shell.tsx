@@ -1,5 +1,7 @@
 import { RoomAudioRenderer, RoomContext } from '@livekit/components-react';
 import { JanelaCelularComoCamera } from './CelularComoCamera';
+import { ModoLan } from './JanelaDoModoLan';
+import { lanDoEndereco } from './modoLan';
 import { UserX, Users } from 'lucide-react';
 import { DivisoriaDaChamada, useChamadaDaConversa } from './DivisoriaDaChamada';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -212,6 +214,20 @@ export function Shell({
   // Qual conversa está aberta agora, para o aviso de mensagem nova não marcar a bolinha nela.
   const openRef = useRef<number | null>(null);
   const voice = useVoice(socket);
+  // O Modo LAN abre pelo endereço ('#modo-lan' ou o link '#lan=<id>' que um amigo mandou; ver modoLan.ts).
+  const [pedidoLan, setPedidoLan] = useState(() => lanDoEndereco());
+  useEffect(() => {
+    const aoMudar = () => {
+      const p = lanDoEndereco();
+      if (p) setPedidoLan(p);
+    };
+    window.addEventListener('hashchange', aoMudar);
+    return () => window.removeEventListener('hashchange', aoMudar);
+  }, []);
+  const fecharLan = useCallback(() => {
+    setPedidoLan(null);
+    if (lanDoEndereco()) history.replaceState(null, '', window.location.pathname + window.location.search);
+  }, []);
   const onLogoutRef = useRef(onLogout);
   onLogoutRef.current = onLogout;
   const voiceRef = useRef(voice);
@@ -1658,6 +1674,7 @@ export function Shell({
 
       {/* A janela do QR code do celular como câmera: uma só para o app, aberta pelo "Mais" da chamada ou pelas Configurações (por cima delas). */}
       <JanelaCelularComoCamera voice={voice} />
+      {socket && pedidoLan && <ModoLan key={pedidoLan.papel === 'convidado' ? pedidoLan.id : 'dono'} socket={socket} eu={user.id} pedido={pedidoLan} aoFechar={fecharLan} />}
       {settingsOpen !== null && (
         <SettingsModal
           secaoInicial={settingsOpen}

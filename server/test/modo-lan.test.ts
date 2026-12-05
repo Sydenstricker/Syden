@@ -1,0 +1,169 @@
+/**
+ * O MODO LAN (modo-lan.ts e stun.ts): o STUN responde o endereço certo (RFC 5389), e a sala só junta amigos aceitos,
+ * repassa o aperto de mão só entre os dois e fecha quando um sai.
+ */
+import assert from 'node:assert/strict';
+import { after, test } from 'node:test';
+import { io as conectar, type Socket } from 'socket.io-client';
+import { criarConta, servidorDeTeste } from './ajuda.js';
+
+const { app, fechar } = await servidorDeTeste();
+const { salasAbertas, abrirSessaoDeTeste, temEndereco } = await import('../src/modo-lan.js');
+const { responderStun } = await import('../src/stun.js');
+const db = await import('../src/db.js');
+await app.listen({ port: 0, host: '127.0.0.1' });
+const endereco = `http://127.0.0.1:${(app.server.address() as { port: number }).port}`;
+const sockets: Socket[] = [];
+after(async () => {
+  for (const s of sockets) s.disconnect();
+  await fechar();
+});
+
+const primeira = await criarConta(app, 'primeira-lan');
+const ana = await criarConta(app, 'ana-lan');
+const bia = await criarConta(app, 'bia-lan');
+const cai = await criarConta(app, 'cai-lan');
+db.pedirAmizade(ana.user.id, bia.user.id);
+db.aceitarAmizade(bia.user.id, ana.user.id);
+
+const ligar = (token: string) =>
+  new Promise<Socket>((ok) => {
+    const s = conectar(endereco, { auth: { token }, transports: ['websocket'] });
+    sockets.push(s);
+    s.on('connect', () => ok(s));
+  });
+const pedir = <T>(s: Socket, evento: string, dados: unknown) => new Promise<T>((ok) => s.emit(evento, dados, ok));
+const esperar = (ms = 150) => new Promise((ok) => setTimeout(ok, ms));
+
+const daAna = await ligar(ana.token);
+const daBia = await ligar(bia.token);
+const doCai = await ligar(cai.token);
+
+/** Um pedido de Binding com a transação dada. */
+function pedido(transacao: Buffer) {
+  const b = Buffer.alloc(20);
+  b.writeUInt16BE(0x0001, 0);
+  b.writeUInt16BE(0, 2);
+  b.writeUInt32BE(0x2112a442, 4);
+  transacao.copy(b, 8);
+  return b;
+}
+/** Lê o XOR-MAPPED-ADDRESS da resposta, como o navegador faz. */
+function lerEndereco(r: Buffer) {
+  assert.equal(r.readUInt16BE(0), 0x0101);
+  assert.equal(r.readUInt32BE(4), 0x2112a442);
+  const chave = Buffer.concat([Buffer.from([0x21, 0x12, 0xa4, 0x42]), r.subarray(8, 20)]);
+  let i = 20;
+  while (i < r.length) {
+    const tipo = r.readUInt16BE(i);
+    const tam = r.readUInt16BE(i + 2);
+    if (tipo === 0x0020) {
+      const familia = r[i + 5];
+      const porta = r.readUInt16BE(i + 6) ^ 0x2112;
+      const bytes = [...r.subarray(i + 8, i + 8 + (familia === 1 ? 4 : 16))].map((b, k) => b ^ chave[k]);
+      const ip =
+        familia === 1
+          ? bytes.join('.')
+          : Array.from({ length: 8 }, (_, k) => ((bytes[k * 2] << 8) | bytes[k * 2 + 1]).toString(16)).join(':');
+      return { ip, porta };
+    }
+    i += 4 + tam + ((4 - (tam % 4)) % 4);
+  }
+  throw new Error('sem XOR-MAPPED-ADDRESS');
+}
+
+test('o STUN devolve o endereço de quem perguntou, em IPv4 e em IPv6', () => {
+  const tx = Buffer.from('abcdefghijkl');
+  const r4 = responderStun(pedido(tx), { address: '::ffff:200.1.2.3', port: 51234 });
+  assert.ok(r4);
+  assert.deepEqual(lerEndereco(r4), { ip: '200.1.2.3', porta: 51234 });
+  assert.deepEqual(r4.subarray(8, 20), tx);
+  const r6 = responderStun(pedido(tx), { address: '2804:7f1:ec41:79e7::8d8d', port: 40000 });
+  assert.ok(r6);
+  assert.deepEqual(lerEndereco(r6), { ip: '2804:7f1:ec41:79e7:0:0:0:8d8d', porta: 40000 });
+});
+
+test('o STUN ignora o que não é um pedido de Binding', () => {
+  assert.equal(responderStun(Buffer.from('oi'), { address: '1.2.3.4', port: 1 }), null);
+  const semCookie = pedido(Buffer.alloc(12));
+  semCookie.writeUInt32BE(0, 4);
+  assert.equal(responderStun(semCookie, { address: '1.2.3.4', port: 1 }), null);
+  const resposta = pedido(Buffer.alloc(12));
+  resposta.writeUInt16BE(0x0101, 0);
+  assert.equal(responderStun(resposta, { address: '1.2.3.4', port: 1 }), null);
+});
+
+test('só amigo aceito entra, e não na própria sala', async () => {
+  const sala = await pedir<{ id: string; stun: string[] }>(daAna, 'lan:abrir', null);
+  assert.ok(sala.id);
+  assert.ok(Array.isArray(sala.stun));
+  assert.deepEqual(await pedir(daAna, 'lan:entrar', { id: sala.id }), { erro: 'voce' });
+  assert.deepEqual(await pedir(doCai, 'lan:entrar', { id: sala.id }), { erro: 'amigo' });
+  assert.deepEqual(await pedir(daBia, 'lan:entrar', { id: 'inventado-123' }), { erro: 'sala' });
+});
+
+test('o aperto de mão vai só entre os dois, e sair fecha a sala dos dois lados', async () => {
+  const chegou: { nome: string }[] = [];
+  const naAna: string[] = [];
+  const naBia: string[] = [];
+  const noCai: string[] = [];
+  const fins: string[] = [];
+  daAna.on('lan:chegou', (x) => chegou.push(x));
+  daAna.on('lan:sinal', ({ dados }) => naAna.push(dados));
+  daBia.on('lan:sinal', ({ dados }) => naBia.push(dados));
+  doCai.on('lan:sinal', ({ dados }) => noCai.push(dados));
+  daBia.on('lan:fim', () => fins.push('bia'));
+
+  const sala = await pedir<{ id: string }>(daAna, 'lan:abrir', null);
+  const entrou = await pedir<{ id: string; dono: string }>(daBia, 'lan:entrar', { id: sala.id });
+  assert.equal(entrou.dono, 'ana-lan');
+  // Ocupada: ninguém mais entra.
+  assert.deepEqual(await pedir(daBia, 'lan:entrar', { id: sala.id }), { erro: 'sala' });
+  await esperar();
+  assert.equal(chegou[0]?.nome, 'bia-lan');
+
+  daAna.emit('lan:sinal', { id: sala.id, dados: 'oferta' });
+  daBia.emit('lan:sinal', { id: sala.id, dados: 'resposta' });
+  // Quem não é da sala não manda nada.
+  doCai.emit('lan:sinal', { id: sala.id, dados: 'intruso' });
+  await esperar();
+  assert.deepEqual(naBia, ['oferta']);
+  assert.deepEqual(naAna, ['resposta']);
+  assert.deepEqual(noCai, []);
+
+  daAna.emit('lan:fechar', { id: sala.id });
+  await esperar();
+  assert.deepEqual(fins, ['bia']);
+  assert.equal(salasAbertas(), 0);
+});
+
+const http = (token: string, metodo: string, caminho: string, corpo?: unknown) =>
+  fetch(endereco + caminho, {
+    method: metodo,
+    headers: { Authorization: `Bearer ${token}`, ...(corpo ? { 'Content-Type': 'application/json' } : {}) },
+    body: corpo ? JSON.stringify(corpo) : undefined,
+  });
+
+test('o relatório: só quem esteve na sessão manda, sem endereço, e só quem administra lê', async () => {
+  abrirSessaoDeTeste('sessao-de-teste', ana.user.id, bia.user.id);
+  const dados = { v: 1, papel: 'dono', onde: 'Chrome 158', rede: { ipv6: true, stun: true, candidatos: { 'host-v6': 2 } }, ligacao: { estado: 'ligou', via: 'ipv6' }, medida: { rttMediana: 18 } };
+  assert.equal((await http(ana.token, 'POST', '/api/modo-lan/relatorio', { sessao: 'sessao-de-teste', dados })).status, 200);
+  assert.equal((await http(bia.token, 'POST', '/api/modo-lan/relatorio', { sessao: 'sessao-de-teste', dados: { ...dados, papel: 'convidado' } })).status, 200);
+  // Quem não esteve na sessão, não.
+  assert.equal((await http(cai.token, 'POST', '/api/modo-lan/relatorio', { sessao: 'sessao-de-teste', dados })).status, 404);
+  // Com cara de endereço, recusado.
+  assert.equal((await http(ana.token, 'POST', '/api/modo-lan/relatorio', { sessao: 'sessao-de-teste', dados: { ...dados, x: '200.1.2.3' } })).status, 400);
+  assert.equal((await http(ana.token, 'POST', '/api/modo-lan/relatorio', { sessao: 'sessao-de-teste', dados: { ...dados, x: '2804:7f1:ec41:79e7::8d8d' } })).status, 400);
+  // Ler: só quem administra.
+  assert.equal((await http(ana.token, 'GET', '/api/modo-lan/relatorios')).status, 403);
+  const r = (await (await http(primeira.token, 'GET', '/api/modo-lan/relatorios')).json()) as { sessoes: { sessao: string; lados: { papel: string; nome: string }[] }[] };
+  const s = r.sessoes.find((x) => x.sessao === 'sessao-de-teste');
+  assert.ok(s);
+  assert.deepEqual(s.lados.map((l) => l.papel).sort(), ['anfitriao', 'convidado']);
+});
+
+test('o detector de endereço não confunde os números do relatório', () => {
+  assert.equal(temEndereco(JSON.stringify({ onde: 'app 0.1.14', res: '640x360', ice: ['checking@120', 'connected@340'], codec: 'video/VP8', rtt: 12.5 })), false);
+  assert.equal(temEndereco('192.168.15.4'), true);
+  assert.equal(temEndereco('fe80::7ae9:cfff:fe2d:b150'), true);
+});

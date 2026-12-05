@@ -22232,3 +22232,104 @@ body.arrastando-barra {
 .main.conversa-recolhida > .channel-layout {
   display: none;
 }
+
+/* O MODO LAN (modoLan.ts): por enquanto, o teste da ligação direta entre dois amigos. */
+.dialog.modo-lan {
+  max-width: 440px;
+}
+.modo-lan h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.modo-lan-selo {
+  font-size: 0.6em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--bg-tertiary, rgba(127, 127, 127, 0.2));
+  opacity: 0.85;
+}
+.modo-lan-nota {
+  opacity: 0.75;
+  font-size: 0.9em;
+}
+.modo-lan-link {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0;
+}
+.modo-lan-link input {
+  flex: 1;
+  min-width: 0;
+}
+.modo-lan-link button,
+.modo-lan > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.modo-lan-bom {
+  font-weight: 600;
+  color: var(--verde, #3ba55c);
+}
+.modo-lan-ruim {
+  font-weight: 600;
+  color: var(--vermelho, #ed4245);
+}
+.modo-lan-numeros {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+  margin: 12px 0;
+}
+.modo-lan-numeros dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.modo-lan-rede {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+/* O teste de jogar junto: a janela abre larga para a Corrida (no anfitrião) e para o vídeo (no convidado). */
+.dialog.modo-lan.jogando {
+  max-width: min(780px, 96vw);
+  width: min(780px, 96vw);
+}
+.modo-lan-jogar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+.modo-lan-jogo {
+  margin-top: 12px;
+}
+.modo-lan-corrida {
+  position: relative;
+}
+.modo-lan-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 6px;
+  image-rendering: pixelated;
+}
+/* O Modo LAN na aba de saúde (RelatoriosDoLan.tsx). */
+.lan-relatorio {
+  margin-top: 8px;
+}
+.lan-relatorio summary {
+  cursor: pointer;
+}
+.lan-relatorio-lado {
+  max-height: 24rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.78rem;
+  margin: 6px 0;
+}

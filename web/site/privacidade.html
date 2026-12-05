@@ -10,7 +10,7 @@
   <body>
     <main>
       <h1>Política de privacidade do Syden</h1>
-      <p class="updated">Atualizada em 23 de novembro de 2026</p>
+      <p class="updated">Atualizada em 4 de dezembro de 2026</p>
       <p class="traducao">Também em <a href="en/privacy.html" lang="en">English</a>.</p>
 
       <p>
@@ -421,7 +421,12 @@
         virem o mesmo, ninguém está no meio. A imagem de uma denúncia de transmissão sai do aparelho de quem denuncia.
         Com o <em>celular como câmera</em>, a imagem vai do celular direto ao seu computador, cifrada pela própria
         conexão entre os dois, e só então entra na chamada como a sua câmera; o servidor só repassa o aperto de mão entre os
-        aparelhos, e o código que o QR leva tem uma parte que nunca passa por ele. Nada disso fica guardado.
+        aparelhos, e o código que o QR leva tem uma parte que nunca passa por ele. No <em id="modo-lan">Modo LAN</em>, só entre
+        amigos aceitos, os dois computadores se ligam direto, sem passar pelo servidor: por isso cada um fica sabendo o endereço de
+        internet do outro. Para achar esse caminho, o servidor do próprio Syden diz a cada computador o endereço dele (STUN,
+        nenhum terceiro). Cada computador manda ao Syden os números da ligação (o atraso, os quadros por segundo, se tem IPv6,
+        quantos caminhos achou), <strong>sem endereço nenhum</strong>, para quem cuida do Syden avaliar a qualidade; eles
+        ficam 7 dias e somem antes, com a conta.
         <strong>As mensagens não são de ponta a ponta:</strong> o Syden as guarda para mostrar, buscar, moderar e
         responder a pedidos da justiça, como está descrito acima.
       </p>
@@ -460,6 +465,11 @@
         que passe a receber alguma coisa aparece aqui antes de ser ligado.
       </p>
       <ul class="historico">
+        <li>
+          <strong>4 de dezembro de 2026</strong> — em <a href="#modo-lan">Segurança</a>: o Modo LAN, a ligação direta entre os
+          computadores de dois amigos (cada um vê o endereço de internet do outro) e os números da ligação, sem endereços, por
+          7 dias. Nenhum terceiro novo.
+        </li>
         <li>
           <strong>23 de novembro de 2026</strong> — em <em>Dentro de cada comunidade</em>: os convites com prazo ou limite de
           usos (quem criou cada um).
