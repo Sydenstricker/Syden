@@ -1,6 +1,7 @@
 import * as THREE from 'three';
-import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { novoCarregador } from './carregadorDeModelos';
 
 /**
  * OS MODELOS NOSSOS (24/11/2026): os GLB feitos por script no Blender (web/scripts/modelos/), sem textura, com a cor chapada no
@@ -14,7 +15,7 @@ const carregados = new Map<string, Promise<GLTF | null>>();
 export function carregarNosso(caminho: string): Promise<GLTF | null> {
   let p = carregados.get(caminho);
   if (!p) {
-    p = new GLTFLoader()
+    p = novoCarregador()
       .loadAsync(`${import.meta.env.BASE_URL}${caminho}`)
       .then((g) => g as GLTF | null)
       .catch(() => {

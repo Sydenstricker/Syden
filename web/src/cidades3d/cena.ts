@@ -1,11 +1,12 @@
 import * as THREE from 'three';
-import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { carregarModelo as carregarDaMesa } from '../mesa3d/base';
 import { carregarNosso } from '../modelosNossos';
 import { copiarCoelho, type MaterialDoCoelho } from '../coelho3d';
 import { colunaLinhaDasCidades, voltaDasCidades } from '../cidadesVolta';
+import { novoCarregador } from '../carregadorDeModelos';
 
 /**
  * O TABULEIRO 3D DO CIDADES À VENDA (05/11/2026, pedido dele: "3D cartoon fofo, similar ao Mario Party, com os assets da
@@ -127,7 +128,7 @@ const carregados = new Map<string, Promise<GLTF>>();
 export function carregar(arquivo: string): Promise<GLTF> {
   let p = carregados.get(arquivo);
   if (!p) {
-    p = new GLTFLoader().loadAsync(BASE + arquivo);
+    p = novoCarregador().loadAsync(BASE + arquivo);
     carregados.set(arquivo, p);
     p.catch(() => carregados.delete(arquivo));
   }

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { carregarCoelho, copiarCoelho, type CoelhoCopiado } from '../coelho3d';
 import { Fila, fimDaFila, naFila, pesoEscrito } from './fila';
 import {
@@ -19,6 +19,7 @@ import {
   type Sim,
 } from './sim';
 import { ALTURA, COR_DO_FUNDO, LARGURA, MODELOS_DA_PONTE, type OpcoesDaMontagem, type VistaDaPonte } from './vista';
+import { novoCarregador } from '../carregadorDeModelos';
 
 /**
  * A PONTE DA TOCA EM 3D (06/11/2026, pedido dele: "tem algum motivo para não ser em 3D a ponte? Já temos vários veículos nos
@@ -61,7 +62,7 @@ const carregados = new Map<string, Promise<GLTF>>();
 function carregar(nome: string): Promise<GLTF> {
   let p = carregados.get(nome);
   if (!p) {
-    p = new GLTFLoader().loadAsync(`${BASE}${nome}`);
+    p = novoCarregador().loadAsync(`${BASE}${nome}`);
     carregados.set(nome, p);
     p.catch(() => carregados.delete(nome));
   }

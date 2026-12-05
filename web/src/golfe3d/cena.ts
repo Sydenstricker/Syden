@@ -1,8 +1,9 @@
 import * as THREE from 'three';
-import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { CEUS, carregarCeu, cupulaDoCeu, giroPara } from '../ceus';
 import { carregarCoelho, copiarCoelho, CORES_DO_MASCOTE } from '../coelho3d';
 import { RAIO_BOLA, RAIO_BURACO, giroDasPas, montar, relevo, type Buraco, type Peca } from './fisica';
+import { novoCarregador } from '../carregadorDeModelos';
 
 /**
  * A CENA DO MINIGOLFE 3D (05/11/2026): o buraco montado peça a peça com o Minigolf Kit da Kenney (CC0,
@@ -108,7 +109,7 @@ const carregados = new Map<string, Promise<GLTF>>();
 function carregar(url: string): Promise<GLTF> {
   let p = carregados.get(url);
   if (!p) {
-    p = new GLTFLoader().loadAsync(url);
+    p = novoCarregador().loadAsync(url);
     carregados.set(url, p);
     p.catch(() => carregados.delete(url));
   }

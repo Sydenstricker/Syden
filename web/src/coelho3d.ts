@@ -1,10 +1,11 @@
 import * as THREE from 'three';
-import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { api, loadToken } from './api';
 import { MOLETOM_DO_MASCOTE } from './corrida/coresDosAvatares';
 import { coresDoJogador, type AvatarDoJogo } from './coelho/cores';
 import type { User } from './types';
+import { novoCarregador } from './carregadorDeModelos';
 
 /**
  * O COELHO 3D DOS JOGOS (05/11/2026): carregar, copiar e pintar o NOSSO coelho (cidades3d/coelho-animado.glb, de
@@ -41,7 +42,7 @@ let carregando: Promise<GLTF> | null = null;
 export function carregarCoelho(): Promise<GLTF> {
   if (!carregando) {
     carregando = Promise.all([
-      new GLTFLoader().loadAsync(URL_DO_COELHO),
+      novoCarregador().loadAsync(URL_DO_COELHO),
       new THREE.TextureLoader().loadAsync(URL_DO_RELEVO).catch(() => null),
     ]).then(([g, relevo]) => {
       if (relevo) {

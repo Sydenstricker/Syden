@@ -1,8 +1,9 @@
 import * as THREE from 'three';
-import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { CEUS, carregarCeu, cupulaDoCeu, giroPara, type Ceu } from '../ceus';
 import { carregarCoelho, copiarCoelho, type CoelhoCopiado, type CoresDoCoelho } from '../coelho3d';
 import { balasEm, bracoEm, deslocamento, espinhosFora, giroEm, TREME_PASSOS, VOLTA_DO_BLOCO, VOLTA_INTEIRA, type Coelho, type Percurso } from './sim';
+import { novoCarregador } from '../carregadorDeModelos';
 
 /**
  * A CENA DA GINCANA DA TOCA (06/11/2026): o percurso de sim.ts montado com as peças do Platformer Pack da KayKit (Kay Lousberg,
@@ -29,7 +30,7 @@ const carregados = new Map<string, Promise<GLTF>>();
 function carregar(nome: string): Promise<GLTF> {
   let p = carregados.get(nome);
   if (!p) {
-    p = new GLTFLoader().loadAsync(`${BASE}${nome}.gltf`);
+    p = novoCarregador().loadAsync(`${BASE}${nome}.gltf`);
     carregados.set(nome, p);
     p.catch(() => carregados.delete(nome));
   }

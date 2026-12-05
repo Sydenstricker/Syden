@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { novoCarregador } from '../carregadorDeModelos';
 
 /**
  * A BATALHA NAVAL EM 3D (05/11/2026, pedido dele: os navios para a Batalha naval, com os assets da pasta). Um mar por cena: a
@@ -54,7 +55,7 @@ const cache = new Map<string, Promise<GLTF>>();
 const carregar = (a: string) => {
   let p = cache.get(a);
   if (!p) {
-    p = new GLTFLoader().loadAsync(BASE + a);
+    p = novoCarregador().loadAsync(BASE + a);
     cache.set(a, p);
     p.catch(() => cache.delete(a));
   }

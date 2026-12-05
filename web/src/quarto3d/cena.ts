@@ -1,10 +1,11 @@
 import * as THREE from 'three';
-import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { carregarCoelho, CORES_DO_MASCOTE, copiarCoelho, type CoelhoCopiado, type CoresDoCoelho } from '../coelho3d';
 import { FUNCAO_DA_PAREDE, FUNCAO_DO_MOVEL, N, noMundo, type ArrumacaoDoPixel, type NaParedeNoMundo, type QuartoNoMundo } from './arrumacao';
 import { TEMAS, type Parte, type PecaDaParede, type PecaDoTema, type Tema } from './temas';
 import { cenaPodeDesenhar, esperarParaDesenhar } from '../CenaGuardada';
+import { novoCarregador } from '../carregadorDeModelos';
 
 /**
  * O QUARTO EM 3D LOW POLY NO APP (06/11/2026, pedido dele: "quero esse quarto 3D low poly como PILOTO da nossa
@@ -70,7 +71,7 @@ const REALCE = new THREE.Color('#4a3418');
 const INTERVALO_MS = 1000 / 31;
 
 // Os modelos, uma vez por página: abrir o quarto de novo (ou trocar de tema) não baixa nada outra vez.
-const carregador = new GLTFLoader();
+const carregador = novoCarregador();
 const cache = new Map<string, Promise<GLTF>>();
 const modelo = (nome: string) => {
   let p = cache.get(nome);

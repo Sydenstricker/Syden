@@ -1,7 +1,8 @@
 import * as THREE from 'three';
-import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { fundoAconchegante, materialDeMadeira } from '../mesa3d/ambiente';
 import { iluminar } from '../mesa3d/base';
+import { novoCarregador } from '../carregadorDeModelos';
 
 /**
  * O XADREZ EM 3D (05/11/2026, pedido dele: "adicione xadrez também, com os assets que estão na pasta"): o tabuleiro e as peças
@@ -24,7 +25,7 @@ const cache = new Map<string, Promise<GLTF>>();
 const carregar = (a: string) => {
   let p = cache.get(a);
   if (!p) {
-    p = new GLTFLoader().loadAsync(`${BASE}${a}.gltf`);
+    p = novoCarregador().loadAsync(`${BASE}${a}.gltf`);
     cache.set(a, p);
     p.catch(() => cache.delete(a));
   }

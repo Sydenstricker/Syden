@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import { copiarCoelho, minhasCoresDoCoelho, type CoelhoCopiado } from '../coelho3d';
-import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { alvo, assinatura, naIlha, progresso, type Coisa, type Cozinha, type Estacao } from './cozinha';
 import { IDS_DAS_RECEITAS, INGREDIENTES, RECEITAS, confere, itemDaChave, type IdDaReceita, type Ingrediente, type Item } from './receitas';
+import { novoCarregador } from '../carregadorDeModelos';
 
 /**
  * A COZINHA EM 3D (05/11/2026). Só a TELA: as regras moram em cozinha.ts, e esta cena só lê a cozinha a cada quadro. Os
@@ -158,7 +159,7 @@ const carregados = new Map<string, Promise<GLTF>>();
 function carregar(url: string): Promise<GLTF> {
   let p = carregados.get(url);
   if (!p) {
-    p = new GLTFLoader().loadAsync(url);
+    p = novoCarregador().loadAsync(url);
     carregados.set(url, p);
     p.catch(() => carregados.delete(url));
   }

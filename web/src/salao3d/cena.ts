@@ -1,9 +1,10 @@
 import * as THREE from 'three';
-import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { carregarCoelho, CORES_DO_MASCOTE, copiarCoelho, type CoelhoCopiado, type CoresDoCoelho } from '../coelho3d';
 import type { Epoca } from './epocas';
 import { cenaPodeDesenhar, esperarParaDesenhar } from '../CenaGuardada';
+import { novoCarregador } from '../carregadorDeModelos';
 
 /**
  * O SALÃO DA COMUNIDADE EM 3D LOW POLY (06/11/2026, pedido dele: o Natal "no salão, em 3D"). É a versão 3D do salão isométrico de
@@ -76,7 +77,7 @@ function urlDe(nome: string) {
 const FEITOS = ['f:fliperama', 'f:jukebox', 'f:microfone', 'f:janela', 'qf:trofeu'] as const;
 const ehKenney = (nome: string) => nome.startsWith('k:') || nome.startsWith('qk:');
 
-const carregador = new GLTFLoader();
+const carregador = novoCarregador();
 const cache = new Map<string, Promise<GLTF>>();
 function modelo(nome: string) {
   let p = cache.get(nome);

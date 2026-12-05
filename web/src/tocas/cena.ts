@@ -1,8 +1,9 @@
 import * as THREE from 'three';
-import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { PREDIOS, TAMANHO, eFonte, ePredio, eUnidade, ehCerco, type Fonte, type Predio, type Recurso, type Dono, type Sim, type TipoPredio, type Unidade } from './sim';
 import { CORES, golpeDoMartelo, passeioNaFazenda, type Vista } from './vista';
+import { novoCarregador } from '../carregadorDeModelos';
 
 /**
  * TOCAS E TORRES EM 3D (05/11/2026). Só a TELA: a partida mora em sim.ts, e esta cena só a lê a cada quadro.
@@ -118,7 +119,7 @@ function carregar(nome: string): Promise<GLTF> {
   let p = carregados.get(nome);
   if (!p) {
     const caminho = nome === 'coelho' ? `${BASE}cidades3d/coelho-animado.glb` : `${BASE}tocas/${nome.replace(/^m\//, 'medieval/')}.glb`;
-    p = new GLTFLoader().loadAsync(caminho);
+    p = novoCarregador().loadAsync(caminho);
     carregados.set(nome, p);
     p.catch(() => carregados.delete(nome));
   }

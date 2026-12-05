@@ -1,9 +1,10 @@
 import * as THREE from 'three';
-import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { carregarCoelho, copiarCoelho, minhasCoresDoCoelho, type CoelhoCopiado, type CoresDoCoelho } from '../coelho3d';
 import { PASSO, type Skatista } from './fisica';
 import { MODELOS_DO_ENTORNO, montarEntorno } from './entorno';
 import { altura, alturaDaPeca, LARGURA, pecaEm, PECAS, perfilDaPeca, PROFUNDIDADE, subidaDaPeca, type Objetivos } from './pista';
+import { novoCarregador } from '../carregadorDeModelos';
 
 /**
  * AS LETRAS E A FITA (19/11/2026, os objetivos): pixel art POR CÓDIGO, numa grade de 5 × 7 (a letra) e 9 × 6 (a fita
@@ -65,7 +66,7 @@ const carregados = new Map<string, Promise<GLTF>>();
 function carregar(url: string): Promise<GLTF> {
   let p = carregados.get(url);
   if (!p) {
-    p = new GLTFLoader().loadAsync(url);
+    p = novoCarregador().loadAsync(url);
     carregados.set(url, p);
     p.catch(() => carregados.delete(url));
   }

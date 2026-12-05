@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { novoCarregador } from '../carregadorDeModelos';
 
 /**
  * A BASE DAS MESAS EM 3D (05/11/2026): Damas, Truco e Dominó, com as peças do KayKit Board Game Bits (CC0,
@@ -19,7 +20,7 @@ const modelos = new Map<string, Promise<GLTF>>();
 export function carregarModelo(nome: string): Promise<GLTF> {
   let p = modelos.get(nome);
   if (!p) {
-    p = new GLTFLoader().loadAsync(`${BASE}${nome}.gltf`);
+    p = novoCarregador().loadAsync(`${BASE}${nome}.gltf`);
     modelos.set(nome, p);
     p.catch(() => modelos.delete(nome));
   }

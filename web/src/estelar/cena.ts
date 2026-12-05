@@ -1,9 +1,10 @@
 import * as THREE from 'three';
-import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { CEUS, carregarCeu, cupulaDoCeu, giroPara, type CupulaDoCeu } from '../ceus';
 import { carregarCoelho, copiarCoelho, type CoelhoCopiado, type CoresDoCoelho } from '../coelho3d';
 import { BIFURCA, BOMBA_RAIO, CHAO, CHEFE_T, LIM_X, LIM_Y, RAIO_ANEL, SUBCHEFE_T, Z_FIM_DO_CHAO, ROTA_DO_GELO, ehChefe, passoDoAnel, posicaoBala, posicaoInimigo, posicaoItem, zNave, type Ramo, type Tipo } from './sim';
 import { posicaoTiro, type Mundo } from './mundo';
+import { novoCarregador } from '../carregadorDeModelos';
 
 /**
  * A CENA DA ROTA ESTELAR (16/11/2026): o mundo de sim.ts em 3D low poly. O planeta e as construções são do Space Base Bits da
@@ -35,7 +36,7 @@ const carregados = new Map<string, Promise<GLTF>>();
 function carregar(nome: string): Promise<GLTF> {
   let p = carregados.get(nome);
   if (!p) {
-    p = new GLTFLoader().loadAsync(`${BASE}${nome}.gltf`);
+    p = novoCarregador().loadAsync(`${BASE}${nome}.gltf`);
     carregados.set(nome, p);
     p.catch(() => carregados.delete(nome));
   }
@@ -51,7 +52,7 @@ type Nosso = (typeof NOSSOS)[number];
 function carregarNosso(nome: Nosso): Promise<GLTF | null> {
   let p = carregados.get(`${nome}.glb`);
   if (!p) {
-    p = new GLTFLoader().loadAsync(`${BASE}${nome}.glb`);
+    p = novoCarregador().loadAsync(`${BASE}${nome}.glb`);
     carregados.set(`${nome}.glb`, p);
     p.catch(() => carregados.delete(`${nome}.glb`));
   }
