@@ -54,7 +54,7 @@ export type EstadoDoLan =
   | { fase: 'medindo'; outro: string; etapa: 'atraso' | 'envio' }
   | { fase: 'pronto'; outro: string; resultado: Resultado; minhaRede: Rede }
   | { fase: 'falhou'; outro: string; minhaRede: Rede }
-  | { fase: 'erro'; motivo: 'barreira' | 'sala' | 'amigo' | 'voce' | 'servidor' }
+  | { fase: 'erro'; motivo: 'barreira' | 'sala' | 'amigo' | 'voce' | 'servidor' | 'cheia' | 'ja' }
   | { fase: 'saiu'; outro: string }
   /** O amigo chamado pela sala de voz disse "Agora não". */
   | { fase: 'recusou'; outro: string };
@@ -78,6 +78,11 @@ export function linkDoLan(id: string, origem = window.location.origin): string {
  * O que a janela recebe: abrir a sala (com `para`, o convite direto a alguém da sala de voz) ou entrar na de um amigo.
  */
 export type PedidoDoLan = { papel: 'dono'; para?: { id: number; nome: string } } | { papel: 'convidado'; id: string };
+
+/** Até 4 pessoas: o anfitrião e até 3 amigos (o mesmo número de server/src/modo-lan.ts, MAXIMO_DE_CONVIDADOS). */
+export const MAXIMO_DE_AMIGOS = 3;
+/** Com a janela do anfitrião aberta, chamar mais alguém pela sala de voz acrescenta um lugar (o Shell manda este). */
+export const EVENTO_DO_LUGAR = 'syden:modo-lan-lugar';
 
 /** O botão da sala de voz pede a janela ao Shell por este evento (o Shell é quem a mostra). */
 export const EVENTO_DO_LAN = 'syden:modo-lan';
@@ -181,7 +186,12 @@ export class MedidaDoLan {
   private vigia: ReturnType<typeof setInterval> | null = null;
   private ultimoControle = 0;
   /** O jogo começou ou parou do outro lado (o convidado recebe a imagem aqui). */
-  aoJogo: ((ativo: boolean, video: MediaStream | null, tipo: TipoDoJogo) => void) | null = null;
+  aoJogo: ((ativo: boolean, video: MediaStream | null, tipo: TipoDoJogo, jogador: Jogador | null) => void) | null = null;
+  /**
+   * ATÉ 4 PESSOAS (06/12/2026): o jogador deste lugar (2, 3 ou 4), ou null, quem só assiste (na Corrida só um dirige). O
+   * anfitrião o põe antes de transmitir; o convidado o recebe junto com o começo do jogo.
+   */
+  jogador: Jogador | null = 2;
   /** O anfitrião, num emulador: as teclas que o convidado segura agora (já filtradas). Quem as leva ao Windows é o app. */
   aoTeclas: ((teclas: string[]) => void) | null = null;
   private tipoDoJogo: TipoDoJogo = 'corrida';
@@ -223,7 +233,7 @@ export class MedidaDoLan {
   }
 
   /** O dono abre a sala; o convidado entra na do link. */
-  async comecar(idDoConvite?: string, para?: { id: number; nome: string }) {
+  async comecar(idDoConvite?: string, para?: { id: number; nome: string }, grupo?: string) {
     this.aoMudar({ fase: 'abrindo' });
     await this.destravarEnderecos();
     if (this.fechado) return;
@@ -248,7 +258,7 @@ export class MedidaDoLan {
     });
     if (this.papel === 'dono') {
       if (para) this.outro = para.nome;
-      const r = await this.pedir<{ id: string; stun: string[] }>('lan:abrir', para ? { para: para.id } : null);
+      const r = await this.pedir<{ id: string; stun: string[] }>('lan:abrir', { ...(para ? { para: para.id } : {}), ...(grupo ? { grupo } : {}) });
       if (!r || 'erro' in r) return this.aoMudar({ fase: 'erro', motivo: r && 'erro' in r ? r.erro : 'servidor' });
       this.id = r.id;
       this.stun = r.stun;
@@ -269,6 +279,11 @@ export class MedidaDoLan {
     }
   }
 
+  /** O id da sala deste lugar (o do primeiro lugar é o id do grupo). */
+  get sala() {
+    return this.id;
+  }
+
   fechar() {
     if (this.fechado) return;
     if (this.id) this.socket.emit('lan:fechar', { id: this.id });
@@ -283,9 +298,9 @@ export class MedidaDoLan {
   }
 
   private pedir<T>(evento: string, dados: unknown) {
-    return new Promise<T | { erro: 'barreira' | 'sala' | 'amigo' | 'voce' } | null>((ok) => {
+    return new Promise<T | { erro: 'barreira' | 'sala' | 'amigo' | 'voce' | 'cheia' | 'ja' } | null>((ok) => {
       const t = setTimeout(() => ok(null), 8000);
-      this.socket.emit(evento, dados, (r: T | { erro: 'barreira' | 'sala' | 'amigo' | 'voce' }) => {
+      this.socket.emit(evento, dados, (r: T | { erro: 'barreira' | 'sala' | 'amigo' | 'voce' | 'cheia' | 'ja' }) => {
         clearTimeout(t);
         ok(r);
       });
@@ -431,10 +446,11 @@ export class MedidaDoLan {
   private inicioDaCarga = 0;
   private aoCarga(dados: unknown) {
     if (typeof dados === 'string') {
-      const m = JSON.parse(dados) as { envio?: number; jogo?: boolean; tipo?: string };
+      const m = JSON.parse(dados) as { envio?: number; jogo?: boolean; tipo?: string; jogador?: unknown };
       if (m.envio !== undefined) this.envio = m.envio;
       if (m.jogo !== undefined && this.papel === 'convidado') {
         this.tipoDoJogo = m.tipo === 'emulador' ? 'emulador' : 'corrida';
+        this.jogador = m.jogador === 2 || m.jogador === 3 || m.jogador === 4 ? m.jogador : m.jogador === null ? null : 2;
         if (m.jogo) {
           this.comecarPingContinuo();
           this.comecarRetratos();
@@ -442,7 +458,7 @@ export class MedidaDoLan {
           this.pararPingContinuo();
           void this.pararRetratos();
         }
-        this.aoJogo?.(m.jogo, m.jogo ? this.videoRecebido : null, this.tipoDoJogo);
+        this.aoJogo?.(m.jogo, m.jogo ? this.videoRecebido : null, this.tipoDoJogo, this.jogador);
       }
       return;
     }
@@ -556,12 +572,17 @@ export class MedidaDoLan {
     this.ultimaSeqRecebida = 0;
     this.faixaDoJogo?.stop();
     this.faixaDoJogo = faixa;
-    await this.transceptor.sender.replaceTrack(faixa);
+    if (!(await trocarFaixa(this.transceptor.sender, faixa))) {
+      this.faixaDoJogo = null;
+      faixa.stop();
+      som?.stop();
+      return false;
+    }
     this.somDoJogo?.stop();
     this.somDoJogo = som;
     if (this.transceptorDoSom) {
       const s = this.transceptorDoSom.sender;
-      await s.replaceTrack(som?.track ?? null).catch(() => {});
+      await trocarFaixa(s, som?.track ?? null);
       const ps = s.getParameters();
       if (som && ps.encodings?.[0]) {
         ps.encodings[0].maxBitrate = 128_000;
@@ -575,7 +596,7 @@ export class MedidaDoLan {
       p.encodings[0].maxFramerate = 30;
       await this.transceptor.sender.setParameters(p).catch(() => {});
     }
-    this.carga?.send(JSON.stringify({ jogo: true, tipo }));
+    this.carga?.send(JSON.stringify({ jogo: true, tipo, jogador: this.jogador }));
     // a janela de outro programa fecha sozinha (ou o anfitrião para de compartilhar pela barra): o jogo para junto
     faixa.addEventListener('ended', () => this.faixaDoJogo === faixa && this.pararJogo());
     this.comecarPingContinuo();
@@ -628,7 +649,7 @@ export class MedidaDoLan {
   }
 
   private aoControle(dados: unknown) {
-    if (this.papel !== 'dono' || !this.faixaDoJogo || typeof dados !== 'string') return;
+    if (this.papel !== 'dono' || !this.faixaDoJogo || typeof dados !== 'string' || this.jogador === null) return;
     try {
       const bruto = JSON.parse(dados) as { n?: unknown; k?: unknown };
       if (this.tipoDoJogo === 'emulador') {
@@ -636,7 +657,7 @@ export class MedidaDoLan {
         const n = typeof bruto.n === 'number' && Number.isFinite(bruto.n) ? bruto.n : 0;
         if (n <= this.ultimaSeqRecebida) return;
         this.ultimaSeqRecebida = n;
-        this.aoTeclas?.(teclasDoEmulador(bruto.k));
+        this.aoTeclas?.(teclasDoJogador(teclasDoEmulador(bruto.k), this.jogador));
       } else definirControleRemoto(controleValido(bruto));
       const c = this.tipoDoJogo === 'emulador' ? null : controleValido(bruto);
       const agora = performance.now();
@@ -680,8 +701,8 @@ export class MedidaDoLan {
     if (this.faixaDoJogo) {
       this.faixaDoJogo.stop();
       this.faixaDoJogo = null;
-      void this.transceptor?.sender.replaceTrack(null).catch(() => {});
-      void this.transceptorDoSom?.sender.replaceTrack(null).catch(() => {});
+      if (this.transceptor) void trocarFaixa(this.transceptor.sender, null);
+      if (this.transceptorDoSom) void trocarFaixa(this.transceptorDoSom.sender, null);
       this.somDoJogo?.stop();
       this.somDoJogo = null;
       definirControleRemoto(null);
@@ -806,6 +827,19 @@ export class MedidaDoLan {
 
 /* O TESTE DE JOGAR JUNTO: as partes públicas ficam aqui, no fim da classe, e os auxiliares logo abaixo. */
 
+/**
+ * Troca a faixa de um emissor sem estourar: com a ligação já fechada (o amigo saiu no meio do jogo), o navegador LANÇA o erro
+ * na hora, em vez de devolver uma promessa recusada. Devolve se trocou.
+ */
+async function trocarFaixa(emissor: RTCRtpSender, faixa: MediaStreamTrack | null): Promise<boolean> {
+  try {
+    await emissor.replaceTrack(faixa);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 const arred = (v: number | null) => (v === null ? null : Math.round(v));
 
 const espera = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
@@ -907,4 +941,50 @@ export function teclasDoControle(c: Controle | null): string[] {
   if (c.direita || c.direcao > zona) k.push(CONTROLE_EM_TECLAS.direita);
   for (const b of ['a', 'b', 'x', 'y', 'ombroEsquerdo', 'ombroDireito', 'start', 'select'] as const) if (c[b]) k.push(CONTROLE_EM_TECLAS[b]);
   return k;
+}
+
+/** O jogador de cada amigo: o anfitrião é o 1; os amigos, 2, 3 e 4. */
+export type Jogador = 2 | 3 | 4;
+
+/**
+ * AS TECLAS DE CADA JOGADOR (06/12/2026, até 4 pessoas): o amigo aperta sempre o MESMO mapa (o do jogador 2, o padrão do
+ * RetroArch: CONTROLE_EM_TECLAS), e o anfitrião troca pelas teclas do jogador daquele lugar, para os três não se misturarem
+ * no emulador. Só as 12 teclas do mapa passam (com mais de um amigo, uma tecla solta de um seria o botão de outro). O
+ * anfitrião configura cada jogador no emulador com o mapa dele, que a tela mostra.
+ */
+export const TECLAS_DOS_JOGADORES: Record<Jogador, Record<keyof typeof CONTROLE_EM_TECLAS, string>> = {
+  2: CONTROLE_EM_TECLAS,
+  3: { cima: 'KeyT', baixo: 'KeyG', esquerda: 'KeyF', direita: 'KeyH', a: 'KeyB', b: 'KeyV', x: 'KeyY', y: 'KeyR', ombroEsquerdo: 'KeyE', ombroDireito: 'KeyU', start: 'Digit5', select: 'Digit6' },
+  4: { cima: 'KeyI', baixo: 'KeyK', esquerda: 'KeyJ', direita: 'KeyL', a: 'Period', b: 'Comma', x: 'KeyO', y: 'KeyP', ombroEsquerdo: 'Digit8', ombroDireito: 'Digit9', start: 'Digit0', select: 'Minus' },
+};
+
+export function teclasDoJogador(teclas: string[], jogador: Jogador): string[] {
+  const mapa = TECLAS_DOS_JOGADORES[jogador];
+  const saida: string[] = [];
+  for (const [botao, tecla] of Object.entries(CONTROLE_EM_TECLAS) as [keyof typeof CONTROLE_EM_TECLAS, string][]) {
+    if (teclas.includes(tecla)) saida.push(mapa[botao]);
+  }
+  return saida;
+}
+
+/**
+ * O anfitrião manda o MESMO jogo a vários lugares (06/12/2026, até 4 pessoas): cada lugar recebe uma CÓPIA da imagem e do
+ * som (parar um lugar não apaga os outros), com o jogador dele. Quem chama guarda os originais e os para no fim.
+ */
+export async function transmitirParaTodos(
+  medidas: MedidaDoLan[],
+  faixa: MediaStreamTrack,
+  tipo: TipoDoJogo,
+  maxBitrate: number,
+  som: SomDoJogo | null,
+  jogadores: (Jogador | null)[],
+): Promise<boolean> {
+  let algum = false;
+  for (const [i, m] of medidas.entries()) {
+    m.jogador = jogadores[i] ?? null;
+    const copiaDoSom = som ? som.track.clone() : null;
+    const ok = await m.transmitirFaixa(faixa.clone(), tipo, maxBitrate, copiaDoSom ? { track: copiaDoSom, stop: () => copiaDoSom.stop() } : null);
+    algum ||= ok;
+  }
+  return algum;
 }

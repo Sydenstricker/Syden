@@ -23,6 +23,11 @@ import { enderecoDoStun } from './stun.js';
 export const VALIDADE_DA_SALA_MS = 30 * 60_000;
 const TAMANHO_MAXIMO = 16_384;
 const MENSAGENS_POR_SEGUNDO = 40;
+/**
+ * ATÉ 4 PESSOAS (06/12/2026, decisão dele: "jogar com uma pessoa só é muito pouco"): o anfitrião e até 3 amigos. Cada amigo
+ * é uma sala própria, de dois (a ligação direta é de cada um com o anfitrião), e as salas do mesmo anfitrião formam um GRUPO.
+ */
+export const MAXIMO_DE_CONVIDADOS = 3;
 
 interface SalaLan {
   dono: number;
@@ -32,6 +37,8 @@ interface SalaLan {
   socketDoConvidado: string | null;
   /** O convite direto, pela sala de voz: só esta pessoa entra (sem ele, quem tiver o link e for amigo). */
   para: number | null;
+  /** O grupo do anfitrião (o id da primeira sala dele): as outras salas do mesmo jogo levam o mesmo. */
+  grupo: string;
 }
 
 const salas = new Map<string, SalaLan>();
@@ -89,7 +96,7 @@ export function ligarModoLan(io: IOServer) {
   setInterval(limpar, 6 * 3_600_000).unref();
 }
 
-type Resposta = { id: string; stun: string[] } | { erro: 'barreira' | 'sala' | 'amigo' | 'voce' };
+type Resposta = { id: string; stun: string[] } | { erro: 'barreira' | 'sala' | 'amigo' | 'voce' | 'cheia' | 'ja' };
 
 export function eventosDoModoLan(socket: Socket, userId: number) {
   const pode = freio();
@@ -98,7 +105,7 @@ export function eventosDoModoLan(socket: Socket, userId: number) {
    * Abrir a sala. Com `para` (04/12/2026, pedido dele: "a solução ideal seria dentro da sala"), é o CONVITE DIRETO: o
    * amigo recebe um cartão no aparelho em que está (o app ou o navegador), e só ele entra, sem link nenhum.
    */
-  socket.on('lan:abrir', (payload: { para?: unknown } | null, ack?: (r: Resposta) => void) => {
+  socket.on('lan:abrir', (payload: { para?: unknown; grupo?: unknown } | null, ack?: (r: Resposta) => void) => {
     if (typeof ack !== 'function') return;
     if (barreiraDe(userId)) return ack({ erro: 'barreira' });
     const para = payload?.para === undefined || payload?.para === null ? null : Number(payload.para);
@@ -107,10 +114,15 @@ export function eventosDoModoLan(socket: Socket, userId: number) {
       if (para === userId) return ack({ erro: 'voce' });
       if (db.amizadeEntre(userId, para)?.situacao !== 'aceita') return ack({ erro: 'amigo' });
     }
-    // Uma sala por pessoa: abrir outra fecha a anterior.
-    for (const [id, s] of salas) if (s.dono === userId) fechar(id, 'substituida');
+    // Um grupo por pessoa: abrir sem o grupo fecha o anterior; com o grupo, é mais um lugar no mesmo jogo, até 3.
+    const grupoPedido = typeof payload?.grupo === 'string' ? payload.grupo : null;
+    const doGrupo = grupoPedido ? [...salas.values()].filter((s) => s.dono === userId && s.grupo === grupoPedido) : [];
+    if (grupoPedido && !doGrupo.length) return ack({ erro: 'sala' });
+    if (doGrupo.length >= MAXIMO_DE_CONVIDADOS) return ack({ erro: 'cheia' });
+    if (para !== null && doGrupo.some((s) => s.para === para || s.convidado === para)) return ack({ erro: 'ja' });
+    if (!grupoPedido) for (const [id, s] of salas) if (s.dono === userId) fechar(id, 'substituida');
     const id = randomBytes(12).toString('base64url');
-    salas.set(id, { dono: userId, socketDoDono: socket.id, criadaEm: Date.now(), convidado: null, socketDoConvidado: null, para });
+    salas.set(id, { dono: userId, socketDoDono: socket.id, criadaEm: Date.now(), convidado: null, socketDoConvidado: null, para, grupo: grupoPedido ?? id });
     sessoes.set(id, { dono: userId, convidado: null, ate: Date.now() + GUARDA_DA_SESSAO_MS });
     if (para !== null) {
       const u = db.findUserById(userId);
@@ -135,6 +147,8 @@ export function eventosDoModoLan(socket: Socket, userId: number) {
     // A recusa de sala inexistente, vencida ou já ocupada é a mesma: quem chuta ids não aprende nada.
     if (!sala || sala.convidado !== null || Date.now() - sala.criadaEm >= VALIDADE_DA_SALA_MS) return ack({ erro: 'sala' });
     if (sala.dono === userId) return ack({ erro: 'voce' });
+    // Quem já está num lugar deste jogo não ocupa outro.
+    if ([...salas.values()].some((s) => s.grupo === sala.grupo && s.convidado === userId)) return ack({ erro: 'sala' });
     // A sala do convite direto é só de quem foi chamado.
     if (sala.para !== null && sala.para !== userId) return ack({ erro: 'sala' });
     // A conexão direta mostra o endereço de internet de um ao outro: só entre amigos aceitos.

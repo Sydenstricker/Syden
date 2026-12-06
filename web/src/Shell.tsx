@@ -1,7 +1,7 @@
 import { RoomAudioRenderer, RoomContext } from '@livekit/components-react';
 import { JanelaCelularComoCamera } from './CelularComoCamera';
 import { ModoLan } from './JanelaDoModoLan';
-import { EVENTO_DO_LAN, lanDoEndereco, type PedidoDoLan } from './modoLan';
+import { EVENTO_DO_LAN, EVENTO_DO_LUGAR, lanDoEndereco, type PedidoDoLan } from './modoLan';
 import { ConviteParaLan, type ConviteDeLan } from './ConviteParaLan';
 import { UserX, Users } from 'lucide-react';
 import { DivisoriaDaChamada, useChamadaDaConversa } from './DivisoriaDaChamada';
@@ -221,8 +221,15 @@ export function Shell({
   /** Cada pedido novo remonta a janela, mesmo chamando a mesma pessoa de novo. */
   const [vezDoLan, setVezDoLan] = useState(0);
   const [conviteLan, setConviteLan] = useState<ConviteDeLan | null>(null);
+  const pedidoLanRef = useRef(pedidoLan);
+  pedidoLanRef.current = pedidoLan;
   useEffect(() => {
     const pedir = (p: PedidoDoLan) => {
+      // Até 4 pessoas (06/12/2026): com a janela do anfitrião aberta, chamar mais alguém é mais um lugar no mesmo jogo.
+      if (p.papel === 'dono' && p.para && pedidoLanRef.current?.papel === 'dono') {
+        window.dispatchEvent(new CustomEvent(EVENTO_DO_LUGAR, { detail: p.para }));
+        return;
+      }
       setPedidoLan(p);
       setVezDoLan((v) => v + 1);
     };

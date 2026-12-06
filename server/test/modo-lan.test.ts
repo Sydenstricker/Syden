@@ -180,6 +180,47 @@ test('o convite direto: chega só a quem foi chamado, só ele entra, e o "Agora 
   assert.equal(salasAbertas(), 0);
 });
 
+test('até 4 pessoas: o anfitrião abre até 3 lugares no mesmo grupo, sem repetir quem já foi chamado', async () => {
+  const dan = await criarConta(app, 'dan-lan');
+  const eva = await criarConta(app, 'eva-lan');
+  const fil = await criarConta(app, 'fil-lan');
+  for (const x of [dan, eva, fil]) {
+    db.pedirAmizade(ana.user.id, x.user.id);
+    db.aceitarAmizade(x.user.id, ana.user.id);
+  }
+  const doDan = await ligar(dan.token);
+  const primeiro = await pedir<{ id: string }>(daAna, 'lan:abrir', { para: bia.user.id });
+  const grupo = primeiro.id;
+  // Grupo que não é dela, recusado.
+  assert.deepEqual(await pedir(daAna, 'lan:abrir', { grupo: 'nao-existe', para: dan.user.id }), { erro: 'sala' });
+  assert.deepEqual(await pedir(doDan, 'lan:abrir', { grupo, para: ana.user.id }), { erro: 'sala' });
+  // A mesma pessoa duas vezes, não.
+  assert.deepEqual(await pedir(daAna, 'lan:abrir', { grupo, para: bia.user.id }), { erro: 'ja' });
+  const segundo = await pedir<{ id: string }>(daAna, 'lan:abrir', { grupo, para: dan.user.id });
+  const terceiro = await pedir<{ id: string }>(daAna, 'lan:abrir', { grupo });
+  assert.equal(salasAbertas(), 3);
+  // O quarto convidado passaria de 4 pessoas.
+  assert.deepEqual(await pedir(daAna, 'lan:abrir', { grupo, para: eva.user.id }), { erro: 'cheia' });
+  // Quem entrou num lugar não ocupa outro pelo link.
+  assert.equal((await pedir<{ id: string }>(daBia, 'lan:entrar', { id: primeiro.id })).id, primeiro.id);
+  assert.deepEqual(await pedir(daBia, 'lan:entrar', { id: terceiro.id }), { erro: 'sala' });
+  // O sinal de cada lugar vai só ao convidado daquele lugar.
+  assert.equal((await pedir<{ id: string }>(doDan, 'lan:entrar', { id: segundo.id })).id, segundo.id);
+  const naBia: unknown[] = [];
+  daBia.on('lan:sinal', (x) => naBia.push(x));
+  daAna.emit('lan:sinal', { id: segundo.id, dados: 'só para o dan' });
+  await esperar();
+  assert.deepEqual(naBia, []);
+  // Abrir sem o grupo começa outro jogo: os lugares antigos fecham.
+  const novo = await pedir<{ id: string }>(daAna, 'lan:abrir', null);
+  assert.equal(salasAbertas(), 1);
+  daAna.emit('lan:fechar', { id: novo.id });
+  doDan.disconnect();
+  await esperar();
+  assert.equal(salasAbertas(), 0);
+  void fil;
+});
+
 const http = (token: string, metodo: string, caminho: string, corpo?: unknown) =>
   fetch(endereco + caminho, {
     method: metodo,

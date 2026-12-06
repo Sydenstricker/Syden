@@ -3044,10 +3044,22 @@ vídeo, o próximo degrau. "Copiar o resultado" dá o texto para colar na conver
   resposta). No emulador, o som da JANELA escolhida, pela captura do app (`captureAppAudio`, só o programa dela; o "compartilhar
   áudio" do seletor desliga); na Corrida, uma cópia dos efeitos e da música da página (`derivarSomDosJogos`, `derivarMusicaDosJogos`).
   O convidado tem o alto-falante e o volume embaixo da imagem (`TelaDoJogo`, lembrado no aparelho). **Limite:** a captura do app é uma
-  só; transmitir a tela na chamada ao mesmo tempo que o emulador tira o som de um dos dois. Testes: `web/test/modo-lan-emulador.test.ts`,
+  só; transmitir a tela na chamada ao mesmo tempo que o emulador tira o som de um dos dois.
+- **ATÉ 4 PESSOAS (06/12/2026, decisão dele: "o Modo LAN tem que ter limite de 4 pessoas; jogar com uma pessoa só é muito
+  pouco"):** o anfitrião e até 3 amigos. Cada amigo é um LUGAR com a ligação direta dele (a mesma de dois, repetida; a medida é
+  de cada um), e o servidor agrupa as salas do mesmo anfitrião (`grupo`, `MAXIMO_DE_CONVIDADOS` em server/src/modo-lan.ts:
+  recusa o 4º, a mesma pessoa duas vezes e quem já ocupa um lugar). Na janela, "Mais um lugar (por link)"; e com ela aberta, o
+  botão da sala de voz acrescenta um lugar em vez de abrir outra janela (`EVENTO_DO_LUGAR`, no Shell). O jogo vai a todos, cada
+  um com uma CÓPIA da imagem e do som (`transmitirParaTodos`). **No emulador, cada amigo é um jogador (2, 3, 4):** todos apertam
+  o MESMO mapa (o do jogador 2, o padrão do RetroArch), e o anfitrião troca pelas teclas do jogador daquele lugar
+  (`TECLAS_DOS_JOGADORES`, `teclasDoJogador`: só as 12 do mapa passam, para uma tecla solta de um não ser o botão de outro); o
+  app recebe a soma (até 48 teclas, em partes de 64 eventos). A tela mostra o mapa de cada jogador para o anfitrião configurar no
+  emulador. **Na Corrida, o primeiro amigo dirige e os outros assistem** (o kart é um só; `jogador` null não manda no jogo).
+  Teste: `e2e/modo-lan-quatro.mjs` (três amigos por link, a imagem, o som, as teclas somadas, a Corrida). O caminho pela sala de
+  voz com três pessoas não foi testado de ponta a ponta. Ninguém jogou com 4 de verdade. Testes: `web/test/modo-lan-emulador.test.ts`,
   `desktop/test/comando-lan-electron.js` (o Windows de verdade, com um segundo Electron fazendo de emulador; pede o PC parado, senão a
   janela do teste não vem à frente e ele avisa) e `e2e/modo-lan-emulador.mjs` (a página, com a ponte do app simulada). Passaram.
-  **Ninguém jogou com um emulador de verdade nem entre duas casas.** Chega com o app 0.1.15 (o módulo nativo mudou).
+  **Ninguém jogou com um emulador de verdade nem entre duas casas.** Chega com o app 0.1.15 (o módulo nativo mudou); os 4 jogadores, com a 0.1.16.
 
 ## O som da transmissão pega o Discord junto, e isso não é defeito do Syden
 

@@ -74,3 +74,26 @@ Jogue com o teclado ou com o controle. O controle vira estas teclas no computado
 Ligar o som do jogo
 Desligar o som do jogo
 Volume do jogo
+
+# Até 4 pessoas (06/12/2026)
+Jogador {n}
+Tirar do Modo LAN
+Mais um lugar (por link)
+Até 4 pessoas: você e mais 3. Pela sala de voz, o botão do Modo LAN chama mais alguém.
+O Modo LAN já tem 4 pessoas.
+{nome} já está no Modo LAN.
+Esta pessoa já está no Modo LAN.
+Na Corrida, {nome} dirige e os outros assistem.
+Assistindo: {nomes}.
+Você assiste: só um amigo dirige o kart.
+Atraso com {nome}
+Você é o jogador {n}.
+Jogue com o teclado ou com o controle. Estas são as teclas e os botões:
+No emulador, configure cada jogador com estas teclas:
+Jogador {n} ({nome})
+{nomes} estão no controle · Ctrl+Shift+F12 corta
+Escolha a janela do emulador. {nomes} veem só ela.
+{nomes} estão vendo a janela.
+Ao deixar, cada um aperta as teclas do seu jogador neste computador, só nesta janela e só com ela na frente. Alt, Ctrl, Windows, Tab, Esc e as teclas F não passam. Ctrl+Shift+F12 corta a qualquer hora.
+Deixar {nomes} mandarem no teclado
+{nomes} mandam no teclado da janela do emulador.

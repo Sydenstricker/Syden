@@ -39,7 +39,10 @@ const TECLAS = {
   Numpad6: [0x4d, 0], Numpad7: [0x47, 0], Numpad8: [0x48, 0], Numpad9: [0x49, 0], NumpadDecimal: [0x53, 0],
   NumpadAdd: [0x4e, 0], NumpadSubtract: [0x4a, 0], NumpadMultiply: [0x37, 0], NumpadDivide: [0x35, 1], NumpadEnter: [0x1c, 1],
 };
-const MAXIMO_SEGURADAS = 16;
+/** Até 4 pessoas (06/12/2026): três amigos, cada um com as 12 teclas do jogador dele, somadas pela página. */
+const MAXIMO_SEGURADAS = 48;
+/** O módulo nativo aceita até 64 eventos por chamada (teclado.cpp): mais que isso vai em partes. */
+const EVENTOS_POR_CHAMADA = 64;
 const SEM_COMANDO_MS = 500;
 const EMERGENCIA = 'Control+Shift+F12';
 
@@ -56,7 +59,7 @@ let ultimoComando = 0;
 let aviso = /** @type {BrowserWindow | null} */ (null);
 let naFrenteAntes = true;
 
-/** Só as teclas da lista, sem repetir, no máximo 16. O que vem da página veio de outro computador: não confiar. */
+/** Só as teclas da lista, sem repetir, no máximo 48. O que vem da página veio de outro computador: não confiar. */
 function teclasValidas(x) {
   if (!Array.isArray(x)) return [];
   const saida = [];
@@ -79,7 +82,9 @@ function aplicar(hwnd, antes, agora) {
   for (const k of antes) if (!agora.has(k)) eventos.push([...TECLAS[k], 0]);
   for (const k of agora) if (!antes.has(k)) eventos.push([...TECLAS[k], 1]);
   if (!eventos.length) return native?.janelaDoLan(hwnd)?.naFrente ?? false;
-  return native?.teclado(hwnd, eventos)?.naFrente ?? false;
+  let naFrente = false;
+  for (let i = 0; i < eventos.length; i += EVENTOS_POR_CHAMADA) naFrente = native?.teclado(hwnd, eventos.slice(i, i + EVENTOS_POR_CHAMADA))?.naFrente ?? false;
+  return naFrente;
 }
 
 function soltarTudo() {
