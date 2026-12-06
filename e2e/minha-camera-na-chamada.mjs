@@ -4,6 +4,7 @@
 // espelho dos ajustes da imagem (que põe o processador na câmera).
 //
 //   node e2e/minha-camera-na-chamada.mjs   (API 3099, site 5174, LiveKit 7880)
+//   FIREFOX=1 (a Ana no Firefox) · CHROME_PATH=".../brave.exe" (no Brave: passou em 06/12) · COM_JANELA=1
 import fs from 'node:fs';
 import path from 'node:path';
 import { abrirNavegador, cadastrar, dispensarPresentes, falhou, ok, resumo, vigiar } from './ajuda.mjs';
@@ -28,7 +29,7 @@ const TELA_FALSA = () => {
 };
 
 // FIREFOX=1: a Ana no Firefox do Playwright (com janela e a câmera falsa dele), a Bia no Chrome
-const { browser } = await abrirNavegador();
+const { browser } = await abrirNavegador({ comJanela: Boolean(process.env.COM_JANELA) });
 const ff = process.env.FIREFOX
   ? await (await import('playwright-core')).firefox.launch({
       headless: false,
