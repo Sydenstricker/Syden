@@ -3025,7 +3025,7 @@ vídeo, o próximo degrau. "Copiar o resultado" dá o texto para colar na conver
   que está; só ele entra naquela sala, "Agora não" fecha a sala e avisa quem chamou (`lan:recusar`, motivo `recusou`), e o
   cartão some dos outros aparelhos dele (`lan:convite-fim`). O link continua no "Por link" e no computador do quarto. Fora do
   jogo, a janela NÃO prende o resto do Syden (o fundo deixa o clique passar) e o clique fora não a fecha; jogando, continua
-  presa. Testes: `server/test/modo-lan.test.ts`, `e2e/modo-lan-convite.mjs` (o botão da barra em si não foi fotografado: pede o LiveKit).
+  presa. Testes: `server/test/modo-lan.test.ts`, `e2e/modo-lan-convite.mjs` e `e2e/modo-lan-na-chamada.mjs` (o botão da barra, o menu, o convite e o aceite, com o LiveKit; passou em 06/12).
 - **O PASSO 2, O EMULADOR JUNTO (06/12/2026, pedido dele: "podemos evoluir a solução do Syden Parsec?"), SÓ NO APP:** depois da
   medida, o anfitrião tem "Jogar um emulador juntos" (`EmuladorJunto` em JanelaDoModoLan.tsx). Ele escolhe a JANELA do emulador no
   seletor de sempre, a imagem dela vai ao amigo pela ligação direta (até 60 quadros, 8 Mbps, `transmitirFaixa` em modoLan.ts; o
@@ -3047,7 +3047,7 @@ vídeo, o próximo degrau. "Copiar o resultado" dá o texto para colar na conver
   só; transmitir a tela na chamada ao mesmo tempo que o emulador tira o som de um dos dois. Testes: `web/test/modo-lan-emulador.test.ts`,
   `desktop/test/comando-lan-electron.js` (o Windows de verdade, com um segundo Electron fazendo de emulador; pede o PC parado, senão a
   janela do teste não vem à frente e ele avisa) e `e2e/modo-lan-emulador.mjs` (a página, com a ponte do app simulada). Passaram.
-  **Ninguém jogou com um emulador de verdade nem entre duas casas.** Chega com a versão do app depois da 0.1.14 (o módulo nativo mudou).
+  **Ninguém jogou com um emulador de verdade nem entre duas casas.** Chega com o app 0.1.15 (o módulo nativo mudou).
 
 ## O som da transmissão pega o Discord junto, e isso não é defeito do Syden
 
