@@ -2,7 +2,8 @@
 const { app, BrowserWindow, Menu, Tray, desktopCapturer, dialog, globalShortcut, ipcMain, nativeImage, session, shell } = require('electron');
 const path = require('node:path');
 const config = require('../app.config.json');
-const { setupScreenAudio, screenAudioAvailable, stopScreenAudio, escolherFonteDoSom, programaDaFonte } = require('./screen-audio');
+const { setupScreenAudio, screenAudioAvailable, stopScreenAudio, escolherFonteDoSom, programaDaFonte, moduloNativo } = require('./screen-audio');
+const { setupComandoLan, fonteEscolhidaParaLan } = require('./comando-lan');
 const { setupRuido, pararRuido } = require('./ruido');
 const { vigiarAVista } = require('./a-vista');
 const { setupRecorte, pararRecorte } = require('./recorte');
@@ -202,6 +203,7 @@ if (!app.requestSingleInstanceLock(ESTA_INSTALACAO)) {
     setupPermissions();
     setupScreenShare();
     setupScreenAudio();
+    setupComandoLan({ native: moduloNativo(), ehDoApp: isAppOrigin });
     setupRuido();
     setupRecorte();
     setupFundoCamera();
@@ -472,6 +474,8 @@ function setupScreenShare() {
       mainWindow.webContents.send('tela:escolhida', { nome: choice.source.name || null, som: choice.audio, programa: programaDaFonte(choice.source.id) });
       // Janela escolhida: o som passa a ser só o do programa dela (ver screen-audio.js).
       escolherFonteDoSom(choice.source.id);
+      // E o Modo LAN: a janela escolhida é a que o comando do amigo pode alcançar, se o anfitrião armar (comando-lan.js).
+      fonteEscolhidaParaLan(choice.source.id);
       // Com o módulo nativo, o som vem por fora (sem as vozes da chamada); sem ele, sobra o jeito antigo,
       // que é a mistura do computador inteiro.
       const legacyAudio = choice.audio && !screenAudioAvailable();

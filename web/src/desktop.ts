@@ -66,6 +66,14 @@ interface DesktopBridge {
   programaEscolhido?(): string | null;
   /** A aba em que o seletor do app abre no próximo pedido de captura. */
   prepararSeletor?(tipo: 'screen' | 'window'): void;
+  /** O Modo LAN com emuladores: o comando do amigo vira teclas na janela escolhida (desktop/src/comando-lan.js). */
+  lan?: {
+    disponivel(): Promise<boolean>;
+    armar(aviso: string): Promise<{ ok: true; naFrente: boolean } | { erro: 'origem' | 'modulo' | 'janela' | 'syden' | 'atalho' }>;
+    teclas(lista: string[]): void;
+    desarmar(): Promise<void>;
+    aoDesarmar(fn: (motivo: string) => void): () => void;
+  };
   /** Pinta a barra de título do app (desenhada pelo Windows) com as cores do tema. */
   setTitleBarTheme?(cores: { color: string; symbolColor: string }): void;
   /**

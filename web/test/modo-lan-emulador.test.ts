@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { test } from 'node:test';
+import { CONTROLE_EM_TECLAS, TECLAS_DO_EMULADOR, teclasDoControle, teclasDoEmulador } from '../src/modoLan.ts';
+
+/** O Modo LAN com emuladores: as teclas que o amigo pode apertar (a página filtra, e o app confere de novo). */
+
+const require = createRequire(import.meta.url);
+const app = require('../../desktop/src/comando-lan.js') as { TECLAS: Record<string, [number, number]>; teclasValidas(x: unknown): string[] };
+
+test('a lista de teclas é a MESMA no site e no app', () => {
+  assert.deepEqual([...TECLAS_DO_EMULADOR].sort(), Object.keys(app.TECLAS).sort());
+});
+
+test('nenhuma tecla de sistema passa: Alt, Ctrl, Windows, Tab, Esc, F, menu', () => {
+  for (const k of ['AltLeft', 'AltRight', 'ControlLeft', 'ControlRight', 'MetaLeft', 'MetaRight', 'OSLeft', 'Tab', 'Escape', 'F4', 'F12', 'ContextMenu', 'Delete', 'PrintScreen', 'Pause']) {
+    assert.ok(!TECLAS_DO_EMULADOR.has(k), k);
+    assert.deepEqual(teclasDoEmulador([k]), [], k);
+    assert.deepEqual(app.teclasValidas([k]), [], k);
+  }
+});
+
+test('o que vem de fora é filtrado: tipos estranhos, repetidas, no máximo 16', () => {
+  assert.deepEqual(teclasDoEmulador(null), []);
+  assert.deepEqual(teclasDoEmulador('KeyA'), []);
+  assert.deepEqual(teclasDoEmulador(['KeyA', 'KeyA', 3, { x: 1 }, '__proto__', 'constructor', 'ArrowUp']), ['KeyA', 'ArrowUp']);
+  assert.deepEqual(app.teclasValidas(['KeyA', 'KeyA', 3, '__proto__', 'constructor', 'toString', 'ArrowUp']), ['KeyA', 'ArrowUp']);
+  const muitas = [...TECLAS_DO_EMULADOR];
+  assert.equal(teclasDoEmulador(muitas).length, 16);
+  assert.equal(app.teclasValidas(muitas).length, 16);
+});
+
+test('todo scancode do app é do teclado comum (até 0x7F), e as setas são estendidas', () => {
+  for (const [k, [sc, ext]] of Object.entries(app.TECLAS)) {
+    assert.ok(sc > 0 && sc <= 0x7f, k);
+    if (k.startsWith('Arrow')) assert.equal(ext, 1, k);
+  }
+});
+
+test('o controle vira as teclas do padrão do RetroArch, e todas estão na lista', () => {
+  for (const k of Object.values(CONTROLE_EM_TECLAS)) assert.ok(TECLAS_DO_EMULADOR.has(k), k);
+  const parado = { direcao: 0, vertical: 0, direitoX: 0, direitoY: 0, acelerar: 0, frear: 0, a: false, b: false, x: false, y: false, ombroEsquerdo: false, ombroDireito: false, start: false, select: false, cima: false, baixo: false, esquerda: false, direita: false };
+  assert.deepEqual(teclasDoControle(null), []);
+  assert.deepEqual(teclasDoControle(parado), []);
+  assert.deepEqual(teclasDoControle({ ...parado, direcao: -0.9, a: true, start: true }), ['ArrowLeft', 'KeyX', 'Enter']);
+  assert.deepEqual(teclasDoControle({ ...parado, direcao: 0.3 }), [], 'zona morta');
+  assert.deepEqual(teclasDoControle({ ...parado, cima: true, vertical: -1 }), ['ArrowUp'], 'sem repetir');
+});

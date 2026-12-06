@@ -266,5 +266,6 @@ module.exports = {
   programaDaFonte,
   startScreenAudio: start,
   SAMPLE_RATE,
+  moduloNativo: () => native,
   CHANNELS,
 };

@@ -59,6 +59,21 @@ contextBridge.exposeInMainWorld('sydenDesktop', {
    */
   prepararSeletor: (tipo) => ipcRenderer.sendSync('tela:tipo', tipo),
   /**
+   * O Modo LAN com emuladores (desktop/src/comando-lan.js, que explica as proteções): armar na última janela escolhida no
+   * seletor, mandar as teclas que o amigo segura, desarmar, e saber quando a tecla de emergência ou a janela desarmou.
+   */
+  lan: {
+    disponivel: () => ipcRenderer.invoke('lan:comando-disponivel'),
+    armar: (aviso) => ipcRenderer.invoke('lan:armar', { aviso: String(aviso ?? '') }),
+    teclas: (lista) => ipcRenderer.send('lan:teclas', Array.isArray(lista) ? lista.slice(0, 32).map(String) : []),
+    desarmar: () => ipcRenderer.invoke('lan:desarmar'),
+    aoDesarmar: (fn) => {
+      const ouvinte = (_e, motivo) => fn(String(motivo));
+      ipcRenderer.on('lan:desarmado', ouvinte);
+      return () => ipcRenderer.removeListener('lan:desarmado', ouvinte);
+    },
+  },
+  /**
    * Os idiomas preferidos do sistema, em ordem — a mesma coisa que `navigator.languages` no navegador.
    *
    * POR QUE ISTO PRECISOU EXISTIR. No navegador, `navigator.languages` é uma lista ordenada com a

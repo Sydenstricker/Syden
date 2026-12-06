@@ -18,6 +18,8 @@ import { type Controle, definirControleRemoto } from './controleDosJogos';
 import { ondeRoda } from './ondeRoda';
 
 export type Papel = 'dono' | 'convidado';
+/** O que se joga junto: a Corrida do Syden (o comando entra na página) ou a janela de um emulador (o comando vira teclas). */
+export type TipoDoJogo = 'corrida' | 'emulador';
 
 export interface Resultado {
   direto: boolean;
@@ -176,7 +178,12 @@ export class MedidaDoLan {
   private vigia: ReturnType<typeof setInterval> | null = null;
   private ultimoControle = 0;
   /** O jogo começou ou parou do outro lado (o convidado recebe a imagem aqui). */
-  aoJogo: ((ativo: boolean, video: MediaStream | null) => void) | null = null;
+  aoJogo: ((ativo: boolean, video: MediaStream | null, tipo: TipoDoJogo) => void) | null = null;
+  /** O anfitrião, num emulador: as teclas que o convidado segura agora (já filtradas). Quem as leva ao Windows é o app. */
+  aoTeclas: ((teclas: string[]) => void) | null = null;
+  private tipoDoJogo: TipoDoJogo = 'corrida';
+  private seqDasTeclas = 0;
+  private ultimaSeqRecebida = 0;
   private relatorio: RelatorioDoLan;
   private inicioDaLigacao = 0;
   private falhou = false;
@@ -415,9 +422,10 @@ export class MedidaDoLan {
   private inicioDaCarga = 0;
   private aoCarga(dados: unknown) {
     if (typeof dados === 'string') {
-      const m = JSON.parse(dados) as { envio?: number; jogo?: boolean };
+      const m = JSON.parse(dados) as { envio?: number; jogo?: boolean; tipo?: string };
       if (m.envio !== undefined) this.envio = m.envio;
       if (m.jogo !== undefined && this.papel === 'convidado') {
+        this.tipoDoJogo = m.tipo === 'emulador' ? 'emulador' : 'corrida';
         if (m.jogo) {
           this.comecarPingContinuo();
           this.comecarRetratos();
@@ -425,7 +433,7 @@ export class MedidaDoLan {
           this.pararPingContinuo();
           void this.pararRetratos();
         }
-        this.aoJogo?.(m.jogo, m.jogo ? this.videoRecebido : null);
+        this.aoJogo?.(m.jogo, m.jogo ? this.videoRecebido : null, this.tipoDoJogo);
       }
       return;
     }
@@ -522,24 +530,37 @@ export class MedidaDoLan {
 
   /** O anfitrião: começa a mandar a imagem do jogo (o canvas) e a obedecer ao controle do convidado. */
   async transmitirJogo(canvas: HTMLCanvasElement) {
-    if (this.papel !== 'dono' || !this.transceptor) return false;
     const faixa = canvas.captureStream(30).getVideoTracks()[0];
-    if (!faixa) return false;
+    return faixa ? this.transmitirFaixa(faixa, 'corrida', 3_000_000) : false;
+  }
+
+  /**
+   * O anfitrião: manda uma faixa de vídeo (o canvas da Corrida, ou a janela do emulador escolhida no seletor) e passa a
+   * obedecer ao convidado: na Corrida pelo controle da página, no emulador pelas teclas (que o app leva ao Windows).
+   */
+  async transmitirFaixa(faixa: MediaStreamTrack, tipo: TipoDoJogo, maxBitrate: number) {
+    if (this.papel !== 'dono' || !this.transceptor) return false;
+    this.tipoDoJogo = tipo;
+    this.ultimaSeqRecebida = 0;
     this.faixaDoJogo?.stop();
     this.faixaDoJogo = faixa;
     await this.transceptor.sender.replaceTrack(faixa);
     const p = this.transceptor.sender.getParameters();
     if (p.encodings?.[0]) {
-      p.encodings[0].maxBitrate = 3_000_000;
+      p.encodings[0].maxBitrate = maxBitrate;
       p.encodings[0].maxFramerate = 30;
       await this.transceptor.sender.setParameters(p).catch(() => {});
     }
-    this.carga?.send(JSON.stringify({ jogo: true }));
+    this.carga?.send(JSON.stringify({ jogo: true, tipo }));
+    // a janela de outro programa fecha sozinha (ou o anfitrião para de compartilhar pela barra): o jogo para junto
+    faixa.addEventListener('ended', () => this.faixaDoJogo === faixa && this.pararJogo());
     this.comecarPingContinuo();
     this.comecarRetratos();
     // Sem comando do convidado por meio segundo, o controle solta: o kart não segue acelerando sozinho.
     this.vigia = setInterval(() => {
-      if (this.ultimoControle && performance.now() - this.ultimoControle > 500) definirControleRemoto(null);
+      if (!this.ultimoControle || performance.now() - this.ultimoControle <= 500) return;
+      if (this.tipoDoJogo === 'emulador') this.aoTeclas?.([]);
+      else definirControleRemoto(null);
     }, 200);
     return true;
   }
@@ -548,6 +569,11 @@ export class MedidaDoLan {
   pararJogo() {
     if (this.carga?.readyState === 'open') this.carga.send(JSON.stringify({ jogo: false }));
     this.pararJogoLocal();
+  }
+
+  /** O convidado, num emulador: as teclas que segura agora (o estado inteiro, numerado: o canal não garante a ordem). */
+  mandarTeclas(teclas: string[]) {
+    if (this.canalDoControle?.readyState === 'open') this.canalDoControle.send(JSON.stringify({ n: ++this.seqDasTeclas, k: teclas }));
   }
 
   /** O convidado: manda o estado do controle (a cada quadro, sem reenvio). */
@@ -580,8 +606,15 @@ export class MedidaDoLan {
   private aoControle(dados: unknown) {
     if (this.papel !== 'dono' || !this.faixaDoJogo || typeof dados !== 'string') return;
     try {
-      const c = controleValido(JSON.parse(dados));
-      definirControleRemoto(c);
+      const bruto = JSON.parse(dados) as { n?: unknown; k?: unknown };
+      if (this.tipoDoJogo === 'emulador') {
+        // o canal não garante a ordem: um estado mais velho que o último não vale (senão uma tecla solta voltaria a apertar)
+        const n = typeof bruto.n === 'number' && Number.isFinite(bruto.n) ? bruto.n : 0;
+        if (n <= this.ultimaSeqRecebida) return;
+        this.ultimaSeqRecebida = n;
+        this.aoTeclas?.(teclasDoEmulador(bruto.k));
+      } else definirControleRemoto(controleValido(bruto));
+      const c = this.tipoDoJogo === 'emulador' ? null : controleValido(bruto);
       const agora = performance.now();
       if (this.chegadaAnterior) {
         const lacuna = agora - this.chegadaAnterior;
@@ -594,7 +627,7 @@ export class MedidaDoLan {
       // Só no site de desenvolvimento: o e2e confere que o comando do convidado chegou (e2e/modo-lan.mjs).
       if (import.meta.env.DEV) {
         const w = window as unknown as { lanControles?: { n: number; ultimo: Controle } };
-        w.lanControles = { n: (w.lanControles?.n ?? 0) + 1, ultimo: c };
+        w.lanControles = { n: (w.lanControles?.n ?? 0) + 1, ultimo: c ?? (bruto as unknown as Controle) };
       }
     } catch {
       /* mensagem estranha: ignora */
@@ -625,6 +658,7 @@ export class MedidaDoLan {
       this.faixaDoJogo = null;
       void this.transceptor?.sender.replaceTrack(null).catch(() => {});
       definirControleRemoto(null);
+      if (this.tipoDoJogo === 'emulador') this.aoTeclas?.([]);
     }
   }
 
@@ -798,4 +832,52 @@ export function controleDoTeclado(teclas: Set<string>, pad: Controle | null): Co
     ombroDireito: base.ombroDireito || tem('Space', 'ShiftLeft', 'ShiftRight'),
     cima: base.cima || cima, baixo: base.baixo || baixo, esquerda: base.esquerda || esq, direita: base.direita || dir,
   };
+}
+
+/**
+ * AS TECLAS QUE O AMIGO PODE APERTAR NO EMULADOR (a mesma lista de desktop/src/comando-lan.js, que confere de novo):
+ * letras, números, setas, Enter, Espaço, Shift, Backspace, pontuação e o teclado numérico. Sem Windows, Alt, Ctrl, Tab, Esc
+ * nem as F: nada de Alt+Tab, Alt+F4, Ctrl+Esc, nem os atalhos do emulador que salvam ou abrem arquivo.
+ */
+export const TECLAS_DO_EMULADOR: ReadonlySet<string> = new Set([
+  ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((l) => 'Key' + l),
+  ...'0123456789'.split('').map((d) => 'Digit' + d),
+  ...'0123456789'.split('').map((d) => 'Numpad' + d),
+  'Minus', 'Equal', 'Backspace', 'BracketLeft', 'BracketRight', 'Enter', 'Semicolon', 'Quote', 'Backslash', 'Comma',
+  'Period', 'Slash', 'IntlBackslash', 'IntlRo', 'Space', 'ShiftLeft', 'ShiftRight', 'ArrowUp', 'ArrowDown', 'ArrowLeft',
+  'ArrowRight', 'NumpadDecimal', 'NumpadAdd', 'NumpadSubtract', 'NumpadMultiply', 'NumpadDivide', 'NumpadEnter',
+]);
+
+/** Só as teclas da lista, sem repetir, no máximo 16: o que vem do outro computador não é confiável. */
+export function teclasDoEmulador(x: unknown): string[] {
+  if (!Array.isArray(x)) return [];
+  const saida: string[] = [];
+  for (const k of x) {
+    if (typeof k !== 'string' || !TECLAS_DO_EMULADOR.has(k) || saida.includes(k)) continue;
+    saida.push(k);
+    if (saida.length >= 16) break;
+  }
+  return saida;
+}
+
+/**
+ * O CONTROLE DO CONVIDADO VIRA TECLAS, no padrão de teclado do RetroArch (o emulador mais usado): direções nas setas, A no
+ * X, B no Z, X no S, Y no A, os ombros no Q e no W, Start no Enter e Select no Shift da direita. O anfitrião configura o
+ * jogador do amigo no emulador com essas teclas.
+ */
+export const CONTROLE_EM_TECLAS = {
+  cima: 'ArrowUp', baixo: 'ArrowDown', esquerda: 'ArrowLeft', direita: 'ArrowRight',
+  a: 'KeyX', b: 'KeyZ', x: 'KeyS', y: 'KeyA', ombroEsquerdo: 'KeyQ', ombroDireito: 'KeyW', start: 'Enter', select: 'ShiftRight',
+} as const;
+
+export function teclasDoControle(c: Controle | null): string[] {
+  if (!c) return [];
+  const k: string[] = [];
+  const zona = 0.5;
+  if (c.cima || c.vertical < -zona) k.push(CONTROLE_EM_TECLAS.cima);
+  if (c.baixo || c.vertical > zona) k.push(CONTROLE_EM_TECLAS.baixo);
+  if (c.esquerda || c.direcao < -zona) k.push(CONTROLE_EM_TECLAS.esquerda);
+  if (c.direita || c.direcao > zona) k.push(CONTROLE_EM_TECLAS.direita);
+  for (const b of ['a', 'b', 'x', 'y', 'ombroEsquerdo', 'ombroDireito', 'start', 'select'] as const) if (c[b]) k.push(CONTROLE_EM_TECLAS[b]);
+  return k;
 }

@@ -2,7 +2,7 @@
   "targets": [
     {
       "target_name": "syden_audio",
-      "sources": ["src/capture.cpp", "src/idade.cpp"],
+      "sources": ["src/capture.cpp", "src/idade.cpp", "src/teclado.cpp"],
       "include_dirs": ["<!(node -p \"require('node-addon-api').include_dir\")", "gerado"],
       "defines": ["NAPI_DISABLE_CPP_EXCEPTIONS", "UNICODE", "_UNICODE"],
       "conditions": [

@@ -2948,8 +2948,21 @@ fica sem o Syden aberto por duas varreduras seguidas (recarregar não apaga). Mo
 segurança". O Syden não oferece controle remoto (teclado, mouse ou controle de um mandando no computador de outro), nem para
 jogo. Transmitir continua sendo só mostrar.
 
-**EM REAVALIAÇÃO desde 04/12/2026** (os colegas querem jogar cooperativo local pela internet, "como no Parsec", com o
-anfitrião liberando controle, teclado e mouse por pessoa). A regra acima continua valendo até ele decidir. O que foi medido:
+**REABERTA em 04/12/2026, pelo Sydenstricker, SÓ PARA O MODO LAN COM EMULADORES:** "quero reabrir, com teclado, mouse e
+controle via emulador, sem driver. Quero manter ambiente seguro e protegido. O objetivo do Modo LAN é para emuladores." O
+que isso decide (o passo 2, FEITO em 06/12/2026, só o teclado; ver "O PASSO 2, O EMULADOR JUNTO" no Modo LAN):
+- **O alvo são EMULADORES** (e jogos de tela dividida/controle): o anfitrião escolhe a JANELA do emulador, a imagem dela vai ao
+  amigo pela ligação direta, e o comando do amigo entra no Windows do anfitrião como TECLADO e MOUSE pelo `SendInput`, dentro do
+  app da Store, **sem driver**. O controle do amigo vira teclas (o emulador do anfitrião configura o jogador 2 nessas teclas).
+- **Nada de controle virtual** (ViGEmBus, driver nosso): fora, porque a Store não instala driver.
+- **O ambiente seguro é condição, não enfeite** (as proteções desenhadas abaixo valem todas): só amigos aceitos; um "sim" do
+  anfitrião a cada sessão; o comando preso à janela escolhida (só com ela em primeiro plano, o cursor preso nela); sem tecla
+  Windows, Alt+Tab, Ctrl+Alt+Del nem atalhos do sistema; a tecla de emergência só do anfitrião, que corta tudo na hora; o
+  anfitrião vê sempre que o amigo está mandando. Só no APP (o navegador não injeta nada no Windows).
+- Fora do Modo LAN, a regra de 23/11 continua inteira: transmitir é só mostrar.
+
+O contexto da reavaliação (os colegas querem jogar cooperativo local pela internet, "como no Parsec", com o anfitrião
+liberando controle, teclado e mouse por pessoa). O que foi medido:
 - **O `InputInjector` da Microsoft NÃO cria um controle que os jogos vejam** (fora do pacote: XInput, Windows.Gaming.Input e o
   Chrome não viram nada; dentro do pacote, com a permissão restrita, não testado). O controle virtual pede driver (ViGEmBus,
   arquivado, ou um nosso), e o pacote da Store não instala driver. Teclado e mouse pelo `SendInput` não pedem driver, mas o
@@ -3013,6 +3026,24 @@ vídeo, o próximo degrau. "Copiar o resultado" dá o texto para colar na conver
   cartão some dos outros aparelhos dele (`lan:convite-fim`). O link continua no "Por link" e no computador do quarto. Fora do
   jogo, a janela NÃO prende o resto do Syden (o fundo deixa o clique passar) e o clique fora não a fecha; jogando, continua
   presa. Testes: `server/test/modo-lan.test.ts`, `e2e/modo-lan-convite.mjs` (o botão da barra em si não foi fotografado: pede o LiveKit).
+- **O PASSO 2, O EMULADOR JUNTO (06/12/2026, pedido dele: "podemos evoluir a solução do Syden Parsec?"), SÓ NO APP:** depois da
+  medida, o anfitrião tem "Jogar um emulador juntos" (`EmuladorJunto` em JanelaDoModoLan.tsx). Ele escolhe a JANELA do emulador no
+  seletor de sempre, a imagem dela vai ao amigo pela ligação direta (até 60 quadros, 8 Mbps, `transmitirFaixa` em modoLan.ts; o
+  jogo avisa o `tipo`, 'corrida' ou 'emulador'), e o comando SÓ vale depois do "Deixar {nome} mandar no teclado", a cada sessão.
+  O convidado manda o ESTADO das teclas que segura (numerado, porque o canal não garante a ordem; a cada mudança e a cada 50 ms), e
+  o controle dele vira teclas no padrão do RetroArch (`CONTROLE_EM_TECLAS`: setas, A=X, B=Z, X=S, Y=A, LB=Q, RB=W, Start=Enter,
+  Select=Shift; o anfitrião configura o jogador do amigo no emulador com elas). **Quem aperta é o app** (`desktop/src/comando-lan.js`
+  + `desktop/native/src/teclado.cpp`, SendInput por SCANCODE, que é o que os emuladores leem): só as teclas da lista (letras,
+  números, setas, Enter, Espaço, Shift, Backspace, pontuação, teclado numérico; NUNCA Alt, Ctrl, Windows, Tab, Esc nem as F), no
+  máximo 16; tecla apertada só com a janela escolhida em primeiro plano (a trava é do módulo nativo; soltar sai sempre); 500 ms sem
+  comando, tudo solta; a tecla de emergência Ctrl+Shift+F12 (global; se outro programa a usa, não arma); o aviso "{nome} está no
+  controle · Ctrl+Shift+F12 corta" no alto da tela, por cima de tudo, sem pegar clique nem foco, enquanto armado; e desarma ao fechar,
+  recarregar ou a janela do emulador fechar. A tela inteira e as janelas do próprio Syden não armam. A lista de teclas é a mesma nos
+  dois lados (o teste cobra). **Sem mouse e sem controle virtual** (o mouse do Windows é um só; controle virtual pede driver). **Sem o
+  som do emulador** (a ligação foi negociada só com vídeo; o som pede renegociar: próximo degrau). Testes: `web/test/modo-lan-emulador.test.ts`,
+  `desktop/test/comando-lan-electron.js` (o Windows de verdade, com um segundo Electron fazendo de emulador; pede o PC parado, senão a
+  janela do teste não vem à frente e ele avisa) e `e2e/modo-lan-emulador.mjs` (a página, com a ponte do app simulada). Passaram.
+  **Ninguém jogou com um emulador de verdade nem entre duas casas.** Chega com a versão do app depois da 0.1.14 (o módulo nativo mudou).
 
 ## O som da transmissão pega o Discord junto, e isso não é defeito do Syden
 

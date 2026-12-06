@@ -14,6 +14,9 @@
 
 // A faixa de idade que o Windows informa (idade.cpp).
 Napi::Value FaixaDeIdade(const Napi::CallbackInfo& info);
+// O teclado do Modo LAN (teclado.cpp).
+Napi::Value Teclado(const Napi::CallbackInfo& info);
+Napi::Value JanelaDoLan(const Napi::CallbackInfo& info);
 
 #include <windows.h>
 #include <objidl.h>
@@ -488,6 +491,8 @@ Napi::Object Init(Napi::Env env, Napi::Object exports) {
   exports.Set("janelaDaFrente", Napi::Function::New(env, JanelaDaFrente));
   exports.Set("stop", Napi::Function::New(env, Stop));
   exports.Set("faixaDeIdade", Napi::Function::New(env, FaixaDeIdade));
+  exports.Set("teclado", Napi::Function::New(env, Teclado));
+  exports.Set("janelaDoLan", Napi::Function::New(env, JanelaDoLan));
   return exports;
 }
 

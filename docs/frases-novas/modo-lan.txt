@@ -50,3 +50,22 @@ Convite mandado a {nome}. Quando aceitar, a medida começa sozinha.
 Chamar para o Modo LAN
 Ninguém nesta sala é seu amigo aceito.
 Por link
+
+O emulador junto (06/12/2026, JanelaDoModoLan.tsx → EmuladorJunto):
+Jogar um emulador juntos
+Escolha a janela do emulador. {nome} vê só ela.
+Escolher a janela
+{nome} está vendo a janela.
+Ao deixar, {nome} aperta teclas neste computador, só nesta janela e só com ela na frente. Alt, Ctrl, Windows, Tab, Esc e as teclas F não passam. Ctrl+Shift+F12 corta a qualquer hora.
+No emulador, configure o jogador de {nome} com estas teclas:
+Deixar {nome} mandar no teclado
+{nome} manda no teclado da janela do emulador.
+Volte para o emulador: com outra janela na frente, o comando não passa.
+Cortar o comando
+{nome} está no controle · Ctrl+Shift+F12 corta
+Escolha a JANELA do emulador (não a tela inteira).
+Outro programa usa Ctrl+Shift+F12: sem a tecla de emergência, o comando não liga.
+Não deu para ligar o comando agora.
+Cortado pela tecla de emergência.
+A janela do emulador fechou.
+Jogue com o teclado ou com o controle. O controle vira estas teclas no computador de {nome}:

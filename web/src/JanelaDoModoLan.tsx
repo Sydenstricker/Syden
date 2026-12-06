@@ -1,8 +1,9 @@
-import { Copy, Gamepad2, Network } from 'lucide-react';
+import { Copy, Gamepad2, Keyboard, Network, ShieldAlert } from 'lucide-react';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
 import { lerControle } from './controleDosJogos';
-import { controleDoTeclado, type EstadoDoLan, MedidaDoLan, type PedidoDoLan, resultadoEmTexto } from './modoLan';
+import { desktopBridge } from './desktop';
+import { CONTROLE_EM_TECLAS, controleDoTeclado, type EstadoDoLan, MedidaDoLan, type PedidoDoLan, resultadoEmTexto, TECLAS_DO_EMULADOR, teclasDoControle, type TipoDoJogo } from './modoLan';
 import { useT } from './i18n';
 
 // A Corrida só carrega quando o anfitrião começa a jogar (o pedaço dela é grande).
@@ -25,11 +26,18 @@ export function ModoLan({ socket, eu, pedido, aoFechar }: { socket: Socket; eu: 
   /** O teste de jogar junto: no anfitrião, a Corrida rodando; no convidado, a imagem que chega. */
   const [jogando, setJogando] = useState(false);
   const [video, setVideo] = useState<MediaStream | null>(null);
+  /** O que se joga: a Corrida do Syden, ou a janela de um emulador (só no app, que leva o comando ao Windows). */
+  const [tipo, setTipo] = useState<TipoDoJogo>('corrida');
+  const [comEmulador, setComEmulador] = useState(false);
+  useEffect(() => {
+    void desktopBridge?.lan?.disponivel().then(setComEmulador).catch(() => {});
+  }, []);
 
   useEffect(() => {
     const m = new MedidaDoLan(socket, pedido.papel, setEstado);
     medida.current = m;
-    m.aoJogo = (ativo, v) => {
+    m.aoJogo = (ativo, v, qual) => {
+      setTipo(qual);
       setJogando(ativo);
       setVideo(ativo ? v : null);
     };
@@ -115,14 +123,25 @@ export function ModoLan({ socket, eu, pedido, aoFechar }: { socket: Socket; eu: 
               <Copy size={14} aria-hidden="true" /> {copiado === 'resultado' ? t('Copiado') : t('Copiar o resultado')}
             </button>
             {pedido.papel === 'dono' && !jogando && estado.resultado.direto && (
-              <button type="button" className="btn-primary modo-lan-jogar" onClick={() => setJogando(true)}>
+              <button type="button" className="btn-primary modo-lan-jogar" onClick={() => { setTipo('corrida'); setJogando(true); }}>
                 <Gamepad2 size={16} aria-hidden="true" /> {t('Jogar a Corrida juntos')}
+              </button>
+            )}
+            {pedido.papel === 'dono' && !jogando && estado.resultado.direto && comEmulador && (
+              <button type="button" className="btn-secondary modo-lan-jogar" onClick={() => { setTipo('emulador'); setJogando(true); }}>
+                <Keyboard size={16} aria-hidden="true" /> {t('Jogar um emulador juntos')}
               </button>
             )}
             {pedido.papel === 'convidado' && !jogando && estado.resultado.direto && (
               <p className="modo-lan-nota">{t('Quando {nome} começar a Corrida, a imagem aparece aqui e você dirige.', { nome: estado.outro })}</p>
             )}
-            {jogando && medida.current && (
+            {jogando && medida.current && tipo === 'emulador' && (
+              <EmuladorJunto medida={medida.current} papel={pedido.papel} outro={estado.outro} video={video} aoParar={() => {
+                medida.current?.pararJogo();
+                setJogando(false);
+              }} />
+            )}
+            {jogando && medida.current && tipo === 'corrida' && (
               <JogoJunto medida={medida.current} papel={pedido.papel} eu={eu} outro={estado.outro} video={video} aoParar={() => {
                 medida.current?.pararJogo();
                 setJogando(false);
@@ -281,4 +300,183 @@ function JogoJunto({ medida, papel, eu, outro, video, aoParar }: { medida: Medid
       )}
     </div>
   );
+}
+
+/**
+ * O EMULADOR JUNTO (o passo 2 do Modo LAN, 06/12/2026; a regra de 23/11 reaberta só para isto). O anfitrião escolhe a
+ * JANELA do emulador no seletor do app; a imagem dela vai ao amigo pela ligação direta. O comando do amigo só vale depois
+ * do "sim" do anfitrião NESTA sessão (o botão "Deixar … mandar"), e quem o leva ao Windows é o app, com as proteções de
+ * desktop/src/comando-lan.js: só as teclas da lista, só com a janela na frente, a tecla de emergência e o aviso à vista.
+ */
+function EmuladorJunto({ medida, papel, outro, video, aoParar }: { medida: MedidaDoLan; papel: 'dono' | 'convidado'; outro: string; video: MediaStream | null; aoParar: () => void }) {
+  const t = useT();
+  const tela = useRef<HTMLVideoElement>(null);
+  const [fase, setFase] = useState<'escolher' | 'vendo' | 'armado'>('escolher');
+  const [aviso, setAviso] = useState<string | null>(null);
+  const [atraso, setAtraso] = useState<number | null>(null);
+  const lan = desktopBridge?.lan;
+
+  // O anfitrião: ao sair (parar, fechar), desarma e para a imagem. E ouve a tecla de emergência e a janela que fechou.
+  useEffect(() => {
+    if (papel !== 'dono' || !lan) return;
+    const tirar = lan.aoDesarmar((motivo) => {
+      medida.aoTeclas = null;
+      setFase('vendo');
+      setAviso(motivo === 'emergencia' ? t('Cortado pela tecla de emergência.') : t('A janela do emulador fechou.'));
+    });
+    return () => {
+      tirar();
+      medida.aoTeclas = null;
+      void lan.desarmar();
+    };
+  }, [medida, papel, lan, t]);
+
+  const escolher = async () => {
+    setAviso(null);
+    try {
+      desktopBridge?.prepararSeletor?.('window');
+      const fluxo = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 60 }, audio: false });
+      const faixa = fluxo.getVideoTracks()[0];
+      if (!faixa) return;
+      faixa.contentHint = 'motion';
+      if (await medida.transmitirFaixa(faixa, 'emulador', 8_000_000)) setFase('vendo');
+      else setAviso(t('Não deu para mandar a imagem do jogo.'));
+    } catch {
+      // desistiu no seletor: fica onde estava
+    }
+  };
+
+  const armar = async () => {
+    if (!lan) return;
+    setAviso(null);
+    const r = await lan.armar(t('{nome} está no controle · Ctrl+Shift+F12 corta', { nome: outro }));
+    if ('erro' in r) {
+      setAviso(
+        r.erro === 'janela' || r.erro === 'syden'
+          ? t('Escolha a JANELA do emulador (não a tela inteira).')
+          : r.erro === 'atalho'
+            ? t('Outro programa usa Ctrl+Shift+F12: sem a tecla de emergência, o comando não liga.')
+            : t('Não deu para ligar o comando agora.'),
+      );
+      return;
+    }
+    medida.aoTeclas = (teclas) => lan.teclas(teclas);
+    setFase('armado');
+  };
+
+  const cortar = () => {
+    medida.aoTeclas = null;
+    void lan?.desarmar();
+    setFase('vendo');
+  };
+
+  // O convidado: a imagem, e as teclas que segura (o teclado e o controle, este já em teclas), a cada mudança e a cada 50 ms.
+  useEffect(() => {
+    if (papel !== 'convidado') return;
+    if (tela.current && video) tela.current.srcObject = video;
+    const teclas = new Set<string>();
+    const desce = (e: KeyboardEvent) => {
+      if (!TECLAS_DO_EMULADOR.has(e.code)) return;
+      e.preventDefault();
+      teclas.add(e.code);
+    };
+    const sobe = (e: KeyboardEvent) => {
+      if (teclas.delete(e.code)) e.preventDefault();
+    };
+    const solta = () => teclas.clear();
+    window.addEventListener('keydown', desce);
+    window.addEventListener('keyup', sobe);
+    window.addEventListener('blur', solta);
+    let antes = '';
+    let ultimoEnvio = 0;
+    let quadro = 0;
+    const laco = () => {
+      const agora = [...new Set([...teclas, ...teclasDoControle(lerControle())])];
+      const chave = agora.join(',');
+      if (chave !== antes || performance.now() - ultimoEnvio > 50) {
+        medida.mandarTeclas(agora);
+        antes = chave;
+        ultimoEnvio = performance.now();
+      }
+      quadro = requestAnimationFrame(laco);
+    };
+    quadro = requestAnimationFrame(laco);
+    return () => {
+      cancelAnimationFrame(quadro);
+      medida.mandarTeclas([]);
+      window.removeEventListener('keydown', desce);
+      window.removeEventListener('keyup', sobe);
+      window.removeEventListener('blur', solta);
+    };
+  }, [medida, papel, video]);
+
+  useEffect(() => {
+    const i = setInterval(() => setAtraso(medida.atrasoAgora()), 1000);
+    return () => clearInterval(i);
+  }, [medida]);
+
+  const mapa = `↑↓←→ · A=${nomeDaTecla(CONTROLE_EM_TECLAS.a)} · B=${nomeDaTecla(CONTROLE_EM_TECLAS.b)} · X=${nomeDaTecla(CONTROLE_EM_TECLAS.x)} · Y=${nomeDaTecla(CONTROLE_EM_TECLAS.y)} · LB=${nomeDaTecla(CONTROLE_EM_TECLAS.ombroEsquerdo)} · RB=${nomeDaTecla(CONTROLE_EM_TECLAS.ombroDireito)} · Start=Enter · Select=Shift`;
+  const ms = (v: number | null) => (v === null ? '—' : `${Math.round(v)} ms`);
+
+  if (papel === 'convidado') {
+    return (
+      <div className="modo-lan-jogo">
+        <p className="modo-lan-nota">{t('Jogue com o teclado ou com o controle. O controle vira estas teclas no computador de {nome}:', { nome: outro })}</p>
+        <p className="modo-lan-nota modo-lan-mapa">{mapa}</p>
+        <video ref={tela} className="modo-lan-video" autoPlay playsInline muted />
+        <dl className="modo-lan-numeros">
+          <dt>{t('Atraso de ida e volta')}</dt>
+          <dd>{ms(atraso)}</dd>
+        </dl>
+      </div>
+    );
+  }
+
+  return (
+    <div className="modo-lan-jogo">
+      {fase === 'escolher' && (
+        <>
+          <p>{t('Escolha a janela do emulador. {nome} vê só ela.', { nome: outro })}</p>
+          <button type="button" className="btn-primary" onClick={() => void escolher()}>
+            {t('Escolher a janela')}
+          </button>
+        </>
+      )}
+      {fase === 'vendo' && (
+        <>
+          <p>{t('{nome} está vendo a janela.', { nome: outro })}</p>
+          <p className="modo-lan-nota">
+            <ShieldAlert size={14} aria-hidden="true" /> {t('Ao deixar, {nome} aperta teclas neste computador, só nesta janela e só com ela na frente. Alt, Ctrl, Windows, Tab, Esc e as teclas F não passam. Ctrl+Shift+F12 corta a qualquer hora.', { nome: outro })}
+          </p>
+          <p className="modo-lan-nota">{t('No emulador, configure o jogador de {nome} com estas teclas:', { nome: outro })}</p>
+          <p className="modo-lan-nota modo-lan-mapa">{mapa}</p>
+          <button type="button" className="btn-primary" onClick={() => void armar()}>
+            {t('Deixar {nome} mandar no teclado', { nome: outro })}
+          </button>
+        </>
+      )}
+      {fase === 'armado' && (
+        <>
+          <p className="modo-lan-bom">{t('{nome} manda no teclado da janela do emulador.', { nome: outro })}</p>
+          <p className="modo-lan-nota">{t('Volte para o emulador: com outra janela na frente, o comando não passa.')}</p>
+          <button type="button" className="btn-secondary" onClick={cortar}>
+            {t('Cortar o comando')}
+          </button>
+        </>
+      )}
+      {aviso && <p className="modo-lan-ruim" role="alert">{aviso}</p>}
+      <dl className="modo-lan-numeros">
+        <dt>{t('Atraso de ida e volta')}</dt>
+        <dd>{ms(atraso)}</dd>
+      </dl>
+      <button type="button" className="btn-secondary" onClick={aoParar}>
+        {t('Parar o jogo')}
+      </button>
+    </div>
+  );
+}
+
+/** "KeyX" → "X", "ShiftRight" → "Shift": o nome que está na tecla. */
+function nomeDaTecla(code: string) {
+  return code.replace(/^Key|^Digit/, '').replace(/Right$|Left$/, '');
 }
