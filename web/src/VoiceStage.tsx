@@ -1660,6 +1660,15 @@ export function Stage({
         </div>
       )}
 
+      {/* A PRÓPRIA CÂMERA ESCONDIDA (06/12/2026, relato: "ela não conseguia se ver dentro da chamada"): o "Mostrar a minha
+          própria câmera" do botão direito fica guardado para sempre, e desligado o quadro some sem dizer nada. Com a câmera
+          ligada e escondida, a tela diz isso e devolve com um clique (a mesma frase do menu, já traduzida). */}
+      {voice.media.video && !ajustes.mostrarMinhaCamera && (
+        <button type="button" className="camera-escondida" onClick={() => updateSettings({ mostrarMinhaCamera: true })}>
+          <Eye size={16} /> {t('Mostrar a minha própria câmera')}
+        </button>
+      )}
+
       <StartAudio label={t('Clique para ativar o áudio')} className="start-audio" />
 
       <div className="stage-controls">
