@@ -16,6 +16,7 @@ import type { Socket } from 'socket.io-client';
 import { api } from './api';
 import { type Controle, definirControleRemoto } from './controleDosJogos';
 import { ondeRoda } from './ondeRoda';
+import { opusEstereo, somDaPagina, type SomDoJogo } from './somDoLan';
 
 export type Papel = 'dono' | 'convidado';
 /** O que se joga junto: a Corrida do Syden (o comando entra na página) ou a janela de um emulador (o comando vira teclas). */
@@ -171,7 +172,9 @@ export class MedidaDoLan {
   // O TESTE DE JOGAR JUNTO (o passo 1): o anfitrião roda um jogo do Syden e manda a imagem; o convidado manda o controle.
   private canalDoControle: RTCDataChannel | null = null;
   private transceptor: RTCRtpTransceiver | null = null;
+  private transceptorDoSom: RTCRtpTransceiver | null = null;
   private faixaDoJogo: MediaStreamTrack | null = null;
+  private somDoJogo: SomDoJogo | null = null;
   private videoRecebido: MediaStream | null = null;
   private recentes: number[] = [];
   private pingContinuo: ReturnType<typeof setInterval> | null = null;
@@ -322,8 +325,10 @@ export class MedidaDoLan {
       if (pc.connectionState === 'failed') this.falhar();
     };
     pc.ondatachannel = (e) => this.prepararCanal(e.channel);
+    // A imagem e o som chegam em transceptores separados, sem fluxo comum: juntam-se num só, para o <video> tocar os dois.
     pc.ontrack = (e) => {
-      this.videoRecebido = e.streams[0] ?? new MediaStream([e.track]);
+      if (!this.videoRecebido) this.videoRecebido = new MediaStream();
+      this.videoRecebido.addTrack(e.track);
     };
     return pc;
   }
@@ -355,9 +360,12 @@ export class MedidaDoLan {
     this.prepararCanal(pc.createDataChannel('controle', { ordered: false, maxRetransmits: 0 }));
     // O lugar do vídeo do jogo já vai na oferta: começar a jogar só troca a faixa, sem negociar de novo.
     this.transceptor = pc.addTransceiver('video', { direction: 'sendonly' });
+    // E o do som do jogo (06/12/2026): também na oferta, pela mesma razão.
+    this.transceptorDoSom = pc.addTransceiver('audio', { direction: 'sendonly' });
     const oferta = await pc.createOffer();
-    await pc.setLocalDescription(oferta);
-    await this.mandar({ t: 'oferta', sdp: oferta.sdp ?? '' });
+    const sdp = opusEstereo(oferta.sdp ?? '');
+    await pc.setLocalDescription({ type: 'offer', sdp });
+    await this.mandar({ t: 'oferta', sdp });
   }
 
   private async receber(dados: string) {
@@ -373,8 +381,9 @@ export class MedidaDoLan {
       await pc.setRemoteDescription({ type: 'offer', sdp: sinal.sdp });
       for (const c of this.pendentes.splice(0)) await pc.addIceCandidate(c).catch(() => {});
       const resposta = await pc.createAnswer();
-      await pc.setLocalDescription(resposta);
-      await this.mandar({ t: 'resposta', sdp: resposta.sdp ?? '' });
+      const sdp = opusEstereo(resposta.sdp ?? '');
+      await pc.setLocalDescription({ type: 'answer', sdp });
+      await this.mandar({ t: 'resposta', sdp });
     } else if (sinal.t === 'resposta' && this.papel === 'dono' && this.pc) {
       await this.pc.setRemoteDescription({ type: 'answer', sdp: sinal.sdp });
       for (const c of this.pendentes.splice(0)) await this.pc.addIceCandidate(c).catch(() => {});
@@ -531,20 +540,35 @@ export class MedidaDoLan {
   /** O anfitrião: começa a mandar a imagem do jogo (o canvas) e a obedecer ao controle do convidado. */
   async transmitirJogo(canvas: HTMLCanvasElement) {
     const faixa = canvas.captureStream(30).getVideoTracks()[0];
-    return faixa ? this.transmitirFaixa(faixa, 'corrida', 3_000_000) : false;
+    return faixa ? this.transmitirFaixa(faixa, 'corrida', 3_000_000, somDaPagina()) : false;
   }
 
   /**
    * O anfitrião: manda uma faixa de vídeo (o canvas da Corrida, ou a janela do emulador escolhida no seletor) e passa a
    * obedecer ao convidado: na Corrida pelo controle da página, no emulador pelas teclas (que o app leva ao Windows).
    */
-  async transmitirFaixa(faixa: MediaStreamTrack, tipo: TipoDoJogo, maxBitrate: number) {
-    if (this.papel !== 'dono' || !this.transceptor) return false;
+  async transmitirFaixa(faixa: MediaStreamTrack, tipo: TipoDoJogo, maxBitrate: number, som: SomDoJogo | null = null) {
+    if (this.papel !== 'dono' || !this.transceptor) {
+      som?.stop();
+      return false;
+    }
     this.tipoDoJogo = tipo;
     this.ultimaSeqRecebida = 0;
     this.faixaDoJogo?.stop();
     this.faixaDoJogo = faixa;
     await this.transceptor.sender.replaceTrack(faixa);
+    this.somDoJogo?.stop();
+    this.somDoJogo = som;
+    if (this.transceptorDoSom) {
+      const s = this.transceptorDoSom.sender;
+      await s.replaceTrack(som?.track ?? null).catch(() => {});
+      const ps = s.getParameters();
+      if (som && ps.encodings?.[0]) {
+        ps.encodings[0].maxBitrate = 128_000;
+        ps.encodings[0].networkPriority = 'high';
+        await s.setParameters(ps).catch(() => {});
+      }
+    }
     const p = this.transceptor.sender.getParameters();
     if (p.encodings?.[0]) {
       p.encodings[0].maxBitrate = maxBitrate;
@@ -657,6 +681,9 @@ export class MedidaDoLan {
       this.faixaDoJogo.stop();
       this.faixaDoJogo = null;
       void this.transceptor?.sender.replaceTrack(null).catch(() => {});
+      void this.transceptorDoSom?.sender.replaceTrack(null).catch(() => {});
+      this.somDoJogo?.stop();
+      this.somDoJogo = null;
       definirControleRemoto(null);
       if (this.tipoDoJogo === 'emulador') this.aoTeclas?.([]);
     }

@@ -19,8 +19,32 @@ const PONTE_FALSA = () => {
   window.__lan = { armado: false, teclas: [], avisos: [] };
   let aoDesarmar = null;
   // O resto da ponte (os `on…` que o site assina ao abrir) responde com nada, como num app que não tem a função.
+  // O som da janela (06/12/2026): a captura do app, simulada como o modo de teste dele (um tom de 440 Hz em pedaços de 10 ms).
+  let timer = null;
   const base = {
     prepararSeletor: () => {},
+    somEscolhido: () => true,
+    screenAudio: {
+      available: async () => true,
+      start: async () => ({ ok: true, source: 'fake' }),
+      stop: () => {
+        clearInterval(timer);
+        timer = null;
+      },
+      onChunk: (fn) => {
+        let fase = 0;
+        timer = setInterval(() => {
+          const pcm = new Float32Array(480 * 2);
+          for (let i = 0; i < 480; i++) {
+            const x = Math.sin(fase) * 0.25;
+            fase += (2 * Math.PI * 440) / 48000;
+            pcm[i * 2] = pcm[i * 2 + 1] = x;
+          }
+          fn(pcm);
+        }, 10);
+        return () => clearInterval(timer);
+      },
+    },
     lan: {
       disponivel: async () => true,
       armar: async (aviso) => {
@@ -103,6 +127,25 @@ try {
     return v && v.videoWidth > 0 && v.currentTime > 0.5;
   }, null, { timeout: 30000 }).then(() => ok('a janela do emulador chega à bia')).catch(() => falhou('a imagem não chegou'));
   await ana.screenshot({ path: `${FOTOS}/1-anfitria-antes-de-deixar.png` });
+  // o som da janela do emulador chega à bia
+  const som = await bia.evaluate(async () => {
+    const faixa = document.querySelector('.modo-lan-video')?.srcObject?.getAudioTracks?.()[0];
+    if (!faixa) return { faixa: false };
+    const ctx = new AudioContext();
+    await ctx.resume().catch(() => {});
+    const analisador = ctx.createAnalyser();
+    ctx.createMediaStreamSource(new MediaStream([faixa])).connect(analisador);
+    const amostra = new Float32Array(analisador.fftSize);
+    let pico = 0;
+    for (let i = 0; i < 15; i++) {
+      await new Promise((r) => setTimeout(r, 100));
+      analisador.getFloatTimeDomainData(amostra);
+      for (const x of amostra) pico = Math.max(pico, Math.abs(x));
+    }
+    void ctx.close();
+    return { faixa: true, pico };
+  });
+  som.faixa && som.pico > 0.05 ? ok(`o som da janela do emulador chega à bia (pico ${som.pico.toFixed(2)})`) : falhou(`o som do emulador não chegou: ${JSON.stringify(som)}`);
 
   // antes do "sim": a bia aperta, nada vai ao app
   await bia.keyboard.down('KeyX');

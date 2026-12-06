@@ -1,8 +1,9 @@
-import { Copy, Gamepad2, Keyboard, Network, ShieldAlert } from 'lucide-react';
+import { Copy, Gamepad2, Keyboard, Network, ShieldAlert, Volume2, VolumeX } from 'lucide-react';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
 import { lerControle } from './controleDosJogos';
 import { desktopBridge } from './desktop';
+import { captureAppAudio } from './screenAudio';
 import { CONTROLE_EM_TECLAS, controleDoTeclado, type EstadoDoLan, MedidaDoLan, type PedidoDoLan, resultadoEmTexto, TECLAS_DO_EMULADOR, teclasDoControle, type TipoDoJogo } from './modoLan';
 import { useT } from './i18n';
 
@@ -196,7 +197,6 @@ export function ModoLan({ socket, eu, pedido, aoFechar }: { socket: Socket; eu: 
 function JogoJunto({ medida, papel, eu, outro, video, aoParar }: { medida: MedidaDoLan; papel: 'dono' | 'convidado'; eu: number; outro: string; video: MediaStream | null; aoParar: () => void }) {
   const t = useT();
   const area = useRef<HTMLDivElement>(null);
-  const tela = useRef<HTMLVideoElement>(null);
   const [numeros, setNumeros] = useState<{ atraso: number | null; buffer: number | null; fps: number | null; total: number | null }>({ atraso: null, buffer: null, fps: null, total: null });
   const [semImagem, setSemImagem] = useState(false);
 
@@ -219,7 +219,6 @@ function JogoJunto({ medida, papel, eu, outro, video, aoParar }: { medida: Medid
   // O convidado: a imagem no vídeo, e o controle (ou o teclado) a cada quadro.
   useEffect(() => {
     if (papel !== 'convidado') return;
-    if (tela.current && video) tela.current.srcObject = video;
     const teclas = new Set<string>();
     const JOGO = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'];
     const desce = (e: KeyboardEvent) => {
@@ -276,7 +275,7 @@ function JogoJunto({ medida, papel, eu, outro, video, aoParar }: { medida: Medid
       ) : (
         <>
           <p className="modo-lan-nota">{t('Dirija com o controle ou com as setas: Espaço derrapa, E usa o item.')}</p>
-          <video ref={tela} className="modo-lan-video" autoPlay playsInline muted />
+          <TelaDoJogo video={video} />
         </>
       )}
       <dl className="modo-lan-numeros">
@@ -310,7 +309,6 @@ function JogoJunto({ medida, papel, eu, outro, video, aoParar }: { medida: Medid
  */
 function EmuladorJunto({ medida, papel, outro, video, aoParar }: { medida: MedidaDoLan; papel: 'dono' | 'convidado'; outro: string; video: MediaStream | null; aoParar: () => void }) {
   const t = useT();
-  const tela = useRef<HTMLVideoElement>(null);
   const [fase, setFase] = useState<'escolher' | 'vendo' | 'armado'>('escolher');
   const [aviso, setAviso] = useState<string | null>(null);
   const [atraso, setAtraso] = useState<number | null>(null);
@@ -335,11 +333,15 @@ function EmuladorJunto({ medida, papel, outro, video, aoParar }: { medida: Medid
     setAviso(null);
     try {
       desktopBridge?.prepararSeletor?.('window');
-      const fluxo = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 60 }, audio: false });
+      // audio: true só faz o seletor do app mostrar o "compartilhar áudio"; o som vem da captura do app, só do programa
+      // da janela escolhida (screenAudio.ts), e não pelo navegador.
+      const fluxo = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 60 }, audio: true });
+      for (const a of fluxo.getAudioTracks()) a.stop();
       const faixa = fluxo.getVideoTracks()[0];
       if (!faixa) return;
       faixa.contentHint = 'motion';
-      if (await medida.transmitirFaixa(faixa, 'emulador', 8_000_000)) setFase('vendo');
+      const som = desktopBridge?.somEscolhido?.() !== false ? await captureAppAudio() : null;
+      if (await medida.transmitirFaixa(faixa, 'emulador', 8_000_000, som)) setFase('vendo');
       else setAviso(t('Não deu para mandar a imagem do jogo.'));
     } catch {
       // desistiu no seletor: fica onde estava
@@ -373,7 +375,6 @@ function EmuladorJunto({ medida, papel, outro, video, aoParar }: { medida: Medid
   // O convidado: a imagem, e as teclas que segura (o teclado e o controle, este já em teclas), a cada mudança e a cada 50 ms.
   useEffect(() => {
     if (papel !== 'convidado') return;
-    if (tela.current && video) tela.current.srcObject = video;
     const teclas = new Set<string>();
     const desce = (e: KeyboardEvent) => {
       if (!TECLAS_DO_EMULADOR.has(e.code)) return;
@@ -423,7 +424,7 @@ function EmuladorJunto({ medida, papel, outro, video, aoParar }: { medida: Medid
       <div className="modo-lan-jogo">
         <p className="modo-lan-nota">{t('Jogue com o teclado ou com o controle. O controle vira estas teclas no computador de {nome}:', { nome: outro })}</p>
         <p className="modo-lan-nota modo-lan-mapa">{mapa}</p>
-        <video ref={tela} className="modo-lan-video" autoPlay playsInline muted />
+        <TelaDoJogo video={video} />
         <dl className="modo-lan-numeros">
           <dt>{t('Atraso de ida e volta')}</dt>
           <dd>{ms(atraso)}</dd>
@@ -479,4 +480,51 @@ function EmuladorJunto({ medida, papel, outro, video, aoParar }: { medida: Medid
 /** "KeyX" → "X", "ShiftRight" → "Shift": o nome que está na tecla. */
 function nomeDaTecla(code: string) {
   return code.replace(/^Key|^Digit/, '').replace(/Right$|Left$/, '');
+}
+
+/**
+ * O que o convidado vê E OUVE (o som do jogo desde 06/12/2026), com o volume dele, lembrado no aparelho. Se o navegador
+ * não deixar tocar com som sozinho, toca mudo e o botão do alto-falante liga.
+ */
+function TelaDoJogo({ video }: { video: MediaStream | null }) {
+  const t = useT();
+  const tela = useRef<HTMLVideoElement>(null);
+  const [volume, setVolume] = useState(() => {
+    const v = Number(localStorage.getItem('syden.lanVolume') ?? '0.8');
+    return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0.8;
+  });
+  const [mudo, setMudo] = useState(false);
+  useEffect(() => {
+    const v = tela.current;
+    if (!v || !video) return;
+    v.srcObject = video;
+    v.muted = false;
+    void v.play().catch(() => {
+      v.muted = true;
+      setMudo(true);
+      void v.play().catch(() => {});
+    });
+  }, [video]);
+  useEffect(() => {
+    if (tela.current) tela.current.volume = volume;
+    localStorage.setItem('syden.lanVolume', String(volume));
+  }, [volume]);
+  const alternar = () => {
+    const v = tela.current;
+    if (!v) return;
+    v.muted = !mudo;
+    setMudo(!mudo);
+    if (!v.muted) void v.play().catch(() => {});
+  };
+  return (
+    <>
+      <video ref={tela} className="modo-lan-video" autoPlay playsInline />
+      <div className="modo-lan-som">
+        <button type="button" className="btn-icon" onClick={alternar} aria-label={mudo ? t('Ligar o som do jogo') : t('Desligar o som do jogo')} title={mudo ? t('Ligar o som do jogo') : t('Desligar o som do jogo')}>
+          {mudo ? <VolumeX size={16} /> : <Volume2 size={16} />}
+        </button>
+        <input type="range" min={0} max={1} step={0.05} value={volume} onChange={(e) => setVolume(Number(e.target.value))} aria-label={t('Volume do jogo')} />
+      </div>
+    </>
+  );
 }

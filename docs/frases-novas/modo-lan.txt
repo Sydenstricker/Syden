@@ -69,3 +69,8 @@ Não deu para ligar o comando agora.
 Cortado pela tecla de emergência.
 A janela do emulador fechou.
 Jogue com o teclado ou com o controle. O controle vira estas teclas no computador de {nome}:
+
+# O som do jogo (06/12/2026)
+Ligar o som do jogo
+Desligar o som do jogo
+Volume do jogo

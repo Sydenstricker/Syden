@@ -46,3 +46,12 @@ test('o controle vira as teclas do padrão do RetroArch, e todas estão na lista
   assert.deepEqual(teclasDoControle({ ...parado, direcao: 0.3 }), [], 'zona morta');
   assert.deepEqual(teclasDoControle({ ...parado, cima: true, vertical: -1 }), ['ArrowUp'], 'sem repetir');
 });
+
+test('o som do jogo vai em estéreo, a 128 kbps e sem cortar o silêncio', async () => {
+  const { opusEstereo } = await import('../src/somDoLan.ts');
+  const sdp = 'm=audio 9 UDP/TLS/RTP/SAVPF 111 63\r\na=rtpmap:111 opus/48000/2\r\na=fmtp:111 minptime=10;useinbandfec=1;usedtx=1\r\na=rtpmap:63 red/48000/2\r\n';
+  const novo = opusEstereo(sdp);
+  assert.match(novo, /a=fmtp:111 minptime=10;useinbandfec=1;stereo=1;sprop-stereo=1;maxaveragebitrate=128000;usedtx=0\r\n/);
+  assert.equal(opusEstereo(novo), novo, 'aplicar duas vezes não repete');
+  assert.equal(opusEstereo('m=video 9 UDP/TLS/RTP/SAVPF 96\r\n'), 'm=video 9 UDP/TLS/RTP/SAVPF 96\r\n', 'sem Opus, nada muda');
+});

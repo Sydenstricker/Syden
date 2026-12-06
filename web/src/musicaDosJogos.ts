@@ -355,3 +355,12 @@ export function useMusicaDaPartida(jogo: string | null, rodando: boolean) {
 if (import.meta.env?.DEV && typeof window !== 'undefined') {
   (window as unknown as { musicaDosJogos: () => Trilha | null }).musicaDosJogos = () => maestro.tocando();
 }
+
+/** O MODO LAN: uma cópia da música desta página numa faixa, para o anfitrião mandar ao amigo (ver derivarSomDosJogos). */
+export function derivarMusicaDosJogos(): { stream: MediaStream; parar: () => void } | null {
+  const a = contexto();
+  if (!a || !saida) return null;
+  const d = a.createMediaStreamDestination();
+  saida.connect(d);
+  return { stream: d.stream, parar: () => saida?.disconnect(d) };
+}

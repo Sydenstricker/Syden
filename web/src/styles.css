@@ -22378,6 +22378,16 @@ body.arrastando-barra {
   border-radius: 6px;
   image-rendering: pixelated;
 }
+/* O som do jogo de quem joga de longe (06/12/2026): o alto-falante e o volume, embaixo da imagem. */
+.modo-lan-som {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.modo-lan-som input[type="range"] {
+  width: 140px;
+}
 /* O Modo LAN na aba de saúde (RelatoriosDoLan.tsx). */
 .lan-relatorio {
   margin-top: 8px;

@@ -3039,8 +3039,12 @@ vídeo, o próximo degrau. "Copiar o resultado" dá o texto para colar na conver
   comando, tudo solta; a tecla de emergência Ctrl+Shift+F12 (global; se outro programa a usa, não arma); o aviso "{nome} está no
   controle · Ctrl+Shift+F12 corta" no alto da tela, por cima de tudo, sem pegar clique nem foco, enquanto armado; e desarma ao fechar,
   recarregar ou a janela do emulador fechar. A tela inteira e as janelas do próprio Syden não armam. A lista de teclas é a mesma nos
-  dois lados (o teste cobra). **Sem mouse e sem controle virtual** (o mouse do Windows é um só; controle virtual pede driver). **Sem o
-  som do emulador** (a ligação foi negociada só com vídeo; o som pede renegociar: próximo degrau). Testes: `web/test/modo-lan-emulador.test.ts`,
+  dois lados (o teste cobra). **Sem mouse e sem controle virtual** (o mouse do Windows é um só; controle virtual pede driver). **O SOM (06/12/2026, pedido dele: "precisa ter som, para a experiência ser legal")**: o lugar do som vai na
+  oferta, como o da imagem (`transceptorDoSom`), em Opus estéreo a 128 kbps sem DTX (`opusEstereo` em somDoLan.ts, na oferta e na
+  resposta). No emulador, o som da JANELA escolhida, pela captura do app (`captureAppAudio`, só o programa dela; o "compartilhar
+  áudio" do seletor desliga); na Corrida, uma cópia dos efeitos e da música da página (`derivarSomDosJogos`, `derivarMusicaDosJogos`).
+  O convidado tem o alto-falante e o volume embaixo da imagem (`TelaDoJogo`, lembrado no aparelho). **Limite:** a captura do app é uma
+  só; transmitir a tela na chamada ao mesmo tempo que o emulador tira o som de um dos dois. Testes: `web/test/modo-lan-emulador.test.ts`,
   `desktop/test/comando-lan-electron.js` (o Windows de verdade, com um segundo Electron fazendo de emulador; pede o PC parado, senão a
   janela do teste não vem à frente e ele avisa) e `e2e/modo-lan-emulador.mjs` (a página, com a ponte do app simulada). Passaram.
   **Ninguém jogou com um emulador de verdade nem entre duas casas.** Chega com a versão do app depois da 0.1.14 (o módulo nativo mudou).

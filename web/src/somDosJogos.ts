@@ -92,6 +92,8 @@ export function aoMudarSomDosJogos(f: (mudo: boolean) => void): () => void {
 
 let ctx: AudioContext | null = null;
 let saida: GainNode | null = null;
+/** A cópia do som dos jogos que o Modo LAN manda ao amigo (ver derivarSomDosJogos). */
+let derivacao: MediaStreamAudioDestinationNode | null = null;
 function audio(): AudioContext | null {
   if (typeof window === 'undefined' || !('AudioContext' in window)) return null;
   if (!ctx) {
@@ -100,6 +102,7 @@ function audio(): AudioContext | null {
       saida = ctx.createGain();
       saida.gain.value = 0.16;
       saida.connect(ctx.destination);
+      if (derivacao) saida.connect(derivacao);
     } catch {
       return null;
     }
@@ -194,6 +197,7 @@ function tocarAmostra(a: AudioContext, efeito: Efeito): boolean {
     saidaDasAmostras = a.createGain();
     saidaDasAmostras.gain.value = 0.3;
     saidaDasAmostras.connect(a.destination);
+    if (derivacao) saidaDasAmostras.connect(derivacao);
   }
   const fonte = a.createBufferSource();
   fonte.buffer = ja[Math.floor(Math.random() * ja.length)];
@@ -411,6 +415,33 @@ export function criarMotor() {
       g.gain.setTargetAtTime(0, a.currentTime, 0.03);
       o.stop(a.currentTime + 0.2);
       o2.stop(a.currentTime + 0.2);
+    },
+  };
+}
+
+/**
+ * O MODO LAN (06/12/2026): uma cópia do som dos jogos desta página numa faixa, para o anfitrião mandar ao amigo junto com a
+ * imagem. É a mesma saída que vai às caixas de som (com o mudo dos jogos valendo para as duas). Uma de cada vez.
+ */
+export function derivarSomDosJogos(): { stream: MediaStream; parar: () => void } | null {
+  const a = audio();
+  if (!a || !saida) return null;
+  if (derivacao) derivacao.disconnect();
+  const d = a.createMediaStreamDestination();
+  derivacao = d;
+  saida.connect(d);
+  saidaDasAmostras?.connect(d);
+  return {
+    stream: d.stream,
+    parar: () => {
+      if (derivacao !== d) return;
+      saida?.disconnect(d);
+      try {
+        saidaDasAmostras?.disconnect(d);
+      } catch {
+        /* nunca ligada */
+      }
+      derivacao = null;
     },
   };
 }

@@ -92,6 +92,28 @@ try {
   andou > 0.02 && andou < 0.9
     ? ok(`o kart da ana anda com o acelerador da bia (${(andou * 100).toFixed(1)}% da volta em 3 s)`)
     : falhou(`o kart não andou: ${andou1} → ${andou2}`);
+  // O SOM (06/12/2026): o ronco do kart da ana chega à bia pela ligação direta, junto com a imagem.
+  const som = await bia.evaluate(async () => {
+    const v = document.querySelector('.modo-lan-video');
+    const faixa = v?.srcObject?.getAudioTracks?.()[0];
+    if (!faixa) return { faixa: false };
+    const ctx = new AudioContext();
+    await ctx.resume().catch(() => {});
+    const analisador = ctx.createAnalyser();
+    ctx.createMediaStreamSource(new MediaStream([faixa])).connect(analisador);
+    const amostra = new Float32Array(analisador.fftSize);
+    let pico = 0;
+    for (let i = 0; i < 20; i++) {
+      await new Promise((r) => setTimeout(r, 100));
+      analisador.getFloatTimeDomainData(amostra);
+      for (const x of amostra) pico = Math.max(pico, Math.abs(x));
+    }
+    void ctx.close();
+    return { faixa: true, estado: faixa.readyState, pico, mudo: v.muted, volume: v.volume };
+  });
+  som.faixa && som.estado === 'live' && som.pico > 0.001
+    ? ok(`o som da Corrida chega à bia (pico ${som.pico.toFixed(3)}${som.mudo ? ', o navegador começou mudo' : ''})`)
+    : falhou(`o som não chegou: ${JSON.stringify(som)}`);
   await bia.keyboard.down('ArrowRight');
   await bia.waitForTimeout(800);
   const naAna = await ana.evaluate(() => window.lanControles ?? null);
