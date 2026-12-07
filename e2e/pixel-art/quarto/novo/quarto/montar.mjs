@@ -111,6 +111,12 @@ const FONTES = {
   // à toa, de vez em quando (só o mascote 3D tem; sem a pasta, não acontece). Depois do parado: a âncora vem dele.
   varrendo: ['baixa-120/animacoes/varrendo'],
   falando: ['baixa-120/animacoes/falando'],
+  // A LANTERNA (ideia dele, 01/12/2026; PixelLab em 07/12/2026): de noite, à toa no quarto, ele anda e para com a lanterna
+  // acesa, e de vez em quando varre o quarto com ela (procurando). A luz é feita por código (focoDaLanterna). Corpo sem estas
+  // pastas não pega a lanterna (sem CAIR: andar sem ela com a luz saindo da mão seria mentir).
+  'andando-lanterna': ['baixa-120/animacoes/andando-lanterna'],
+  'parado-lanterna': ['estados/segurando-lanterna'],
+  'procurando-lanterna': ['baixa-120/animacoes/procurando-lanterna'],
   // o coelho do balcão acena para quem chega pela porta de entrada do salão (chegouAlguem); só o do PixelLab tem
   acenando: ['baixa-120/animacoes/acenando'],
   // ASSISTINDO À TRANSMISSÃO (relato dele, 09/11/2026: "os coelhos parados no sofá parecem que estão dormindo; estão
@@ -181,6 +187,7 @@ function resolverAnimacoes(base, pl, doPixelLabSempre, cair = {}, aceita = () =>
   const r = {};
   for (const [nome, pastas0] of Object.entries(FONTES)) {
     if (CENA !== 'salao' && SO_NO_SALAO.includes(nome)) continue;
+    if (CENA === 'salao' && nome.endsWith('-lanterna')) continue; // a lanterna é do quarto
     r[nome] = {};
     const pastas = [...pastas0, ...(cair[nome] ?? [])];
     for (const nossa of Object.keys(DELES)) {
@@ -4186,6 +4193,27 @@ if (CENA === 'salao') document.body.classList.add('salao');
     aproximar([s[0] + 0.5, s[1] + 0.5], false, null, () => { if (volta) ir(volta); });
   }
   const quadroBuf = new Uint8ClampedArray(W * W * 4), peBuf = new Int16Array(W).fill(-1), semSombra = new Uint8ClampedArray(W * W * 4);
+  // A LANTERNA (ver FONTES): só no quarto, de noite, e só com o corpo que tem as poses dela.
+  let lanternaAgora = null;
+  const lanternaNaMao = () => CENA === 'quarto' && modo === 'noite' && !!Object.keys(ANIM['andando-lanterna'] ?? {}).length && !!Object.keys(ANIM['parado-lanterna'] ?? {}).length;
+  const vaiEVolta = (i, n) => { if (n < 2) return 0; const p = i % (2 * n - 2); return p < n ? p : 2 * n - 2 - p; };
+  // a direção em (u, v) de cada uma das 8 (as diagonais da tela são os eixos da grade; as retas, o meio entre duas)
+  const R2 = Math.SQRT1_2, VET8 = { sudoeste: [1, 0], sudeste: [0, 1], nordeste: [-1, 0], noroeste: [0, -1], sul: [R2, R2], leste: [-R2, R2], oeste: [R2, -R2], norte: [-R2, -R2] };
+  // O FOCO DA LANTERNA: o mesmo leque dos aparelhos (focoDe), saindo da mão dele, girado pela varrida.
+  function focoDaLanterna() {
+    const L = lanternaAgora; if (!L) return null;
+    const [f0u, f0v] = VET8[L.dir] ?? VET8.sudeste, c = Math.cos(L.ang), s = Math.sin(L.ang);
+    const fu = f0u * c - f0v * s, fv = f0u * s + f0v * c, alcance = 4.2, largura = 1.1, u0 = L.u + fu * 0.35, v0 = L.v + fv * 0.35;
+    const cantos = [[u0 - fv * 0.6, v0 + fu * 0.6], [u0 + fv * 0.6, v0 - fu * 0.6], [u0 + fu * alcance - fv * largura, v0 + fv * alcance + fu * largura], [u0 + fu * alcance + fv * largura, v0 + fv * alcance - fu * largura]].map(([a, b]) => ponto(a, b));
+    const caixa = [Math.floor(Math.min(...cantos.map((q) => q[0]))) - 4, Math.floor(Math.min(...cantos.map((q) => q[1]))) - 70, Math.ceil(Math.max(...cantos.map((q) => q[0]))) + 4, Math.ceil(Math.max(...cantos.map((q) => q[1]))) + 4];
+    return { u0, v0, fu, fv, cor: [255, 236, 190], alcance, largura, forca: 0.42, caixa };
+  }
+  // [x, y, alcance, força, cor] da lâmpada da lanterna: no meio do facho, um pouco acima do chão (onde está o que ela ilumina)
+  function lampadaDaLanterna(F) {
+    const [x, y] = ponto(F.u0 + F.fu * 1.8, F.v0 + F.fv * 1.8);
+    return [x, y - 10, 40, 0.38, F.cor.map((c) => c / 255)];
+  }
+  window.lanternaDoTeste = () => ({ naMao: lanternaNaMao(), agora: lanternaAgora && { ...lanternaAgora }, foco: focoDaLanterna() }); // para o teste
   let ultimaCaixa = null, coelhoPe = null, coelhoTopo = 0, coelhoChave = 0, rotuloDoQuadro = '', coelhoLinha = W, coelhoSobre = null, coelhoAtras = false, coelhoAtrasDaMesa = false;
   function pecaDoCoelho() {
     const tr = coelho.trans, ap = coelho.aproximar;
@@ -4235,10 +4263,14 @@ if (CENA === 'salao') document.body.classList.add('salao');
       peBuf.fill(-1);
     }
     // A ANIMAÇÃO pelo que ele está fazendo: andando, sentado (lendo ou dormindo, na cama), falando de pé, ou parado.
-    const nomeAnim = FORCAR?.anim ? FORCAR.anim : coelho.caminho.length || ap ? 'andando'
+    const nomeAnim0 = FORCAR?.anim ? FORCAR.anim : coelho.caminho.length || ap ? 'andando'
       : pt && pt.onde ? (coelho.pose === 'lendo' ? 'lendo' : coelho.pose === 'dormindo' ? (coelho.largado || performance.now() - coelho.desde > 20000 ? 'dormindo-largado' : 'dormindo') : coelho.destino === 'poltrona' ? 'sentado-poltrona' : coelho.destino === 'cadeira' ? (coelho.cadeiraFase === 'mesa' ? 'no-computador' : 'sentado') : 'sentado')
       : performance.now() < (coelho.acenandoAte ?? 0) ? (Object.keys(ANIM.acenando ?? {}).length ? 'acenando' : 'falando') // alguém chegou pela porta de entrada
       : falando ? 'falando' : (estado === 'atoa' || CENA === 'salao') && performance.now() < (coelho.varrendoAte ?? 0) ? 'varrendo' : 'parado';
+    // A LANTERNA: de noite, de pé no quarto, andando ou parado. Parado, ele varre o quarto com ela (procurando).
+    const comLanterna = !tr && !FORCAR?.anim && lanternaNaMao();
+    const nomeAnim = comLanterna && nomeAnim0 === 'andando' ? 'andando-lanterna'
+      : comLanterna && nomeAnim0 === 'parado' ? (semAndar ? 'parado-lanterna' : 'procurando-lanterna') : nomeAnim0;
     // A VIRADA SUAVE (ideia dele, 14/10/2026): a direção que APARECE anda um passo por quadro no círculo das 8, pelo lado
     // mais curto, até a que ele quer; os passos do meio são a pose dele (de pé ou sentado) naquela direção. 90° = 200 ms.
     const ANEL = ['sudeste', 'sul', 'sudoeste', 'oeste', 'noroeste', 'norte', 'nordeste', 'leste'];
@@ -4249,7 +4281,7 @@ if (CENA === 'salao') document.body.classList.add('salao');
       coelho.ultimoGiro = coelho.quadro;
     }
     const virando = coelho.dirVista !== coelho.dir;
-    const animDaVirada = nomeAnim === 'sentado' || nomeAnim === 'sentado-poltrona' ? 'sentado' : 'parado';
+    const animDaVirada = nomeAnim === 'sentado' || nomeAnim === 'sentado-poltrona' ? 'sentado' : comLanterna ? 'parado-lanterna' : 'parado';
     // A PIRUETA do carinho (ver "O CARINHO NO COELHO"): a pose parada em cada uma das 8 direções, com o pulinho
     const giro = piruetaAgora(!!tr || !!sentado || !!FORCAR?.anim || CENA !== 'quarto');
     const a = quadroT ? quadroT.a : giro ? quadrosDe('parado', giro.dir) : virando ? quadrosDe(animDaVirada, coelho.dirVista) : quadrosDe(nomeAnim, coelho.dir);
@@ -4264,6 +4296,8 @@ if (CENA === 'salao') document.body.classList.add('salao');
     const iq = FORCAR?.iq != null && !quadroT ? FORCAR.iq % a.quadros.length
       : nomeAnim === 'parado' && !quadroT ? Math.min(a.quadros.length - 1, RESPIRA[coelho.quadro % RESPIRA.length])
       : nomeAnim === 'no-computador' && !quadroT ? Math.min(a.quadros.length - 1, NO_PC[coelho.quadro % NO_PC.length])
+      // procurando: devagar (um quadro a cada dois), indo e voltando, sem o pulo do último quadro para o primeiro
+      : nomeAnim === 'procurando-lanterna' && !quadroT ? vaiEVolta(Math.floor(coelho.quadro / 2), a.quadros.length)
       : coelho.quadro % a.quadros.length;
     const quadro = quadroT ? quadroT.q : giro || virando ? a.quadros[0] : a.quadros[iq];
     baloesDoCoelho = baloesDoCoelhoAgora(nomeAnim);
@@ -4285,6 +4319,8 @@ if (CENA === 'salao') document.body.classList.add('salao');
       peBuf[X] = Math.round(py);
     }
     ultimaCaixa = [X0, Y0, X0 + sw, Y0 + sh];
+    // a luz da lanterna sai daqui (parametrosDaLuz): onde ele está, para onde está virado e, procurando, o ângulo da varrida
+    lanternaAgora = nomeAnim.endsWith('-lanterna') && !giro ? { u, v, dir: coelho.dirVista, ang: nomeAnim === 'procurando-lanterna' && a.quadros.length > 1 ? (iq / (a.quadros.length - 1) - 0.5) * 1.1 : 0 } : null;
     window.caixaDoCoelho = ultimaCaixa; // para as fotos de perto do teste
     // para o teste do coelho de cada um (e2e/pixel-art/coelho-na-cena.mjs): só os pixels dele, antes da luz da cena
     window.pixelsDoCoelhoDoTeste = () => regiaoDoTeste(quadroBuf, ultimaCaixa);
@@ -5069,7 +5105,7 @@ ${LIGHTER_JS}
   // Onde está a lâmpada (o alto do abajur), e se a luz pintada vale: só com o criado-mudo no lugar da pintura.
   let luzDoFogao = null;
   const dentroDoPoligono = (x, y, P) => { let dentro = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, yi] = P[i], [xj, yj] = P[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) dentro = !dentro; } return dentro; };
-  let lampadaAgora = [0, 0], telasAgora = [], caixaDaTela = null, regiaoDasFaiscas = null, luzDaJukebox = null, topoDaJukebox = null;
+  let lampadaAgora = [0, 0], telasAgora = [], caixaDaTela = null, regiaoDasFaiscas = null, caixaDaLanternaAntes = null, luzDaJukebox = null, topoDaJukebox = null;
   const lampada = () => lampadaAgora;
   // O criado-mudo pintado tinha falhas onde a cama antiga o tapava (relato de 14/10/2026, ao tirar a cama): ele é
   // sempre a vista solta, e a luz pintada vale com ele no lugar e na posição de origem.
@@ -5387,7 +5423,12 @@ ${LIGHTER_JS}
     }
     if (noite) for (const L of luzesDaParede) brilhos.push(L);
     if (noite && luzDoFogao) brilhos.push([luzDoFogao[0], luzDoFogao[1], [255, 110, 50], 40, 0.3]);
-    return { pintada, razaoPe, lx, ly, alvoOcupado, paAlvo, brilhos, focos, lampadas: noite ? lampadasDoSalao() : [] };
+    { const f = noite && focoDaLanterna(); if (f) focos.push(f); }
+    // COM A ILUMINAÇÃO DINÂMICA (a placa e os mapas de normais), a lanterna é também uma LÂMPADA no meio do facho: o que está
+    // virado para ela clareia mais (o relevo), e o leque de sempre continua no chão. Sem ela, só o leque.
+    const lanternaComRelevo = noite && luzDinamica() ? focoDaLanterna() : null;
+    const lampadas = noite ? (lanternaComRelevo ? [...lampadasDoSalao(), lampadaDaLanterna(lanternaComRelevo)] : lampadasDoSalao()) : [];
+    return { pintada, razaoPe, lx, ly, alvoOcupado, paAlvo, brilhos, focos, lampadas };
   }
   function passeFinalCPU(r, P) {
     const [x0, y0, x1, y1] = prender(r);
@@ -5905,7 +5946,10 @@ void main() {
     const ocupado = arrastando || !!viva || !!paredePega?.mexeu || !!janelaPega?.mexeu || !!objPego?.mexeu;
     const sel = selecao && EDITANDO && !ocupado ? selecao : null;
     if (sel && sel.cena !== assinaturaCena) { sel.caixa = caixaDaChave(sel.chave); sel.cena = assinaturaCena; if (!sel.caixa) { selecao = null; montarBarrinha(); } }
-    const agora = unir(unir(unir(unir(unir(unir(unir(unir(unir(unir(sel?.caixa ?? null, realce?.caixa ?? null), caixaC), caixaDaSombra), caixaCadeira), caixaGato), telaMexe ? caixaDaTela : null), caixaViva), caixaDoAlvo), unir(caixaObjVivo, caixaVent)), caixaFaiscas ?? (regiaoDasFaiscas ? regiaoDasFaiscas : null));
+    const caixaDaLanterna = modo === 'noite' ? focoDaLanterna()?.caixa ?? null : null;
+    // (a luz da lanterna anda com ele: a caixa de agora e a do quadro de antes, para não deixar luz para trás)
+    const luzDaLanterna = unir(caixaDaLanterna, caixaDaLanternaAntes); caixaDaLanternaAntes = caixaDaLanterna;
+    const agora = unir(unir(unir(unir(unir(unir(unir(unir(unir(unir(unir(sel?.caixa ?? null, realce?.caixa ?? null), caixaC), luzDaLanterna), caixaDaSombra), caixaCadeira), caixaGato), telaMexe ? caixaDaTela : null), caixaViva), caixaDoAlvo), unir(caixaObjVivo, caixaVent)), caixaFaiscas ?? (regiaoDasFaiscas ? regiaoDasFaiscas : null));
     regiaoDasFaiscas = caixaFaiscas;
     const r = prender(unir(agora, regiaoAnterior) ?? [0, 0, W, W]);
     passeFinal(r);
@@ -6290,6 +6334,7 @@ void main() {
   // deixa os personagens reagirem como no relógio, e confere cada um contra o pé de cada móvel e contra os outros.
   // (o gato pelo passo inteiro dele, com o relógio adiantado: é o passo que o tira do pufe ou da casa aonde o coelho chega)
   window.reagirDoTeste = () => { for (let k = 0; k < 4; k++) { tirarDeCima(); if (temPet() && gato.posto) passoDoGato(5); } };
+  window.abajurDoTeste = (apagado) => { abajurApagado = !!apagado; assinaturaCena = ''; desenhar(); }; // para o teste da lanterna
   window.arrumarDoTeste = (a) => { for (const id of Object.keys(ARR)) delete ARR[id]; Object.assign(ARR, JSON.parse(JSON.stringify(a))); assinaturaCena = ''; };
   window.casasLivresDoTeste = () => todasAsCasas().filter(([i, j]) => livre(i, j));
   window.coelhoEmDoTeste = (u, v) => { Object.assign(coelho, { u, v, caminho: [], destino: null, pose: 'parado', trans: null, aproximar: null, descendo: false, redecidir: false, cadeiraFase: null, varrendoNoSalao: false, varrendoAte: 0 }); };

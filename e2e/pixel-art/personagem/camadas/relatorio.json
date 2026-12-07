@@ -1155,6 +1155,160 @@
    "marcado": false
   }
  ],
+ "mascote/bone/andando-lanterna/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 3.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 18.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 18.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 17.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-4.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 17.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-5.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 17.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-6.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 16.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-7.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 19.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-8.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 15.5,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "mascote/bone/procurando-lanterna/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 3.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 20.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 24.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    -1,
+    -1
+   ],
+   "custo": 24.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-4.png",
+   "desloc": [
+    -2,
+    -1
+   ],
+   "custo": 25.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-5.png",
+   "desloc": [
+    -3,
+    -1
+   ],
+   "custo": 29.4,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "mascote/bone/estados/sentado-2/south-east": [
   {
    "quadro": "south-east.png",
@@ -1264,6 +1418,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "mascote/bone/estados/segurando-lanterna/south-east": [
+  {
+   "quadro": "south-east.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 3.2,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "mascote/bone/transicoes/sentar-fluido/south-east": [
@@ -2620,6 +2786,180 @@
    "marcado": false
   }
  ],
+ "mascote/bone/andando-lanterna/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 3.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 19.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 20.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 17.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 19.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 20.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 19.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    0,
+    2
+   ],
+   "custo": 20.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-8.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 20.6,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "mascote/bone/procurando-lanterna/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 3.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 17.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    2,
+    -1
+   ],
+   "custo": 21.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    3,
+    -2
+   ],
+   "custo": 24.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    4,
+    -2
+   ],
+   "custo": 27.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    5,
+    -2
+   ],
+   "custo": 28.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    5,
+    -2
+   ],
+   "custo": 26.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    4,
+    -2
+   ],
+   "custo": 24.5,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "mascote/bone/estados/sentado-2/south-west": [
   {
    "quadro": "south-west.png",
@@ -2729,6 +3069,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "mascote/bone/estados/segurando-lanterna/south-west": [
+  {
+   "quadro": "south-west.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 3.4,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "mascote/bone/transicoes/sentar-fluido/south-west": [
@@ -4055,6 +4407,190 @@
    "marcado": false
   }
  ],
+ "mascote/bone/andando-lanterna/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 2.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 9.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 12.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 14.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -1,
+    2
+   ],
+   "custo": 14.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 17.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 11.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 11.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 9.7,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "mascote/bone/procurando-lanterna/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 2.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 12.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 11.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 20.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -3,
+    0
+   ],
+   "custo": 25.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -3,
+    0
+   ],
+   "custo": 25.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -3,
+    0
+   ],
+   "custo": 27.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 22.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 18.2,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "mascote/bone/estados/sentado-2/north-east": [
   {
    "quadro": "north-east.png",
@@ -4164,6 +4700,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "mascote/bone/estados/segurando-lanterna/north-east": [
+  {
+   "quadro": "north-east.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 2.7,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "mascote/bone/transicoes/sentar-fluido/north-east": [
@@ -5437,6 +5985,190 @@
    "marcado": false
   }
  ],
+ "mascote/bone/andando-lanterna/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 2.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 7.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    1,
+    2
+   ],
+   "custo": 12.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 14.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 14.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 11.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 11.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 8.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 8.9,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "mascote/bone/procurando-lanterna/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 2.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 10.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 14.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 19.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 25.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 27.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 27.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 26.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 22.1,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "mascote/bone/estados/sentado-2/north-west": [
   {
    "quadro": "north-west.png",
@@ -5546,6 +6278,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "mascote/bone/estados/segurando-lanterna/north-west": [
+  {
+   "quadro": "north-west.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 2.4,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "mascote/bone/transicoes/sentar-fluido/north-west": [
@@ -6902,6 +7646,160 @@
    "marcado": false
   }
  ],
+ "mascote/bandana/andando-lanterna/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 4.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 15.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 18.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 21.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-4.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 20.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-5.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 18.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-6.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 13.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-7.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 15.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-8.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 12.7,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "mascote/bandana/procurando-lanterna/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 4.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 13.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 16.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 17.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-4.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 17.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-5.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 18.2,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "mascote/bandana/estados/sentado-2/south-east": [
   {
    "quadro": "south-east.png",
@@ -7011,6 +7909,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "mascote/bandana/estados/segurando-lanterna/south-east": [
+  {
+   "quadro": "south-east.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 5.0,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "mascote/bandana/transicoes/sentar-fluido/south-east": [
@@ -8367,6 +9277,180 @@
    "marcado": false
   }
  ],
+ "mascote/bandana/andando-lanterna/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 5.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 12.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 13.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    -2,
+    1
+   ],
+   "custo": 15.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    -2,
+    0
+   ],
+   "custo": 16.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 16.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 10.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    -1,
+    2
+   ],
+   "custo": 10.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-8.png",
+   "desloc": [
+    -2,
+    1
+   ],
+   "custo": 12.6,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "mascote/bandana/procurando-lanterna/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 5.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 16.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 20.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    2,
+    -2
+   ],
+   "custo": 24.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    2,
+    -1
+   ],
+   "custo": 26.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    3,
+    -2
+   ],
+   "custo": 28.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    3,
+    -2
+   ],
+   "custo": 28.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    2,
+    -2
+   ],
+   "custo": 23.8,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "mascote/bandana/estados/sentado-2/south-west": [
   {
    "quadro": "south-west.png",
@@ -8476,6 +9560,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "mascote/bandana/estados/segurando-lanterna/south-west": [
+  {
+   "quadro": "south-west.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 5.6,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "mascote/bandana/transicoes/sentar-fluido/south-west": [
@@ -9802,6 +10898,190 @@
    "marcado": false
   }
  ],
+ "mascote/bandana/andando-lanterna/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 2.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 7.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 12.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 14.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -1,
+    2
+   ],
+   "custo": 14.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 12.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 7.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 7.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 6.7,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "mascote/bandana/procurando-lanterna/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 2.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 5.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 5.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 9.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -3,
+    0
+   ],
+   "custo": 14.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -3,
+    0
+   ],
+   "custo": 15.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -3,
+    0
+   ],
+   "custo": 17.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 12.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 5.9,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "mascote/bandana/estados/sentado-2/north-east": [
   {
    "quadro": "north-east.png",
@@ -9911,6 +11191,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "mascote/bandana/estados/segurando-lanterna/north-east": [
+  {
+   "quadro": "north-east.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 3.0,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "mascote/bandana/transicoes/sentar-fluido/north-east": [
@@ -11175,6 +12467,190 @@
    "marcado": false
   }
  ],
+ "mascote/bandana/andando-lanterna/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 3.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 8.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    1,
+    2
+   ],
+   "custo": 13.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 17.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 16.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 12.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 6.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 6.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 7.9,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "mascote/bandana/procurando-lanterna/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 3.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 7.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 8.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 13.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 16.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    3,
+    1
+   ],
+   "custo": 17.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 19.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 18.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 18.0,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "mascote/bandana/estados/sentado-2/north-west": [
   {
    "quadro": "north-west.png",
@@ -11284,6 +12760,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "mascote/bandana/estados/segurando-lanterna/north-west": [
+  {
+   "quadro": "north-west.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 3.1,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "mascote/bandana/transicoes/sentar-fluido/north-west": [

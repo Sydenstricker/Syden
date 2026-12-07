@@ -79,6 +79,12 @@ for c in CORPOS:
         x = 0
         for d, k, f, a in quadros:
             m = cls(a, c)
+            # A LANTERNA (07/12/2026) é cinza NEUTRO e fica como foi desenhada: na troca de paleta ela virava a cor da roupa
+            # (ou do pelo). O mascote não tem cinza neutro em mais nada (o moletom é arroxeado e o contorno é quase preto).
+            if 'lanterna' in pasta:
+                r, g, b = a[..., 0].astype(int), a[..., 1].astype(int), a[..., 2].astype(int)
+                neutro = (abs(r - g) <= 6) & (abs(g - b) <= 6) & (r >= 40) & (a[..., 3] > 127)
+                m = np.where(neutro, 3, m)
             tira.paste(Image.fromarray((m * 80).astype(np.uint8), 'L'), (x, 0))
             entrada['arquivos'][f] = [x, a.shape[1], a.shape[0]]
             x += a.shape[1]

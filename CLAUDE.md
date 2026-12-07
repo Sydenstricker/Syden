@@ -2003,25 +2003,24 @@ ficou combinado:
   (caneca, suco, pizza, livros…) gerados no TAMANHO FINAL, de 16 a 24 px, com silhueta forte e pouco detalhe: vieram 2,5×
   maiores e reduzir pixel art quebra o contorno (17/10/2026: estão no tamanho inteiro, grandes demais, por decisão dele,
   até isso), ~150 a 200 gerações; depois, os pedidos novos abaixo. Registrar no `custos.jsonl` também o custo das gerações avulsas (hoje só giros e estados ficam lá).
-- **DÍVIDA DE ARTE (pedidos dele, à espera de créditos do PixelLab). OS CRÉDITOS VOLTAM EM 07/11/2026** (aviso dele em
-  06/11: "anote no projeto para retomar essa demanda técnica"): retomar por esta lista e pela ordem do plano acima (os 5 da
-  parede, o pufe e o tapete, as janelas, os objetos de cima no tamanho final), registrando cada geração no `custos.jsonl`.**
-  - **Um ventilador ou um ar-condicionado** (16/10/2026).
-  - **A LANTERNA DO COELHO (01/12/2026, ideia dele, aprovada para os créditos de 02/12):** de noite, o coelho pega uma lanterna
-    para ver melhor o quarto. É a luz que ANDA, que é onde a iluminação dinâmica aparece de verdade (ver "A ILUMINAÇÃO DINÂMICA"):
-    pede o coelho segurando a lanterna nas poses que andam e param (4 diagonais) e o lugar onde ela fica guardada; a luz em si é
-    código. Junto, o ABAJUR como fonte que segue o móvel já existe (a luz calculada).
-  - **A porta de entrada do salão** (aprovada em 20/10/2026): o membro novo chega por ela, e o coelho do balcão acena.
-  - **Os giros das camas 1, 3 e 4** (20/10/2026), para elas entrarem liberadas no quarto (~75 gerações).
-  - **Um gatinho olhando a janela** (16/10/2026): deitado, dormindo; clicado, ele se espreguiça e senta. Precisa das
-    poses (deitado dormindo, espreguiçando, sentado) e da passagem entre elas, como o coelho; é peça viva, não móvel.
-  - **O coelho sentado no sofá do salão, por lugar** (16/10/2026, relato dele: "os coelhos continuam flutuando"): com o
-    sofá de frente, eles ficam por cima do encosto; de costas, o encosto já os cobre (`atras`), mas não basta. Pede uma
-    pose sentada para cada posição do sofá e a CAMADA DA FRENTE do assento à parte, como a poltrona do quarto.
-  - **Da auditoria de 06/11/2026** (ver abaixo): a noite com a luz do abajur PINTADA nas plantas em L e no cubículo (lá a luz
-    é a por código, com as faixas); a peça avulsa da janela original (ela traz uma faixa de parede creme entre a cortina e
-    o caixilho, que não muda com a cor da parede); as folhas da planta alta passam da quina do quarto (até ~100 px no
-    canto da frente).
+- **DÍVIDA DE ARTE: PAGA EM 09/11/2026** (commit 9535cbc1, com os créditos de novembro): os 5 objetos da parede, o pufe e o
+  tapete avulsos, as janelas redonda, com floreira e a original (sem a faixa creme), a luz do abajur pintada nas plantas em L e
+  no cubículo, os objetos de cima no tamanho final, os giros das camas 1, 3 e 4, o ventilador, a porta de entrada do salão, o
+  gato do quarto e o sofá de 2 lugares. **O que ainda sobra:** as janelas em arco e com cortinas continuam recortes; as folhas da
+  planta alta passam da quina do quarto (até ~100 px no canto da frente); e os acabamentos do ventilador (ver "A OSCILAÇÃO
+  DESENHADA"). Registrar cada geração no `custos.jsonl`.
+- **A LANTERNA DO COELHO (ideia dele, 01/12/2026; feita em 07/12/2026, com os créditos de dezembro, ~53 gerações):** de noite, no
+  quarto, de pé, o mascote está com a lanterna: anda com ela (`andando-lanterna`, animação livre a partir do estado
+  `segurando-lanterna`; o modelo de esqueleto perdia a lanterna em 3 das 4 direções, em `mascote/falhas/`) e, parado, varre o
+  quarto com ela (`procurando-lanterna`, indo e voltando, um quadro a cada dois). A luz é código (`focoDaLanterna` em
+  montar.mjs): o leque dos aparelhos, saindo da mão, girado pela varrida; com a ILUMINAÇÃO DINÂMICA ligada, também uma lâmpada no
+  meio do facho, com o relevo dos móveis (`lampadaDaLanterna`). De noite à toa ele vai para a cama, então a lanterna aparece
+  quando ele anda pelo quarto (indo dormir, indo a um móvel clicado) e nos 8 s parado depois de usar uma função. **Só o mascote
+  tem as poses**: corpo sem elas não pega a lanterna (sem CAIR, de propósito: a luz saindo da mão vazia mentiria); os outros
+  pedem ~30 gerações cada. A lanterna é cinza NEUTRO e fica fora da troca de paleta do coelho de receita (`coelho-cena.py`). Sem
+  o "lugar onde ela fica guardada" (ele a tem na mão de noite). Defeitos aceitos: andando, nas diagonais de frente, ele abre os
+  olhos; o `procurando` sudeste ficou com 6 quadros (os outros vieram estourados de branco), o sudoeste quase não varre, e no
+  noroeste a lanterna some atrás do corpo. A força da luz é chute. Teste: `e2e/pixel-art/lanterna.mjs` (com a placa também).
 - **A AUDITORIA, A COR DA PAREDE E DO PISO E AS PLANTAS (06/11/2026, pedidos dele).**
   - **O livro em cima do armário cortava** (o relato): a vista de um móvel começava no canto (0, 0) do quadro dela, e o que
     o objeto de cima passava da linha 0 não era desenhado. Os móveis com tampo começam com uma MARGEM no quadro
@@ -3054,7 +3053,7 @@ vídeo, o próximo degrau. "Copiar o resultado" dá o texto para colar na conver
   o MESMO mapa (o do jogador 2, o padrão do RetroArch), e o anfitrião troca pelas teclas do jogador daquele lugar
   (`TECLAS_DOS_JOGADORES`, `teclasDoJogador`: só as 12 do mapa passam, para uma tecla solta de um não ser o botão de outro); o
   app recebe a soma (até 48 teclas, em partes de 64 eventos). A tela mostra o mapa de cada jogador para o anfitrião configurar no
-  emulador. **Na Corrida, o primeiro amigo dirige e os outros assistem** (o kart é um só; `jogador` null não manda no jogo).
+  emulador. **Na Corrida, o primeiro amigo dirige e os outros assistem** (o kart é um só, e o teclado de quem abriu também o dirige; `jogador` null não manda no jogo). **Fica assim** (decisão dele, 06/12/2026, depois de ele e o naomerobe dirigirem o mesmo kart achando que eram dois): a Corrida no Modo LAN serve para medir a resposta do botão à tela; jogar junto, cada um no seu, é o emulador.
   Teste: `e2e/modo-lan-quatro.mjs` (três amigos por link, a imagem, o som, as teclas somadas, a Corrida). O caminho pela sala de
   voz com três pessoas não foi testado de ponta a ponta. Ninguém jogou com 4 de verdade. Testes: `web/test/modo-lan-emulador.test.ts`,
   `desktop/test/comando-lan-electron.js` (o Windows de verdade, com um segundo Electron fazendo de emulador; pede o PC parado, senão a

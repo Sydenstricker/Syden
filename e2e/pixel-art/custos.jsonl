@@ -591,3 +591,7 @@
 {"ferramenta":"pixellab","peca":"quarto/ventilador-entre/north-east__east","geracoes":10,"quando":"2026-11-11T23:13:56.510Z"}
 {"ferramenta":"pixellab","peca":"quarto/ventilador-entre/north__north-west","geracoes":10,"quando":"2026-11-11T23:16:00.477Z"}
 {"ferramenta":"pixellab","peca":"quarto/ventilador-entre/north-west__west","geracoes":10,"quando":"2026-11-11T23:17:35.109Z"}
+{"ferramenta":"pixellab","peca":"personagem/estado/segurando-lanterna","geracoes":25,"quando":"2026-12-07T23:05:58.979Z"}
+{"ferramenta":"pixellab","peca":"personagem/animacao/andando-lanterna","geracoes":4,"quando":"2026-12-07T23:29:58.419Z"}
+{"ferramenta":"pixellab","peca":"personagem/animacao/andando-lanterna","geracoes":12,"quando":"2026-12-07T23:31:53.532Z"}
+{"ferramenta":"pixellab","peca":"personagem/animacao/procurando-lanterna","geracoes":12,"quando":"2026-12-07T23:34:24.628Z"}

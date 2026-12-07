@@ -42,9 +42,10 @@ ANIMS = ['parado', 'andando', 'falando', 'acenando']
 PASTAS = {('mascote', 'andando'): ['andando-v3', 'andando-v3b']}
 # AS POSES DA CENA (as pastas primeiras de FONTES, montar.mjs): (chave, pasta relativa ao corpo)
 ANIMS_DA_CENA = ['varrendo', 'assistindo-sofa-fofo', 'rindo-sofa', 'acenando-sofa', 'aplaudindo-sofa', 'surpreso-sofa',
-                 'jogando-fliperama', 'empolgado-fliperama', 'assistindo-chao', 'digitando-maos']
+                 'jogando-fliperama', 'empolgado-fliperama', 'assistindo-chao', 'digitando-maos',
+                 'andando-lanterna', 'procurando-lanterna']
 ESTADOS = ['sentado-2', 'sentado-sofa', 'sentado-poltrona', 'no-computador', 'sentado-banqueta', 'no-fliperama',
-           'lendo-deitado', 'dormindo', 'dormindo-largado']
+           'lendo-deitado', 'dormindo', 'dormindo-largado', 'segurando-lanterna']
 TRANSICOES = ['sentar-fluido', 'sentar-sofa', 'deitar-fluido', 'deitar-lendo-fluido', 'bracos']
 POSES = ([(a, os.path.join('baixa-120', 'animacoes', a)) for a in ANIMS_DA_CENA]
          + [(f'estados/{e}', os.path.join('estados', e)) for e in ESTADOS]
