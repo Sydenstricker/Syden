@@ -2084,9 +2084,9 @@ ficou combinado:
     PARTE só quando alguém põe para oscilar (`OSC_VENT`, `pedirOscilacao`); até lá, a oscilação por código. **Cada desenho do
     PixelLab pediu limpeza à mão** (os originais ao lado, em `originais/`, `antes-do-aro/`, `antes-do-motor/`, `antes-do-branco/`):
     a haste atravessando a grade, a espessura preta do aro por dentro, o motor espiando quase de frente, a frente da grade branca de
-    lado (virou arame). E a hélice por código aprendeu a lista que está no topo de `ventilador-quadros.mjs`. **Pendente:** a P3 do
-    noroeste (`north__north-west-1.png`) veio sem as varetas da grade (gerar o par de novo ou usar um quadro do meio só); as três vistas
-    novas não foram aprovadas por ele como a sudeste; só a sudeste foi vista dentro do quarto.
+    lado (virou arame). E a hélice por código aprendeu a lista que está no topo de `ventilador-quadros.mjs`. A P3 do noroeste, que
+    veio sem as varetas da grade, foi gerada de novo em 07/12/2026 (o par antigo em `ventilador-entre/antes-das-varetas/`). **Pendente:**
+    as três vistas novas não foram aprovadas por ele como a sudeste; só a sudeste foi vista dentro do quarto.
 - **Feito em 11/10/2026:** a caixa de ideias dizia "aqui embaixo da vila"; agora diz "do quarto", nos 70 idiomas.
 - Saldo em 08/10/2026: PixelLab 493 de 2.000 gerações restando (plano Tier 1, US$ 12/mês; a repintura nova
   `inpaint-v3` exige o Tier 2), Retro Diffusion US$ 3,28.
