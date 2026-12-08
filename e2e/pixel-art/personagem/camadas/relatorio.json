@@ -14098,6 +14098,28 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": null,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": null,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
   }
  ],
  "orelha-caida/bone/transicoes/deitar-lendo-fluido/south-east": [
@@ -15321,6 +15343,39 @@
  "orelha-caida/bone/transicoes/deitar-lendo-fluido/south-west": [
   {
    "quadro": "south-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": null,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": null,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": null,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "south-west-3.png",
    "desloc": [
     0,
     0
@@ -17016,6 +17071,98 @@
    "desloc": [
     0,
     1
+   ],
+   "custo": 24.5,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "orelha-caida/bone/rindo-sofa/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 24.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    -1,
+    -1
+   ],
+   "custo": 24.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    -3,
+    -3
+   ],
+   "custo": 24.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    -5,
+    -4
+   ],
+   "custo": 24.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    -7,
+    -5
+   ],
+   "custo": 24.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    -5,
+    -4
+   ],
+   "custo": 24.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    -3,
+    -3
+   ],
+   "custo": 24.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    -1,
+    -1
+   ],
+   "custo": 24.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    0,
+    0
    ],
    "custo": 24.5,
    "na_frente": 0,
@@ -18825,6 +18972,28 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": null,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": null,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
   }
  ],
  "orelha-caida/bandana/transicoes/deitar-lendo-fluido/south-east": [
@@ -20048,6 +20217,39 @@
  "orelha-caida/bandana/transicoes/deitar-lendo-fluido/south-west": [
   {
    "quadro": "south-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": null,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": null,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": null,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "south-west-3.png",
    "desloc": [
     0,
     0
@@ -21743,6 +21945,98 @@
    "desloc": [
     0,
     1
+   ],
+   "custo": 26.9,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "orelha-caida/bandana/rindo-sofa/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 26.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    -1,
+    -2
+   ],
+   "custo": 26.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    -2,
+    -3
+   ],
+   "custo": 26.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    -5,
+    -4
+   ],
+   "custo": 26.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    -7,
+    -5
+   ],
+   "custo": 26.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    -6,
+    -4
+   ],
+   "custo": 29.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    -3,
+    -5
+   ],
+   "custo": 30.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    -1,
+    -3
+   ],
+   "custo": 26.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    0,
+    0
    ],
    "custo": 26.9,
    "na_frente": 0,
@@ -25332,6 +25626,98 @@
    "marcado": false
   }
  ],
+ "musculoso/bone/assistindo-sofa-fofo/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 25.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    -2,
+    0
+   ],
+   "custo": 25.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    -4,
+    0
+   ],
+   "custo": 25.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    -4,
+    0
+   ],
+   "custo": 25.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -2,
+    0
+   ],
+   "custo": 25.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 25.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 25.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    -3,
+    0
+   ],
+   "custo": 25.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    -4,
+    0
+   ],
+   "custo": 25.5,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso/bone/acenando-sofa/north-east": [
   {
    "quadro": "north-east-0.png",
@@ -25513,6 +25899,98 @@
    ],
    "custo": 25.5,
    "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso/bone/surpreso-sofa/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 25.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 25.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    -2,
+    2
+   ],
+   "custo": 25.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    -4,
+    3
+   ],
+   "custo": 30.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -5,
+    5
+   ],
+   "custo": 35.7,
+   "na_frente": 13,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -5,
+    5
+   ],
+   "custo": 36.4,
+   "na_frente": 13,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -7,
+    6
+   ],
+   "custo": 37.6,
+   "na_frente": 12,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    -5,
+    4
+   ],
+   "custo": 35.8,
+   "na_frente": 14,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    -4,
+    3
+   ],
+   "custo": 33.8,
+   "na_frente": 13,
    "marcado": false
   }
  ],
@@ -26458,6 +26936,190 @@
    "marcado": false
   }
  ],
+ "musculoso/bone/assistindo-sofa-fofo/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 23.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 23.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    2,
+    -1
+   ],
+   "custo": 23.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    3,
+    -1
+   ],
+   "custo": 23.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    3,
+    -1
+   ],
+   "custo": 23.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    3,
+    -1
+   ],
+   "custo": 23.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 23.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 23.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 23.5,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso/bone/rindo-sofa/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 23.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 23.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    4,
+    1
+   ],
+   "custo": 23.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    7,
+    2
+   ],
+   "custo": 23.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    9,
+    4
+   ],
+   "custo": 23.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    10,
+    4
+   ],
+   "custo": 23.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    9,
+    3
+   ],
+   "custo": 23.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    6,
+    2
+   ],
+   "custo": 23.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    3,
+    1
+   ],
+   "custo": 23.5,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso/bone/acenando-sofa/north-west": [
   {
    "quadro": "north-west-0.png",
@@ -26638,6 +27300,98 @@
     3
    ],
    "custo": 37.2,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso/bone/surpreso-sofa/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 23.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 23.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 23.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    6,
+    1
+   ],
+   "custo": 23.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    9,
+    2
+   ],
+   "custo": 23.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    9,
+    2
+   ],
+   "custo": 23.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    8,
+    1
+   ],
+   "custo": 23.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    7,
+    0
+   ],
+   "custo": 23.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    5,
+    -1
+   ],
+   "custo": 23.5,
    "na_frente": 0,
    "marcado": false
   }
@@ -30050,6 +30804,98 @@
    "marcado": false
   }
  ],
+ "musculoso/bandana/assistindo-sofa-fofo/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    1,
+    6
+   ],
+   "custo": 38.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    0,
+    6
+   ],
+   "custo": 38.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    -2,
+    6
+   ],
+   "custo": 38.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    -1,
+    6
+   ],
+   "custo": 38.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    0,
+    6
+   ],
+   "custo": 38.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    1,
+    6
+   ],
+   "custo": 38.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    0,
+    6
+   ],
+   "custo": 38.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    -1,
+    6
+   ],
+   "custo": 38.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    -2,
+    6
+   ],
+   "custo": 38.7,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso/bandana/acenando-sofa/north-east": [
   {
    "quadro": "north-east-0.png",
@@ -30231,6 +31077,98 @@
    ],
    "custo": 38.7,
    "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso/bandana/surpreso-sofa/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    1,
+    6
+   ],
+   "custo": 38.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    2,
+    6
+   ],
+   "custo": 38.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    0,
+    7
+   ],
+   "custo": 38.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    -1,
+    6
+   ],
+   "custo": 40.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -2,
+    6
+   ],
+   "custo": 43.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -2,
+    6
+   ],
+   "custo": 44.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -3,
+    6
+   ],
+   "custo": 48.1,
+   "na_frente": 21,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    -2,
+    6
+   ],
+   "custo": 43.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    -1,
+    7
+   ],
+   "custo": 39.0,
+   "na_frente": 8,
    "marcado": false
   }
  ],
@@ -31176,6 +32114,190 @@
    "marcado": false
   }
  ],
+ "musculoso/bandana/assistindo-sofa-fofo/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    -1,
+    6
+   ],
+   "custo": 30.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    -1,
+    6
+   ],
+   "custo": 30.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    0,
+    5
+   ],
+   "custo": 30.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    0,
+    5
+   ],
+   "custo": 30.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    0,
+    5
+   ],
+   "custo": 30.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    0,
+    5
+   ],
+   "custo": 30.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    0,
+    6
+   ],
+   "custo": 30.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    -1,
+    6
+   ],
+   "custo": 30.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    -1,
+    6
+   ],
+   "custo": 30.9,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso/bandana/rindo-sofa/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    -1,
+    6
+   ],
+   "custo": 30.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    0,
+    7
+   ],
+   "custo": 30.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    1,
+    7
+   ],
+   "custo": 30.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    3,
+    8
+   ],
+   "custo": 30.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    4,
+    9
+   ],
+   "custo": 32.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    4,
+    10
+   ],
+   "custo": 33.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    3,
+    9
+   ],
+   "custo": 32.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    1,
+    8
+   ],
+   "custo": 30.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    0,
+    7
+   ],
+   "custo": 30.9,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso/bandana/acenando-sofa/north-west": [
   {
    "quadro": "north-west-0.png",
@@ -31357,6 +32479,98 @@
    ],
    "custo": 40.3,
    "na_frente": 8,
+   "marcado": false
+  }
+ ],
+ "musculoso/bandana/surpreso-sofa/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    -1,
+    6
+   ],
+   "custo": 30.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    -1,
+    6
+   ],
+   "custo": 30.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    0,
+    7
+   ],
+   "custo": 30.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    2,
+    8
+   ],
+   "custo": 36.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    7,
+    7
+   ],
+   "custo": 45.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    7,
+    7
+   ],
+   "custo": 45.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    2,
+    5
+   ],
+   "custo": 44.3,
+   "na_frente": 9,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    2,
+    6
+   ],
+   "custo": 35.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    1,
+    6
+   ],
+   "custo": 30.9,
+   "na_frente": 0,
    "marcado": false
   }
  ],
@@ -33808,6 +35022,98 @@
    "marcado": false
   }
  ],
+ "mascote-f-moletom/bone/surpreso-sofa/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    13,
+    3
+   ],
+   "custo": 22.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    10,
+    5
+   ],
+   "custo": 27.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    13,
+    3
+   ],
+   "custo": 26.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    18,
+    1
+   ],
+   "custo": 32.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    20,
+    2
+   ],
+   "custo": 36.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    20,
+    2
+   ],
+   "custo": 39.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    21,
+    2
+   ],
+   "custo": 39.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    22,
+    2
+   ],
+   "custo": 42.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-8.png",
+   "desloc": [
+    22,
+    2
+   ],
+   "custo": 42.3,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "mascote-f-moletom/bone/estados/sentado-2/south-west": [
   {
    "quadro": "south-west.png",
@@ -34390,6 +35696,466 @@
    ],
    "custo": 29.1,
    "na_frente": 11,
+   "marcado": false
+  }
+ ],
+ "mascote-f-moletom/bone/assistindo-sofa-fofo/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 4.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 16.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    -2,
+    0
+   ],
+   "custo": 16.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 15.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 12.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 13.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 14.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 16.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    -2,
+    0
+   ],
+   "custo": 15.9,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "mascote-f-moletom/bone/rindo-sofa/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 4.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    -4,
+    1
+   ],
+   "custo": 14.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    -6,
+    2
+   ],
+   "custo": 21.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    -7,
+    2
+   ],
+   "custo": 25.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -8,
+    4
+   ],
+   "custo": 27.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -5,
+    3
+   ],
+   "custo": 29.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 29.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    5,
+    1
+   ],
+   "custo": 23.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 15.3,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "mascote-f-moletom/bone/acenando-sofa/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 4.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 11.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 17.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 19.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 19.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 18.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -2,
+    0
+   ],
+   "custo": 15.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 9.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 9.6,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "mascote-f-moletom/bone/aplaudindo-sofa/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 4.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 9.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 10.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 14.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 15.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 10.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 14.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 13.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 14.1,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "mascote-f-moletom/bone/surpreso-sofa/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 4.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 11.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    -2,
+    1
+   ],
+   "custo": 7.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    -5,
+    2
+   ],
+   "custo": 17.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -7,
+    2
+   ],
+   "custo": 16.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -7,
+    3
+   ],
+   "custo": 21.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -9,
+    4
+   ],
+   "custo": 24.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    -9,
+    4
+   ],
+   "custo": 24.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    -7,
+    3
+   ],
+   "custo": 20.5,
+   "na_frente": 0,
    "marcado": false
   }
  ],
@@ -35332,6 +37098,466 @@
     0
    ],
    "custo": 13.7,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "mascote-f-moletom/bone/assistindo-sofa-fofo/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 3.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 5.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 9.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 7.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    3,
+    1
+   ],
+   "custo": 8.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    3,
+    1
+   ],
+   "custo": 8.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    3,
+    1
+   ],
+   "custo": 8.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 6.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 5.4,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "mascote-f-moletom/bone/rindo-sofa/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 3.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    -2,
+    0
+   ],
+   "custo": 13.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 22.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    5,
+    1
+   ],
+   "custo": 13.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    7,
+    2
+   ],
+   "custo": 28.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    7,
+    2
+   ],
+   "custo": 32.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    7,
+    2
+   ],
+   "custo": 39.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    6,
+    2
+   ],
+   "custo": 30.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    3,
+    1
+   ],
+   "custo": 22.8,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "mascote-f-moletom/bone/acenando-sofa/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 3.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 9.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 10.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 14.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 13.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 13.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 13.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 13.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    3,
+    0
+   ],
+   "custo": 15.7,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "mascote-f-moletom/bone/aplaudindo-sofa/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 3.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 9.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 16.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    -2,
+    1
+   ],
+   "custo": 16.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    -2,
+    1
+   ],
+   "custo": 23.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    -2,
+    1
+   ],
+   "custo": 17.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    -2,
+    0
+   ],
+   "custo": 14.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 13.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 13.3,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "mascote-f-moletom/bone/surpreso-sofa/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 3.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 10.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 14.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    3,
+    1
+   ],
+   "custo": 16.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    6,
+    1
+   ],
+   "custo": 18.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    6,
+    1
+   ],
+   "custo": 16.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    6,
+    1
+   ],
+   "custo": 16.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    7,
+    1
+   ],
+   "custo": 17.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    5,
+    1
+   ],
+   "custo": 15.2,
    "na_frente": 0,
    "marcado": false
   }
@@ -37692,6 +39918,98 @@
    "marcado": false
   }
  ],
+ "mascote-f-moletom/bandana/surpreso-sofa/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    12,
+    3
+   ],
+   "custo": 31.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    9,
+    5
+   ],
+   "custo": 31.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    12,
+    3
+   ],
+   "custo": 31.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    15,
+    1
+   ],
+   "custo": 31.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    16,
+    2
+   ],
+   "custo": 31.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    16,
+    2
+   ],
+   "custo": 31.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    17,
+    2
+   ],
+   "custo": 31.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    16,
+    2
+   ],
+   "custo": 31.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-8.png",
+   "desloc": [
+    16,
+    2
+   ],
+   "custo": 32.0,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "mascote-f-moletom/bandana/estados/sentado-2/south-west": [
   {
    "quadro": "south-west.png",
@@ -38273,6 +40591,466 @@
     2
    ],
    "custo": 21.9,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "mascote-f-moletom/bandana/assistindo-sofa-fofo/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 13.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    -1,
+    -1
+   ],
+   "custo": 14.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    -1,
+    -1
+   ],
+   "custo": 14.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 13.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 13.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 13.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 13.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 15.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 16.4,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "mascote-f-moletom/bandana/rindo-sofa/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 13.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    -2,
+    1
+   ],
+   "custo": 18.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    -5,
+    2
+   ],
+   "custo": 25.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    -5,
+    2
+   ],
+   "custo": 26.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -6,
+    4
+   ],
+   "custo": 30.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -5,
+    2
+   ],
+   "custo": 24.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 14.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    4,
+    0
+   ],
+   "custo": 17.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 16.6,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "mascote-f-moletom/bandana/acenando-sofa/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 13.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 13.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 15.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 20.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 20.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 19.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 19.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 14.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 13.4,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "mascote-f-moletom/bandana/aplaudindo-sofa/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 13.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 13.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 18.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 18.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 18.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 15.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 15.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 18.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 17.4,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "mascote-f-moletom/bandana/surpreso-sofa/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 13.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 13.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    -2,
+    1
+   ],
+   "custo": 13.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    -5,
+    1
+   ],
+   "custo": 20.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -6,
+    2
+   ],
+   "custo": 25.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -7,
+    3
+   ],
+   "custo": 27.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -9,
+    3
+   ],
+   "custo": 33.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    -9,
+    3
+   ],
+   "custo": 32.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    -7,
+    3
+   ],
+   "custo": 26.5,
    "na_frente": 0,
    "marcado": false
   }
@@ -39216,6 +41994,466 @@
     0
    ],
    "custo": 20.1,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "mascote-f-moletom/bandana/assistindo-sofa-fofo/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 11.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 11.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 11.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 11.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 13.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    3,
+    1
+   ],
+   "custo": 16.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    3,
+    1
+   ],
+   "custo": 16.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 13.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 11.6,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "mascote-f-moletom/bandana/rindo-sofa/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 11.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 12.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 11.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    5,
+    1
+   ],
+   "custo": 21.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    7,
+    2
+   ],
+   "custo": 29.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    7,
+    2
+   ],
+   "custo": 30.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    7,
+    2
+   ],
+   "custo": 30.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    5,
+    2
+   ],
+   "custo": 26.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 18.0,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "mascote-f-moletom/bandana/acenando-sofa/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 11.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 11.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 11.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    2,
+    -1
+   ],
+   "custo": 17.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    2,
+    -1
+   ],
+   "custo": 18.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    2,
+    -1
+   ],
+   "custo": 18.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    2,
+    -1
+   ],
+   "custo": 18.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    2,
+    -1
+   ],
+   "custo": 18.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    3,
+    -1
+   ],
+   "custo": 19.9,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "mascote-f-moletom/bandana/aplaudindo-sofa/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 11.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 11.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 13.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    -2,
+    0
+   ],
+   "custo": 16.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    -2,
+    0
+   ],
+   "custo": 19.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    -2,
+    0
+   ],
+   "custo": 19.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    -2,
+    0
+   ],
+   "custo": 18.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 20.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 20.1,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "mascote-f-moletom/bandana/surpreso-sofa/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 11.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 11.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 13.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    3,
+    1
+   ],
+   "custo": 19.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    5,
+    1
+   ],
+   "custo": 25.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    6,
+    1
+   ],
+   "custo": 23.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    5,
+    1
+   ],
+   "custo": 23.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    6,
+    1
+   ],
+   "custo": 24.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    5,
+    1
+   ],
+   "custo": 22.1,
    "na_frente": 0,
    "marcado": false
   }
@@ -40454,6 +43692,98 @@
     -7
    ],
    "custo": 32.6,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f-curta/bone/surpreso-sofa/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    -8,
+    -3
+   ],
+   "custo": 23.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    -7,
+    -3
+   ],
+   "custo": 23.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    -11,
+    -5
+   ],
+   "custo": 25.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    -15,
+    -6
+   ],
+   "custo": 32.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-4.png",
+   "desloc": [
+    -18,
+    -6
+   ],
+   "custo": 35.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-5.png",
+   "desloc": [
+    -20,
+    -7
+   ],
+   "custo": 37.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-6.png",
+   "desloc": [
+    -20,
+    -6
+   ],
+   "custo": 38.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-7.png",
+   "desloc": [
+    -20,
+    -6
+   ],
+   "custo": 37.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-8.png",
+   "desloc": [
+    -19,
+    -6
+   ],
+   "custo": 36.8,
    "na_frente": 0,
    "marcado": false
   }
@@ -42367,6 +45697,374 @@
    "marcado": false
   }
  ],
+ "musculoso-f-curta/bone/assistindo-sofa-fofo/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 11.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 14.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 13.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 15.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 15.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 12.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 11.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 12.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 14.0,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f-curta/bone/rindo-sofa/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 11.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    -3,
+    0
+   ],
+   "custo": 18.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    -8,
+    1
+   ],
+   "custo": 24.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    -9,
+    2
+   ],
+   "custo": 26.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -10,
+    3
+   ],
+   "custo": 28.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -11,
+    3
+   ],
+   "custo": 26.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -9,
+    1
+   ],
+   "custo": 26.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    -5,
+    0
+   ],
+   "custo": 23.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 14.8,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f-curta/bone/aplaudindo-sofa/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 11.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 11.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 12.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    -2,
+    1
+   ],
+   "custo": 27.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -2,
+    1
+   ],
+   "custo": 30.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -2,
+    1
+   ],
+   "custo": 30.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 25.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 13.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 13.2,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f-curta/bone/surpreso-sofa/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 11.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 16.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    -2,
+    1
+   ],
+   "custo": 19.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    -5,
+    1
+   ],
+   "custo": 22.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -8,
+    3
+   ],
+   "custo": 26.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -9,
+    4
+   ],
+   "custo": 30.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -9,
+    4
+   ],
+   "custo": 31.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    -6,
+    3
+   ],
+   "custo": 27.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    -3,
+    2
+   ],
+   "custo": 22.3,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f-curta/bone/jogando-fliperama/north-east": [
   {
    "quadro": "north-east-0.png",
@@ -43316,6 +47014,466 @@
     5
    ],
    "custo": 15.3,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f-curta/bone/assistindo-sofa-fofo/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 9.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 13.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    3,
+    1
+   ],
+   "custo": 14.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    3,
+    1
+   ],
+   "custo": 13.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 15.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 12.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 12.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    -2,
+    -1
+   ],
+   "custo": 14.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 13.9,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f-curta/bone/rindo-sofa/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 9.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 13.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    4,
+    2
+   ],
+   "custo": 16.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    6,
+    3
+   ],
+   "custo": 18.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    7,
+    4
+   ],
+   "custo": 19.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    8,
+    4
+   ],
+   "custo": 22.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    5,
+    2
+   ],
+   "custo": 23.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 21.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 15.9,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f-curta/bone/acenando-sofa/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 9.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    -2,
+    0
+   ],
+   "custo": 9.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 12.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 15.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    4,
+    0
+   ],
+   "custo": 13.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 12.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 11.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 9.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 9.1,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f-curta/bone/aplaudindo-sofa/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 9.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    -2,
+    0
+   ],
+   "custo": 10.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 9.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 15.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 15.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 15.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 15.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 12.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 14.2,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f-curta/bone/surpreso-sofa/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 9.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 10.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    5,
+    2
+   ],
+   "custo": 15.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    9,
+    3
+   ],
+   "custo": 17.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    9,
+    3
+   ],
+   "custo": 18.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    9,
+    3
+   ],
+   "custo": 22.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    9,
+    3
+   ],
+   "custo": 22.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    9,
+    3
+   ],
+   "custo": 22.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    9,
+    3
+   ],
+   "custo": 19.6,
    "na_frente": 0,
    "marcado": false
   }
@@ -44583,6 +48741,98 @@
    "na_frente": 0,
    "marcado": true,
    "sem": true
+  }
+ ],
+ "musculoso-f-curta/bandana/surpreso-sofa/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    -7,
+    -3
+   ],
+   "custo": 47.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    -7,
+    -3
+   ],
+   "custo": 47.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    -10,
+    -3
+   ],
+   "custo": 47.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    -13,
+    -5
+   ],
+   "custo": 47.1,
+   "na_frente": 8,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-4.png",
+   "desloc": [
+    -15,
+    -5
+   ],
+   "custo": 52.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-5.png",
+   "desloc": [
+    -16,
+    -5
+   ],
+   "custo": 56.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-6.png",
+   "desloc": [
+    -16,
+    -5
+   ],
+   "custo": 55.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-7.png",
+   "desloc": [
+    -16,
+    -5
+   ],
+   "custo": 55.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-8.png",
+   "desloc": [
+    -16,
+    -5
+   ],
+   "custo": 53.2,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f-curta/bandana/estados/sentado-2/south-east": [
@@ -46533,6 +50783,374 @@
    "marcado": false
   }
  ],
+ "musculoso-f-curta/bandana/assistindo-sofa-fofo/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 41.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 41.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 41.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 41.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 41.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 41.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 41.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 41.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 41.4,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f-curta/bandana/rindo-sofa/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 41.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 41.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    -4,
+    0
+   ],
+   "custo": 41.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    -6,
+    0
+   ],
+   "custo": 48.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -7,
+    1
+   ],
+   "custo": 49.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -7,
+    1
+   ],
+   "custo": 49.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -5,
+    0
+   ],
+   "custo": 41.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    -2,
+    0
+   ],
+   "custo": 41.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 41.4,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f-curta/bandana/aplaudindo-sofa/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 41.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 41.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 41.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 41.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 41.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 41.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 41.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 41.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 41.4,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f-curta/bandana/surpreso-sofa/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 41.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 41.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    -2,
+    1
+   ],
+   "custo": 41.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    -4,
+    1
+   ],
+   "custo": 43.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -5,
+    1
+   ],
+   "custo": 50.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -8,
+    2
+   ],
+   "custo": 56.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -8,
+    2
+   ],
+   "custo": 56.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    -4,
+    0
+   ],
+   "custo": 48.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    -2,
+    0
+   ],
+   "custo": 41.4,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f-curta/bandana/jogando-fliperama/north-east": [
   {
    "quadro": "north-east-0.png",
@@ -47493,6 +52111,466 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f-curta/bandana/assistindo-sofa-fofo/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f-curta/bandana/rindo-sofa/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    3,
+    1
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    4,
+    2
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    4,
+    2
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    4,
+    2
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f-curta/bandana/acenando-sofa/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    3,
+    0
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    4,
+    0
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f-curta/bandana/aplaudindo-sofa/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    -2,
+    0
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    -2,
+    0
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f-curta/bandana/surpreso-sofa/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    2,
+    2
+   ],
+   "custo": 51.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    5,
+    3
+   ],
+   "custo": 55.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    4,
+    2
+   ],
+   "custo": 57.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    5,
+    3
+   ],
+   "custo": 58.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    5,
+    3
+   ],
+   "custo": 58.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    5,
+    3
+   ],
+   "custo": 58.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    5,
+    3
+   ],
+   "custo": 57.9,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f-curta/bandana/jogando-fliperama/north-west": [

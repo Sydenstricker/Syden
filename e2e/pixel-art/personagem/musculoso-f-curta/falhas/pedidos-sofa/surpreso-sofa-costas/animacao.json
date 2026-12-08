@@ -1,0 +1,32 @@
+[
+  {
+    "direction": "north-east",
+    "frame_count": 9,
+    "frames": [
+      "https://backblaze.pixellab.ai/file/pixellab-characters/302d20c3-468e-443d-8fd5-96ab9ab92d85/eea5c578-76cd-4201-8f2f-a8fc099784b0/animations/417555fe-18cc-4dd9-b463-58176f26b2a6/north-east/0.png?t=1796694004",
+      "https://backblaze.pixellab.ai/file/pixellab-characters/302d20c3-468e-443d-8fd5-96ab9ab92d85/eea5c578-76cd-4201-8f2f-a8fc099784b0/animations/417555fe-18cc-4dd9-b463-58176f26b2a6/north-east/1.png?t=1796694004",
+      "https://backblaze.pixellab.ai/file/pixellab-characters/302d20c3-468e-443d-8fd5-96ab9ab92d85/eea5c578-76cd-4201-8f2f-a8fc099784b0/animations/417555fe-18cc-4dd9-b463-58176f26b2a6/north-east/2.png?t=1796694004",
+      "https://backblaze.pixellab.ai/file/pixellab-characters/302d20c3-468e-443d-8fd5-96ab9ab92d85/eea5c578-76cd-4201-8f2f-a8fc099784b0/animations/417555fe-18cc-4dd9-b463-58176f26b2a6/north-east/3.png?t=1796694004",
+      "https://backblaze.pixellab.ai/file/pixellab-characters/302d20c3-468e-443d-8fd5-96ab9ab92d85/eea5c578-76cd-4201-8f2f-a8fc099784b0/animations/417555fe-18cc-4dd9-b463-58176f26b2a6/north-east/4.png?t=1796694004",
+      "https://backblaze.pixellab.ai/file/pixellab-characters/302d20c3-468e-443d-8fd5-96ab9ab92d85/eea5c578-76cd-4201-8f2f-a8fc099784b0/animations/417555fe-18cc-4dd9-b463-58176f26b2a6/north-east/5.png?t=1796694004",
+      "https://backblaze.pixellab.ai/file/pixellab-characters/302d20c3-468e-443d-8fd5-96ab9ab92d85/eea5c578-76cd-4201-8f2f-a8fc099784b0/animations/417555fe-18cc-4dd9-b463-58176f26b2a6/north-east/6.png?t=1796694004",
+      "https://backblaze.pixellab.ai/file/pixellab-characters/302d20c3-468e-443d-8fd5-96ab9ab92d85/eea5c578-76cd-4201-8f2f-a8fc099784b0/animations/417555fe-18cc-4dd9-b463-58176f26b2a6/north-east/7.png?t=1796694004",
+      "https://backblaze.pixellab.ai/file/pixellab-characters/302d20c3-468e-443d-8fd5-96ab9ab92d85/eea5c578-76cd-4201-8f2f-a8fc099784b0/animations/417555fe-18cc-4dd9-b463-58176f26b2a6/north-east/8.png?t=1796694004"
+    ]
+  },
+  {
+    "direction": "north-west",
+    "frame_count": 9,
+    "frames": [
+      "https://backblaze.pixellab.ai/file/pixellab-characters/302d20c3-468e-443d-8fd5-96ab9ab92d85/eea5c578-76cd-4201-8f2f-a8fc099784b0/animations/7e5968f3-f9b0-4d96-872b-03b8695cb84a/north-west/0.png?t=1796694000",
+      "https://backblaze.pixellab.ai/file/pixellab-characters/302d20c3-468e-443d-8fd5-96ab9ab92d85/eea5c578-76cd-4201-8f2f-a8fc099784b0/animations/7e5968f3-f9b0-4d96-872b-03b8695cb84a/north-west/1.png?t=1796694000",
+      "https://backblaze.pixellab.ai/file/pixellab-characters/302d20c3-468e-443d-8fd5-96ab9ab92d85/eea5c578-76cd-4201-8f2f-a8fc099784b0/animations/7e5968f3-f9b0-4d96-872b-03b8695cb84a/north-west/2.png?t=1796694000",
+      "https://backblaze.pixellab.ai/file/pixellab-characters/302d20c3-468e-443d-8fd5-96ab9ab92d85/eea5c578-76cd-4201-8f2f-a8fc099784b0/animations/7e5968f3-f9b0-4d96-872b-03b8695cb84a/north-west/3.png?t=1796694000",
+      "https://backblaze.pixellab.ai/file/pixellab-characters/302d20c3-468e-443d-8fd5-96ab9ab92d85/eea5c578-76cd-4201-8f2f-a8fc099784b0/animations/7e5968f3-f9b0-4d96-872b-03b8695cb84a/north-west/4.png?t=1796694000",
+      "https://backblaze.pixellab.ai/file/pixellab-characters/302d20c3-468e-443d-8fd5-96ab9ab92d85/eea5c578-76cd-4201-8f2f-a8fc099784b0/animations/7e5968f3-f9b0-4d96-872b-03b8695cb84a/north-west/5.png?t=1796694000",
+      "https://backblaze.pixellab.ai/file/pixellab-characters/302d20c3-468e-443d-8fd5-96ab9ab92d85/eea5c578-76cd-4201-8f2f-a8fc099784b0/animations/7e5968f3-f9b0-4d96-872b-03b8695cb84a/north-west/6.png?t=1796694000",
+      "https://backblaze.pixellab.ai/file/pixellab-characters/302d20c3-468e-443d-8fd5-96ab9ab92d85/eea5c578-76cd-4201-8f2f-a8fc099784b0/animations/7e5968f3-f9b0-4d96-872b-03b8695cb84a/north-west/7.png?t=1796694000",
+      "https://backblaze.pixellab.ai/file/pixellab-characters/302d20c3-468e-443d-8fd5-96ab9ab92d85/eea5c578-76cd-4201-8f2f-a8fc099784b0/animations/7e5968f3-f9b0-4d96-872b-03b8695cb84a/north-west/8.png?t=1796694000"
+    ]
+  }
+]

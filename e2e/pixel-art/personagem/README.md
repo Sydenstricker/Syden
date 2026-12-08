@@ -213,6 +213,14 @@ mascote (`<corpo>/estados/...`, `<corpo>/transicoes/...`, `<corpo>/baixa-120/ani
   feminina saiu com a cara brava e foi refeito pedindo "closed happy eyes" (o de antes em `falhas/`). A vassoura caía como ROUPA
   na regra da regata e virava a cor dela: `web/scripts/coelho-cena.py` a deixa com a cor desenhada ("A VASSOURA"), com o contorno, e
   tira a mancha de roupa na orelha. Teste: `e2e/pixel-art/varrendo-corpos.mjs` (fotos com cores berrantes, para olhar).
-- **Ainda falta (pede gerações):** o `assistindo-sofa-fofo` (orelha: sudeste e nordeste; musculoso:
-  as de costas); e as direções de costas das reações no sofá que viravam o rosto; o `deitar-fluido` sudeste e o
-  `deitar-lendo-fluido` sudoeste da orelha caída, que ficaram curtos (o v3 levantava as orelhas).
+- **As reações no sofá de costas e o deitar da orelha caída (07/12/2026, ~110 gerações):** as direções que faltavam saíram
+  do estado `sentado-sofa` de cada corpo com o v3 e, de costas, o pedido "the back of the head stays toward the viewer the whole time
+  and the face is never shown" (antes viravam o rosto); de frente, "the same black eyes"; na orelha caída, "the long floppy ears stay
+  hanging down". Os pedidos ficam em `<corpo>/falhas/pedidos-sofa/`. **Na forte feminina de costas, a limpeza NÃO passou:** a ponta
+  do tênis sai como uma ilha de 7 a 18 px ao lado do corpo, e o `limpar-soltos.py` a apagava com o contorno; ficaram os quadros sem
+  limpeza, e a auditoria das camadas marca essas pontas (falso positivo). O deitar da orelha caída (sudeste, e o lendo sudoeste) saiu
+  do sentado-2 ao estado deitado, com o fim posto no mesmo quadro maior do começo (o v3 pede os dois do mesmo tamanho), e 4 dos 7
+  quadros (0, 2, 4, 6).
+- **Ainda falta (pede gerações; o que saiu ruim está em `falhas/`):** na orelha caída, o `assistindo-sofa-fofo` nordeste e sudeste, o
+  `aplaudindo-sofa` sudeste e o `surpreso-sofa` nordeste e noroeste (efeitos em cima da cabeça que o `--teto` não tira, ou o corpo
+  virando); no musculoso, o `rindo-sofa` nordeste (vira o rosto); na forte feminina, o `acenando-sofa` nordeste (brilhos na mão).
