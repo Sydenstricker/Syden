@@ -51,6 +51,7 @@ import { EscolhaDoCircuito, JogoRingue, type EstadoRingue } from './JogoRingue';
 import { EscolhaDaPonte, JogoPonte, type EstadoPonte } from './JogoPonte';
 import { JogoLobisomem } from './JogoLobisomem';
 import { JogoPalavra } from './JogoPalavra';
+import { JogoColorir } from './JogoColorir';
 import { EscolhaDaFase, JogoPlataforma, JogoPlataformaNaSala, type EstadoPlataforma } from './JogoPlataforma';
 import { EscolhaDoQuiz, JogoQuiz } from './JogoQuiz';
 import { EscolhaDosJogosDePalavras, JOGOS_COM_ESCOLHA_DE_PALAVRAS } from './EscolhasDasPalavras';
@@ -199,7 +200,9 @@ export function PainelDoMinijogo({
   // no meio). O convite continua chegando pelo aviso pequeno da sala; ao sair da corrida, o jogo da sala aparece.
   /** O Pulo do coelho aberto no Solo: como a corrida, roda aqui, fora da `partida`. */
   const [pulando, setPulando] = useState(false);
-  const sozinho = correndo || pulando;
+  /** O Colorir da toca aberto (só no Solo e só no site, como a corrida). */
+  const [pintando, setPintando] = useState(false);
+  const sozinho = correndo || pulando || pintando;
   const partida = sozinho ? null : partidaDaSala;
   // O CANAL AO VIVO DA FESTA (os microjogos de empurrar e de equipe, desde 05/11/2026): o socket da sala, ou o do Solo.
   const festaSolo = partida?.solo === true;
@@ -238,6 +241,7 @@ export function PainelDoMinijogo({
     comecou.current = true;
     if (comecarCom === 'corrida') setCorrendo(true);
     else if (comecarCom === 'plataforma') setPulando(true);
+    else if (comecarCom === 'colorir') setPintando(true);
     else if (pedeCategoria(comecarCom) || comecarCom === 'ringue' || comecarCom === 'caca' || comecarCom === 'briga' || comecarCom === 'comando' || comecarCom === 'chefe' || comecarCom === 'nave' || comecarCom === 'estelar' || comecarCom === 'masmorra' || comecarCom === 'bichos' || comecarCom === 'ponte' || comecarCom === 'cidades' || comecarCom === 'tabuleiro' || comecarCom === 'festa' || ROBOS_NO_SOLO[comecarCom] || MESAS_COM_ESCOLHAS.has(comecarCom)) setEscolhendo(comecarCom);
     else void tentar(() => aoComecar(comecarCom, {}, true));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -318,13 +322,13 @@ export function PainelDoMinijogo({
   return (
     <div
       ref={painel}
-      className={`minijogo${partida ? ` jogando-${partida.jogo}` : correndo ? ' jogando-corrida' : pulando ? ' jogando-plataforma' : ' na-estante'}`}
+      className={`minijogo${partida ? ` jogando-${partida.jogo}` : correndo ? ' jogando-corrida' : pulando ? ' jogando-plataforma' : pintando ? ' jogando-colorir' : ' na-estante'}`}
       role="dialog"
-      aria-label={partida ? t(nomeDoJogo(partida.jogo)) : correndo ? t(nomeDoJogo('corrida')) : pulando ? t(nomeDoJogo('plataforma')) : escolhendo ? t(nomeDoJogo(escolhendo)) : t('Mini-games')}
+      aria-label={partida ? t(nomeDoJogo(partida.jogo)) : correndo ? t(nomeDoJogo('corrida')) : pulando ? t(nomeDoJogo('plataforma')) : pintando ? t(nomeDoJogo('colorir')) : escolhendo ? t(nomeDoJogo(escolhendo)) : t('Mini-games')}
     >
       <div className="minijogo-topo">
         <strong>
-          <Gamepad2 size={16} aria-hidden="true" /> {partida ? t(nomeDoJogo(partida.jogo)) : correndo ? t(nomeDoJogo('corrida')) : pulando ? t(nomeDoJogo('plataforma')) : escolhendo ? t(nomeDoJogo(escolhendo)) : t('Mini-games')}
+          <Gamepad2 size={16} aria-hidden="true" /> {partida ? t(nomeDoJogo(partida.jogo)) : correndo ? t(nomeDoJogo('corrida')) : pulando ? t(nomeDoJogo('plataforma')) : pintando ? t(nomeDoJogo('colorir')) : escolhendo ? t(nomeDoJogo(escolhendo)) : t('Mini-games')}
         </strong>
         {/* As abas da estante (pedido dele, 14/10/2026): o que se joga sozinho e o que é da turma. */}
         {!partida && !escolhendoCategoria && !sozinho && !soSolo && (
@@ -561,6 +565,7 @@ export function PainelDoMinijogo({
       )}
       {!partida && correndo && <JogoCorrida eu={eu} aoVoltar={() => setCorrendo(false)} />}
       {!partida && pulando && <JogoPlataforma eu={eu} aoVoltar={() => setPulando(false)} />}
+      {!partida && pintando && <JogoColorir aoVoltar={() => setPintando(false)} />}
       {!partida && !escolhendoCategoria && !sozinho && (
         <FicharioDeGeneros jogos={JOGOS.filter((jogo) => jogo.abas.includes(aba)).map((j) => j.id)} ficha={ficha} aoEscolher={setFicha} />
       )}
@@ -573,7 +578,9 @@ export function PainelDoMinijogo({
                 className="minijogo-jogo"
                 title={t(jogo.dica)}
                 onClick={() =>
-                  jogo.id === 'corrida'
+                  jogo.id === 'colorir'
+                    ? setPintando(true)
+                    : jogo.id === 'corrida'
                     ? aba === 'solo'
                       ? setCorrendo(true)
                       : setEscolhendo('corrida')

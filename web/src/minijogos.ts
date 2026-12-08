@@ -661,7 +661,7 @@ export interface EstadoBriga {
   partidaId: string;
 }
 
-export type IdDoJogo = 'corrida' | 'festa' | 'tabuleiro' | 'cidades' | 'golfe' | 'caca' | 'nave' | 'estelar' | 'balao' | 'jato' | 'barco' | 'chefe' | 'duelo' | 'torre' | 'plataforma' | 'blocos' | 'briga' | 'masmorra' | 'comando' | 'tamanho' | 'stop' | 'sudoku' | 'gomoku' | 'mancala' | 'damas' | 'naval' | 'domino' | 'truco' | 'xadrez' | 'partida-de-xadrez' | 'cozinha' | 'skate' | 'futebol' | 'golfe3d' | 'tocas' | 'transito' | 'carrinhos' | 'ponte' | 'gincana' | 'planador' | 'ringue' | 'pinball' | 'lendas' | 'bichos' | 'arena' | 'lobisomem' | 'desenho' | 'palavra' | IdDoQuiz;
+export type IdDoJogo = 'corrida' | 'festa' | 'tabuleiro' | 'cidades' | 'golfe' | 'caca' | 'nave' | 'estelar' | 'balao' | 'jato' | 'barco' | 'chefe' | 'duelo' | 'torre' | 'plataforma' | 'blocos' | 'briga' | 'masmorra' | 'comando' | 'tamanho' | 'stop' | 'sudoku' | 'gomoku' | 'mancala' | 'damas' | 'naval' | 'domino' | 'truco' | 'xadrez' | 'partida-de-xadrez' | 'cozinha' | 'skate' | 'futebol' | 'golfe3d' | 'tocas' | 'transito' | 'carrinhos' | 'ponte' | 'gincana' | 'planador' | 'ringue' | 'pinball' | 'lendas' | 'bichos' | 'arena' | 'lobisomem' | 'desenho' | 'palavra' | 'colorir' | IdDoQuiz;
 
 /**
  * As duas abas da estante (pedido dele, 14/10/2026). SOLO: a partida é só de quem joga, começa sem convite, não ocupa
@@ -672,6 +672,13 @@ export type GrupoDoJogo = 'solo' | 'coletivo';
 
 /** A estante: a ordem é a da tela. O nome e a dica de cada jogo, traduzidos. */
 export const JOGOS: { id: IdDoJogo; nome: string; dica: string; abas: GrupoDoJogo[]; idioma?: string }[] = [
+  {
+    // O Colorir da toca (JogoColorir.tsx, 07/12/2026): só no Solo e só no site, sem servidor; o que se pinta fica no aparelho.
+    id: 'colorir',
+    nome: chave('Colorir da toca'),
+    dica: chave('Páginas fofas para pintar sem pressa: escolha uma cor e toque numa área para enchê-la. Sem relógio e sem pontos.'),
+    abas: ['solo'],
+  },
   {
     id: 'tamanho',
     nome: chave('Qual é o tamanho?'),

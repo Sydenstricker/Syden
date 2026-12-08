@@ -971,6 +971,21 @@ mais de objetivos do segundo mora à parte na tabela comum (`objetivos2-<pista>`
 
 **O "QUAL É O TAMANHO?", FAZENDA E ESPORTE (21/11/2026, o lote D):** duas categorias novas, com 12 figuras do Fluent Emoji conferidas inteiras (pintinho, galo, ganso, porco, ovelha, cabra; bola de beisebol, bola de vôlei, pedra de curling, patins de gelo, esqui, gol de handebol) e os objetos que já existiam. Ficaram de fora os bichos do mar (o Fluent os desenha curvados ou de pé, e a medida mentiria), o peru (em português é também o país), o jumento (pulando), as bolas de rúgbi e de futebol americano (na diagonal, a ponta erra a medida) e o frisbee (o rastro do voo). Com 13 objetos, Esportes às vezes repetia o objeto a estimar: o sorteio agora guarda os ESTIMADOS (`estimados` em `sortearPar`), e só a referência pode voltar.
 
+**O COLORIR DA TOCA (07/12/2026, pedido dele: "um minigame como Bobbie Goods, um jogo bem relaxante de pintura"):** só a IDEIA
+do gênero (páginas fofas para pintar sem pressa); nada da arte, dos personagens ou do nome dos livros, que são de uma autora, e
+nenhum app de colorir por API (os conhecidos se pagam com anúncio ou assinatura). `colorir`, SÓ NO SOLO e SÓ NO SITE, como a
+Corrida (`pintando` em Minijogo.tsx, `JogoColorir.tsx`): escolhe-se a cor (18 cores de giz) e toca-se numa área; o balde enche
+pelos 4 vizinhos (o traço de 1 px na diagonal segura a tinta). Desfazer (e Ctrl+Z), borracha e "De novo" (que também vai para o
+Desfazer); o contador diz quantas áreas de 20 px ou mais já foram pintadas. Sem relógio, sem pontos, sem recorde e sem servidor:
+o que se pinta fica NO APARELHO (localStorage, `syden:colorir:<página>`), e por isso a política não muda. Música calma
+(`peaceful-days`), gênero raciocínio. **As páginas são NOSSAS**, feitas no PixelLab (`e2e/pixel-art/colorir/paginas.mjs`, 10
+gerações cada, 256 × 256) e limpas em preto e branco puros por `limpar.py`, em `web/public/colorir/`: o chocolate quente, a toca
+na horta e a mesa do café (aceitas por ele, 07/12/2026). Página nova: o PNG lá e a linha em `PAGINAS_DE_COLORIR`. O traço saiu
+fino (1 px), mais delicado que o grosso dos livros. Pendente, se pegar: zoom para as áreas pequenas no celular, a turma pintando
+a mesma página na chamada (pelo canal do traço do Desenha e adivinha) e pendurar o desenho pronto no quadro do quarto. As
+frases novas só em português (`docs/frases-novas/colorir.txt`). Testes: `web/test/colorir.test.ts` (o balde e o contador) e
+`e2e/colorir.mjs` (pelo computador do quarto, os dois temas e o celular; passou). Ninguém jogou com gente.
+
 **A PALAVRA SECRETA, O MODO JUNTOS (27/11/2026, pedido dele: "o coletivo similar ao individual, apenas colaborativo"):** na largada da
 sala, ao lado da corrida (`corpo.juntos`; no Solo não existe): a turma inteira num QUADRO SÓ, como o Termo individual. Qualquer um
 escreve e aperta Enter, o chute vale para todos, as letras aparecem para a turma inteira e cada linha diz quem a deu. São os mesmos 6 chutes

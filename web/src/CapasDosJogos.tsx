@@ -10,6 +10,8 @@ import { CapaEstelar } from './estelar/capa';
  */
 export function CapaDoJogo({ jogo }: { jogo: IdDoJogo }) {
   switch (jogo) {
+    case 'colorir':
+      return <CapaColorir />;
     case 'corrida':
       return <CapaCorrida />;
     case 'festa':
@@ -2114,6 +2116,35 @@ function CapaRingue() {
       <ellipse cx="69" cy="74" rx="4" ry="11" fill="#e0d2ed" opacity="0.92" />
       <circle cx="96" cy="88" r="11" fill="#efe6d6" stroke="#1e1a2a" strokeWidth="1.5" />
       <circle cx="36" cy="100" r="10" fill="#efe6d6" stroke="#1e1a2a" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+/**
+ * O Colorir da toca: a página do coelho com chocolate quente (web/public/colorir/cacau.png, nossa) numa folha inclinada, com o
+ * pufe e a caneca já pintados por baixo do traço, e três potinhos de tinta ao lado.
+ */
+function CapaColorir() {
+  const id = useId().replace(/:/g, '');
+  return (
+    <svg className="minijogo-capa" viewBox="0 0 160 120" aria-hidden="true">
+      <rect width="160" height="120" fill="#2a2119" />
+      <g transform="rotate(-6 70 60)">
+        <rect x="20" y="10" width="98" height="98" rx="3" fill="#fffdf7" />
+        <clipPath id={`folha-${id}`}><rect x="22" y="12" width="94" height="94" /></clipPath>
+        <g clipPath={`url(#folha-${id})`}>
+          <ellipse cx="62" cy="82" rx="30" ry="12" fill="#b8e0a2" />
+          <rect x="44" y="57" width="12" height="12" fill="#f7b2bd" />
+          <image href={`${import.meta.env.BASE_URL}colorir/cacau.png`} x="22" y="12" width="94" height="94" style={{ imageRendering: 'pixelated', mixBlendMode: 'multiply' }} />
+        </g>
+      </g>
+      {[['#f4a582', 132, 40], ['#a9cdf0', 140, 64], ['#c6b3e6', 132, 88]].map(([c, x, y]) => (
+        <g key={String(c)}>
+          <ellipse cx={Number(x)} cy={Number(y) + 6} rx="9" ry="4" fill="#00000055" />
+          <rect x={Number(x) - 8} y={Number(y) - 6} width="16" height="12" rx="3" fill="#f2e6d4" />
+          <ellipse cx={Number(x)} cy={Number(y) - 6} rx="8" ry="3" fill={String(c)} />
+        </g>
+      ))}
     </svg>
   );
 }

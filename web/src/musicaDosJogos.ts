@@ -108,6 +108,7 @@ export const TRILHA_DO_JOGO: Readonly<Record<string, Trilha | null>> = {
   ponte: 'summer-memories',
   tamanho: 'summer-memories',
   sudoku: 'a-place-i-call-home',
+  colorir: 'peaceful-days',
   xadrez: 'a-place-i-call-home',
   gomoku: 'peaceful-days',
   mancala: 'peaceful-days',

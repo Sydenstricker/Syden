@@ -26,6 +26,7 @@ export const GENEROS: { id: Genero; emoji: string; nome: string }[] = [
 ];
 
 export const GENEROS_DOS_JOGOS: Partial<Record<IdDoJogo | string, Genero[]>> = {
+  colorir: ['raciocinio'],
   domino: ['mesa'],
   truco: ['mesa'],
   damas: ['mesa'],

@@ -22425,3 +22425,29 @@ body.arrastando-barra {
 .camera-escondida:hover {
   background: rgba(0, 0, 0, 0.85);
 }
+
+/* O COLORIR DA TOCA (07/12/2026, JogoColorir.tsx): a folha de papel grande com os pixels nítidos e o estojo ao lado; na tela
+   estreita, o estojo embaixo. A folha é sempre clara (é papel), nos dois temas. */
+.minijogo.jogando-colorir {
+  width: min(760px, 94vw);
+}
+.colorir { display: flex; flex-direction: column; gap: 10px; }
+.colorir-topo { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.colorir-nome { font-weight: 700; min-width: 0; text-align: center; }
+.colorir-mesa { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 12px; align-items: start; }
+.colorir-folha { background: #fffdf7; border-radius: 8px; padding: 8px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25); }
+.colorir-folha canvas { display: block; width: 100%; aspect-ratio: 1; image-rendering: pixelated; cursor: crosshair; touch-action: manipulation; }
+.colorir-estojo { display: flex; flex-direction: column; gap: 10px; }
+.colorir-cores { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.colorir-cores button { aspect-ratio: 1; min-height: 26px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); cursor: pointer; padding: 0; }
+.colorir-cores button[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--text, #222); transform: scale(1.08); }
+.colorir-progresso { font-size: 13px; opacity: 0.85; }
+.colorir-barra { height: 6px; border-radius: 99px; background: rgba(127, 127, 127, 0.3); overflow: hidden; margin-top: 4px; }
+.colorir-barra b { display: block; height: 100%; background: #8cc48a; transition: width 0.3s; }
+@media (max-width: 560px) {
+  .colorir-mesa { grid-template-columns: 1fr; }
+  .colorir-cores { grid-template-columns: repeat(9, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .colorir-barra b { transition: none; }
+}
