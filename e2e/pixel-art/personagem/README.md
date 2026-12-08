@@ -207,6 +207,12 @@ mascote (`<corpo>/estados/...`, `<corpo>/transicoes/...`, `<corpo>/baixa-120/ani
   o `empolgado-fliperama` noroeste (arcos de efeito) e o `surpreso-sofa` sudeste (olhos azuis). A conexão caiu (ECONNRESET)
   no meio de alguns pedidos já pagos: `estado.mjs`, `animar.mjs` e `transicao.mjs` agora tentam de novo as LEITURAS (o POST
   não, para não pagar duas vezes), e o que caiu foi baixado do PixelLab pelo id.
-- **Ainda falta (pede gerações):** `varrendo` do musculoso e da forte feminina; o `assistindo-sofa-fofo` (orelha: sudeste e nordeste; musculoso:
+- **O varrer dos corpos de regata (07/12/2026, ~82 gerações):** o musculoso e a forte feminina partem de um ESTADO com a
+  vassoura (`segurando-vassoura`, a do mascote com a edição do corpo), e o `varrendo` sai da animação v3 a partir dele, com o quadro 0
+  guardado: a vassoura fica em todos os quadros (sem o estado, o v3 desenhava o coelho PEGANDO a vassoura). O sudeste da forte
+  feminina saiu com a cara brava e foi refeito pedindo "closed happy eyes" (o de antes em `falhas/`). A vassoura caía como ROUPA
+  na regra da regata e virava a cor dela: `web/scripts/coelho-cena.py` a deixa com a cor desenhada ("A VASSOURA"), com o contorno, e
+  tira a mancha de roupa na orelha. Teste: `e2e/pixel-art/varrendo-corpos.mjs` (fotos com cores berrantes, para olhar).
+- **Ainda falta (pede gerações):** o `assistindo-sofa-fofo` (orelha: sudeste e nordeste; musculoso:
   as de costas); e as direções de costas das reações no sofá que viravam o rosto; o `deitar-fluido` sudeste e o
   `deitar-lendo-fluido` sudoeste da orelha caída, que ficaram curtos (o v3 levantava as orelhas).

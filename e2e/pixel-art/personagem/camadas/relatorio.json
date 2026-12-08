@@ -22794,6 +22794,98 @@
    "marcado": false
   }
  ],
+ "musculoso/bone/varrendo/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    10,
+    10
+   ],
+   "custo": 14.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    10,
+    8
+   ],
+   "custo": 26.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    9,
+    6
+   ],
+   "custo": 37.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    7,
+    5
+   ],
+   "custo": 41.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-4.png",
+   "desloc": [
+    7,
+    4
+   ],
+   "custo": 43.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-5.png",
+   "desloc": [
+    6,
+    4
+   ],
+   "custo": 45.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-6.png",
+   "desloc": [
+    6,
+    4
+   ],
+   "custo": 45.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-7.png",
+   "desloc": [
+    10,
+    8
+   ],
+   "custo": 32.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-8.png",
+   "desloc": [
+    10,
+    10
+   ],
+   "custo": 20.0,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso/bone/assistindo-sofa-fofo/south-east": [
   {
    "quadro": "south-east-0.png",
@@ -24023,6 +24115,98 @@
    "marcado": false
   }
  ],
+ "musculoso/bone/varrendo/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    10,
+    10
+   ],
+   "custo": 8.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    11,
+    7
+   ],
+   "custo": 22.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    13,
+    6
+   ],
+   "custo": 35.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    13,
+    6
+   ],
+   "custo": 36.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    13,
+    5
+   ],
+   "custo": 35.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    13,
+    5
+   ],
+   "custo": 35.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    13,
+    5
+   ],
+   "custo": 34.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    12,
+    6
+   ],
+   "custo": 24.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-8.png",
+   "desloc": [
+    11,
+    8
+   ],
+   "custo": 24.3,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso/bone/assistindo-sofa-fofo/south-west": [
   {
    "quadro": "south-west-0.png",
@@ -25052,6 +25236,98 @@
     1
    ],
    "custo": 17.0,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso/bone/varrendo/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    6,
+    6
+   ],
+   "custo": 28.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    6,
+    5
+   ],
+   "custo": 28.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    5,
+    5
+   ],
+   "custo": 28.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    3,
+    5
+   ],
+   "custo": 28.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    2,
+    4
+   ],
+   "custo": 28.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    2,
+    4
+   ],
+   "custo": 28.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    3,
+    4
+   ],
+   "custo": 28.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    4,
+    5
+   ],
+   "custo": 28.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    6,
+    5
+   ],
+   "custo": 28.4,
    "na_frente": 0,
    "marcado": false
   }
@@ -26086,6 +26362,98 @@
     2
    ],
    "custo": 7.1,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso/bone/varrendo/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    6,
+    6
+   ],
+   "custo": 25.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    7,
+    5
+   ],
+   "custo": 25.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    8,
+    5
+   ],
+   "custo": 25.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    11,
+    5
+   ],
+   "custo": 25.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    12,
+    5
+   ],
+   "custo": 25.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    12,
+    5
+   ],
+   "custo": 25.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    11,
+    4
+   ],
+   "custo": 25.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    9,
+    5
+   ],
+   "custo": 25.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    7,
+    6
+   ],
+   "custo": 25.4,
    "na_frente": 0,
    "marcado": false
   }
@@ -27133,6 +27501,107 @@
    "custo": 34.1,
    "na_frente": 0,
    "marcado": false
+  }
+ ],
+ "musculoso/bandana/varrendo/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    10,
+    10
+   ],
+   "custo": 43.5,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    11,
+    8
+   ],
+   "custo": 44.6,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    10,
+    6
+   ],
+   "custo": 64.6,
+   "na_frente": 0,
+   "marcado": true,
+   "sem": true
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    15,
+    -3
+   ],
+   "custo": 66.0,
+   "na_frente": 0,
+   "marcado": true,
+   "sem": true
+  },
+  {
+   "quadro": "south-east-4.png",
+   "desloc": [
+    16,
+    -4
+   ],
+   "custo": 72.4,
+   "na_frente": 0,
+   "marcado": true,
+   "sem": true
+  },
+  {
+   "quadro": "south-east-5.png",
+   "desloc": [
+    17,
+    -2
+   ],
+   "custo": 73.6,
+   "na_frente": 0,
+   "marcado": true,
+   "sem": true
+  },
+  {
+   "quadro": "south-east-6.png",
+   "desloc": [
+    16,
+    -4
+   ],
+   "custo": 73.4,
+   "na_frente": 0,
+   "marcado": true,
+   "sem": true
+  },
+  {
+   "quadro": "south-east-7.png",
+   "desloc": [
+    10,
+    8
+   ],
+   "custo": 54.5,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "south-east-8.png",
+   "desloc": [
+    10,
+    10
+   ],
+   "custo": 43.5,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
   }
  ],
  "musculoso/bandana/assistindo-sofa-fofo/south-east": [
@@ -28364,6 +28833,98 @@
    "marcado": true
   }
  ],
+ "musculoso/bandana/varrendo/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    10,
+    10
+   ],
+   "custo": 45.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    9,
+    9
+   ],
+   "custo": 45.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    8,
+    9
+   ],
+   "custo": 45.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    7,
+    8
+   ],
+   "custo": 50.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    7,
+    8
+   ],
+   "custo": 55.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    6,
+    7
+   ],
+   "custo": 51.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    9,
+    6
+   ],
+   "custo": 45.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    12,
+    7
+   ],
+   "custo": 45.7,
+   "na_frente": 11,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-8.png",
+   "desloc": [
+    11,
+    9
+   ],
+   "custo": 45.7,
+   "na_frente": 13,
+   "marcado": false
+  }
+ ],
  "musculoso/bandana/assistindo-sofa-fofo/south-west": [
   {
    "quadro": "south-west-0.png",
@@ -29397,6 +29958,98 @@
    "marcado": false
   }
  ],
+ "musculoso/bandana/varrendo/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    7,
+    12
+   ],
+   "custo": 49.8,
+   "na_frente": 24,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    7,
+    11
+   ],
+   "custo": 49.8,
+   "na_frente": 36,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    6,
+    11
+   ],
+   "custo": 49.8,
+   "na_frente": 31,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    4,
+    10
+   ],
+   "custo": 49.8,
+   "na_frente": 34,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    2,
+    10
+   ],
+   "custo": 49.8,
+   "na_frente": 30,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    2,
+    10
+   ],
+   "custo": 49.8,
+   "na_frente": 32,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    3,
+    10
+   ],
+   "custo": 49.8,
+   "na_frente": 28,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    5,
+    11
+   ],
+   "custo": 49.8,
+   "na_frente": 33,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    6,
+    11
+   ],
+   "custo": 49.8,
+   "na_frente": 30,
+   "marcado": false
+  }
+ ],
  "musculoso/bandana/acenando-sofa/north-east": [
   {
    "quadro": "north-east-0.png",
@@ -30427,6 +31080,98 @@
     2
    ],
    "custo": 4.4,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso/bandana/varrendo/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    4,
+    12
+   ],
+   "custo": 48.9,
+   "na_frente": 25,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    5,
+    11
+   ],
+   "custo": 48.9,
+   "na_frente": 30,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    7,
+    11
+   ],
+   "custo": 48.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    9,
+    11
+   ],
+   "custo": 48.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    11,
+    11
+   ],
+   "custo": 48.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    11,
+    10
+   ],
+   "custo": 48.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    10,
+    10
+   ],
+   "custo": 48.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    7,
+    10
+   ],
+   "custo": 48.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    4,
+    12
+   ],
+   "custo": 48.9,
    "na_frente": 0,
    "marcado": false
   }
@@ -39244,6 +39989,98 @@
    "marcado": false
   }
  ],
+ "musculoso-f-curta/bone/varrendo/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    6,
+    6
+   ],
+   "custo": 13.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    7,
+    5
+   ],
+   "custo": 19.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    7,
+    2
+   ],
+   "custo": 16.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    5,
+    0
+   ],
+   "custo": 25.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-4.png",
+   "desloc": [
+    4,
+    0
+   ],
+   "custo": 29.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-5.png",
+   "desloc": [
+    4,
+    0
+   ],
+   "custo": 29.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-6.png",
+   "desloc": [
+    5,
+    1
+   ],
+   "custo": 27.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-7.png",
+   "desloc": [
+    6,
+    2
+   ],
+   "custo": 24.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-8.png",
+   "desloc": [
+    6,
+    5
+   ],
+   "custo": 18.5,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f-curta/bone/assistindo-sofa-fofo/south-east": [
   {
    "quadro": "south-east-0.png",
@@ -40301,6 +41138,98 @@
    "marcado": false
   }
  ],
+ "musculoso-f-curta/bone/varrendo/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    6,
+    6
+   ],
+   "custo": 13.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    6,
+    4
+   ],
+   "custo": 25.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    6,
+    1
+   ],
+   "custo": 41.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    7,
+    -1
+   ],
+   "custo": 48.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    7,
+    -1
+   ],
+   "custo": 47.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    7,
+    -1
+   ],
+   "custo": 45.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    8,
+    2
+   ],
+   "custo": 46.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    9,
+    3
+   ],
+   "custo": 52.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-8.png",
+   "desloc": [
+    8,
+    4
+   ],
+   "custo": 44.8,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f-curta/bone/assistindo-sofa-fofo/south-west": [
   {
    "quadro": "south-west-0.png",
@@ -41346,6 +42275,98 @@
    "marcado": false
   }
  ],
+ "musculoso-f-curta/bone/varrendo/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    6,
+    6
+   ],
+   "custo": 10.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    6,
+    5
+   ],
+   "custo": 10.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    4,
+    5
+   ],
+   "custo": 10.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    2,
+    4
+   ],
+   "custo": 17.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    0,
+    4
+   ],
+   "custo": 19.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    0,
+    4
+   ],
+   "custo": 19.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    2,
+    4
+   ],
+   "custo": 17.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    4,
+    5
+   ],
+   "custo": 15.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    6,
+    5
+   ],
+   "custo": 12.8,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f-curta/bone/jogando-fliperama/north-east": [
   {
    "quadro": "north-east-0.png",
@@ -42207,6 +43228,98 @@
    "marcado": false
   }
  ],
+ "musculoso-f-curta/bone/varrendo/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    6,
+    6
+   ],
+   "custo": 8.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    7,
+    5
+   ],
+   "custo": 16.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    8,
+    4
+   ],
+   "custo": 14.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    9,
+    3
+   ],
+   "custo": 14.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    10,
+    3
+   ],
+   "custo": 18.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    10,
+    4
+   ],
+   "custo": 17.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    9,
+    5
+   ],
+   "custo": 18.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    8,
+    5
+   ],
+   "custo": 16.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    7,
+    5
+   ],
+   "custo": 15.3,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f-curta/bone/jogando-fliperama/north-west": [
   {
    "quadro": "north-west-0.png",
@@ -42974,6 +44087,107 @@
    "custo": 32.1,
    "na_frente": 0,
    "marcado": false
+  }
+ ],
+ "musculoso-f-curta/bandana/varrendo/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    6,
+    6
+   ],
+   "custo": 59.2,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    7,
+    5
+   ],
+   "custo": 59.2,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    7,
+    2
+   ],
+   "custo": 59.2,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    6,
+    0
+   ],
+   "custo": 67.6,
+   "na_frente": 0,
+   "marcado": true,
+   "sem": true
+  },
+  {
+   "quadro": "south-east-4.png",
+   "desloc": [
+    12,
+    -7
+   ],
+   "custo": 71.5,
+   "na_frente": 0,
+   "marcado": true,
+   "sem": true
+  },
+  {
+   "quadro": "south-east-5.png",
+   "desloc": [
+    8,
+    1
+   ],
+   "custo": 70.9,
+   "na_frente": 0,
+   "marcado": true,
+   "sem": true
+  },
+  {
+   "quadro": "south-east-6.png",
+   "desloc": [
+    7,
+    4
+   ],
+   "custo": 59.2,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "south-east-7.png",
+   "desloc": [
+    6,
+    3
+   ],
+   "custo": 59.2,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "south-east-8.png",
+   "desloc": [
+    6,
+    5
+   ],
+   "custo": 59.2,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
   }
  ],
  "musculoso-f-curta/bandana/assistindo-sofa-fofo/south-east": [
@@ -44057,6 +45271,107 @@
    "marcado": true
   }
  ],
+ "musculoso-f-curta/bandana/varrendo/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    6,
+    6
+   ],
+   "custo": 59.7,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    5,
+    5
+   ],
+   "custo": 59.7,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    5,
+    2
+   ],
+   "custo": 59.7,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    4,
+    2
+   ],
+   "custo": 64.2,
+   "na_frente": 0,
+   "marcado": true,
+   "sem": true
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    4,
+    1
+   ],
+   "custo": 69.5,
+   "na_frente": 0,
+   "marcado": true,
+   "sem": true
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    3,
+    2
+   ],
+   "custo": 63.5,
+   "na_frente": 0,
+   "marcado": true,
+   "sem": true
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    6,
+    3
+   ],
+   "custo": 59.8,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    8,
+    5
+   ],
+   "custo": 59.7,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "south-west-8.png",
+   "desloc": [
+    11,
+    5
+   ],
+   "custo": 59.7,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  }
+ ],
  "musculoso-f-curta/bandana/assistindo-sofa-fofo/south-west": [
   {
    "quadro": "south-west-0.png",
@@ -45126,6 +46441,98 @@
    "marcado": false
   }
  ],
+ "musculoso-f-curta/bandana/varrendo/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    6,
+    6
+   ],
+   "custo": 46.7,
+   "na_frente": 20,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    5,
+    5
+   ],
+   "custo": 46.7,
+   "na_frente": 25,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    4,
+    5
+   ],
+   "custo": 46.7,
+   "na_frente": 20,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    1,
+    4
+   ],
+   "custo": 46.7,
+   "na_frente": 19,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    0,
+    4
+   ],
+   "custo": 46.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    0,
+    4
+   ],
+   "custo": 46.7,
+   "na_frente": 11,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    2,
+    4
+   ],
+   "custo": 46.7,
+   "na_frente": 10,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    5,
+    5
+   ],
+   "custo": 46.7,
+   "na_frente": 27,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    6,
+    5
+   ],
+   "custo": 46.7,
+   "na_frente": 30,
+   "marcado": false
+  }
+ ],
  "musculoso-f-curta/bandana/jogando-fliperama/north-east": [
   {
    "quadro": "north-east-0.png",
@@ -45985,6 +47392,107 @@
    "custo": 41.7,
    "na_frente": 0,
    "marcado": true
+  }
+ ],
+ "musculoso-f-curta/bandana/varrendo/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    5,
+    6
+   ],
+   "custo": 55.5,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    6,
+    6
+   ],
+   "custo": 55.5,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    7,
+    4
+   ],
+   "custo": 55.5,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    9,
+    3
+   ],
+   "custo": 64.5,
+   "na_frente": 0,
+   "marcado": true,
+   "sem": true
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    9,
+    3
+   ],
+   "custo": 62.9,
+   "na_frente": 0,
+   "marcado": true,
+   "sem": true
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    9,
+    4
+   ],
+   "custo": 58.9,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    8,
+    6
+   ],
+   "custo": 57.2,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    7,
+    5
+   ],
+   "custo": 56.7,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    6,
+    5
+   ],
+   "custo": 58.4,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
   }
  ],
  "musculoso-f-curta/bandana/jogando-fliperama/north-west": [

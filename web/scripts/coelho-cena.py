@@ -13,6 +13,7 @@
 # Rode de novo depois de qualquer corpo, pose ou acessório novo, nesta ordem: acessorio-camadas.py, este, e o montar.mjs.
 import io, json, os, re, sys, hashlib
 import numpy as np
+from scipy import ndimage
 from PIL import Image
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -72,6 +73,7 @@ for c in CORPOS:
             if m: arquivos.append((m.group(1), int(m.group(2)) if m.group(2) else -1, f))
         if not arquivos: continue
         arquivos.sort()
+        alto_da_roupa = {}
         quadros = [(d, k, f, np.array(Image.open(os.path.join(dirp, f)).convert('RGBA'))) for d, k, f in arquivos]
         altura = max(a.shape[0] for *_, a in quadros)
         tira = Image.new('L', (sum(a.shape[1] for *_, a in quadros), altura))
@@ -85,6 +87,24 @@ for c in CORPOS:
                 r, g, b = a[..., 0].astype(int), a[..., 1].astype(int), a[..., 2].astype(int)
                 neutro = (abs(r - g) <= 6) & (abs(g - b) <= 6) & (r >= 40) & (a[..., 3] > 127)
                 m = np.where(neutro, 3, m)
+            # A VASSOURA (07/12/2026): marrom e pêssego, caía como ROUPA nos corpos de regata (a regra "o maior pedaço dos tons
+            # médios") e virava a cor da regata. O que é roupa e QUENTE (vermelho bem acima do verde e do azul) fica como foi
+            # desenhado; a regata e o moletom são neutros ou arroxeados.
+            if 'varrendo' in pasta:
+                r, g, b = a[..., 0].astype(int), a[..., 1].astype(int), a[..., 2].astype(int)
+                quente = (r - g > 25) & (r - b > 25) & (a[..., 3] > 127)
+                vassoura = (m == 2) & quente
+                # o contorno escuro da vassoura, encostado nela, também (pintado de roupa, ele virava um risco da cor da regata)
+                escuro = (r + g + b < 400) & (a[..., 3] > 127)
+                vassoura |= (m == 2) & escuro & ndimage.binary_dilation(quente & (m != 1), iterations=2)
+                m = np.where(vassoura, 3, m)
+                # e a roupa ACIMA do alto da regata do quadro de referência é orelha que o mapa errou (a mancha na orelha)
+                if alto_da_roupa.get((c, d)) is not None:
+                    linhas = np.arange(m.shape[0])[:, None]
+                    m = np.where((m == 2) & (linhas < alto_da_roupa[(c, d)] - 4), 1, m)
+                elif k <= 0:
+                    ys = np.nonzero(m == 2)[0]
+                    if len(ys): alto_da_roupa[(c, d)] = int(ys.min())
             tira.paste(Image.fromarray((m * 80).astype(np.uint8), 'L'), (x, 0))
             entrada['arquivos'][f] = [x, a.shape[1], a.shape[0]]
             x += a.shape[1]

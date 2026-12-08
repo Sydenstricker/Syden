@@ -596,3 +596,8 @@
 {"ferramenta":"pixellab","peca":"personagem/animacao/andando-lanterna","geracoes":12,"quando":"2026-12-07T23:31:53.532Z"}
 {"ferramenta":"pixellab","peca":"personagem/animacao/procurando-lanterna","geracoes":12,"quando":"2026-12-07T23:34:24.628Z"}
 {"ferramenta":"pixellab","peca":"quarto/ventilador-entre/north__north-west","geracoes":10,"quando":"2026-12-08T00:13:18.236Z"}
+{"ferramenta":"pixellab","peca":"personagem/estado/musculoso/segurando-vassoura","geracoes":25,"quando":"2026-12-08T00:52:55.777Z"}
+{"ferramenta":"pixellab","peca":"personagem/estado/musculoso-f-curta/segurando-vassoura","geracoes":50,"quando":"2026-12-08T00:56:22.032Z"}
+{"ferramenta":"pixellab","peca":"personagem/animacao/musculoso-f-curta/varrendo","geracoes":28,"quando":"2026-12-08T00:58:07.341Z"}
+{"ferramenta":"pixellab","peca":"personagem/animacao/musculoso/varrendo","geracoes":28,"quando":"2026-12-08T00:58:12.912Z"}
+{"ferramenta":"pixellab","peca":"personagem/animacao/musculoso-f-curta/varrendo-se","geracoes":4,"quando":"2026-12-08T00:59:47.916Z"}
