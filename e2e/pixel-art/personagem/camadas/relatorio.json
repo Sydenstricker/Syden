@@ -33084,37 +33084,37 @@
     1,
     2
    ],
-   "custo": 18.8,
+   "custo": 18.0,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-2.png",
    "desloc": [
-    2,
-    3
+    0,
+    0
    ],
-   "custo": 14.4,
+   "custo": 10.2,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-3.png",
    "desloc": [
-    1,
-    1
+    -1,
+    -2
    ],
-   "custo": 14.4,
+   "custo": 19.6,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-4.png",
    "desloc": [
-    0,
-    -1
+    -2,
+    -3
    ],
-   "custo": 26.8,
+   "custo": 14.6,
    "na_frente": 0,
    "marcado": false
   },
@@ -33124,7 +33124,7 @@
     -2,
     -3
    ],
-   "custo": 30.0,
+   "custo": 12.8,
    "na_frente": 0,
    "marcado": false
   },
@@ -33132,29 +33132,29 @@
    "quadro": "south-east-6.png",
    "desloc": [
     -2,
-    -4
+    -3
    ],
-   "custo": 28.0,
+   "custo": 12.6,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-7.png",
    "desloc": [
-    -1,
+    0,
     -2
    ],
-   "custo": 32.2,
+   "custo": 11.0,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-8.png",
    "desloc": [
-    1,
-    0
+    0,
+    -1
    ],
-   "custo": 26.8,
+   "custo": 11.0,
    "na_frente": 0,
    "marcado": false
   }
@@ -33174,29 +33174,29 @@
    "quadro": "south-east-1.png",
    "desloc": [
     0,
-    -2
+    -1
    ],
-   "custo": 18.6,
+   "custo": 11.0,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-2.png",
    "desloc": [
-    1,
+    0,
     1
    ],
-   "custo": 32.7,
+   "custo": 19.1,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-3.png",
    "desloc": [
-    2,
-    3
+    1,
+    1
    ],
-   "custo": 34.5,
+   "custo": 20.6,
    "na_frente": 0,
    "marcado": false
   },
@@ -33204,9 +33204,9 @@
    "quadro": "south-east-4.png",
    "desloc": [
     2,
-    2
+    -1
    ],
-   "custo": 33.1,
+   "custo": 16.6,
    "na_frente": 0,
    "marcado": false
   },
@@ -33214,39 +33214,39 @@
    "quadro": "south-east-5.png",
    "desloc": [
     2,
-    0
+    -2
    ],
-   "custo": 32.3,
+   "custo": 21.3,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-6.png",
    "desloc": [
-    2,
+    1,
     -1
    ],
-   "custo": 32.2,
+   "custo": 22.6,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-7.png",
    "desloc": [
-    2,
+    1,
     0
    ],
-   "custo": 33.0,
+   "custo": 24.6,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-8.png",
    "desloc": [
-    2,
-    2
+    0,
+    1
    ],
-   "custo": 33.6,
+   "custo": 22.1,
    "na_frente": 0,
    "marcado": false
   }
@@ -33265,30 +33265,30 @@
   {
    "quadro": "south-east-1.png",
    "desloc": [
-    1,
-    1
+    0,
+    0
    ],
-   "custo": 24.2,
+   "custo": 15.6,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-2.png",
    "desloc": [
-    0,
-    -1
+    -1,
+    -3
    ],
-   "custo": 15.9,
+   "custo": 19.3,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-3.png",
    "desloc": [
-    -2,
-    -3
+    -3,
+    -4
    ],
-   "custo": 23.9,
+   "custo": 17.6,
    "na_frente": 0,
    "marcado": false
   },
@@ -33296,9 +33296,9 @@
    "quadro": "south-east-4.png",
    "desloc": [
     -4,
-    -4
+    -3
    ],
-   "custo": 31.0,
+   "custo": 23.4,
    "na_frente": 0,
    "marcado": false
   },
@@ -33306,39 +33306,39 @@
    "quadro": "south-east-5.png",
    "desloc": [
     -4,
-    -4
+    -3
    ],
-   "custo": 36.8,
+   "custo": 23.7,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-6.png",
    "desloc": [
-    -4,
-    -4
+    -3,
+    -2
    ],
-   "custo": 35.9,
+   "custo": 12.6,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-7.png",
    "desloc": [
-    -2,
-    -3
+    0,
+    -1
    ],
-   "custo": 33.9,
+   "custo": 12.5,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-8.png",
    "desloc": [
-    -1,
+    0,
     -1
    ],
-   "custo": 30.1,
+   "custo": 10.8,
    "na_frente": 0,
    "marcado": false
   }
@@ -33358,9 +33358,9 @@
    "quadro": "south-east-1.png",
    "desloc": [
     1,
-    2
+    1
    ],
-   "custo": 23.2,
+   "custo": 24.9,
    "na_frente": 0,
    "marcado": false
   },
@@ -33368,9 +33368,9 @@
    "quadro": "south-east-2.png",
    "desloc": [
     0,
-    0
+    -2
    ],
-   "custo": 26.8,
+   "custo": 16.7,
    "na_frente": 0,
    "marcado": false
   },
@@ -33378,9 +33378,9 @@
    "quadro": "south-east-3.png",
    "desloc": [
     -2,
-    -2
+    -4
    ],
-   "custo": 29.5,
+   "custo": 19.6,
    "na_frente": 0,
    "marcado": false
   },
@@ -33388,9 +33388,9 @@
    "quadro": "south-east-4.png",
    "desloc": [
     -4,
-    -2
+    -4
    ],
-   "custo": 33.3,
+   "custo": 32.0,
    "na_frente": 0,
    "marcado": false
   },
@@ -33398,39 +33398,39 @@
    "quadro": "south-east-5.png",
    "desloc": [
     -4,
-    -2
+    -5
    ],
-   "custo": 35.4,
+   "custo": 31.9,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-6.png",
    "desloc": [
-    -4,
-    -2
+    -2,
+    -3
    ],
-   "custo": 35.4,
+   "custo": 24.0,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-7.png",
    "desloc": [
-    -2,
-    -1
+    -1,
+    -2
    ],
-   "custo": 30.5,
+   "custo": 21.3,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-8.png",
    "desloc": [
-    -1,
+    0,
     0
    ],
-   "custo": 27.4,
+   "custo": 17.4,
    "na_frente": 0,
    "marcado": false
   }
@@ -34218,50 +34218,50 @@
   {
    "quadro": "south-west-1.png",
    "desloc": [
-    2,
-    -2
+    0,
+    0
    ],
-   "custo": 17.0,
+   "custo": 5.8,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-2.png",
    "desloc": [
-    4,
-    -3
+    1,
+    -2
    ],
-   "custo": 23.7,
+   "custo": 16.1,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-3.png",
    "desloc": [
-    6,
-    -3
+    3,
+    -2
    ],
-   "custo": 31.7,
+   "custo": 28.2,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-4.png",
    "desloc": [
-    6,
-    -3
+    4,
+    -2
    ],
-   "custo": 33.3,
+   "custo": 24.1,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-5.png",
    "desloc": [
-    4,
-    -3
+    3,
+    -2
    ],
-   "custo": 33.0,
+   "custo": 22.7,
    "na_frente": 0,
    "marcado": false
   },
@@ -34269,9 +34269,9 @@
    "quadro": "south-west-6.png",
    "desloc": [
     2,
-    -2
+    -1
    ],
-   "custo": 26.4,
+   "custo": 18.3,
    "na_frente": 0,
    "marcado": false
   },
@@ -34279,9 +34279,9 @@
    "quadro": "south-west-7.png",
    "desloc": [
     0,
-    -1
+    0
    ],
-   "custo": 16.8,
+   "custo": 7.3,
    "na_frente": 0,
    "marcado": false
   },
@@ -34289,9 +34289,9 @@
    "quadro": "south-west-8.png",
    "desloc": [
     0,
-    1
+    0
    ],
-   "custo": 15.7,
+   "custo": 7.0,
    "na_frente": 0,
    "marcado": false
   }
@@ -34313,7 +34313,7 @@
     1,
     -2
    ],
-   "custo": 30.5,
+   "custo": 22.8,
    "na_frente": 0,
    "marcado": false
   },
@@ -34323,17 +34323,17 @@
     1,
     0
    ],
-   "custo": 34.6,
+   "custo": 26.8,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-3.png",
    "desloc": [
-    1,
+    -1,
     1
    ],
-   "custo": 34.7,
+   "custo": 32.0,
    "na_frente": 0,
    "marcado": false
   },
@@ -34343,7 +34343,7 @@
     1,
     -1
    ],
-   "custo": 35.8,
+   "custo": 32.2,
    "na_frente": 0,
    "marcado": false
   },
@@ -34351,9 +34351,9 @@
    "quadro": "south-west-5.png",
    "desloc": [
     1,
-    -3
+    -2
    ],
-   "custo": 34.9,
+   "custo": 27.5,
    "na_frente": 0,
    "marcado": false
   },
@@ -34361,9 +34361,9 @@
    "quadro": "south-west-6.png",
    "desloc": [
     1,
-    -2
+    -3
    ],
-   "custo": 34.1,
+   "custo": 26.9,
    "na_frente": 0,
    "marcado": false
   },
@@ -34373,17 +34373,17 @@
     1,
     -1
    ],
-   "custo": 32.7,
+   "custo": 24.8,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-8.png",
    "desloc": [
-    1,
-    0
+    -1,
+    1
    ],
-   "custo": 31.3,
+   "custo": 20.5,
    "na_frente": 0,
    "marcado": false
   }
@@ -34402,80 +34402,80 @@
   {
    "quadro": "south-west-1.png",
    "desloc": [
-    0,
-    0
+    1,
+    -1
    ],
-   "custo": 18.1,
+   "custo": 15.8,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-2.png",
    "desloc": [
-    1,
+    3,
     -2
    ],
-   "custo": 29.3,
+   "custo": 20.0,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-3.png",
    "desloc": [
-    4,
+    3,
     -3
    ],
-   "custo": 35.2,
+   "custo": 27.9,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-4.png",
    "desloc": [
-    3,
+    4,
     -3
    ],
-   "custo": 38.3,
+   "custo": 25.3,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-5.png",
    "desloc": [
-    2,
-    -2
+    4,
+    -3
    ],
-   "custo": 31.5,
+   "custo": 25.8,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-6.png",
    "desloc": [
-    4,
-    -3
+    2,
+    -2
    ],
-   "custo": 36.1,
+   "custo": 20.7,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-7.png",
    "desloc": [
-    5,
-    -4
+    1,
+    0
    ],
-   "custo": 39.1,
+   "custo": 16.1,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-8.png",
    "desloc": [
-    3,
-    -3
+    0,
+    1
    ],
-   "custo": 35.5,
+   "custo": 19.6,
    "na_frente": 0,
    "marcado": false
   }
@@ -34494,20 +34494,20 @@
   {
    "quadro": "south-west-1.png",
    "desloc": [
-    0,
-    0
+    -1,
+    3
    ],
-   "custo": 18.8,
+   "custo": 24.2,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-2.png",
    "desloc": [
-    1,
-    -2
+    0,
+    0
    ],
-   "custo": 19.9,
+   "custo": 21.4,
    "na_frente": 0,
    "marcado": false
   },
@@ -34517,47 +34517,47 @@
     3,
     -2
    ],
-   "custo": 35.6,
+   "custo": 32.3,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-4.png",
    "desloc": [
-    3,
-    -2
+    4,
+    -1
    ],
-   "custo": 36.6,
+   "custo": 38.8,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-5.png",
    "desloc": [
-    3,
-    -2
+    2,
+    -1
    ],
-   "custo": 36.1,
+   "custo": 34.0,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-6.png",
    "desloc": [
-    4,
-    -2
+    1,
+    0
    ],
-   "custo": 35.8,
+   "custo": 31.6,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-7.png",
    "desloc": [
-    2,
-    -2
+    -1,
+    1
    ],
-   "custo": 33.7,
+   "custo": 21.5,
    "na_frente": 0,
    "marcado": false
   },
@@ -34565,9 +34565,9 @@
    "quadro": "south-west-8.png",
    "desloc": [
     0,
-    -1
+    1
    ],
-   "custo": 18.4,
+   "custo": 24.6,
    "na_frente": 0,
    "marcado": false
   }
@@ -37977,60 +37977,60 @@
   {
    "quadro": "south-east-1.png",
    "desloc": [
-    2,
-    2
+    0,
+    1
    ],
-   "custo": 19.0,
+   "custo": 15.3,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-2.png",
    "desloc": [
-    2,
-    3
+    0,
+    0
    ],
-   "custo": 17.3,
+   "custo": 10.2,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-3.png",
    "desloc": [
-    1,
-    1
+    -1,
+    -2
    ],
-   "custo": 14.7,
+   "custo": 18.4,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-4.png",
    "desloc": [
-    0,
-    -1
+    -2,
+    -3
    ],
-   "custo": 20.6,
+   "custo": 22.3,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-5.png",
    "desloc": [
-    0,
-    -2
+    -2,
+    -3
    ],
-   "custo": 18.8,
+   "custo": 22.3,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-6.png",
    "desloc": [
-    -1,
+    -2,
     -3
    ],
-   "custo": 20.1,
+   "custo": 22.3,
    "na_frente": 0,
    "marcado": false
   },
@@ -38040,17 +38040,17 @@
     0,
     -2
    ],
-   "custo": 18.8,
+   "custo": 15.9,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-8.png",
    "desloc": [
-    1,
-    1
+    0,
+    -1
    ],
-   "custo": 20.3,
+   "custo": 13.6,
    "na_frente": 0,
    "marcado": false
   }
@@ -38070,29 +38070,29 @@
    "quadro": "south-east-1.png",
    "desloc": [
     0,
-    -2
+    -1
    ],
-   "custo": 23.6,
+   "custo": 11.1,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-2.png",
    "desloc": [
-    1,
+    0,
     1
    ],
-   "custo": 26.4,
+   "custo": 21.2,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-3.png",
    "desloc": [
-    2,
-    3
+    1,
+    1
    ],
-   "custo": 28.4,
+   "custo": 22.7,
    "na_frente": 0,
    "marcado": false
   },
@@ -38100,9 +38100,9 @@
    "quadro": "south-east-4.png",
    "desloc": [
     2,
-    2
+    -1
    ],
-   "custo": 26.6,
+   "custo": 19.0,
    "na_frente": 0,
    "marcado": false
   },
@@ -38110,9 +38110,9 @@
    "quadro": "south-east-5.png",
    "desloc": [
     2,
-    0
+    -2
    ],
-   "custo": 22.1,
+   "custo": 12.2,
    "na_frente": 0,
    "marcado": false
   },
@@ -38122,17 +38122,17 @@
     2,
     -1
    ],
-   "custo": 17.8,
+   "custo": 12.9,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-7.png",
    "desloc": [
-    1,
+    2,
     0
    ],
-   "custo": 20.6,
+   "custo": 16.5,
    "na_frente": 0,
    "marcado": false
   },
@@ -38140,9 +38140,9 @@
    "quadro": "south-east-8.png",
    "desloc": [
     1,
-    2
+    1
    ],
-   "custo": 20.8,
+   "custo": 13.3,
    "na_frente": 0,
    "marcado": false
   }
@@ -38161,20 +38161,20 @@
   {
    "quadro": "south-east-1.png",
    "desloc": [
-    1,
-    1
+    0,
+    0
    ],
-   "custo": 18.5,
+   "custo": 7.3,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-2.png",
    "desloc": [
-    0,
-    -1
+    -1,
+    -3
    ],
-   "custo": 17.2,
+   "custo": 19.7,
    "na_frente": 0,
    "marcado": false
   },
@@ -38184,25 +38184,25 @@
     -2,
     -3
    ],
-   "custo": 21.7,
+   "custo": 25.1,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-4.png",
    "desloc": [
-    -1,
+    -4,
     -3
    ],
-   "custo": 26.1,
+   "custo": 27.0,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-5.png",
    "desloc": [
-    -2,
-    -3
+    -4,
+    -4
    ],
    "custo": 28.0,
    "na_frente": 0,
@@ -38211,30 +38211,30 @@
   {
    "quadro": "south-east-6.png",
    "desloc": [
-    -1,
-    -3
+    -3,
+    -2
    ],
-   "custo": 27.7,
+   "custo": 23.0,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-7.png",
    "desloc": [
-    -1,
-    -2
+    0,
+    -1
    ],
-   "custo": 23.5,
+   "custo": 15.5,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-8.png",
    "desloc": [
-    -1,
+    0,
     -1
    ],
-   "custo": 21.4,
+   "custo": 14.4,
    "na_frente": 0,
    "marcado": false
   }
@@ -38253,10 +38253,10 @@
   {
    "quadro": "south-east-1.png",
    "desloc": [
-    0,
-    2
+    1,
+    1
    ],
-   "custo": 15.7,
+   "custo": 14.6,
    "na_frente": 0,
    "marcado": false
   },
@@ -38264,19 +38264,19 @@
    "quadro": "south-east-2.png",
    "desloc": [
     0,
-    0
+    -2
    ],
-   "custo": 18.2,
+   "custo": 16.2,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-3.png",
    "desloc": [
-    -1,
-    -2
+    -2,
+    -4
    ],
-   "custo": 24.6,
+   "custo": 23.9,
    "na_frente": 0,
    "marcado": false
   },
@@ -38284,29 +38284,29 @@
    "quadro": "south-east-4.png",
    "desloc": [
     -2,
-    -1
+    -4
    ],
-   "custo": 25.1,
+   "custo": 28.3,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-5.png",
    "desloc": [
-    -3,
-    -1
+    -1,
+    -3
    ],
-   "custo": 24.2,
+   "custo": 29.3,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-6.png",
    "desloc": [
-    -3,
-    -1
+    -1,
+    -4
    ],
-   "custo": 24.0,
+   "custo": 25.0,
    "na_frente": 0,
    "marcado": false
   },
@@ -38314,9 +38314,9 @@
    "quadro": "south-east-7.png",
    "desloc": [
     -1,
-    -1
+    -2
    ],
-   "custo": 21.8,
+   "custo": 23.4,
    "na_frente": 0,
    "marcado": false
   },
@@ -38326,7 +38326,7 @@
     0,
     0
    ],
-   "custo": 18.9,
+   "custo": 14.5,
    "na_frente": 0,
    "marcado": false
   }
@@ -39114,40 +39114,40 @@
   {
    "quadro": "south-west-1.png",
    "desloc": [
-    2,
-    -2
+    0,
+    0
    ],
-   "custo": 22.9,
+   "custo": 5.4,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-2.png",
    "desloc": [
-    3,
-    -3
+    0,
+    -1
    ],
-   "custo": 29.6,
+   "custo": 15.9,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-3.png",
    "desloc": [
-    3,
+    1,
     -2
    ],
-   "custo": 30.7,
+   "custo": 18.7,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-4.png",
    "desloc": [
-    3,
-    -2
+    1,
+    -1
    ],
-   "custo": 29.7,
+   "custo": 23.2,
    "na_frente": 0,
    "marcado": false
   },
@@ -39155,19 +39155,19 @@
    "quadro": "south-west-5.png",
    "desloc": [
     1,
-    -2
+    -1
    ],
-   "custo": 23.3,
+   "custo": 21.1,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-6.png",
    "desloc": [
-    0,
-    -1
+    1,
+    0
    ],
-   "custo": 16.4,
+   "custo": 21.8,
    "na_frente": 0,
    "marcado": false
   },
@@ -39175,9 +39175,9 @@
    "quadro": "south-west-7.png",
    "desloc": [
     0,
-    -1
+    0
    ],
-   "custo": 10.6,
+   "custo": 14.1,
    "na_frente": 0,
    "marcado": false
   },
@@ -39185,9 +39185,9 @@
    "quadro": "south-west-8.png",
    "desloc": [
     0,
-    1
+    0
    ],
-   "custo": 13.5,
+   "custo": 14.1,
    "na_frente": 0,
    "marcado": false
   }
@@ -39207,9 +39207,9 @@
    "quadro": "south-west-1.png",
    "desloc": [
     0,
-    -1
+    -2
    ],
-   "custo": 24.3,
+   "custo": 23.7,
    "na_frente": 0,
    "marcado": false
   },
@@ -39219,7 +39219,7 @@
     0,
     0
    ],
-   "custo": 28.2,
+   "custo": 26.2,
    "na_frente": 0,
    "marcado": false
   },
@@ -39229,7 +39229,7 @@
     -1,
     1
    ],
-   "custo": 28.3,
+   "custo": 33.1,
    "na_frente": 0,
    "marcado": false
   },
@@ -39237,29 +39237,29 @@
    "quadro": "south-west-4.png",
    "desloc": [
     -1,
-    -1
+    0
    ],
-   "custo": 24.2,
+   "custo": 31.0,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-5.png",
    "desloc": [
-    -1,
-    -2
+    0,
+    -1
    ],
-   "custo": 18.5,
+   "custo": 27.1,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-6.png",
    "desloc": [
-    -1,
-    -1
+    0,
+    -2
    ],
-   "custo": 17.0,
+   "custo": 26.0,
    "na_frente": 0,
    "marcado": false
   },
@@ -39269,17 +39269,17 @@
     0,
     0
    ],
-   "custo": 19.9,
+   "custo": 18.9,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-8.png",
    "desloc": [
-    0,
+    -1,
     1
    ],
-   "custo": 18.9,
+   "custo": 16.4,
    "na_frente": 0,
    "marcado": false
   }
@@ -39298,20 +39298,20 @@
   {
    "quadro": "south-west-1.png",
    "desloc": [
-    0,
-    0
+    1,
+    -1
    ],
-   "custo": 12.8,
+   "custo": 15.1,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-2.png",
    "desloc": [
-    1,
-    -1
+    2,
+    -2
    ],
-   "custo": 18.0,
+   "custo": 22.1,
    "na_frente": 0,
    "marcado": false
   },
@@ -39319,59 +39319,59 @@
    "quadro": "south-west-3.png",
    "desloc": [
     2,
-    -3
+    -2
    ],
-   "custo": 31.2,
+   "custo": 26.4,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-4.png",
    "desloc": [
-    0,
+    2,
     -2
    ],
-   "custo": 34.1,
+   "custo": 25.8,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-5.png",
    "desloc": [
-    0,
+    2,
     -2
    ],
-   "custo": 30.4,
+   "custo": 22.6,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-6.png",
    "desloc": [
-    2,
-    -2
+    1,
+    -1
    ],
-   "custo": 32.3,
+   "custo": 17.4,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-7.png",
    "desloc": [
-    3,
-    -4
+    0,
+    0
    ],
-   "custo": 33.7,
+   "custo": 9.3,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-8.png",
    "desloc": [
-    1,
-    -2
+    0,
+    0
    ],
-   "custo": 31.9,
+   "custo": 17.8,
    "na_frente": 0,
    "marcado": false
   }
@@ -39391,69 +39391,69 @@
    "quadro": "south-west-1.png",
    "desloc": [
     0,
-    0
+    2
    ],
-   "custo": 11.5,
+   "custo": 20.4,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-2.png",
    "desloc": [
-    1,
-    -2
+    0,
+    0
    ],
-   "custo": 16.5,
+   "custo": 16.8,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-3.png",
    "desloc": [
-    2,
-    -3
+    1,
+    -1
    ],
-   "custo": 29.6,
+   "custo": 30.3,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-4.png",
    "desloc": [
-    2,
-    -2
+    1,
+    -1
    ],
-   "custo": 30.4,
+   "custo": 29.9,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-5.png",
    "desloc": [
-    2,
-    -2
+    0,
+    -1
    ],
-   "custo": 29.8,
+   "custo": 21.2,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-6.png",
    "desloc": [
-    2,
-    -2
+    0,
+    0
    ],
-   "custo": 28.1,
+   "custo": 19.2,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-7.png",
    "desloc": [
-    1,
-    -2
+    -1,
+    1
    ],
-   "custo": 22.5,
+   "custo": 21.0,
    "na_frente": 0,
    "marcado": false
   },
@@ -39461,9 +39461,9 @@
    "quadro": "south-west-8.png",
    "desloc": [
     0,
-    -1
+    1
    ],
-   "custo": 11.8,
+   "custo": 14.4,
    "na_frente": 0,
    "marcado": false
   }
@@ -42873,80 +42873,80 @@
   {
    "quadro": "south-east-1.png",
    "desloc": [
-    1,
-    2
+    0,
+    1
    ],
-   "custo": 12.4,
+   "custo": 17.6,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-2.png",
    "desloc": [
-    2,
-    5
+    -1,
+    -1
    ],
-   "custo": 10.6,
+   "custo": 16.6,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-3.png",
    "desloc": [
-    2,
-    4
-   ],
-   "custo": 19.1,
-   "na_frente": 0,
-   "marcado": false
-  },
-  {
-   "quadro": "south-east-4.png",
-   "desloc": [
-    1,
-    2
-   ],
-   "custo": 21.1,
-   "na_frente": 0,
-   "marcado": false
-  },
-  {
-   "quadro": "south-east-5.png",
-   "desloc": [
-    0,
-    -1
-   ],
-   "custo": 17.7,
-   "na_frente": 0,
-   "marcado": false
-  },
-  {
-   "quadro": "south-east-6.png",
-   "desloc": [
     -2,
-    -5
+    -3
    ],
    "custo": 18.1,
    "na_frente": 0,
    "marcado": false
   },
   {
+   "quadro": "south-east-4.png",
+   "desloc": [
+    -4,
+    -6
+   ],
+   "custo": 28.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-5.png",
+   "desloc": [
+    -4,
+    -5
+   ],
+   "custo": 35.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-6.png",
+   "desloc": [
+    -4,
+    -5
+   ],
+   "custo": 35.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
    "quadro": "south-east-7.png",
    "desloc": [
-    -2,
-    -4
+    -3,
+    -5
    ],
-   "custo": 23.2,
+   "custo": 27.1,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-8.png",
    "desloc": [
-    -2,
+    -1,
     -2
    ],
-   "custo": 21.8,
+   "custo": 20.6,
    "na_frente": 0,
    "marcado": false
   }
@@ -42965,30 +42965,30 @@
   {
    "quadro": "south-east-1.png",
    "desloc": [
-    0,
-    -1
+    -1,
+    0
    ],
-   "custo": 15.4,
+   "custo": 25.2,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-2.png",
    "desloc": [
-    1,
-    -3
+    -1,
+    3
    ],
-   "custo": 19.8,
+   "custo": 27.1,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-3.png",
    "desloc": [
-    1,
-    -2
+    0,
+    2
    ],
-   "custo": 19.4,
+   "custo": 30.8,
    "na_frente": 0,
    "marcado": false
   },
@@ -42998,7 +42998,7 @@
     1,
     0
    ],
-   "custo": 16.8,
+   "custo": 28.6,
    "na_frente": 0,
    "marcado": false
   },
@@ -43008,7 +43008,7 @@
     1,
     -1
    ],
-   "custo": 18.5,
+   "custo": 30.3,
    "na_frente": 0,
    "marcado": false
   },
@@ -43016,29 +43016,29 @@
    "quadro": "south-east-6.png",
    "desloc": [
     1,
-    -2
+    0
    ],
-   "custo": 19.3,
+   "custo": 29.2,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-7.png",
    "desloc": [
-    4,
-    -2
+    0,
+    2
    ],
-   "custo": 27.8,
+   "custo": 27.9,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-8.png",
    "desloc": [
-    3,
-    0
+    -1,
+    4
    ],
-   "custo": 23.0,
+   "custo": 27.9,
    "na_frente": 0,
    "marcado": false
   }
@@ -43057,10 +43057,10 @@
   {
    "quadro": "south-east-1.png",
    "desloc": [
-    2,
-    2
+    1,
+    1
    ],
-   "custo": 16.0,
+   "custo": 19.5,
    "na_frente": 0,
    "marcado": false
   },
@@ -43070,7 +43070,7 @@
     0,
     -1
    ],
-   "custo": 30.5,
+   "custo": 21.4,
    "na_frente": 0,
    "marcado": false
   },
@@ -43078,59 +43078,59 @@
    "quadro": "south-east-3.png",
    "desloc": [
     -2,
-    -3
+    -4
    ],
-   "custo": 35.9,
+   "custo": 22.0,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-4.png",
    "desloc": [
-    -3,
-    -3
+    -5,
+    -4
    ],
-   "custo": 35.4,
+   "custo": 27.5,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-5.png",
    "desloc": [
-    -3,
-    -3
+    -5,
+    -5
    ],
-   "custo": 34.8,
+   "custo": 27.9,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-6.png",
    "desloc": [
-    -3,
-    -3
+    -7,
+    -5
    ],
-   "custo": 35.3,
+   "custo": 32.9,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-7.png",
    "desloc": [
-    -3,
-    -3
+    -4,
+    -5
    ],
-   "custo": 31.3,
+   "custo": 25.5,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-8.png",
    "desloc": [
-    -1,
+    -2,
     -2
    ],
-   "custo": 33.8,
+   "custo": 26.5,
    "na_frente": 0,
    "marcado": false
   }
@@ -43152,77 +43152,77 @@
     1,
     1
    ],
-   "custo": 24.3,
+   "custo": 16.0,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-2.png",
    "desloc": [
-    -1,
-    -3
+    0,
+    2
    ],
-   "custo": 17.6,
+   "custo": 28.9,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-3.png",
    "desloc": [
-    -5,
-    -5
+    -2,
+    -1
    ],
-   "custo": 39.2,
+   "custo": 26.8,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-4.png",
    "desloc": [
-    -6,
-    -5
+    -3,
+    -4
    ],
-   "custo": 41.3,
+   "custo": 28.6,
    "na_frente": 0,
-   "marcado": true
+   "marcado": false
   },
   {
    "quadro": "south-east-5.png",
    "desloc": [
-    -6,
-    -5
+    -3,
+    -4
    ],
-   "custo": 41.1,
+   "custo": 29.2,
    "na_frente": 0,
-   "marcado": true
+   "marcado": false
   },
   {
    "quadro": "south-east-6.png",
    "desloc": [
-    -4,
-    -3
+    -1,
+    -2
    ],
-   "custo": 35.5,
+   "custo": 26.9,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-7.png",
    "desloc": [
-    -1,
-    -3
+    0,
+    -1
    ],
-   "custo": 19.6,
+   "custo": 27.1,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-8.png",
    "desloc": [
-    0,
-    -1
+    -1,
+    0
    ],
-   "custo": 15.5,
+   "custo": 25.3,
    "na_frente": 0,
    "marcado": false
   }
@@ -44117,57 +44117,57 @@
     -1,
     1
    ],
-   "custo": 32.3,
+   "custo": 13.6,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-2.png",
    "desloc": [
-    1,
-    -2
+    -3,
+    2
    ],
-   "custo": 28.7,
+   "custo": 21.4,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-3.png",
    "desloc": [
-    4,
-    -4
+    -1,
+    0
    ],
-   "custo": 40.0,
+   "custo": 19.0,
    "na_frente": 0,
-   "marcado": true
+   "marcado": false
   },
   {
    "quadro": "south-west-4.png",
    "desloc": [
-    6,
-    -4
+    0,
+    -3
    ],
-   "custo": 43.4,
+   "custo": 26.4,
    "na_frente": 0,
-   "marcado": true
+   "marcado": false
   },
   {
    "quadro": "south-west-5.png",
    "desloc": [
-    6,
-    -4
+    2,
+    -3
    ],
-   "custo": 41.5,
+   "custo": 33.2,
    "na_frente": 0,
-   "marcado": true
+   "marcado": false
   },
   {
    "quadro": "south-west-6.png",
    "desloc": [
-    2,
+    3,
     -2
    ],
-   "custo": 37.4,
+   "custo": 35.0,
    "na_frente": 0,
    "marcado": false
   },
@@ -44175,19 +44175,19 @@
    "quadro": "south-west-7.png",
    "desloc": [
     1,
-    -2
+    -3
    ],
-   "custo": 33.7,
+   "custo": 30.0,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-8.png",
    "desloc": [
-    0,
+    1,
     -3
    ],
-   "custo": 31.7,
+   "custo": 32.1,
    "na_frente": 0,
    "marcado": false
   }
@@ -44206,40 +44206,40 @@
   {
    "quadro": "south-west-1.png",
    "desloc": [
-    0,
-    0
+    1,
+    -1
    ],
-   "custo": 17.8,
+   "custo": 21.7,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-2.png",
    "desloc": [
-    0,
-    0
+    1,
+    1
    ],
-   "custo": 29.6,
+   "custo": 20.4,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-3.png",
    "desloc": [
-    -1,
-    -1
+    0,
+    2
    ],
-   "custo": 37.6,
+   "custo": 23.0,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-4.png",
    "desloc": [
-    -2,
-    -1
+    -1,
+    1
    ],
-   "custo": 39.4,
+   "custo": 15.9,
    "na_frente": 0,
    "marcado": false
   },
@@ -44249,37 +44249,37 @@
     -2,
     -1
    ],
-   "custo": 39.2,
+   "custo": 18.5,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-6.png",
    "desloc": [
-    -2,
-    0
+    0,
+    -2
    ],
-   "custo": 37.4,
+   "custo": 14.8,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-7.png",
    "desloc": [
-    -1,
+    1,
     0
    ],
-   "custo": 37.0,
+   "custo": 14.9,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-8.png",
    "desloc": [
-    0,
-    -1
+    1,
+    2
    ],
-   "custo": 36.8,
+   "custo": 16.5,
    "na_frente": 0,
    "marcado": false
   }
@@ -44298,82 +44298,82 @@
   {
    "quadro": "south-west-1.png",
    "desloc": [
-    -1,
-    0
+    1,
+    -1
    ],
-   "custo": 20.4,
+   "custo": 24.2,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-2.png",
    "desloc": [
-    1,
-    -2
+    3,
+    -3
    ],
-   "custo": 25.8,
+   "custo": 33.5,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-3.png",
    "desloc": [
-    4,
-    -5
+    5,
+    -4
    ],
-   "custo": 37.5,
+   "custo": 37.3,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-4.png",
    "desloc": [
-    4,
-    -5
+    5,
+    -4
    ],
-   "custo": 37.4,
+   "custo": 39.5,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-5.png",
    "desloc": [
-    4,
-    -5
+    5,
+    -3
    ],
-   "custo": 41.9,
+   "custo": 38.1,
    "na_frente": 0,
-   "marcado": true
+   "marcado": false
   },
   {
    "quadro": "south-west-6.png",
    "desloc": [
-    5,
-    -5
+    4,
+    -3
    ],
-   "custo": 42.0,
+   "custo": 35.2,
    "na_frente": 0,
-   "marcado": true
+   "marcado": false
   },
   {
    "quadro": "south-west-7.png",
    "desloc": [
-    5,
-    -5
+    1,
+    -2
    ],
-   "custo": 41.6,
+   "custo": 25.1,
    "na_frente": 0,
-   "marcado": true
+   "marcado": false
   },
   {
    "quadro": "south-west-8.png",
    "desloc": [
-    2,
-    -1
+    -1,
+    0
    ],
-   "custo": 42.4,
+   "custo": 24.1,
    "na_frente": 0,
-   "marcado": true
+   "marcado": false
   }
  ],
  "musculoso-f-curta/bone/acenando/south-west": [
@@ -44390,10 +44390,10 @@
   {
    "quadro": "south-west-1.png",
    "desloc": [
-    0,
-    0
+    1,
+    -1
    ],
-   "custo": 29.1,
+   "custo": 19.8,
    "na_frente": 0,
    "marcado": false
   },
@@ -44401,69 +44401,69 @@
    "quadro": "south-west-2.png",
    "desloc": [
     2,
-    -4
+    -3
    ],
-   "custo": 19.2,
+   "custo": 24.9,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-3.png",
    "desloc": [
-    3,
-    -4
+    4,
+    -3
    ],
-   "custo": 40.9,
+   "custo": 39.0,
    "na_frente": 0,
-   "marcado": true
+   "marcado": false
   },
   {
    "quadro": "south-west-4.png",
    "desloc": [
-    3,
-    -2
+    4,
+    -3
    ],
-   "custo": 50.7,
+   "custo": 39.5,
    "na_frente": 0,
-   "marcado": true
+   "marcado": false
   },
   {
    "quadro": "south-west-5.png",
    "desloc": [
-    2,
-    -2
+    4,
+    -3
    ],
-   "custo": 51.3,
+   "custo": 36.0,
    "na_frente": 0,
-   "marcado": true
+   "marcado": false
   },
   {
    "quadro": "south-west-6.png",
    "desloc": [
-    3,
-    -4
+    2,
+    -1
    ],
-   "custo": 52.1,
+   "custo": 39.4,
    "na_frente": 0,
-   "marcado": true
+   "marcado": false
   },
   {
    "quadro": "south-west-7.png",
    "desloc": [
-    3,
-    -3
+    0,
+    -1
    ],
-   "custo": 45.0,
+   "custo": 28.7,
    "na_frente": 0,
-   "marcado": true
+   "marcado": false
   },
   {
    "quadro": "south-west-8.png",
    "desloc": [
-    2,
-    -1
+    0,
+    0
    ],
-   "custo": 39.7,
+   "custo": 26.1,
    "na_frente": 0,
    "marcado": false
   }
@@ -47893,60 +47893,60 @@
   {
    "quadro": "south-east-1.png",
    "desloc": [
-    1,
-    2
+    0,
+    1
    ],
-   "custo": 44.3,
+   "custo": 34.8,
    "na_frente": 0,
-   "marcado": true
+   "marcado": false
   },
   {
    "quadro": "south-east-2.png",
    "desloc": [
-    2,
-    5
+    0,
+    -1
    ],
-   "custo": 54.1,
+   "custo": 37.4,
    "na_frente": 0,
-   "marcado": true
+   "marcado": false
   },
   {
    "quadro": "south-east-3.png",
    "desloc": [
-    1,
-    3
+    -1,
+    -3
    ],
-   "custo": 50.8,
+   "custo": 49.5,
    "na_frente": 0,
    "marcado": true
   },
   {
    "quadro": "south-east-4.png",
    "desloc": [
-    0,
-    1
+    -3,
+    -5
    ],
-   "custo": 40.5,
+   "custo": 64.0,
    "na_frente": 0,
    "marcado": true
   },
   {
    "quadro": "south-east-5.png",
    "desloc": [
-    0,
-    -1
+    -3,
+    -5
    ],
-   "custo": 25.3,
+   "custo": 62.4,
    "na_frente": 0,
-   "marcado": false
+   "marcado": true
   },
   {
    "quadro": "south-east-6.png",
    "desloc": [
-    -2,
+    -3,
     -5
    ],
-   "custo": 61.6,
+   "custo": 60.3,
    "na_frente": 0,
    "marcado": true
   },
@@ -47956,17 +47956,17 @@
     -2,
     -4
    ],
-   "custo": 61.9,
+   "custo": 53.2,
    "na_frente": 0,
    "marcado": true
   },
   {
    "quadro": "south-east-8.png",
    "desloc": [
-    -1,
+    0,
     -1
    ],
-   "custo": 50.4,
+   "custo": 47.4,
    "na_frente": 0,
    "marcado": true
   }
@@ -47986,29 +47986,29 @@
    "quadro": "south-east-1.png",
    "desloc": [
     0,
-    -1
+    1
    ],
-   "custo": 38.4,
+   "custo": 29.2,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-2.png",
    "desloc": [
-    1,
-    -3
+    -1,
+    3
    ],
-   "custo": 48.9,
+   "custo": 39.2,
    "na_frente": 0,
-   "marcado": true
+   "marcado": false
   },
   {
    "quadro": "south-east-3.png",
    "desloc": [
-    1,
-    -2
+    0,
+    2
    ],
-   "custo": 52.1,
+   "custo": 57.0,
    "na_frente": 0,
    "marcado": true
   },
@@ -48018,7 +48018,7 @@
     1,
     0
    ],
-   "custo": 51.4,
+   "custo": 57.0,
    "na_frente": 0,
    "marcado": true
   },
@@ -48028,7 +48028,7 @@
     1,
     -1
    ],
-   "custo": 52.6,
+   "custo": 58.4,
    "na_frente": 0,
    "marcado": true
   },
@@ -48036,29 +48036,29 @@
    "quadro": "south-east-6.png",
    "desloc": [
     1,
-    -2
+    0
    ],
-   "custo": 48.6,
+   "custo": 48.2,
    "na_frente": 0,
    "marcado": true
   },
   {
    "quadro": "south-east-7.png",
    "desloc": [
-    4,
-    -2
+    0,
+    2
    ],
-   "custo": 32.1,
+   "custo": 31.4,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-east-8.png",
    "desloc": [
-    3,
-    0
+    -1,
+    4
    ],
-   "custo": 34.1,
+   "custo": 30.9,
    "na_frente": 0,
    "marcado": false
   }
@@ -48077,12 +48077,12 @@
   {
    "quadro": "south-east-1.png",
    "desloc": [
-    0,
+    1,
     1
    ],
-   "custo": 52.5,
+   "custo": 36.7,
    "na_frente": 0,
-   "marcado": true
+   "marcado": false
   },
   {
    "quadro": "south-east-2.png",
@@ -48090,9 +48090,9 @@
     0,
     -1
    ],
-   "custo": 50.2,
+   "custo": 30.9,
    "na_frente": 0,
-   "marcado": true
+   "marcado": false
   },
   {
    "quadro": "south-east-3.png",
@@ -48100,9 +48100,9 @@
     -2,
     -3
    ],
-   "custo": 46.4,
+   "custo": 38.8,
    "na_frente": 0,
-   "marcado": true
+   "marcado": false
   },
   {
    "quadro": "south-east-4.png",
@@ -48110,7 +48110,7 @@
     -2,
     -3
    ],
-   "custo": 48.3,
+   "custo": 50.8,
    "na_frente": 0,
    "marcado": true
   },
@@ -48120,17 +48120,17 @@
     -2,
     -3
    ],
-   "custo": 47.8,
+   "custo": 54.8,
    "na_frente": 0,
    "marcado": true
   },
   {
    "quadro": "south-east-6.png",
    "desloc": [
-    -2,
+    -3,
     -3
    ],
-   "custo": 48.2,
+   "custo": 56.9,
    "na_frente": 0,
    "marcado": true
   },
@@ -48140,7 +48140,7 @@
     -2,
     -3
    ],
-   "custo": 51.2,
+   "custo": 45.9,
    "na_frente": 0,
    "marcado": true
   },
@@ -48148,11 +48148,11 @@
    "quadro": "south-east-8.png",
    "desloc": [
     0,
-    -2
+    -1
    ],
-   "custo": 40.6,
+   "custo": 39.1,
    "na_frente": 0,
-   "marcado": true
+   "marcado": false
   }
  ],
  "musculoso-f-curta/bandana/acenando/south-east": [
@@ -48169,10 +48169,10 @@
   {
    "quadro": "south-east-1.png",
    "desloc": [
-    1,
+    0,
     1
    ],
-   "custo": 43.5,
+   "custo": 40.3,
    "na_frente": 0,
    "marcado": true
   },
@@ -48180,9 +48180,9 @@
    "quadro": "south-east-2.png",
    "desloc": [
     -1,
-    -3
+    1
    ],
-   "custo": 42.9,
+   "custo": 46.4,
    "na_frente": 0,
    "marcado": true
   },
@@ -48190,39 +48190,39 @@
    "quadro": "south-east-3.png",
    "desloc": [
     -2,
-    -5
+    -1
    ],
-   "custo": 58.1,
+   "custo": 39.2,
    "na_frente": 0,
-   "marcado": true
+   "marcado": false
   },
   {
    "quadro": "south-east-4.png",
    "desloc": [
-    -3,
-    -5
+    -2,
+    -3
    ],
-   "custo": 57.9,
+   "custo": 44.9,
    "na_frente": 0,
    "marcado": true
   },
   {
    "quadro": "south-east-5.png",
    "desloc": [
-    -3,
-    -5
+    -2,
+    -3
    ],
-   "custo": 57.7,
+   "custo": 45.0,
    "na_frente": 0,
    "marcado": true
   },
   {
    "quadro": "south-east-6.png",
    "desloc": [
-    -2,
-    -3
+    -1,
+    -2
    ],
-   "custo": 55.8,
+   "custo": 50.3,
    "na_frente": 0,
    "marcado": true
   },
@@ -48230,21 +48230,21 @@
    "quadro": "south-east-7.png",
    "desloc": [
     0,
-    -3
+    -1
    ],
-   "custo": 42.0,
+   "custo": 50.3,
    "na_frente": 0,
    "marcado": true
   },
   {
    "quadro": "south-east-8.png",
    "desloc": [
-    0,
-    -1
+    -1,
+    0
    ],
-   "custo": 32.1,
+   "custo": 42.0,
    "na_frente": 0,
-   "marcado": false
+   "marcado": true
   }
  ],
  "musculoso-f-curta/bandana/varrendo/south-east": [
@@ -49167,60 +49167,60 @@
   {
    "quadro": "south-west-1.png",
    "desloc": [
-    0,
-    0
+    -1,
+    1
    ],
-   "custo": 40.7,
-   "na_frente": 0,
-   "marcado": true
-  },
-  {
-   "quadro": "south-west-2.png",
-   "desloc": [
-    1,
-    -2
-   ],
-   "custo": 37.6,
+   "custo": 32.6,
    "na_frente": 0,
    "marcado": false
   },
   {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    -2,
+    2
+   ],
+   "custo": 47.4,
+   "na_frente": 0,
+   "marcado": true
+  },
+  {
    "quadro": "south-west-3.png",
    "desloc": [
-    1,
-    -3
+    -1,
+    0
    ],
-   "custo": 53.3,
+   "custo": 45.4,
    "na_frente": 0,
    "marcado": true
   },
   {
    "quadro": "south-west-4.png",
    "desloc": [
-    1,
-    -3
+    0,
+    -2
    ],
-   "custo": 54.0,
+   "custo": 57.7,
    "na_frente": 0,
    "marcado": true
   },
   {
    "quadro": "south-west-5.png",
    "desloc": [
-    1,
-    -3
+    0,
+    -1
    ],
-   "custo": 47.3,
+   "custo": 59.0,
    "na_frente": 0,
    "marcado": true
   },
   {
    "quadro": "south-west-6.png",
    "desloc": [
-    1,
-    -2
+    0,
+    -1
    ],
-   "custo": 46.8,
+   "custo": 58.8,
    "na_frente": 0,
    "marcado": true
   },
@@ -49228,9 +49228,9 @@
    "quadro": "south-west-7.png",
    "desloc": [
     0,
-    -1
+    -2
    ],
-   "custo": 45.6,
+   "custo": 59.6,
    "na_frente": 0,
    "marcado": true
   },
@@ -49238,9 +49238,9 @@
    "quadro": "south-west-8.png",
    "desloc": [
     0,
-    -1
+    -2
    ],
-   "custo": 48.2,
+   "custo": 60.3,
    "na_frente": 0,
    "marcado": true
   }
@@ -49259,80 +49259,80 @@
   {
    "quadro": "south-west-1.png",
    "desloc": [
-    0,
-    1
+    1,
+    -1
    ],
-   "custo": 35.9,
+   "custo": 44.9,
    "na_frente": 0,
-   "marcado": false
+   "marcado": true
   },
   {
    "quadro": "south-west-2.png",
    "desloc": [
-    0,
+    1,
     1
    ],
-   "custo": 50.5,
+   "custo": 54.3,
    "na_frente": 0,
    "marcado": true
   },
   {
    "quadro": "south-west-3.png",
    "desloc": [
-    -2,
-    0
+    0,
+    2
    ],
-   "custo": 61.4,
+   "custo": 59.3,
    "na_frente": 0,
    "marcado": true
   },
   {
    "quadro": "south-west-4.png",
    "desloc": [
-    -3,
-    0
+    -1,
+    1
    ],
-   "custo": 63.1,
+   "custo": 55.6,
    "na_frente": 0,
    "marcado": true
   },
   {
    "quadro": "south-west-5.png",
    "desloc": [
-    -3,
-    0
+    -1,
+    -1
    ],
-   "custo": 59.1,
+   "custo": 56.8,
    "na_frente": 0,
    "marcado": true
   },
   {
    "quadro": "south-west-6.png",
    "desloc": [
-    -3,
-    1
+    0,
+    -2
    ],
-   "custo": 43.8,
+   "custo": 58.2,
    "na_frente": 0,
    "marcado": true
   },
   {
    "quadro": "south-west-7.png",
    "desloc": [
-    -1,
-    1
+    1,
+    0
    ],
-   "custo": 37.3,
+   "custo": 47.4,
    "na_frente": 0,
-   "marcado": false
+   "marcado": true
   },
   {
    "quadro": "south-west-8.png",
    "desloc": [
-    -1,
-    0
+    1,
+    2
    ],
-   "custo": 32.8,
+   "custo": 27.0,
    "na_frente": 0,
    "marcado": false
   }
@@ -49351,80 +49351,80 @@
   {
    "quadro": "south-west-1.png",
    "desloc": [
-    -1,
-    0
+    0,
+    -1
    ],
-   "custo": 31.7,
+   "custo": 35.7,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-2.png",
    "desloc": [
-    0,
-    -2
+    2,
+    -3
    ],
-   "custo": 47.1,
+   "custo": 59.3,
    "na_frente": 0,
    "marcado": true
   },
   {
    "quadro": "south-west-3.png",
    "desloc": [
-    2,
+    3,
     -4
    ],
-   "custo": 65.0,
+   "custo": 64.3,
    "na_frente": 0,
    "marcado": true
   },
   {
    "quadro": "south-west-4.png",
    "desloc": [
-    2,
+    1,
     -4
    ],
-   "custo": 65.0,
+   "custo": 63.4,
    "na_frente": 0,
    "marcado": true
   },
   {
    "quadro": "south-west-5.png",
    "desloc": [
-    2,
+    1,
     -4
    ],
-   "custo": 65.3,
+   "custo": 62.3,
    "na_frente": 0,
    "marcado": true
   },
   {
    "quadro": "south-west-6.png",
    "desloc": [
-    2,
-    -4
+    1,
+    -3
    ],
-   "custo": 65.4,
+   "custo": 58.8,
    "na_frente": 0,
    "marcado": true
   },
   {
    "quadro": "south-west-7.png",
    "desloc": [
-    2,
-    -4
+    0,
+    -2
    ],
-   "custo": 65.3,
+   "custo": 50.5,
    "na_frente": 0,
    "marcado": true
   },
   {
    "quadro": "south-west-8.png",
    "desloc": [
-    1,
-    -1
+    0,
+    0
    ],
-   "custo": 55.9,
+   "custo": 43.3,
    "na_frente": 0,
    "marcado": true
   }
@@ -49444,27 +49444,27 @@
    "quadro": "south-west-1.png",
    "desloc": [
     0,
-    0
+    -1
    ],
-   "custo": 30.8,
+   "custo": 34.3,
    "na_frente": 0,
    "marcado": false
   },
   {
    "quadro": "south-west-2.png",
    "desloc": [
-    1,
-    -3
+    0,
+    -2
    ],
-   "custo": 46.1,
+   "custo": 39.2,
    "na_frente": 0,
-   "marcado": true
+   "marcado": false
   },
   {
    "quadro": "south-west-3.png",
    "desloc": [
-    1,
-    -3
+    0,
+    -2
    ],
    "custo": 52.2,
    "na_frente": 0,
@@ -49474,9 +49474,9 @@
    "quadro": "south-west-4.png",
    "desloc": [
     0,
-    -1
+    -2
    ],
-   "custo": 54.4,
+   "custo": 51.9,
    "na_frente": 0,
    "marcado": true
   },
@@ -49484,19 +49484,19 @@
    "quadro": "south-west-5.png",
    "desloc": [
     0,
-    -1
+    -2
    ],
-   "custo": 55.5,
+   "custo": 47.2,
    "na_frente": 0,
    "marcado": true
   },
   {
    "quadro": "south-west-6.png",
    "desloc": [
-    1,
-    -3
+    0,
+    -2
    ],
-   "custo": 56.5,
+   "custo": 47.4,
    "na_frente": 0,
    "marcado": true
   },
@@ -49504,9 +49504,9 @@
    "quadro": "south-west-7.png",
    "desloc": [
     0,
-    -2
+    -1
    ],
-   "custo": 49.2,
+   "custo": 40.5,
    "na_frente": 0,
    "marcado": true
   },
@@ -49514,11 +49514,11 @@
    "quadro": "south-west-8.png",
    "desloc": [
     0,
-    -1
+    0
    ],
-   "custo": 56.5,
+   "custo": 33.3,
    "na_frente": 0,
-   "marcado": true
+   "marcado": false
   }
  ],
  "musculoso-f-curta/bandana/varrendo/south-west": [
