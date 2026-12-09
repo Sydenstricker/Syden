@@ -34,7 +34,7 @@ from PIL import Image
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 SAIDA = os.path.join(AQUI, 'camadas')
-CORPOS = ['mascote', 'orelha-caida', 'musculoso', 'mascote-f-moletom', 'musculoso-f-curta']
+CORPOS = ['mascote', 'orelha-caida', 'musculoso', 'mascote-f-moletom', 'musculoso-f-curta', 'mascote-f', 'orelha-caida-f-moletom', 'musculoso-f']
 ACESSORIOS = ['bone', 'bandana']
 ANIMS = ['parado', 'andando', 'falando', 'acenando']
 # a pasta de cada animação, quando o corpo não usa a de nome igual (o mascote anda pela v3: a "andando" é a caminhada antiga,

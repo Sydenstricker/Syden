@@ -2492,8 +2492,15 @@ PixelLab, mesmo que demore mais e custe mais créditos. Com o fluxo feito, a ver
   **Aprovados no mesmo dia:** a orelha caída feminina MARCADA (`orelha-caida-f-moletom`; a sutil saiu: "a sutil parece o padrão com
   o olho customizado") e a forte feminina em DUAS versões (dele: "mulher musculosa não treina a mesma coisa que um homem musculoso,
   são outros grupos musculares"; "merece duas versões"): `musculoso-f` (regata, braços fortes mas menores) e `musculoso-f-curta`
-  (regata curta, short até o meio da coxa, coxas e glúteos fortes), as duas roupas da forte feminina. Só o `mascote-f-moletom`
-  tem as poses; os outros, só o corpo base.
+  (regata curta, short até o meio da coxa, coxas e glúteos fortes), as duas roupas da forte feminina.
+  **Os sete corpos têm todas as poses desde 08/12/2026** (o `mascote-f`, a `orelha-caida-f-moletom` e o `musculoso-f`, com o boné e a
+  bandana, no criador e na cena). Os femininos são **de olhos fechados** (decisão dele, 07/12/2026); o texto que segura isso na animação
+  é "a sleepy happy smile with both eyes shut like upside-down U curves; the eyes are drawn as closed curved lines in every frame and
+  never open" (um mais fraco deixou metade dos quadros de olhos abertos). A forte feminina de regata (`musculoso-f`) é mais larga de
+  costas, de pé, que nas outras poses: **fica assim** (decisão dele, 08/12/2026: "de frente ela é consistente, e de costas fica mais
+  forte"); uma pose de pé refeita a partir do musculoso saiu igual (`musculoso-f/falhas/de-pe-recusado`). Nas poses SENTADAS de
+  costas dela, a sola vinha vazada ou cinza-roxa e trocava de cor: foi pintada do branco do tênis (só ali: de pé, a sola cinza vista
+  de trás é natural). A regra da regata em `classes_de_cor.py` vale para todo corpo `musculoso*`.
   **Os cinzas soltos** (mesmo dia, relato dele): o PixelLab deixa pixels de cinza NEUTRO (75 e 133) soltos no pelo e no pescoço;
   `personagem/limpar-cinzas.py <corpo>` troca os pedaços de até 4 px pela cor dos vizinhos. NÃO rodar no musculoso (a regata é cinza). Peça nova (fone, óculos, gorro, roupas) entra em `CABECAS`/`PESCOCOS` e nas sugestões que a usam. Teste:
   `e2e/criador-de-coelho.mjs` (substituiu o `avatar-atual.mjs`).

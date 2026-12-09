@@ -21,7 +21,7 @@ sys.path.insert(0, P)
 from classes_de_cor import cls, referencias  # noqa: E402
 
 LADO = 144
-CORPOS = ['mascote', 'orelha-caida', 'musculoso', 'mascote-f-moletom', 'musculoso-f-curta']
+CORPOS = ['mascote', 'orelha-caida', 'musculoso', 'mascote-f-moletom', 'musculoso-f-curta', 'mascote-f', 'orelha-caida-f-moletom', 'musculoso-f']
 DIRS = ['south-east', 'south-west', 'north-east', 'north-west']
 ACESSORIOS = ['bone', 'bandana']
 # o que o app usa hoje: o palco da Aparência (parado e o aceno ao clicar) e a ARENA DOS BICHOS (17/11/2026: parado, andando e

@@ -40,7 +40,7 @@ def cls(a, corpo):
     out[op] = 3
     out[lav] = 1
     roupa = pecas(escuro & ~contorno, op)
-    if corpo in ('musculoso', 'musculoso-f-curta'):
+    if corpo.startswith('musculoso'):  # todo corpo forte é de regata (o musculoso-f também, 08/12/2026)
         # a regata é dos tons médios da mesma lavanda; só o MAIOR pedaço deles (o tronco), não as sombras dos braços
         meio = lav & (lum < 155)
         rot, n = ndimage.label(meio, structure=np.ones((3, 3)))
@@ -48,7 +48,7 @@ def cls(a, corpo):
             tam = np.bincount(rot.ravel()); tam[0] = 0
             roupa |= rot == tam.argmax()
     out[roupa] = 2
-    if corpo in ('musculoso', 'musculoso-f-curta'):
+    if corpo.startswith('musculoso'):  # todo corpo forte é de regata (o musculoso-f também, 08/12/2026)
         # OS BRILHOS DA REGATA (relato dele, 10/11/2026: "as costas não pegaram a cor da roupa"): nas costas, a luz deixa tons
         # claros (lum >= 155) DENTRO da regata, e eles ficavam pelo, manchas da cor do pelo na roupa. Buraco da roupa vira roupa,
         # menos o que encosta no contorno: o rabinho (entre a regata e o short) e a faixa da barriga têm o traço preto em volta.

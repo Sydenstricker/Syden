@@ -53,13 +53,13 @@ def fora_do_contorno(a):
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 SAIDA = os.path.join(AQUI, 'camadas')
-CORPOS = ['mascote', 'orelha-caida', 'musculoso', 'mascote-f-moletom', 'musculoso-f-curta']
+CORPOS = ['mascote', 'orelha-caida', 'musculoso', 'mascote-f-moletom', 'musculoso-f-curta', 'mascote-f', 'orelha-caida-f-moletom', 'musculoso-f']
 ANIMS = ['parado', 'andando', 'falando', 'acenando']
 PASTAS = {('mascote', 'andando'): ['andando-v3', 'andando-v3b']}
 DIRS = ['south-east', 'south-west', 'north-east', 'north-west']
 PELO, ROUPA = (255, 120, 190), (220, 40, 50)
 CORES_ACC = {'bone': (40, 90, 230), 'bandana': (60, 190, 80)}
-Q = 168  # as poses da cena têm quadros de até 160
+Q = 176  # as poses da cena têm quadros de até 172 (o deitar-lendo da forte feminina)
 rel = json.load(open(os.path.join(SAIDA, 'relatorio.json'), encoding='utf-8'))
 
 def lum(a): return a[..., :3].astype(float) @ [0.299, 0.587, 0.114]
@@ -160,7 +160,7 @@ for corpo in CORPOS:
                 # (de braços nus, a regata some atrás dos braços quando a mão vem para a frente do peito: no aplaudir da forte
                 # feminina, conferido na folha em 10/11/2026, a roupa caía de ~650 para ~400 px com as classes certas. Ali a
                 # folga é maior; o risco de cor errada continua coberto pela folha de estresse.)
-                folga = 0.7 if corpo in ('musculoso', 'musculoso-f-curta') and bracos_para_cima else 0.35
+                folga = 0.7 if corpo.startswith('musculoso') and bracos_para_cima else 0.35
                 if tipo == 'anim' and abs(roupa[k] - med) / med > folga: marcas.append(f'{nome}: roupa com {roupa[k]} px, a mediana é {int(med)}')
                 # 3. risquinhos de roupa NAS ORELHAS: no quarto de cima do desenho só há orelha e cabeça; pixel de roupa ali é
                 # traço do pelo pintado com a cor da roupa (o risco vermelho na orelha). Peças separadas pelo contorno (o

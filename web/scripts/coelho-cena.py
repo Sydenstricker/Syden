@@ -22,7 +22,7 @@ SAIDA = os.path.join(P, 'cena')
 sys.path.insert(0, P)
 from classes_de_cor import cls, referencias  # noqa: E402
 
-CORPOS = ['mascote', 'orelha-caida', 'musculoso', 'mascote-f-moletom', 'musculoso-f-curta']
+CORPOS = ['mascote', 'orelha-caida', 'musculoso', 'mascote-f-moletom', 'musculoso-f-curta', 'mascote-f', 'orelha-caida-f-moletom', 'musculoso-f']
 ACESSORIOS = ['bone', 'bandana']
 DIRS = ['south-east', 'south-west', 'north-east', 'north-west', 'south', 'west', 'north', 'east']
 NOME = re.compile(r'^(' + '|'.join(sorted(DIRS, key=len, reverse=True)) + r')(?:-(\d+))?\.png$')

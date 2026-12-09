@@ -34,6 +34,10 @@ const RECEITAS = {
   'feminino-bone-azul': { ...NADA, corpo: 'mascote-f-moletom', cabeca: 'bone', cabecaCor: '#2f6fe0' },
   // a forte feminina de regata curta (10/11/2026): a roupa trocada (a regata e o short) e a bandana
   'forte-feminina-bandana': { ...NADA, corpo: 'musculoso-f-curta', roupa: '#7a3fb0', pescoco: 'bandana', pescocoCor: '#22b14c' },
+  // os três que ganharam as poses em 08/12/2026: o moletom curto, a orelha caída feminina e a forte de regata
+  'feminino-curto-bandana': { ...NADA, corpo: 'mascote-f', pescoco: 'bandana', pescocoCor: '#22b14c' },
+  'orelha-caida-f-bone-azul': { ...NADA, corpo: 'orelha-caida-f-moletom', cabeca: 'bone', cabecaCor: '#2f6fe0' },
+  'forte-feminina-regata-rosa': { ...NADA, corpo: 'musculoso-f', pelo: '#ff9ccf', roupa: '#3a3a44' },
 };
 // O que cada receita tem de mostrar (contado nos pixels do coelho): o azul do boné, o verde da bandana, o rosa do pelo.
 const azul = (r, g, b) => b > r + 60 && b > g + 30;
