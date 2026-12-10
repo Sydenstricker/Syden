@@ -40985,6 +40985,140 @@
    "sem": true
   }
  ],
+ "orelha-caida/bone/andando-lanterna/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 0.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    -1,
+    -1
+   ],
+   "custo": 16.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    -1,
+    -2
+   ],
+   "custo": 26.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    -2,
+    -1
+   ],
+   "custo": 28.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-4.png",
+   "desloc": [
+    -2,
+    1
+   ],
+   "custo": 32.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-5.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 30.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-6.png",
+   "desloc": [
+    1,
+    -2
+   ],
+   "custo": 30.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-7.png",
+   "desloc": [
+    2,
+    -2
+   ],
+   "custo": 30.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-8.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 29.9,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "orelha-caida/bone/procurando-lanterna/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 0.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 29.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    0,
+    -3
+   ],
+   "custo": 40.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    -1,
+    -3
+   ],
+   "custo": 37.4,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "orelha-caida/bone/estados/sentado-2/south-east": [
   {
    "quadro": "south-east.png",
@@ -41094,6 +41228,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/bone/estados/segurando-lanterna/south-east": [
+  {
+   "quadro": "south-east.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 1.0,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "orelha-caida/bone/transicoes/sentar-fluido/south-east": [
@@ -42214,6 +42360,190 @@
    "marcado": false
   }
  ],
+ "orelha-caida/bone/andando-lanterna/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 25.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 29.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    1,
+    2
+   ],
+   "custo": 31.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 29.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 26.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 24.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    0,
+    2
+   ],
+   "custo": 23.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 20.6,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "orelha-caida/bone/procurando-lanterna/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 22.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    2,
+    -2
+   ],
+   "custo": 28.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    2,
+    -2
+   ],
+   "custo": 41.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    2,
+    -2
+   ],
+   "custo": 43.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    2,
+    -2
+   ],
+   "custo": 44.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    2,
+    -1
+   ],
+   "custo": 35.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 26.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 13.5,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "orelha-caida/bone/estados/sentado-2/south-west": [
   {
    "quadro": "south-west.png",
@@ -42323,6 +42653,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/bone/estados/segurando-lanterna/south-west": [
+  {
+   "quadro": "south-west.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 1.1,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "orelha-caida/bone/transicoes/sentar-fluido/south-west": [
@@ -43422,6 +43764,190 @@
    "marcado": false
   }
  ],
+ "orelha-caida/bone/andando-lanterna/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 7.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 5.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 5.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 5.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 6.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -1,
+    -1
+   ],
+   "custo": 5.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 4.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 5.6,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "orelha-caida/bone/procurando-lanterna/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 5.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 5.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 5.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 9.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 9.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 9.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 7.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 5.5,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "orelha-caida/bone/estados/sentado-2/north-east": [
   {
    "quadro": "north-east.png",
@@ -43531,6 +44057,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/bone/estados/segurando-lanterna/north-east": [
+  {
+   "quadro": "north-east.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.1,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "orelha-caida/bone/transicoes/sentar-fluido/north-east": [
@@ -44641,6 +45179,190 @@
    "marcado": false
   }
  ],
+ "orelha-caida/bone/andando-lanterna/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 12.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 23.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 21.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 15.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 10.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 22.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 19.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 17.1,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "orelha-caida/bone/procurando-lanterna/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 3.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 5.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 5.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 5.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 9.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 9.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 9.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 6.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 5.6,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "orelha-caida/bone/estados/sentado-2/north-west": [
   {
    "quadro": "north-west.png",
@@ -44750,6 +45472,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/bone/estados/segurando-lanterna/north-west": [
+  {
+   "quadro": "north-west.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.0,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "orelha-caida/bone/transicoes/sentar-fluido/north-west": [
@@ -45337,6 +46071,18 @@
    "sem": true
   }
  ],
+ "orelha-caida/bone/estados/segurando-lanterna/south": [
+  {
+   "quadro": "south.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 0.8,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "orelha-caida/bone/parado/east": [
   {
    "quadro": "east-0.png",
@@ -45816,6 +46562,18 @@
    "sem": true
   }
  ],
+ "orelha-caida/bone/estados/segurando-lanterna/east": [
+  {
+   "quadro": "east.png",
+   "desloc": [
+    -4,
+    -4
+   ],
+   "custo": 6.5,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "orelha-caida/bone/parado/north": [
   {
    "quadro": "north-0.png",
@@ -46109,6 +46867,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/bone/estados/segurando-lanterna/north": [
+  {
+   "quadro": "north.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 0.8,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "orelha-caida/bone/parado/west": [
@@ -46496,6 +47266,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/bone/estados/segurando-lanterna/west": [
+  {
+   "quadro": "west.png",
+   "desloc": [
+    -4,
+    -4
+   ],
+   "custo": 1.1,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "orelha-caida/bandana/parado/south-east": [
@@ -47407,6 +48189,140 @@
    "sem": true
   }
  ],
+ "orelha-caida/bandana/andando-lanterna/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 8.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    -1,
+    -1
+   ],
+   "custo": 19.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    -1,
+    -3
+   ],
+   "custo": 29.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    -2,
+    -2
+   ],
+   "custo": 36.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-4.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 43.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-5.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 43.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-6.png",
+   "desloc": [
+    1,
+    -2
+   ],
+   "custo": 36.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-7.png",
+   "desloc": [
+    1,
+    -4
+   ],
+   "custo": 33.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-8.png",
+   "desloc": [
+    2,
+    -1
+   ],
+   "custo": 30.5,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "orelha-caida/bandana/procurando-lanterna/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 8.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 34.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    3,
+    -3
+   ],
+   "custo": 52.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    0,
+    -4
+   ],
+   "custo": 48.4,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "orelha-caida/bandana/estados/sentado-2/south-east": [
   {
    "quadro": "south-east.png",
@@ -47516,6 +48432,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/bandana/estados/segurando-lanterna/south-east": [
+  {
+   "quadro": "south-east.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 8.5,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "orelha-caida/bandana/transicoes/sentar-fluido/south-east": [
@@ -48636,6 +49564,190 @@
    "marcado": false
   }
  ],
+ "orelha-caida/bandana/andando-lanterna/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 3.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 17.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 25.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    0,
+    2
+   ],
+   "custo": 28.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 21.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 21.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 22.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    0,
+    2
+   ],
+   "custo": 12.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 15.4,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "orelha-caida/bandana/procurando-lanterna/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 3.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 17.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    2,
+    -2
+   ],
+   "custo": 25.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    3,
+    -3
+   ],
+   "custo": 37.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    4,
+    -3
+   ],
+   "custo": 40.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    4,
+    -3
+   ],
+   "custo": 41.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 39.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 27.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 17.9,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "orelha-caida/bandana/estados/sentado-2/south-west": [
   {
    "quadro": "south-west.png",
@@ -48745,6 +49857,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/bandana/estados/segurando-lanterna/south-west": [
+  {
+   "quadro": "south-west.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 3.4,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "orelha-caida/bandana/transicoes/sentar-fluido/south-west": [
@@ -49844,6 +50968,190 @@
    "marcado": false
   }
  ],
+ "orelha-caida/bandana/andando-lanterna/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 7.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 8.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 9.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 8.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 11.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -1,
+    -1
+   ],
+   "custo": 7.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 7.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 7.7,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "orelha-caida/bandana/procurando-lanterna/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 3.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 3.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 3.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 9.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 9.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 9.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 6.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 3.6,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "orelha-caida/bandana/estados/sentado-2/north-east": [
   {
    "quadro": "north-east.png",
@@ -49953,6 +51261,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/bandana/estados/segurando-lanterna/north-east": [
+  {
+   "quadro": "north-east.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.5,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "orelha-caida/bandana/transicoes/sentar-fluido/north-east": [
@@ -51063,6 +52383,190 @@
    "marcado": false
   }
  ],
+ "orelha-caida/bandana/andando-lanterna/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    -1,
+    -1
+   ],
+   "custo": 16.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 22.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 24.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 18.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 17.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 25.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 22.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 13.9,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "orelha-caida/bandana/procurando-lanterna/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 3.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 3.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 3.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 3.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 9.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 9.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 9.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 6.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 3.6,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "orelha-caida/bandana/estados/sentado-2/north-west": [
   {
    "quadro": "north-west.png",
@@ -51172,6 +52676,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/bandana/estados/segurando-lanterna/north-west": [
+  {
+   "quadro": "north-west.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.4,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "orelha-caida/bandana/transicoes/sentar-fluido/north-west": [
@@ -51759,6 +53275,18 @@
    "sem": true
   }
  ],
+ "orelha-caida/bandana/estados/segurando-lanterna/south": [
+  {
+   "quadro": "south.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 6.2,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "orelha-caida/bandana/parado/east": [
   {
    "quadro": "east-0.png",
@@ -52238,6 +53766,18 @@
    "sem": true
   }
  ],
+ "orelha-caida/bandana/estados/segurando-lanterna/east": [
+  {
+   "quadro": "east.png",
+   "desloc": [
+    -4,
+    -4
+   ],
+   "custo": 9.5,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "orelha-caida/bandana/parado/north": [
   {
    "quadro": "north-0.png",
@@ -52531,6 +54071,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/bandana/estados/segurando-lanterna/north": [
+  {
+   "quadro": "north.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.1,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "orelha-caida/bandana/parado/west": [
@@ -52918,6 +54470,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/bandana/estados/segurando-lanterna/west": [
+  {
+   "quadro": "west.png",
+   "desloc": [
+    -4,
+    -4
+   ],
+   "custo": 1.1,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "orelha-caida/fone/parado/south-east": [
@@ -53829,6 +55393,140 @@
    "sem": true
   }
  ],
+ "orelha-caida/fone/andando-lanterna/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 0.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    -1,
+    -1
+   ],
+   "custo": 16.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    -1,
+    -2
+   ],
+   "custo": 28.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    -2,
+    -1
+   ],
+   "custo": 30.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-4.png",
+   "desloc": [
+    -2,
+    1
+   ],
+   "custo": 35.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-5.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 35.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-6.png",
+   "desloc": [
+    1,
+    -2
+   ],
+   "custo": 33.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-7.png",
+   "desloc": [
+    2,
+    -2
+   ],
+   "custo": 32.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-8.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 32.9,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "orelha-caida/fone/procurando-lanterna/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 0.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 37.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    0,
+    -3
+   ],
+   "custo": 50.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    0,
+    -3
+   ],
+   "custo": 45.1,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "orelha-caida/fone/estados/sentado-2/south-east": [
   {
    "quadro": "south-east.png",
@@ -53938,6 +55636,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/fone/estados/segurando-lanterna/south-east": [
+  {
+   "quadro": "south-east.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 1.1,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "orelha-caida/fone/transicoes/sentar-fluido/south-east": [
@@ -55058,6 +56768,190 @@
    "marcado": false
   }
  ],
+ "orelha-caida/fone/andando-lanterna/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 26.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 34.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    1,
+    2
+   ],
+   "custo": 38.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 34.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 32.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 31.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    0,
+    2
+   ],
+   "custo": 27.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 25.4,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "orelha-caida/fone/procurando-lanterna/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 23.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    2,
+    -2
+   ],
+   "custo": 31.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    3,
+    -2
+   ],
+   "custo": 46.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    2,
+    -2
+   ],
+   "custo": 48.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    2,
+    -2
+   ],
+   "custo": 50.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    2,
+    -1
+   ],
+   "custo": 43.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 34.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 20.0,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "orelha-caida/fone/estados/sentado-2/south-west": [
   {
    "quadro": "south-west.png",
@@ -55167,6 +57061,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/fone/estados/segurando-lanterna/south-west": [
+  {
+   "quadro": "south-west.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 1.3,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "orelha-caida/fone/transicoes/sentar-fluido/south-west": [
@@ -56266,6 +58172,190 @@
    "marcado": false
   }
  ],
+ "orelha-caida/fone/andando-lanterna/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 9.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 6.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 7.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 7.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 8.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -1,
+    -1
+   ],
+   "custo": 7.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 6.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 7.3,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "orelha-caida/fone/procurando-lanterna/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 4.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 4.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 4.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 9.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 9.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 9.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 7.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 5.3,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "orelha-caida/fone/estados/sentado-2/north-east": [
   {
    "quadro": "north-east.png",
@@ -56375,6 +58465,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/fone/estados/segurando-lanterna/north-east": [
+  {
+   "quadro": "north-east.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.1,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "orelha-caida/fone/transicoes/sentar-fluido/north-east": [
@@ -57485,6 +59587,190 @@
    "marcado": false
   }
  ],
+ "orelha-caida/fone/andando-lanterna/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 15.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 25.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 23.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 18.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 12.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 24.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 23.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 18.6,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "orelha-caida/fone/procurando-lanterna/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 3.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 4.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 4.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 4.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 9.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 9.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 9.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 7.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 5.3,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "orelha-caida/fone/estados/sentado-2/north-west": [
   {
    "quadro": "north-west.png",
@@ -57594,6 +59880,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/fone/estados/segurando-lanterna/north-west": [
+  {
+   "quadro": "north-west.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.1,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "orelha-caida/fone/transicoes/sentar-fluido/north-west": [
@@ -58181,6 +60479,18 @@
    "sem": true
   }
  ],
+ "orelha-caida/fone/estados/segurando-lanterna/south": [
+  {
+   "quadro": "south.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 0.9,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "orelha-caida/fone/parado/east": [
   {
    "quadro": "east-0.png",
@@ -58660,6 +60970,18 @@
    "sem": true
   }
  ],
+ "orelha-caida/fone/estados/segurando-lanterna/east": [
+  {
+   "quadro": "east.png",
+   "desloc": [
+    -4,
+    -4
+   ],
+   "custo": 6.1,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "orelha-caida/fone/parado/north": [
   {
    "quadro": "north-0.png",
@@ -58953,6 +61275,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/fone/estados/segurando-lanterna/north": [
+  {
+   "quadro": "north.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 0.9,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "orelha-caida/fone/parado/west": [
@@ -59340,6 +61674,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/fone/estados/segurando-lanterna/west": [
+  {
+   "quadro": "west.png",
+   "desloc": [
+    -4,
+    -4
+   ],
+   "custo": 1.2,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "orelha-caida/gorro/parado/south-east": [
@@ -60251,6 +62597,140 @@
    "sem": true
   }
  ],
+ "orelha-caida/gorro/andando-lanterna/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    -1,
+    -1
+   ],
+   "custo": 15.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    -1,
+    -2
+   ],
+   "custo": 25.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    -2,
+    -1
+   ],
+   "custo": 29.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-4.png",
+   "desloc": [
+    -2,
+    1
+   ],
+   "custo": 37.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-5.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 36.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-6.png",
+   "desloc": [
+    1,
+    -2
+   ],
+   "custo": 33.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-7.png",
+   "desloc": [
+    1,
+    -2
+   ],
+   "custo": 31.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-8.png",
+   "desloc": [
+    2,
+    -1
+   ],
+   "custo": 30.3,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "orelha-caida/gorro/procurando-lanterna/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 35.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    0,
+    -3
+   ],
+   "custo": 48.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    0,
+    -3
+   ],
+   "custo": 44.0,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "orelha-caida/gorro/estados/sentado-2/south-east": [
   {
    "quadro": "south-east.png",
@@ -60360,6 +62840,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/gorro/estados/segurando-lanterna/south-east": [
+  {
+   "quadro": "south-east.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 1.2,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "orelha-caida/gorro/transicoes/sentar-fluido/south-east": [
@@ -61480,6 +63972,190 @@
    "marcado": false
   }
  ],
+ "orelha-caida/gorro/andando-lanterna/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 2.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 22.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 29.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    1,
+    2
+   ],
+   "custo": 33.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 29.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 27.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 27.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    0,
+    2
+   ],
+   "custo": 22.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 21.7,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "orelha-caida/gorro/procurando-lanterna/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 2.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 21.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    2,
+    -2
+   ],
+   "custo": 27.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    3,
+    -3
+   ],
+   "custo": 42.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    2,
+    -2
+   ],
+   "custo": 45.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    2,
+    -2
+   ],
+   "custo": 47.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    2,
+    -1
+   ],
+   "custo": 41.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 34.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 18.7,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "orelha-caida/gorro/estados/sentado-2/south-west": [
   {
    "quadro": "south-west.png",
@@ -61589,6 +64265,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/gorro/estados/segurando-lanterna/south-west": [
+  {
+   "quadro": "south-west.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 2.3,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "orelha-caida/gorro/transicoes/sentar-fluido/south-west": [
@@ -62688,6 +65376,190 @@
    "marcado": false
   }
  ],
+ "orelha-caida/gorro/andando-lanterna/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 8.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 6.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 7.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 7.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 8.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -1,
+    -1
+   ],
+   "custo": 6.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 5.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 6.5,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "orelha-caida/gorro/procurando-lanterna/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 4.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 4.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 4.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 9.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 9.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 9.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 8.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 5.2,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "orelha-caida/gorro/estados/sentado-2/north-east": [
   {
    "quadro": "north-east.png",
@@ -62797,6 +65669,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/gorro/estados/segurando-lanterna/north-east": [
+  {
+   "quadro": "north-east.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.1,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "orelha-caida/gorro/transicoes/sentar-fluido/north-east": [
@@ -63907,6 +66791,190 @@
    "marcado": false
   }
  ],
+ "orelha-caida/gorro/andando-lanterna/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 14.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 24.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 23.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 17.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 12.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 24.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 22.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 17.6,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "orelha-caida/gorro/procurando-lanterna/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 3.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 4.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 4.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 4.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 9.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 9.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 9.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 8.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 5.2,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "orelha-caida/gorro/estados/sentado-2/north-west": [
   {
    "quadro": "north-west.png",
@@ -64016,6 +67084,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/gorro/estados/segurando-lanterna/north-west": [
+  {
+   "quadro": "north-west.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.1,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "orelha-caida/gorro/transicoes/sentar-fluido/north-west": [
@@ -64603,6 +67683,18 @@
    "sem": true
   }
  ],
+ "orelha-caida/gorro/estados/segurando-lanterna/south": [
+  {
+   "quadro": "south.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 1.0,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "orelha-caida/gorro/parado/east": [
   {
    "quadro": "east-0.png",
@@ -65082,6 +68174,18 @@
    "sem": true
   }
  ],
+ "orelha-caida/gorro/estados/segurando-lanterna/east": [
+  {
+   "quadro": "east.png",
+   "desloc": [
+    -4,
+    -4
+   ],
+   "custo": 5.8,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "orelha-caida/gorro/parado/north": [
   {
    "quadro": "north-0.png",
@@ -65375,6 +68479,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/gorro/estados/segurando-lanterna/north": [
+  {
+   "quadro": "north.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 0.9,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "orelha-caida/gorro/parado/west": [
@@ -65762,6 +68878,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/gorro/estados/segurando-lanterna/west": [
+  {
+   "quadro": "west.png",
+   "desloc": [
+    -4,
+    -4
+   ],
+   "custo": 1.2,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "orelha-caida/oculos/parado/south-east": [
@@ -66673,6 +69801,140 @@
    "sem": true
   }
  ],
+ "orelha-caida/oculos/andando-lanterna/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 0.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    -1,
+    -1
+   ],
+   "custo": 16.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    -1,
+    -2
+   ],
+   "custo": 26.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    -2,
+    -1
+   ],
+   "custo": 30.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-4.png",
+   "desloc": [
+    -2,
+    1
+   ],
+   "custo": 34.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-5.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 34.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-6.png",
+   "desloc": [
+    1,
+    -2
+   ],
+   "custo": 32.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-7.png",
+   "desloc": [
+    2,
+    -2
+   ],
+   "custo": 31.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-8.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 32.1,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "orelha-caida/oculos/procurando-lanterna/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 0.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 33.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    0,
+    -3
+   ],
+   "custo": 45.0,
+   "na_frente": 8,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    -1,
+    -3
+   ],
+   "custo": 42.1,
+   "na_frente": 11,
+   "marcado": false
+  }
+ ],
  "orelha-caida/oculos/estados/sentado-2/south-east": [
   {
    "quadro": "south-east.png",
@@ -66782,6 +70044,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/oculos/estados/segurando-lanterna/south-east": [
+  {
+   "quadro": "south-east.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 1.0,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "orelha-caida/oculos/transicoes/sentar-fluido/south-east": [
@@ -67902,6 +71176,190 @@
    "marcado": false
   }
  ],
+ "orelha-caida/oculos/andando-lanterna/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 25.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 32.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    1,
+    2
+   ],
+   "custo": 37.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 33.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 32.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 29.9,
+   "na_frente": 8,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    0,
+    2
+   ],
+   "custo": 27.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 24.8,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "orelha-caida/oculos/procurando-lanterna/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 22.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    2,
+    -2
+   ],
+   "custo": 33.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    2,
+    -2
+   ],
+   "custo": 45.4,
+   "na_frente": 26,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    2,
+    -2
+   ],
+   "custo": 47.3,
+   "na_frente": 27,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    2,
+    -2
+   ],
+   "custo": 48.4,
+   "na_frente": 25,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    2,
+    -1
+   ],
+   "custo": 42.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 34.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 19.9,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "orelha-caida/oculos/estados/sentado-2/south-west": [
   {
    "quadro": "south-west.png",
@@ -68011,6 +71469,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/oculos/estados/segurando-lanterna/south-west": [
+  {
+   "quadro": "south-west.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 1.8,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "orelha-caida/oculos/transicoes/sentar-fluido/south-west": [
@@ -69112,6 +72582,190 @@
    "marcado": false
   }
  ],
+ "orelha-caida/oculos/andando-lanterna/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 0.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 6.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 4.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 5.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 4.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 6.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -1,
+    -1
+   ],
+   "custo": 4.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 5.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 6.3,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "orelha-caida/oculos/procurando-lanterna/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 0.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 4.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 4.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 4.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 7.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 7.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 7.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 5.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 5.8,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "orelha-caida/oculos/estados/sentado-2/north-east": [
   {
    "quadro": "north-east.png",
@@ -69221,6 +72875,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/oculos/estados/segurando-lanterna/north-east": [
+  {
+   "quadro": "north-east.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 0.8,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "orelha-caida/oculos/transicoes/sentar-fluido/north-east": [
@@ -70331,6 +73997,190 @@
    "marcado": false
   }
  ],
+ "orelha-caida/oculos/andando-lanterna/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 0.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 13.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 23.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 25.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 16.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 9.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 21.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 21.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 14.0,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "orelha-caida/oculos/procurando-lanterna/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 3.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 4.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 4.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 4.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 7.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 7.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 7.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 5.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 5.8,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "orelha-caida/oculos/estados/sentado-2/north-west": [
   {
    "quadro": "north-west.png",
@@ -70440,6 +74290,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/oculos/estados/segurando-lanterna/north-west": [
+  {
+   "quadro": "north-west.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 0.8,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "orelha-caida/oculos/transicoes/sentar-fluido/north-west": [
@@ -71027,6 +74889,18 @@
    "sem": true
   }
  ],
+ "orelha-caida/oculos/estados/segurando-lanterna/south": [
+  {
+   "quadro": "south.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 0.8,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "orelha-caida/oculos/parado/east": [
   {
    "quadro": "east-0.png",
@@ -71506,6 +75380,18 @@
    "sem": true
   }
  ],
+ "orelha-caida/oculos/estados/segurando-lanterna/east": [
+  {
+   "quadro": "east.png",
+   "desloc": [
+    -4,
+    -4
+   ],
+   "custo": 2.3,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "orelha-caida/oculos/parado/north": [
   {
    "quadro": "north-0.png",
@@ -71799,6 +75685,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/oculos/estados/segurando-lanterna/north": [
+  {
+   "quadro": "north.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 0.9,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "orelha-caida/oculos/parado/west": [
@@ -72186,6 +76084,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "orelha-caida/oculos/estados/segurando-lanterna/west": [
+  {
+   "quadro": "west.png",
+   "desloc": [
+    -4,
+    -4
+   ],
+   "custo": 0.7,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso/bone/parado/south-east": [
@@ -238446,6 +242356,190 @@
    "marcado": false
   }
  ],
+ "musculoso-f/bone/andando-lanterna/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 0.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    -1,
+    -1
+   ],
+   "custo": 21.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    -1,
+    -3
+   ],
+   "custo": 21.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 17.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-4.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 16.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-5.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 15.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-6.png",
+   "desloc": [
+    0,
+    -3
+   ],
+   "custo": 19.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-7.png",
+   "desloc": [
+    0,
+    -3
+   ],
+   "custo": 22.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-8.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 19.5,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f/bone/procurando-lanterna/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 0.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 17.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    2,
+    2
+   ],
+   "custo": 20.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    2,
+    2
+   ],
+   "custo": 20.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-4.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 18.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-5.png",
+   "desloc": [
+    -1,
+    -1
+   ],
+   "custo": 20.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-6.png",
+   "desloc": [
+    -1,
+    -2
+   ],
+   "custo": 17.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-7.png",
+   "desloc": [
+    -1,
+    -2
+   ],
+   "custo": 16.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-8.png",
+   "desloc": [
+    -1,
+    -2
+   ],
+   "custo": 16.4,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f/bone/estados/sentado-2/south-east": [
   {
    "quadro": "south-east.png",
@@ -238555,6 +242649,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/bone/estados/segurando-lanterna/south-east": [
+  {
+   "quadro": "south-east.png",
+   "desloc": [
+    -10,
+    -10
+   ],
+   "custo": 1.1,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f/bone/transicoes/sentar-fluido/south-east": [
@@ -239675,6 +243781,190 @@
    "marcado": false
   }
  ],
+ "musculoso-f/bone/andando-lanterna/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 14.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    2,
+    -3
+   ],
+   "custo": 14.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    1,
+    -4
+   ],
+   "custo": 22.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 19.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 18.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    2,
+    -3
+   ],
+   "custo": 15.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    2,
+    -4
+   ],
+   "custo": 26.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-8.png",
+   "desloc": [
+    0,
+    -3
+   ],
+   "custo": 16.3,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f/bone/procurando-lanterna/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    1,
+    -2
+   ],
+   "custo": 33.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    2,
+    -1
+   ],
+   "custo": 39.9,
+   "na_frente": 10,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 43.4,
+   "na_frente": 23,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    -2,
+    -1
+   ],
+   "custo": 46.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    1,
+    -2
+   ],
+   "custo": 37.8,
+   "na_frente": 9,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    1,
+    -2
+   ],
+   "custo": 33.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    1,
+    -2
+   ],
+   "custo": 31.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-8.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 28.9,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f/bone/estados/sentado-2/south-west": [
   {
    "quadro": "south-west.png",
@@ -239784,6 +244074,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/bone/estados/segurando-lanterna/south-west": [
+  {
+   "quadro": "south-west.png",
+   "desloc": [
+    -10,
+    -10
+   ],
+   "custo": 1.9,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f/bone/transicoes/sentar-fluido/south-west": [
@@ -241088,6 +245390,190 @@
    "marcado": false
   }
  ],
+ "musculoso-f/bone/andando-lanterna/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 0.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 9.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 13.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 13.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 9.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -2,
+    -1
+   ],
+   "custo": 14.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -3,
+    0
+   ],
+   "custo": 15.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 16.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 16.5,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f/bone/procurando-lanterna/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 0.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 10.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 19.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    -2,
+    1
+   ],
+   "custo": 24.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -3,
+    2
+   ],
+   "custo": 28.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -2,
+    1
+   ],
+   "custo": 28.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 28.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 28.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 26.0,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f/bone/estados/sentado-2/north-east": [
   {
    "quadro": "north-east.png",
@@ -241197,6 +245683,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/bone/estados/segurando-lanterna/north-east": [
+  {
+   "quadro": "north-east.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 0.9,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f/bone/transicoes/sentar-fluido/north-east": [
@@ -242317,6 +246815,190 @@
    "marcado": false
   }
  ],
+ "musculoso-f/bone/andando-lanterna/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 0.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 5.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 8.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    3,
+    1
+   ],
+   "custo": 8.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    3,
+    0
+   ],
+   "custo": 10.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    3,
+    0
+   ],
+   "custo": 12.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 8.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 11.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 9.4,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f/bone/procurando-lanterna/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 4.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    -2,
+    0
+   ],
+   "custo": 10.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 12.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 16.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    2,
+    2
+   ],
+   "custo": 21.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 21.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 18.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 18.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 19.9,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f/bone/estados/sentado-2/north-west": [
   {
    "quadro": "north-west.png",
@@ -242426,6 +247108,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/bone/estados/segurando-lanterna/north-west": [
+  {
+   "quadro": "north-west.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 0.6,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f/bone/transicoes/sentar-fluido/north-west": [
@@ -243013,6 +247707,18 @@
    "sem": true
   }
  ],
+ "musculoso-f/bone/estados/segurando-lanterna/south": [
+  {
+   "quadro": "south.png",
+   "desloc": [
+    -10,
+    -10
+   ],
+   "custo": 0.8,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f/bone/parado/east": [
   {
    "quadro": "east-0.png",
@@ -243492,6 +248198,18 @@
    "sem": true
   }
  ],
+ "musculoso-f/bone/estados/segurando-lanterna/east": [
+  {
+   "quadro": "east.png",
+   "desloc": [
+    -8,
+    -8
+   ],
+   "custo": 1.0,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f/bone/parado/north": [
   {
    "quadro": "north-0.png",
@@ -243785,6 +248503,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/bone/estados/segurando-lanterna/north": [
+  {
+   "quadro": "north.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 0.5,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f/bone/parado/west": [
@@ -244172,6 +248902,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/bone/estados/segurando-lanterna/west": [
+  {
+   "quadro": "west.png",
+   "desloc": [
+    -8,
+    -8
+   ],
+   "custo": 0.9,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f/bandana/parado/south-east": [
@@ -245148,6 +249890,190 @@
    "sem": true
   }
  ],
+ "musculoso-f/bandana/andando-lanterna/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 22.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 36.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    -1,
+    -3
+   ],
+   "custo": 49.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 45.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-4.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 32.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-5.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 30.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-6.png",
+   "desloc": [
+    0,
+    -3
+   ],
+   "custo": 41.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-7.png",
+   "desloc": [
+    0,
+    -3
+   ],
+   "custo": 49.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-8.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 46.8,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f/bandana/procurando-lanterna/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 22.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 44.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    2,
+    2
+   ],
+   "custo": 55.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    2,
+    2
+   ],
+   "custo": 55.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-4.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 39.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-5.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 35.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-6.png",
+   "desloc": [
+    -1,
+    -2
+   ],
+   "custo": 42.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-7.png",
+   "desloc": [
+    -1,
+    -2
+   ],
+   "custo": 40.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-8.png",
+   "desloc": [
+    -1,
+    -2
+   ],
+   "custo": 40.5,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f/bandana/estados/sentado-2/south-east": [
   {
    "quadro": "south-east.png",
@@ -245260,6 +250186,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/bandana/estados/segurando-lanterna/south-east": [
+  {
+   "quadro": "south-east.png",
+   "desloc": [
+    -10,
+    -10
+   ],
+   "custo": 22.3,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f/bandana/transicoes/sentar-fluido/south-east": [
@@ -246391,6 +251329,199 @@
    "marcado": false
   }
  ],
+ "musculoso-f/bandana/andando-lanterna/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 7.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 17.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    2,
+    -3
+   ],
+   "custo": 30.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    1,
+    -4
+   ],
+   "custo": 40.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 44.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 42.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    2,
+    -3
+   ],
+   "custo": 35.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    1,
+    -4
+   ],
+   "custo": 43.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-8.png",
+   "desloc": [
+    0,
+    -3
+   ],
+   "custo": 29.3,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f/bandana/procurando-lanterna/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 7.9,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 31.6,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    2,
+    -1
+   ],
+   "custo": 49.1,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    2,
+    -1
+   ],
+   "custo": 58.6,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    2,
+    -1
+   ],
+   "custo": 61.7,
+   "na_frente": 0,
+   "marcado": true,
+   "sem": true
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    2,
+    -2
+   ],
+   "custo": 45.9,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 36.8,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 36.4,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  },
+  {
+   "quadro": "south-west-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 33.0,
+   "na_frente": 0,
+   "marcado": false,
+   "sem": true
+  }
+ ],
  "musculoso-f/bandana/estados/sentado-2/south-west": [
   {
    "quadro": "south-west.png",
@@ -246501,6 +251632,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/bandana/estados/segurando-lanterna/south-west": [
+  {
+   "quadro": "south-west.png",
+   "desloc": [
+    -10,
+    -10
+   ],
+   "custo": 8.2,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f/bandana/transicoes/sentar-fluido/south-west": [
@@ -247805,6 +252948,190 @@
    "marcado": false
   }
  ],
+ "musculoso-f/bandana/andando-lanterna/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 2.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 12.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 14.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 11.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 18.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -2,
+    -1
+   ],
+   "custo": 31.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -3,
+    0
+   ],
+   "custo": 32.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 32.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 21.8,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f/bandana/procurando-lanterna/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 2.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 15.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 15.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 28.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -2,
+    1
+   ],
+   "custo": 39.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -2,
+    1
+   ],
+   "custo": 40.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 37.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 34.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 27.6,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f/bandana/estados/sentado-2/north-east": [
   {
    "quadro": "north-east.png",
@@ -247914,6 +253241,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/bandana/estados/segurando-lanterna/north-east": [
+  {
+   "quadro": "north-east.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 2.5,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f/bandana/transicoes/sentar-fluido/north-east": [
@@ -249097,6 +254436,190 @@
    "sem": true
   }
  ],
+ "musculoso-f/bandana/andando-lanterna/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 12.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 12.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 14.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    3,
+    1
+   ],
+   "custo": 16.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    3,
+    0
+   ],
+   "custo": 16.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    3,
+    -1
+   ],
+   "custo": 20.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 19.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 17.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 22.7,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f/bandana/procurando-lanterna/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 6.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    -2,
+    0
+   ],
+   "custo": 16.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 17.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 37.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 50.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 50.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 48.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 44.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 36.5,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f/bandana/estados/sentado-2/north-west": [
   {
    "quadro": "north-west.png",
@@ -249208,6 +254731,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/bandana/estados/segurando-lanterna/north-west": [
+  {
+   "quadro": "north-west.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 12.7,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f/bandana/transicoes/sentar-fluido/north-west": [
@@ -249796,6 +255331,18 @@
    "sem": true
   }
  ],
+ "musculoso-f/bandana/estados/segurando-lanterna/south": [
+  {
+   "quadro": "south.png",
+   "desloc": [
+    -10,
+    -10
+   ],
+   "custo": 1.7,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f/bandana/parado/east": [
   {
    "quadro": "east-0.png",
@@ -250276,6 +255823,18 @@
    "sem": true
   }
  ],
+ "musculoso-f/bandana/estados/segurando-lanterna/east": [
+  {
+   "quadro": "east.png",
+   "desloc": [
+    -8,
+    -8
+   ],
+   "custo": 1.3,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f/bandana/parado/north": [
   {
    "quadro": "north-0.png",
@@ -250569,6 +256128,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/bandana/estados/segurando-lanterna/north": [
+  {
+   "quadro": "north.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 1.0,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f/bandana/parado/west": [
@@ -250957,6 +256528,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/bandana/estados/segurando-lanterna/west": [
+  {
+   "quadro": "west.png",
+   "desloc": [
+    -8,
+    -8
+   ],
+   "custo": 1.2,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f/fone/parado/south-east": [
@@ -251879,6 +257462,190 @@
    "marcado": false
   }
  ],
+ "musculoso-f/fone/andando-lanterna/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    -1,
+    -1
+   ],
+   "custo": 23.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    -1,
+    -3
+   ],
+   "custo": 24.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 20.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-4.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 15.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-5.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 16.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-6.png",
+   "desloc": [
+    0,
+    -3
+   ],
+   "custo": 20.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-7.png",
+   "desloc": [
+    0,
+    -3
+   ],
+   "custo": 24.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-8.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 20.5,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f/fone/procurando-lanterna/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 18.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    2,
+    2
+   ],
+   "custo": 22.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    2,
+    2
+   ],
+   "custo": 22.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-4.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 21.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-5.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 24.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-6.png",
+   "desloc": [
+    -1,
+    -2
+   ],
+   "custo": 20.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-7.png",
+   "desloc": [
+    -1,
+    -2
+   ],
+   "custo": 19.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-8.png",
+   "desloc": [
+    -1,
+    -2
+   ],
+   "custo": 19.9,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f/fone/estados/sentado-2/south-east": [
   {
    "quadro": "south-east.png",
@@ -251988,6 +257755,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/fone/estados/segurando-lanterna/south-east": [
+  {
+   "quadro": "south-east.png",
+   "desloc": [
+    -10,
+    -10
+   ],
+   "custo": 1.5,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f/fone/transicoes/sentar-fluido/south-east": [
@@ -253108,6 +258887,190 @@
    "marcado": false
   }
  ],
+ "musculoso-f/fone/andando-lanterna/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 2.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 15.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    2,
+    -3
+   ],
+   "custo": 19.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    1,
+    -4
+   ],
+   "custo": 26.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 23.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 23.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    2,
+    -3
+   ],
+   "custo": 20.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    1,
+    -4
+   ],
+   "custo": 33.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-8.png",
+   "desloc": [
+    0,
+    -3
+   ],
+   "custo": 19.9,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f/fone/procurando-lanterna/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 2.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    1,
+    -2
+   ],
+   "custo": 33.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    1,
+    -2
+   ],
+   "custo": 45.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 49.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    -2,
+    -1
+   ],
+   "custo": 52.2,
+   "na_frente": 14,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    1,
+    -2
+   ],
+   "custo": 41.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    1,
+    -2
+   ],
+   "custo": 35.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 36.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 34.5,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f/fone/estados/sentado-2/south-west": [
   {
    "quadro": "south-west.png",
@@ -253217,6 +259180,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/fone/estados/segurando-lanterna/south-west": [
+  {
+   "quadro": "south-west.png",
+   "desloc": [
+    -10,
+    -10
+   ],
+   "custo": 2.2,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f/fone/transicoes/sentar-fluido/south-west": [
@@ -254521,6 +260496,190 @@
    "marcado": false
   }
  ],
+ "musculoso-f/fone/andando-lanterna/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 9.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 13.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 12.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 14.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -2,
+    -1
+   ],
+   "custo": 24.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -3,
+    0
+   ],
+   "custo": 25.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 25.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 23.1,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f/fone/procurando-lanterna/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 13.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 19.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 27.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -2,
+    1
+   ],
+   "custo": 34.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -2,
+    1
+   ],
+   "custo": 34.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 34.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 31.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 31.1,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f/fone/estados/sentado-2/north-east": [
   {
    "quadro": "north-east.png",
@@ -254630,6 +260789,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/fone/estados/segurando-lanterna/north-east": [
+  {
+   "quadro": "north-east.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 1.0,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f/fone/transicoes/sentar-fluido/north-east": [
@@ -255750,6 +261921,190 @@
    "marcado": false
   }
  ],
+ "musculoso-f/fone/andando-lanterna/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 5.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 8.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 10.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    3,
+    1
+   ],
+   "custo": 13.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    3,
+    0
+   ],
+   "custo": 15.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    3,
+    -1
+   ],
+   "custo": 18.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 14.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 14.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 16.5,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f/fone/procurando-lanterna/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 4.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    -2,
+    0
+   ],
+   "custo": 13.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 19.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 27.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 34.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 34.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 34.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 31.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 31.1,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f/fone/estados/sentado-2/north-west": [
   {
    "quadro": "north-west.png",
@@ -255859,6 +262214,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/fone/estados/segurando-lanterna/north-west": [
+  {
+   "quadro": "north-west.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 5.6,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f/fone/transicoes/sentar-fluido/north-west": [
@@ -256446,6 +262813,18 @@
    "sem": true
   }
  ],
+ "musculoso-f/fone/estados/segurando-lanterna/south": [
+  {
+   "quadro": "south.png",
+   "desloc": [
+    -10,
+    -10
+   ],
+   "custo": 0.9,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f/fone/parado/east": [
   {
    "quadro": "east-0.png",
@@ -256925,6 +263304,18 @@
    "sem": true
   }
  ],
+ "musculoso-f/fone/estados/segurando-lanterna/east": [
+  {
+   "quadro": "east.png",
+   "desloc": [
+    -8,
+    -8
+   ],
+   "custo": 1.0,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f/fone/parado/north": [
   {
    "quadro": "north-0.png",
@@ -257218,6 +263609,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/fone/estados/segurando-lanterna/north": [
+  {
+   "quadro": "north.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 0.8,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f/fone/parado/west": [
@@ -257605,6 +264008,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/fone/estados/segurando-lanterna/west": [
+  {
+   "quadro": "west.png",
+   "desloc": [
+    -8,
+    -8
+   ],
+   "custo": 0.9,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f/gorro/parado/south-east": [
@@ -258536,6 +264951,190 @@
    "marcado": false
   }
  ],
+ "musculoso-f/gorro/andando-lanterna/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    -1,
+    -1
+   ],
+   "custo": 21.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    -1,
+    -3
+   ],
+   "custo": 21.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 18.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-4.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 16.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-5.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 17.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-6.png",
+   "desloc": [
+    0,
+    -3
+   ],
+   "custo": 19.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-7.png",
+   "desloc": [
+    0,
+    -3
+   ],
+   "custo": 22.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-8.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 18.8,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f/gorro/procurando-lanterna/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 17.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    2,
+    2
+   ],
+   "custo": 20.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    2,
+    2
+   ],
+   "custo": 20.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-4.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 23.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-5.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 25.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-6.png",
+   "desloc": [
+    -1,
+    -2
+   ],
+   "custo": 22.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-7.png",
+   "desloc": [
+    -1,
+    -2
+   ],
+   "custo": 20.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-8.png",
+   "desloc": [
+    -1,
+    -2
+   ],
+   "custo": 18.1,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f/gorro/estados/sentado-2/south-east": [
   {
    "quadro": "south-east.png",
@@ -258645,6 +265244,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/gorro/estados/segurando-lanterna/south-east": [
+  {
+   "quadro": "south-east.png",
+   "desloc": [
+    -10,
+    -10
+   ],
+   "custo": 1.2,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f/gorro/transicoes/sentar-fluido/south-east": [
@@ -259765,6 +266376,190 @@
    "marcado": false
   }
  ],
+ "musculoso-f/gorro/andando-lanterna/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 13.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    2,
+    -3
+   ],
+   "custo": 16.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    1,
+    -4
+   ],
+   "custo": 27.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 24.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 19.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    2,
+    -3
+   ],
+   "custo": 17.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    2,
+    -5
+   ],
+   "custo": 28.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-8.png",
+   "desloc": [
+    0,
+    -3
+   ],
+   "custo": 21.5,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f/gorro/procurando-lanterna/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    1,
+    -2
+   ],
+   "custo": 36.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    1,
+    -2
+   ],
+   "custo": 46.2,
+   "na_frente": 10,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    -1,
+    -1
+   ],
+   "custo": 51.1,
+   "na_frente": 10,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    -2,
+    -1
+   ],
+   "custo": 54.4,
+   "na_frente": 20,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    1,
+    -2
+   ],
+   "custo": 44.8,
+   "na_frente": 23,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    1,
+    -2
+   ],
+   "custo": 38.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    2,
+    -2
+   ],
+   "custo": 36.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-8.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 35.0,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f/gorro/estados/sentado-2/south-west": [
   {
    "quadro": "south-west.png",
@@ -259874,6 +266669,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/gorro/estados/segurando-lanterna/south-west": [
+  {
+   "quadro": "south-west.png",
+   "desloc": [
+    -10,
+    -10
+   ],
+   "custo": 1.8,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f/gorro/transicoes/sentar-fluido/south-west": [
@@ -261178,6 +267985,190 @@
    "marcado": false
   }
  ],
+ "musculoso-f/gorro/andando-lanterna/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 4.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 15.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 18.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 17.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 23.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -2,
+    -1
+   ],
+   "custo": 38.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -3,
+    0
+   ],
+   "custo": 39.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 40.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 31.8,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f/gorro/procurando-lanterna/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 4.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 17.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 21.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 38.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -2,
+    1
+   ],
+   "custo": 50.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -2,
+    1
+   ],
+   "custo": 49.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 48.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 46.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 37.4,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f/gorro/estados/sentado-2/north-east": [
   {
    "quadro": "north-east.png",
@@ -261287,6 +268278,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/gorro/estados/segurando-lanterna/north-east": [
+  {
+   "quadro": "north-east.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 5.0,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f/gorro/transicoes/sentar-fluido/north-east": [
@@ -262413,6 +269416,190 @@
    "marcado": false
   }
  ],
+ "musculoso-f/gorro/andando-lanterna/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 9.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 9.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 16.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    3,
+    1
+   ],
+   "custo": 20.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    3,
+    0
+   ],
+   "custo": 23.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    3,
+    -1
+   ],
+   "custo": 22.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 22.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 19.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 22.3,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f/gorro/procurando-lanterna/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 7.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    -2,
+    0
+   ],
+   "custo": 17.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 21.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 38.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 50.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 49.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 48.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 46.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 37.4,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f/gorro/estados/sentado-2/north-west": [
   {
    "quadro": "north-west.png",
@@ -262522,6 +269709,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/gorro/estados/segurando-lanterna/north-west": [
+  {
+   "quadro": "north-west.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 9.6,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f/gorro/transicoes/sentar-fluido/north-west": [
@@ -263109,6 +270308,18 @@
    "sem": true
   }
  ],
+ "musculoso-f/gorro/estados/segurando-lanterna/south": [
+  {
+   "quadro": "south.png",
+   "desloc": [
+    -10,
+    -10
+   ],
+   "custo": 1.5,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f/gorro/parado/east": [
   {
    "quadro": "east-0.png",
@@ -263588,6 +270799,18 @@
    "sem": true
   }
  ],
+ "musculoso-f/gorro/estados/segurando-lanterna/east": [
+  {
+   "quadro": "east.png",
+   "desloc": [
+    -8,
+    -8
+   ],
+   "custo": 1.0,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f/gorro/parado/north": [
   {
    "quadro": "north-0.png",
@@ -263881,6 +271104,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/gorro/estados/segurando-lanterna/north": [
+  {
+   "quadro": "north.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 0.8,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f/gorro/parado/west": [
@@ -264268,6 +271503,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/gorro/estados/segurando-lanterna/west": [
+  {
+   "quadro": "west.png",
+   "desloc": [
+    -8,
+    -8
+   ],
+   "custo": 0.9,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f/oculos/parado/south-east": [
@@ -265190,6 +272437,190 @@
    "marcado": false
   }
  ],
+ "musculoso-f/oculos/andando-lanterna/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 0.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    -1,
+    -1
+   ],
+   "custo": 21.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    -1,
+    -3
+   ],
+   "custo": 21.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 18.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-4.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 13.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-5.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 15.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-6.png",
+   "desloc": [
+    0,
+    -3
+   ],
+   "custo": 18.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-7.png",
+   "desloc": [
+    0,
+    -3
+   ],
+   "custo": 22.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-8.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 17.0,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f/oculos/procurando-lanterna/south-east": [
+  {
+   "quadro": "south-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 0.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-1.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 15.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-2.png",
+   "desloc": [
+    2,
+    2
+   ],
+   "custo": 19.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-3.png",
+   "desloc": [
+    2,
+    2
+   ],
+   "custo": 19.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-4.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 17.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-5.png",
+   "desloc": [
+    0,
+    -1
+   ],
+   "custo": 21.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-6.png",
+   "desloc": [
+    -1,
+    -2
+   ],
+   "custo": 17.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-7.png",
+   "desloc": [
+    -1,
+    -2
+   ],
+   "custo": 17.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-east-8.png",
+   "desloc": [
+    -1,
+    -2
+   ],
+   "custo": 16.8,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f/oculos/estados/sentado-2/south-east": [
   {
    "quadro": "south-east.png",
@@ -265299,6 +272730,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/oculos/estados/segurando-lanterna/south-east": [
+  {
+   "quadro": "south-east.png",
+   "desloc": [
+    -10,
+    -10
+   ],
+   "custo": 1.1,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f/oculos/transicoes/sentar-fluido/south-east": [
@@ -266419,6 +273862,190 @@
    "marcado": false
   }
  ],
+ "musculoso-f/oculos/andando-lanterna/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 14.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    2,
+    -3
+   ],
+   "custo": 17.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    1,
+    -4
+   ],
+   "custo": 19.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 19.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 19.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    2,
+    -3
+   ],
+   "custo": 19.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    1,
+    -4
+   ],
+   "custo": 27.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-8.png",
+   "desloc": [
+    0,
+    -3
+   ],
+   "custo": 16.5,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f/oculos/procurando-lanterna/south-west": [
+  {
+   "quadro": "south-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 1.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-1.png",
+   "desloc": [
+    1,
+    -2
+   ],
+   "custo": 26.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-2.png",
+   "desloc": [
+    1,
+    -2
+   ],
+   "custo": 38.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-3.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 42.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-4.png",
+   "desloc": [
+    -2,
+    -1
+   ],
+   "custo": 42.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-5.png",
+   "desloc": [
+    0,
+    -2
+   ],
+   "custo": 37.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-6.png",
+   "desloc": [
+    1,
+    -3
+   ],
+   "custo": 34.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-7.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 31.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "south-west-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 29.7,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f/oculos/estados/sentado-2/south-west": [
   {
    "quadro": "south-west.png",
@@ -266528,6 +274155,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/oculos/estados/segurando-lanterna/south-west": [
+  {
+   "quadro": "south-west.png",
+   "desloc": [
+    -10,
+    -10
+   ],
+   "custo": 1.8,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f/oculos/transicoes/sentar-fluido/south-west": [
@@ -267832,6 +275471,190 @@
    "marcado": false
   }
  ],
+ "musculoso-f/oculos/andando-lanterna/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 0.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    1,
+    -1
+   ],
+   "custo": 8.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 13.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 12.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 9.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -2,
+    -1
+   ],
+   "custo": 13.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -3,
+    0
+   ],
+   "custo": 10.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 12.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 16.0,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f/oculos/procurando-lanterna/north-east": [
+  {
+   "quadro": "north-east-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 0.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-1.png",
+   "desloc": [
+    2,
+    0
+   ],
+   "custo": 12.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-2.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 22.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-3.png",
+   "desloc": [
+    -2,
+    1
+   ],
+   "custo": 21.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-4.png",
+   "desloc": [
+    -3,
+    1
+   ],
+   "custo": 25.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-5.png",
+   "desloc": [
+    -3,
+    2
+   ],
+   "custo": 25.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-6.png",
+   "desloc": [
+    -1,
+    1
+   ],
+   "custo": 25.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-7.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 25.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-east-8.png",
+   "desloc": [
+    -1,
+    0
+   ],
+   "custo": 24.6,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f/oculos/estados/sentado-2/north-east": [
   {
    "quadro": "north-east.png",
@@ -267941,6 +275764,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/oculos/estados/segurando-lanterna/north-east": [
+  {
+   "quadro": "north-east.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 0.8,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f/oculos/transicoes/sentar-fluido/north-east": [
@@ -269061,6 +276896,190 @@
    "marcado": false
   }
  ],
+ "musculoso-f/oculos/andando-lanterna/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 0.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 11.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 12.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    3,
+    1
+   ],
+   "custo": 16.3,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    3,
+    0
+   ],
+   "custo": 15.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    3,
+    -1
+   ],
+   "custo": 18.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 12.7,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 11.6,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 15.8,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
+ "musculoso-f/oculos/procurando-lanterna/north-west": [
+  {
+   "quadro": "north-west-0.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 3.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-1.png",
+   "desloc": [
+    -2,
+    0
+   ],
+   "custo": 12.8,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-2.png",
+   "desloc": [
+    0,
+    1
+   ],
+   "custo": 22.1,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-3.png",
+   "desloc": [
+    2,
+    1
+   ],
+   "custo": 21.0,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-4.png",
+   "desloc": [
+    3,
+    1
+   ],
+   "custo": 25.5,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-5.png",
+   "desloc": [
+    3,
+    2
+   ],
+   "custo": 25.9,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-6.png",
+   "desloc": [
+    1,
+    1
+   ],
+   "custo": 25.2,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-7.png",
+   "desloc": [
+    0,
+    0
+   ],
+   "custo": 25.4,
+   "na_frente": 0,
+   "marcado": false
+  },
+  {
+   "quadro": "north-west-8.png",
+   "desloc": [
+    1,
+    0
+   ],
+   "custo": 24.6,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f/oculos/estados/sentado-2/north-west": [
   {
    "quadro": "north-west.png",
@@ -269170,6 +277189,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/oculos/estados/segurando-lanterna/north-west": [
+  {
+   "quadro": "north-west.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 0.9,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f/oculos/transicoes/sentar-fluido/north-west": [
@@ -269757,6 +277788,18 @@
    "sem": true
   }
  ],
+ "musculoso-f/oculos/estados/segurando-lanterna/south": [
+  {
+   "quadro": "south.png",
+   "desloc": [
+    -10,
+    -10
+   ],
+   "custo": 1.0,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f/oculos/parado/east": [
   {
    "quadro": "east-0.png",
@@ -270236,6 +278279,18 @@
    "sem": true
   }
  ],
+ "musculoso-f/oculos/estados/segurando-lanterna/east": [
+  {
+   "quadro": "east.png",
+   "desloc": [
+    -8,
+    -8
+   ],
+   "custo": 1.0,
+   "na_frente": 0,
+   "marcado": false
+  }
+ ],
  "musculoso-f/oculos/parado/north": [
   {
    "quadro": "north-0.png",
@@ -270529,6 +278584,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/oculos/estados/segurando-lanterna/north": [
+  {
+   "quadro": "north.png",
+   "desloc": [
+    -6,
+    -6
+   ],
+   "custo": 0.7,
+   "na_frente": 0,
+   "marcado": false
   }
  ],
  "musculoso-f/oculos/parado/west": [
@@ -270916,6 +278983,18 @@
    "na_frente": 0,
    "marcado": false,
    "sem": true
+  }
+ ],
+ "musculoso-f/oculos/estados/segurando-lanterna/west": [
+  {
+   "quadro": "west.png",
+   "desloc": [
+    -8,
+    -8
+   ],
+   "custo": 0.9,
+   "na_frente": 0,
+   "marcado": false
   }
  ]
 }

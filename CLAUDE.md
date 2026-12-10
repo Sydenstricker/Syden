@@ -2030,9 +2030,13 @@ ficou combinado:
   quarto com ela (`procurando-lanterna`, indo e voltando, um quadro a cada dois). A luz é código (`focoDaLanterna` em
   montar.mjs): o leque dos aparelhos, saindo da mão, girado pela varrida; com a ILUMINAÇÃO DINÂMICA ligada, também uma lâmpada no
   meio do facho, com o relevo dos móveis (`lampadaDaLanterna`). De noite à toa ele vai para a cama, então a lanterna aparece
-  quando ele anda pelo quarto (indo dormir, indo a um móvel clicado) e nos 8 s parado depois de usar uma função. **Só o mascote
-  tem as poses**: corpo sem elas não pega a lanterna (sem CAIR, de propósito: a luz saindo da mão vazia mentiria); os outros
-  pedem ~30 gerações cada. A lanterna é cinza NEUTRO e fica fora da troca de paleta do coelho de receita (`coelho-cena.py`). Sem
+  quando ele anda pelo quarto (indo dormir, indo a um móvel clicado) e nos 8 s parado depois de usar uma função. **Têm as poses
+  o mascote, a orelha caída e a forte feminina de regata** (`musculoso-f`; as duas em 10/12/2026, ~100 gerações com as
+  refeitas): corpo sem elas não pega a lanterna (sem CAIR, de propósito: a luz saindo da mão vazia mentiria); os outros pedem
+  ~40 a 50 gerações cada. Nos dois novos, a pose parada parte do PRÓPRIO corpo (estado.mjs com COELHO, sem ORIGEM), e o
+  procurando de costas-esquerda (noroeste) é o nordeste espelhado: gerado, ele se virava de frente ou desenhava o facho. Na
+  orelha caída, o procurando sudeste ficou com 4 quadros (o resto veio com um clarão branco). O PixelLab desenhou efeitos
+  inventados na orelha caída (mão vermelha, rabiscos, facho): conferir a folha de cada direção antes de aceitar. A lanterna é cinza NEUTRO e fica fora da troca de paleta do coelho de receita (`coelho-cena.py`). Sem
   o "lugar onde ela fica guardada" (ele a tem na mão de noite). Defeitos aceitos: andando, nas diagonais de frente, ele abre os
   olhos; o `procurando` sudeste ficou com 6 quadros (os outros vieram estourados de branco), o sudoeste quase não varre, e no
   noroeste a lanterna some atrás do corpo. A força da luz é chute. Teste: `e2e/pixel-art/lanterna.mjs` (com a placa também).

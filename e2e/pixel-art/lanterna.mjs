@@ -3,7 +3,7 @@
 // o quarto (numa pasta temporária), confere que:
 //   - de dia não há lanterna; de noite, sim (lanternaNaMao), e o leque aparece e muda de ângulo na varrida;
 //   - a luz CLAREIA o chão na frente dele (com o abajur apagado, para medir);
-//   - o coelho de receita do mascote tem a lanterna; um corpo sem as poses (a orelha caída) não pega a lanterna;
+//   - o coelho de receita do mascote tem a lanterna; um corpo sem as poses (o musculoso) não pega a lanterna;
 // e fotografa as 4 diagonais andando e procurando, com o abajur aceso e apagado, para quem revisa OLHAR.
 //   node e2e/pixel-art/lanterna.mjs   → as fotos em <temp>/syden-lanterna/ (FOTOS=<pasta> muda)
 import { execFileSync } from 'node:child_process';
@@ -93,16 +93,27 @@ for (const apagado of [true, false]) {
 }
 ok('fotos em ' + FOTOS);
 
-// o coelho de receita: o mascote colorido tem a lanterna; a orelha caída (sem as poses) não pega
+// o coelho de receita: o mascote colorido tem a lanterna; o musculoso (sem as poses) não pega
 await p.evaluate(() => window.receitaDoTeste({ corpo: 'mascote', pelo: '#ff9ccf', roupa: '#8a2be2', cabeca: 'bone', cabecaCor: '#2f6fe0', pescoco: null, pescocoCor: null }));
 await p.waitForTimeout(600);
 await coelho({ dir: 'sudoeste', casa: [4, 4] });
 if ((await lanterna()).naMao) ok('o mascote de receita (rosa, boné) tem a lanterna'); else falhou('o mascote de receita perdeu a lanterna');
 { const r = await coelho({ anim: 'andando-lanterna', dir: 'sudoeste', iq: 2, casa: [4, 4] }); await foto('receita-rosa-bone-sudoeste', [r.caixa[0] - 40, r.caixa[1] - 20, r.caixa[2] + 40, r.caixa[3] + 20]); }
-await p.evaluate(() => window.receitaDoTeste({ corpo: 'orelha-caida', pelo: null, roupa: null, cabeca: null, cabecaCor: null, pescoco: null, pescocoCor: null }));
+// a orelha caída e a forte feminina de regata ganharam as poses (10/12/2026); o musculoso continua sem
+for (const [corpo, nome] of [['orelha-caida', 'a orelha caída'], ['musculoso-f', 'a forte feminina de regata']]) {
+  await p.evaluate((c) => window.receitaDoTeste({ corpo: c, pelo: null, roupa: null, cabeca: null, cabecaCor: null, pescoco: null, pescocoCor: null }), corpo);
+  await p.waitForTimeout(1500);
+  await coelho({ dir: 'sudoeste', casa: [4, 4] });
+  if ((await lanterna()).naMao) ok(nome + ' tem a lanterna'); else falhou(nome + ' não pegou a lanterna');
+  for (const [anim, dir] of [['andando-lanterna', 'sudeste'], ['andando-lanterna', 'noroeste'], ['procurando-lanterna', 'sudeste'], ['procurando-lanterna', 'noroeste']]) {
+    const r = await coelho({ anim, dir, iq: 2, casa: [4, 4] });
+    await foto(corpo + '-' + anim + '-' + dir, [r.caixa[0] - 40, r.caixa[1] - 20, r.caixa[2] + 40, r.caixa[3] + 20]);
+  }
+}
+await p.evaluate(() => window.receitaDoTeste({ corpo: 'musculoso', pelo: null, roupa: null, cabeca: null, cabecaCor: null, pescoco: null, pescocoCor: null }));
 await p.waitForTimeout(1500);
 await coelho({ dir: 'sudoeste', casa: [4, 4] });
-if (!(await lanterna()).naMao) ok('a orelha caída (sem as poses) não pega a lanterna'); else falhou('a orelha caída está com a lanterna sem ter as poses');
+if (!(await lanterna()).naMao) ok('o musculoso (sem as poses) não pega a lanterna'); else falhou('o musculoso está com a lanterna sem ter as poses');
 
 if (erros.length) falhou('erros na página: ' + erros.join(' | ')); else ok('sem erros na página');
 await browser.close();

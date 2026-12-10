@@ -1135,3 +1135,13 @@
 {"ferramenta":"pixellab","peca":"personagem/acessorio/orelha-caida-f-moletom/gorro/estado:lendo-deitado/north-east-0.png","geracoes":10,"quando":"2026-12-10T20:38:07.722Z"}
 {"ferramenta":"pixellab","peca":"personagem/acessorio/musculoso-f/gorro/estado:lendo-deitado/south-east-0.png","geracoes":10,"quando":"2026-12-10T20:38:54.493Z"}
 {"ferramenta":"pixellab","peca":"personagem/acessorio/musculoso-f/gorro/estado:lendo-deitado/north-east-0.png","geracoes":10,"quando":"2026-12-10T20:39:57.424Z"}
+{"ferramenta":"pixellab","peca":"personagem/estado/orelha-caida/segurando-lanterna","geracoes":15,"quando":"2026-12-10T22:20:08.281Z"}
+{"ferramenta":"pixellab","peca":"personagem/estado/musculoso-f/segurando-lanterna","geracoes":25,"quando":"2026-12-10T22:21:51.027Z"}
+{"ferramenta":"pixellab","peca":"personagem/animacao/orelha-caida/andando-lanterna","geracoes":10,"quando":"2026-12-10T22:24:09.140Z"}
+{"ferramenta":"pixellab","peca":"personagem/animacao/orelha-caida/procurando-lanterna","geracoes":10,"quando":"2026-12-10T22:26:07.622Z"}
+{"ferramenta":"pixellab","peca":"personagem/animacao/musculoso-f/andando-lanterna","geracoes":12,"quando":"2026-12-10T22:27:54.848Z"}
+{"ferramenta":"pixellab","peca":"personagem/animacao/musculoso-f/procurando-lanterna","geracoes":12,"quando":"2026-12-10T22:29:52.989Z"}
+{"ferramenta":"pixellab","peca":"personagem/animacao/orelha-caida/andando-lanterna","geracoes":5,"quando":"2026-12-10T22:32:01.307Z"}
+{"ferramenta":"pixellab","peca":"personagem/animacao/orelha-caida/procurando-lanterna","geracoes":7,"quando":"2026-12-10T22:33:26.699Z"}
+{"ferramenta":"pixellab","peca":"personagem/animacao/musculoso-f/procurando-lanterna","geracoes":3,"quando":"2026-12-10T22:34:31.087Z"}
+{"ferramenta":"pixellab","peca":"personagem/animacao/orelha-caida/procurando-lanterna","geracoes":3,"quando":"2026-12-10T22:35:55.484Z"}
