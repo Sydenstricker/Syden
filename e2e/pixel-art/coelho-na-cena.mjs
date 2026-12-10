@@ -38,6 +38,8 @@ const RECEITAS = {
   'feminino-curto-bandana': { ...NADA, corpo: 'mascote-f', pescoco: 'bandana', pescocoCor: '#22b14c' },
   'orelha-caida-f-bone-azul': { ...NADA, corpo: 'orelha-caida-f-moletom', cabeca: 'bone', cabecaCor: '#2f6fe0' },
   'forte-feminina-regata-rosa': { ...NADA, corpo: 'musculoso-f', pelo: '#ff9ccf', roupa: '#3a3a44' },
+  // o boné deitado (10/12/2026, relato dele: "quando deita some o boné"): por enquanto só o mascote lendo na cama
+  'mascote-bone-azul': { ...NADA, corpo: 'mascote', cabeca: 'bone', cabecaCor: '#2f6fe0' },
 };
 // O que cada receita tem de mostrar (contado nos pixels do coelho): o azul do boné, o verde da bandana, o rosa do pelo.
 const azul = (r, g, b) => b > r + 60 && b > g + 30;
@@ -125,6 +127,14 @@ async function foto(p, nome, caixas, minimo = 150) {
       await coelho({ ir: 'cama', anim: 'dormindo', iq: 0 });
       const d = await pixels(), nd = conta(d, azul);
       if (opacos(d) > 500 && nd < 5) ok(`quarto, ${nome}: dormindo, sem o boné (${nd} px azuis)`); else falhou(`quarto, ${nome}: dormindo com ${nd} px azuis (de ${opacos(d)})`);
+      if (r.corpo === 'mascote' && r.cabeca === 'bone') {
+        for (const dir of ['sudeste', 'sudoeste', 'nordeste', 'noroeste']) {
+          await coelho({});
+          await coelho({ ir: 'cama', anim: 'lendo', iq: 0, dir });
+          const l = await pixels(), nl = conta(l, azul);
+          if (nl >= 15) ok(`quarto, ${nome}: lendo deitado (${dir}), com o boné (${nl} px azuis)`); else falhou(`quarto, ${nome}: lendo deitado (${dir}), o boné sumiu (${nl} px azuis)`);
+        }
+      }
     }
 
     // as fotos: de pé (de frente e de costas), andando, na poltrona, no pufe, lendo e dormindo na cama, de dia e de noite
