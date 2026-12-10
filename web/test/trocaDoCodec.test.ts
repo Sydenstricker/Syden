@@ -5,9 +5,11 @@ import {
   codecDaProximaTela,
   esquecerSoVp8,
   jaPediu,
+  lembrarPlacaSemQuadros,
   lembrarSoVp8,
   pedidoAtendido,
   pedidoValido,
+  PLACA_SEM_QUADROS_MS,
   SO_VP8_MS,
   valeAPenaPedir,
 } from '../src/trocaDoCodec.js';
@@ -45,5 +47,23 @@ describe('a troca do codec da tela', () => {
     assert.equal(jaPediu('42', 15_000), false);
     anotarPedido('43', null, 0);
     assert.equal(pedidoAtendido('43', 10 * 60_000), null, 'pedido velho não conta');
+  });
+  // A PLACA QUE NÃO ENTREGA QUADRO (10/12/2026, o AMDh264Encoder do Mateus): a lembrança é do aparelho, por uma semana,
+  // e vale para qualquer codec que não seja o VP8 (o VP9 pela placa também pode falhar assim).
+  it('a placa que não entregou quadro deixa as próximas telas em VP8 por uma semana', () => {
+    const guardado = new Map<string, string>();
+    (globalThis as { localStorage?: unknown }).localStorage = {
+      getItem: (k: string) => guardado.get(k) ?? null,
+      setItem: (k: string, v: string) => void guardado.set(k, v),
+    };
+    esquecerSoVp8();
+    assert.equal(codecDaProximaTela('h264', 1000), 'h264');
+    lembrarPlacaSemQuadros(1000);
+    assert.equal(codecDaProximaTela('h264', 2000), 'vp8');
+    assert.equal(codecDaProximaTela('vp9', 2000), 'vp8');
+    assert.equal(codecDaProximaTela('vp8', 2000), 'vp8');
+    assert.equal(codecDaProximaTela('h264', 1000 + PLACA_SEM_QUADROS_MS + 1), 'h264');
+    delete (globalThis as { localStorage?: unknown }).localStorage;
+    assert.equal(codecDaProximaTela('h264', 2000), 'h264', 'sem localStorage, nada lembrado');
   });
 });

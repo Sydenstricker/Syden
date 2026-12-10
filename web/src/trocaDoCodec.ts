@@ -46,8 +46,37 @@ export function lembrarSoVp8(agora: number) {
   soVp8Ate = agora + SO_VP8_MS;
 }
 
-/** O codec com que a próxima tela sai: o escolhido, ou VP8 se alguém da sala já não abriu o H.264. */
+/**
+ * A PLACA QUE NÃO ENTREGA QUADRO (10/12/2026, o caso do Mateus, com o AMDh264Encoder): a medição da transmissão viu a
+ * captura andando e o codificador em zero, e a tela foi trocada para VP8. Isso é do APARELHO, não da sala: fica guardado
+ * por uma semana, e as telas seguintes já saem em VP8 (sem os ~8 s sem imagem a cada transmissão).
+ */
+const CHAVE_DA_PLACA = 'syden.h264SemQuadros';
+export const PLACA_SEM_QUADROS_MS = 7 * 24 * 60 * 60_000;
+
+export function lembrarPlacaSemQuadros(agora: number) {
+  try {
+    localStorage.setItem(CHAVE_DA_PLACA, String(agora));
+  } catch {
+    // sem localStorage, vale só a lembrança de 3 horas
+  }
+}
+
+function placaSemQuadros(agora: number): boolean {
+  try {
+    const quando = Number(localStorage.getItem(CHAVE_DA_PLACA));
+    return quando > 0 && agora - quando < PLACA_SEM_QUADROS_MS;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * O codec com que a próxima tela sai: o escolhido, ou VP8 se alguém da sala já não abriu o H.264, ou se a placa deste
+ * aparelho já não entregou quadro nenhum.
+ */
 export function codecDaProximaTela<C extends string>(escolhido: C, agora: number): C | 'vp8' {
+  if (escolhido !== 'vp8' && placaSemQuadros(agora)) return 'vp8';
   return escolhido === 'h264' && agora < soVp8Ate ? 'vp8' : escolhido;
 }
 

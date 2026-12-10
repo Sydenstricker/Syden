@@ -3232,7 +3232,21 @@ qual — o sinal de que havia escolha demais. O que saiu, e por quê:
   oQueChega.ts), que antes só falava da imagem embaçada: "não chega nada", "chega mas não decodifica", "decodifica mas não
   aparece" e "chega toda preta", com de quem é a live, o codec e o decodificador. O conserto deixa três linhas: o pedido, a
   troca e "voltou a aparecer N s depois". Testes: `e2e/tela-preta-conserto.mjs` (Chrome com a placa + Firefox com o
-  OpenH264; precisa do Firefox do Playwright), `e2e/tela-preta-no-diario.mjs` e `web/test/trocaDoCodec.test.ts`. Não
+  OpenH264; precisa do Firefox do Playwright), `e2e/tela-preta-no-diario.mjs` e `web/test/trocaDoCodec.test.ts`.
+  **A PLACA QUE NÃO ENTREGA QUADRO (10/12/2026, relato: "aparece AO VIVO, mas ninguém consegue entrar", o Mateus com o
+  AMDh264Encoder):** o diário dele mostrava a captura a 29–57 q/s e as duas versões "sem tamanho, 0 q/s". A tela era
+  publicada e nunca saía um quadro, então quem assiste não recebia nada e o pedido de troca acima não disparava. Agora
+  QUEM TRANSMITE percebe: com a captura entregando (5 q/s ou mais) e nenhuma versão ativa tendo codificado um quadro,
+  em duas medidas seguidas (~8 s), a tela é republicada em VP8 pela mesma troca (`trocarTelaParaVp8Ref` em useVoice.ts),
+  com a linha "o codificador (…) não entregou nenhum quadro" no diário, e o APARELHO lembra por uma semana
+  (`syden.h264SemQuadros`): as telas seguintes já saem em VP8, de qualquer codec. Teste: `e2e/placa-sem-quadros.mjs`
+  (a placa simulada: o H.264 "pela placa" e o contador do codificador em zero). **E A SONDA (pedido dele: "quando o Mateus
+  e outros usuários AMD tiverem problemas, já teremos as respostas no log"):** ~4 s depois dessa troca, com a placa livre,
+  `web/src/sondaDoCodificador.ts` (carregado só aí) mede no próprio computador, numa ligação de vídeo que não sai da página,
+  cada combinação do H.264 (high, main, baseline e baseline restrito em 720p; high em 1080p; high com duas versões ao mesmo
+  tempo), ~2,5 s cada, e manda ao diário "sonda do H.264 (<placa pelo WebGL>): high 720 N q/s placa · …" e os nomes dos
+  codificadores. Medido na RTX 3070: tudo pela placa, menos o baseline restrito (processador). Com a resposta de uma AMD,
+  decidir se ela pede outro perfil (o main, uma versão só) ou fica no VP8. Não
   conferido: o "parar compartilhamento" da barra do navegador depois de uma troca, e a troca com o filtro de HDR ligado.
 - **O RETRATO E A RECONEXÃO (30/11/2026, o mesmo caso).** Aos 60 s e aos 5 min de cada transmissão, o diário ganha um
   "retrato": quantos quadros a CAPTURA entrega, quantos cada versão codifica, o limite, a estimativa, o modo e se o jogo foi

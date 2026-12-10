@@ -281,7 +281,7 @@ function erroDaTransmissao(error: unknown) {
 import { criarVigiaDePicote } from './vigiaDePicote';
 import { definirPing, pingDoRelatorio } from './ping';
 import { preferirH264DaPlaca } from './perfilDoH264';
-import { codecDaProximaTela, lembrarSoVp8, pedidoValido, TOPICO_DA_TROCA } from './trocaDoCodec';
+import { codecDaProximaTela, lembrarPlacaSemQuadros, lembrarSoVp8, pedidoValido, TOPICO_DA_TROCA } from './trocaDoCodec';
 
 // O H.264 baseline sai pelo processador; com main ou high, a placa codifica (ver perfilDoH264.ts).
 preferirH264DaPlaca();
@@ -1996,19 +1996,15 @@ export function useVoice(socket: Socket | null) {
    * som da tela não é tocado. Uma vez por transmissão; depois, as seguintes já saem em VP8 por algumas horas.
    */
   const trocandoCodecRef = useRef(false);
-  useEffect(() => {
-    const aoReceber = (payload: Uint8Array, participante?: RemoteParticipant, _tipo?: unknown, topico?: string) => {
-      if (topico !== TOPICO_DA_TROCA || !participante) return;
-      let pedido: ReturnType<typeof pedidoValido> = null;
-      try {
-        pedido = pedidoValido(JSON.parse(new TextDecoder().decode(payload)));
-      } catch {
-        return;
-      }
-      if (!pedido) return;
+  /**
+   * A troca em si, para os dois casos: o pedido de quem assiste (abaixo) e o codificador da placa que não entrega quadro
+   * nenhum (a medição da transmissão, mais abaixo). `porque` é o fim da linha do diário. Devolve se começou a trocar.
+   */
+  const trocarTelaParaVp8Ref = useRef<(porque: string) => boolean>(() => false);
+  trocarTelaParaVp8Ref.current = (porque: string) => {
       const lp = room.localParticipant;
       const faixa = lp.getTrackPublication(Track.Source.ScreenShare)?.videoTrack;
-      if (!faixa || codecDaTelaRef.current === 'vp8' || trocandoCodecRef.current) return;
+      if (!faixa || codecDaTelaRef.current === 'vp8' || trocandoCodecRef.current) return false;
       trocandoCodecRef.current = true;
       const antes = codecDaTelaRef.current;
       lembrarSoVp8(Date.now());
@@ -2039,16 +2035,26 @@ export function useVoice(socket: Socket | null) {
               screenHdr: hdrDaTelaRef.current,
             });
           }
-          reportProblem(
-            'transmissão',
-            `tela trocada de ${antes ?? '?'} para VP8: ${participante.name || participante.identity} (${pedido.onde}) não abria ${pedido.codec ?? 'a imagem'} · ${onde()}`,
-          );
+          reportProblem('transmissão', `tela trocada de ${antes ?? '?'} para VP8: ${porque} · ${onde()}`.slice(0, 200));
         } catch (erro) {
           reportProblem('transmissão', `a troca para VP8 falhou: ${erro instanceof Error ? erro.message : String(erro)} · ${onde()}`.slice(0, 200));
         } finally {
           trocandoCodecRef.current = false;
         }
       })();
+      return true;
+  };
+  useEffect(() => {
+    const aoReceber = (payload: Uint8Array, participante?: RemoteParticipant, _tipo?: unknown, topico?: string) => {
+      if (topico !== TOPICO_DA_TROCA || !participante) return;
+      let pedido: ReturnType<typeof pedidoValido> = null;
+      try {
+        pedido = pedidoValido(JSON.parse(new TextDecoder().decode(payload)));
+      } catch {
+        return;
+      }
+      if (!pedido) return;
+      trocarTelaParaVp8Ref.current(`${participante.name || participante.identity} (${pedido.onde}) não abria ${pedido.codec ?? 'a imagem'}`);
     };
     room.on(RoomEvent.DataReceived, aoReceber);
     return () => {
@@ -2163,6 +2169,12 @@ export function useVoice(socket: Socket | null) {
     const RETRATOS_S = [60, 300];
     let retratosFeitos = 0;
     let fonteNoCheckAntes: number | null = null;
+    // A PLACA QUE NÃO ENTREGA QUADRO NENHUM (10/12/2026, o caso do Mateus: "aparece AO VIVO, mas ninguém consegue entrar").
+    // O diário dele: a captura a 29–57 q/s e as duas versões "sem tamanho, 0 q/s" em H.264 pela placa (AMDh264Encoder).
+    // A transmissão é publicada e nunca sai um quadro; quem assiste não recebe nada, e por isso o pedido de troca de quem
+    // assiste (trocaDoCodec.ts) não dispara. Aqui quem transmite percebe sozinho: com a captura entregando e nenhuma
+    // versão ativa tendo codificado UM quadro, duas medidas seguidas (~8 s), a tela é republicada em VP8.
+    let semQuadros = 0;
     // O LAÇO DO LEVE (proximoLeve, em streamStats.ts), de segundo em segundo, à parte da conferência geral de 4 s: a
     // transição para dentro e para fora do leve não pode esperar duas conferências (até 8 s de jogo a 15 quadros).
     // Ele lê os quadros que a CAPTURA entregou (media-source): o navegador só captura quando a tela muda, e é isso que
@@ -2342,6 +2354,28 @@ export function useVoice(socket: Socket | null) {
               if (uso) reportProblem('transmissão', `uso aos ${segundoDoRetrato} s: ${resumoDoUso(uso)}`);
             })
             .catch(() => {});
+        }
+        {
+          const ativas = versoes.filter((v) => v.ativa);
+          const nadaSai = ativas.length > 0 && ativas.every((v) => v.quadros === 0) && (fonteNoIntervalo ?? 0) >= 5;
+          semQuadros = nadaSai ? semQuadros + 1 : 0;
+          if (semQuadros >= 2 && codecDaTelaRef.current !== 'vp8') {
+            semQuadros = 0;
+            const codificador = [...codecs.values()].join('/') || codecDaTelaRef.current || '?';
+            if (trocarTelaParaVp8Ref.current(`o codificador (${codificador}) não entregou nenhum quadro em ${Math.round(decorrido)} s`)) {
+              lembrarPlacaSemQuadros(Date.now());
+              // A SONDA (sondaDoCodificador.ts): com a placa já livre, mede o que funciona NESTE computador e conta ao diário,
+              // para o próximo caso de placa AMD (ou outra) chegar com a resposta. Carregada só aqui.
+              setTimeout(() => {
+                void import('./sondaDoCodificador')
+                  .then(async ({ linhasDaSonda, nomeDaPlaca, sondarCodificador }) => {
+                    const placa = nomeDaPlaca();
+                    for (const linha of linhasDaSonda(placa, await sondarCodificador())) reportProblem('transmissão', linha);
+                  })
+                  .catch(() => {});
+              }, 4000);
+            }
+          }
         }
         fonteNoCheckAntes = fonteAgora;
         const fpsCodificado = quadrosNoIntervalo !== null && quandoAntes > 0 ? quadrosNoIntervalo / segundos : null;
