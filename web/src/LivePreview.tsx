@@ -20,6 +20,7 @@ export function LivePreview({
   transmitindo,
   channelId,
   connected,
+  aoAssistir,
 }: {
   userId: number;
   username: string;
@@ -27,6 +28,11 @@ export function LivePreview({
   transmitindo?: string | null;
   channelId: number;
   connected: boolean;
+  /**
+   * O CLIQUE NO "AO VIVO" ENTRA E ASSISTE (10/12/2026, relato: "ele clica no ao vivo e não acontece nada"). O selo era um
+   * botão que só espiava ao passar o mouse; como no Discord, clicar entra na sala e já abre a transmissão da pessoa.
+   */
+  aoAssistir?: () => void;
 }) {
   const t = useT();
   const [at, setAt] = useState<{ top: number; left: number } | null>(null);
@@ -56,6 +62,18 @@ export function LivePreview({
         onMouseLeave={() => setAt(null)}
         onFocus={(e) => show(e.currentTarget)}
         onBlur={() => setAt(null)}
+        onClick={(e) => {
+          if (!aoAssistir) return;
+          e.stopPropagation();
+          setAt(null);
+          aoAssistir();
+        }}
+        onKeyDown={(e) => {
+          if (!aoAssistir || (e.key !== 'Enter' && e.key !== ' ')) return;
+          e.preventDefault();
+          setAt(null);
+          aoAssistir();
+        }}
       >
         {t('Ao vivo')}
       </span>

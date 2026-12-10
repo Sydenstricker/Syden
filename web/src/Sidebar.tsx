@@ -359,6 +359,7 @@ export function Sidebar({
                           transmitindo={m.screenName}
                           channelId={c.id}
                           connected={voice.channelId === c.id}
+                          aoAssistir={m.userId === user.id ? undefined : () => onWatchStream(c.id, m.userId)}
                         />
                       )}
                       {m.video && <Video size={14} />}
