@@ -18,6 +18,14 @@ ys, xs = np.mgrid[0:512, 0:512]
 a = np.array(Image.open(os.path.join(d, f'avulso-{n}.png')).convert('RGBA')).astype(int)
 op = a[..., 3] > 127
 rosado = (a[..., 0] - a[..., 1] > 60) & (a[..., 2] - a[..., 1] > 60)
+# O MAGENTA ESCURECIDO (10/12/2026, relato dele: "tire o filete vinho do arco"): na beira de cada vidraça o PixelLab
+# deixa o magenta da máscara escurecido, um filete vinho (74,10,32), (136,59,74). Na madeira o azul nunca passa o verde;
+# ali passa. Esses pixels são o CONTORNO das travessas (virar vidro afinava as travessas e deixava pontos soltos):
+# ficam com o marrom do contorno da madeira, o escuro (44,15,9) ou o médio (110,62,49), pelo brilho.
+vinho = (a[..., 3] > 127) & (a[..., 0] - a[..., 1] > 40) & (a[..., 2] - a[..., 1] > 8) & (a[..., 2] < a[..., 0])
+escuro = a[..., 0] < 100
+a[vinho & escuro, :3] = (44, 15, 9)
+a[vinho & ~escuro, :3] = (110, 62, 49)
 op &= ~rosado
 # só o pedaço grande (fora ele, sujeira solta do fundo)
 rot, k = label(op); tam = np.bincount(rot.ravel()); tam[0] = 0; op = rot == tam.argmax()

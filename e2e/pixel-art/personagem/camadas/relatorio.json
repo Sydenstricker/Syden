@@ -25439,7 +25439,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-east"
   }
  ],
  "mascote/gorro/estados/dormindo/south-east": [
@@ -27099,7 +27099,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-west"
   }
  ],
  "mascote/gorro/estados/dormindo/south-west": [
@@ -28730,7 +28730,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-east"
   }
  ],
  "mascote/gorro/estados/dormindo/north-east": [
@@ -30299,7 +30299,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-west"
   }
  ],
  "mascote/gorro/estados/dormindo/north-west": [
@@ -41067,7 +41067,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-east"
   }
  ],
  "orelha-caida/bone/estados/dormindo/south-east": [
@@ -42296,7 +42296,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-west"
   }
  ],
  "orelha-caida/bone/estados/dormindo/south-west": [
@@ -43504,7 +43504,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-east"
   }
  ],
  "orelha-caida/bone/estados/dormindo/north-east": [
@@ -44723,7 +44723,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-west"
   }
  ],
  "orelha-caida/bone/estados/dormindo/north-west": [
@@ -60333,7 +60333,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-east"
   }
  ],
  "orelha-caida/gorro/estados/dormindo/south-east": [
@@ -61562,7 +61562,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-west"
   }
  ],
  "orelha-caida/gorro/estados/dormindo/south-west": [
@@ -62770,7 +62770,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-east"
   }
  ],
  "orelha-caida/gorro/estados/dormindo/north-east": [
@@ -63989,7 +63989,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-west"
   }
  ],
  "orelha-caida/gorro/estados/dormindo/north-west": [
@@ -73282,7 +73282,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-east"
   }
  ],
  "musculoso/bone/estados/dormindo/south-east": [
@@ -74499,7 +74499,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-west"
   }
  ],
  "musculoso/bone/estados/dormindo/south-west": [
@@ -75820,7 +75820,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-east"
   }
  ],
  "musculoso/bone/estados/dormindo/north-east": [
@@ -77130,7 +77130,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-west"
   }
  ],
  "musculoso/bone/estados/dormindo/north-west": [
@@ -93685,7 +93685,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-east"
   }
  ],
  "musculoso/gorro/estados/dormindo/south-east": [
@@ -94902,7 +94902,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-west"
   }
  ],
  "musculoso/gorro/estados/dormindo/south-west": [
@@ -96223,7 +96223,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-east"
   }
  ],
  "musculoso/gorro/estados/dormindo/north-east": [
@@ -97542,7 +97542,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-west"
   }
  ],
  "musculoso/gorro/estados/dormindo/north-west": [
@@ -106721,7 +106721,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-east"
   }
  ],
  "mascote-f-moletom/bone/estados/dormindo/south-east": [
@@ -107949,7 +107949,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-west"
   }
  ],
  "mascote-f-moletom/bone/estados/dormindo/south-west": [
@@ -109270,7 +109270,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-east"
   }
  ],
  "mascote-f-moletom/bone/estados/dormindo/north-east": [
@@ -110489,7 +110489,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-west"
   }
  ],
  "mascote-f-moletom/bone/estados/dormindo/north-west": [
@@ -126062,7 +126062,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-east"
   }
  ],
  "mascote-f-moletom/gorro/estados/dormindo/south-east": [
@@ -127298,7 +127298,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-west"
   }
  ],
  "mascote-f-moletom/gorro/estados/dormindo/south-west": [
@@ -128619,7 +128619,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-east"
   }
  ],
  "mascote-f-moletom/gorro/estados/dormindo/north-east": [
@@ -129838,7 +129838,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-west"
   }
  ],
  "mascote-f-moletom/gorro/estados/dormindo/north-west": [
@@ -139069,7 +139069,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-east"
   }
  ],
  "musculoso-f-curta/bone/estados/dormindo/south-east": [
@@ -140300,7 +140300,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-west"
   }
  ],
  "musculoso-f-curta/bone/estados/dormindo/south-west": [
@@ -141621,7 +141621,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-east"
   }
  ],
  "musculoso-f-curta/bone/estados/dormindo/north-east": [
@@ -142850,7 +142850,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-west"
   }
  ],
  "musculoso-f-curta/bone/estados/dormindo/north-west": [
@@ -158868,7 +158868,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-east"
   }
  ],
  "musculoso-f-curta/gorro/estados/dormindo/south-east": [
@@ -160108,7 +160108,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-west"
   }
  ],
  "musculoso-f-curta/gorro/estados/dormindo/south-west": [
@@ -161429,7 +161429,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-east"
   }
  ],
  "musculoso-f-curta/gorro/estados/dormindo/north-east": [
@@ -162658,7 +162658,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-west"
   }
  ],
  "musculoso-f-curta/gorro/estados/dormindo/north-west": [
@@ -172009,7 +172009,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-east"
   }
  ],
  "mascote-f/bone/estados/dormindo/south-east": [
@@ -173238,7 +173238,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-west"
   }
  ],
  "mascote-f/bone/estados/dormindo/south-west": [
@@ -174651,7 +174651,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-east"
   }
  ],
  "mascote-f/bone/estados/dormindo/north-east": [
@@ -175880,7 +175880,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-west"
   }
  ],
  "mascote-f/bone/estados/dormindo/north-west": [
@@ -191953,7 +191953,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-east"
   }
  ],
  "mascote-f/gorro/estados/dormindo/south-east": [
@@ -193182,7 +193182,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-west"
   }
  ],
  "mascote-f/gorro/estados/dormindo/south-west": [
@@ -194595,7 +194595,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-east"
   }
  ],
  "mascote-f/gorro/estados/dormindo/north-east": [
@@ -195824,7 +195824,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-west"
   }
  ],
  "mascote-f/gorro/estados/dormindo/north-west": [
@@ -205249,7 +205249,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-east"
   }
  ],
  "orelha-caida-f-moletom/bone/estados/dormindo/south-east": [
@@ -206478,7 +206478,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-west"
   }
  ],
  "orelha-caida-f-moletom/bone/estados/dormindo/south-west": [
@@ -207897,7 +207897,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-east"
   }
  ],
  "orelha-caida-f-moletom/bone/estados/dormindo/north-east": [
@@ -209126,7 +209126,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-west"
   }
  ],
  "orelha-caida-f-moletom/bone/estados/dormindo/north-west": [
@@ -225211,7 +225211,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-east"
   }
  ],
  "orelha-caida-f-moletom/gorro/estados/dormindo/south-east": [
@@ -226440,7 +226440,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-west"
   }
  ],
  "orelha-caida-f-moletom/gorro/estados/dormindo/south-west": [
@@ -227859,7 +227859,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-east"
   }
  ],
  "orelha-caida-f-moletom/gorro/estados/dormindo/north-east": [
@@ -229088,7 +229088,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-west"
   }
  ],
  "orelha-caida-f-moletom/gorro/estados/dormindo/north-west": [
@@ -238528,7 +238528,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-east"
   }
  ],
  "musculoso-f/bone/estados/dormindo/south-east": [
@@ -239757,7 +239757,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-west"
   }
  ],
  "musculoso-f/bone/estados/dormindo/south-west": [
@@ -241170,7 +241170,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-east"
   }
  ],
  "musculoso-f/bone/estados/dormindo/north-east": [
@@ -242399,7 +242399,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-west"
   }
  ],
  "musculoso-f/bone/estados/dormindo/north-west": [
@@ -258618,7 +258618,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-east"
   }
  ],
  "musculoso-f/gorro/estados/dormindo/south-east": [
@@ -259847,7 +259847,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/south-west"
   }
  ],
  "musculoso-f/gorro/estados/dormindo/south-west": [
@@ -261260,7 +261260,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-east"
   }
  ],
  "musculoso-f/gorro/estados/dormindo/north-east": [
@@ -262495,7 +262495,7 @@
    "custo": null,
    "na_frente": 0,
    "marcado": false,
-   "sem": true
+   "camada": "estado-lendo-deitado/north-west"
   }
  ],
  "musculoso-f/gorro/estados/dormindo/north-west": [

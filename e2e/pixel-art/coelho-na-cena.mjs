@@ -40,6 +40,9 @@ const RECEITAS = {
   'forte-feminina-regata-rosa': { ...NADA, corpo: 'musculoso-f', pelo: '#ff9ccf', roupa: '#3a3a44' },
   // o boné deitado (10/12/2026, relato dele: "quando deita some o boné"): por enquanto só o mascote lendo na cama
   'mascote-bone-azul': { ...NADA, corpo: 'mascote', cabeca: 'bone', cabecaCor: '#2f6fe0' },
+  // o deitado nos outros corpos e o gorro (10/12/2026)
+  'musculoso-gorro-azul': { ...NADA, corpo: 'musculoso', cabeca: 'gorro', cabecaCor: '#2f6fe0' },
+  'forte-feminina-curta-gorro-azul': { ...NADA, corpo: 'musculoso-f-curta', cabeca: 'gorro', cabecaCor: '#2f6fe0' },
 };
 // O que cada receita tem de mostrar (contado nos pixels do coelho): o azul do boné, o verde da bandana, o rosa do pelo.
 const azul = (r, g, b) => b > r + 60 && b > g + 30;
@@ -117,7 +120,7 @@ async function foto(p, nome, caixas, minimo = 150) {
     // a silhueta feminina do mascote é sutil de propósito (a mesma cabeça, o mesmo moletom): basta não ser o mesmo desenho
     else if (r.corpo.startsWith('mascote-f') && forma < 0.995) ok(`quarto, ${nome}: a silhueta feminina, sutil (sobreposição ${forma.toFixed(3)})`);
     else falhou(`quarto, ${nome}: parece o mascote (sobreposição ${forma.toFixed(3)})`);
-    const cor = r.cabeca ? ['boné', azul, 25] : r.pescoco ? ['bandana', verde, 15] : ['pelo', rosa, 300];
+    const cor = r.cabeca ? [r.cabeca === 'gorro' ? 'gorro' : 'boné', azul, 25] : r.pescoco ? ['bandana', verde, 15] : ['pelo', rosa, 300];
     const n = conta(px, cor[1]);
     if (n >= cor[2]) ok(`quarto, ${nome}: ${n} px da cor ${cor[0] === 'pelo' ? 'do pelo' : 'do ' + cor[0]}`); else falhou(`quarto, ${nome}: só ${n} px da cor ${cor[0]} (de ${opacos(px)})`);
     if (cor[0] === 'pelo' && conta(doMascote, rosa) > 0) falhou('quarto: o mascote de sempre já tinha rosa (o teste da cor não diz nada)');
@@ -126,13 +129,13 @@ async function foto(p, nome, caixas, minimo = 150) {
     if (r.cabeca) {
       await coelho({ ir: 'cama', anim: 'dormindo', iq: 0 });
       const d = await pixels(), nd = conta(d, azul);
-      if (opacos(d) > 500 && nd < 5) ok(`quarto, ${nome}: dormindo, sem o boné (${nd} px azuis)`); else falhou(`quarto, ${nome}: dormindo com ${nd} px azuis (de ${opacos(d)})`);
-      if (r.corpo === 'mascote' && r.cabeca === 'bone') {
+      if (opacos(d) > 500 && nd < 5) ok(`quarto, ${nome}: dormindo, sem ${r.cabeca === 'gorro' ? 'o gorro' : 'o boné'} (${nd} px azuis)`); else falhou(`quarto, ${nome}: dormindo com ${nd} px azuis (de ${opacos(d)})`);
+      if (r.cabeca === 'bone' || r.cabeca === 'gorro') {
         for (const dir of ['sudeste', 'sudoeste', 'nordeste', 'noroeste']) {
           await coelho({});
           await coelho({ ir: 'cama', anim: 'lendo', iq: 0, dir });
-          const l = await pixels(), nl = conta(l, azul);
-          if (nl >= 15) ok(`quarto, ${nome}: lendo deitado (${dir}), com o boné (${nl} px azuis)`); else falhou(`quarto, ${nome}: lendo deitado (${dir}), o boné sumiu (${nl} px azuis)`);
+          const l = await pixels(), nl = conta(l, azul), oQue = r.cabeca === 'gorro' ? 'o gorro' : 'o boné';
+          if (nl >= 15) ok(`quarto, ${nome}: lendo deitado (${dir}), com ${oQue} (${nl} px azuis)`); else falhou(`quarto, ${nome}: lendo deitado (${dir}), ${oQue} sumiu (${nl} px azuis)`);
         }
       }
     }
@@ -171,7 +174,7 @@ async function foto(p, nome, caixas, minimo = 150) {
   const balcaoAntes = await p.evaluate(() => window.pixelsDoCoelhoDoTeste());
   const gente = Object.entries(RECEITAS).map(([nome, coelho], i) => ({ id: 11 + i, nome, papel: 'call', coelho }));
   // e mais um, sem receita (o mascote), e quem transmite, de orelha caída
-  const lista = [{ id: 10, nome: 'transmite', papel: 'transmitindo', coelho: RECEITAS['orelha-caida-bone-azul'] }, ...gente, { id: 20, nome: 'sem', papel: 'call' }];
+  const lista = [{ id: 10, nome: 'transmite', papel: 'transmitindo', coelho: RECEITAS['orelha-caida-bone-azul'] }, ...gente, { id: 99, nome: 'sem', papel: 'call' }];
   await p.evaluate((l) => window.pessoasDoTeste(l), lista);
   await p.evaluate(() => window.desenharDoTeste());
   await coelho({ ir: 'balcao', anim: 'parado', iq: 0 });
@@ -182,7 +185,7 @@ async function foto(p, nome, caixas, minimo = 150) {
     const px = await p.evaluate((id) => window.pixelsDaPessoaDoTeste(id), x.id);
     if (!px || !opacos(px)) { falhou(`salão, ${x.nome}: não apareceu`); continue; }
     const r = x.coelho;
-    const [nomeCor, f, minimo] = !r ? ['nada', (a, b, c) => azul(a, b, c) || verde(a, b, c) || rosa(a, b, c), 0] : r.cabeca ? ['boné', azul, 15] : r.pescoco ? ['bandana', verde, 10] : ['pelo', rosa, 200];
+    const [nomeCor, f, minimo] = !r ? ['nada', (a, b, c) => azul(a, b, c) || verde(a, b, c) || rosa(a, b, c), 0] : r.cabeca ? [r.cabeca === 'gorro' ? 'gorro' : 'boné', azul, 15] : r.pescoco ? ['bandana', verde, 10] : ['pelo', rosa, 200];
     const n = conta(px, f);
     const pose = naTela.find((y) => y.id === x.id);
     // (de costas, a bandana do pescoço quase não aparece: basta um pixel dela)
