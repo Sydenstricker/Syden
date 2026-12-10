@@ -9,7 +9,7 @@ import { LinhaDoPersonagem } from '../personagemUi';
 import { primeiraForma } from '../minijogos';
 import { BustoDoCoelho, PalcoDoCoelho } from './CoelhoMontado';
 import { carregarDados, DIRECOES, type Direcao } from './montar';
-import { BASES, codigo, corpoDe, CORPOS, lerCodigo, mesmaReceita, partesDoCorpo, PRESETS, RECEITA_DO_MASCOTE, type Base, type Corpo, type Cor, type Receita, type Tipo, type Veste } from './receita';
+import { BASES, CABECAS, codigo, corpoDe, CORPOS, lerCodigo, mesmaReceita, partesDoCorpo, PRESETS, RECEITA_DO_MASCOTE, type Base, type Cabeca, type Corpo, type Cor, type Receita, type Tipo, type Veste } from './receita';
 
 /**
  * O CRIADOR DE COELHO NO APP (10/11/2026, pedido dele: "gostei da tela de criação, pode implementar ao Syden?", e "usar os 16
@@ -25,6 +25,12 @@ import { BASES, codigo, corpoDe, CORPOS, lerCodigo, mesmaReceita, partesDoCorpo,
 
 const NOME_DA_BASE: Record<Base, string> = { mascote: chave('Padrão'), 'orelha-caida': chave('Orelha caída'), musculoso: chave('Forte') };
 const NOME_DO_TIPO: Record<Tipo, string> = { masculino: chave('Masculino'), feminino: chave('Feminino') };
+const NOME_DA_CABECA: Record<Cabeca, string> = { bone: chave('Boné'), fone: chave('Fone'), gorro: chave('Gorro') };
+/** A próxima cabeça na roda (nada, boné, fone, gorro), para frente ou para trás. */
+function vizinhaDaCabeca(atual: Cabeca | null, passo: 1 | -1): Cabeca | null {
+  const roda: (Cabeca | null)[] = [null, ...CABECAS];
+  return roda[(roda.indexOf(atual) + passo + roda.length) % roda.length];
+}
 /** O nome da roupa de cada combinação (a cor dela é a linha de cores logo abaixo). */
 function nomeDaRoupa(c: Corpo): string {
   const { base, veste } = partesDoCorpo(c);
@@ -161,10 +167,11 @@ export function CriadorDoCoelho({ eu, avatarAtual }: { eu: Membro | undefined; a
   function sortear() {
     const r = (n: number) => Math.floor(Math.random() * n);
     const tecido = () => TECIDOS[r(TECIDOS.length)].cor;
-    const cabeca = r(2) ? ('bone' as const) : null;
+    const cabeca = r(2) ? CABECAS[r(CABECAS.length)] : null;
     const pescoco = r(2) ? ('bandana' as const) : null;
+    const rosto = r(3) ? null : ('oculos' as const);
     const disponiveis = CORPOS.filter((c) => prontos.has(c));
-    mexer({ corpo: disponiveis[r(disponiveis.length)] ?? 'mascote', pelo: PELOS[r(PELOS.length)].cor, roupa: tecido(), cabeca, cabecaCor: cabeca && tecido(), pescoco, pescocoCor: pescoco && tecido() });
+    mexer({ corpo: disponiveis[r(disponiveis.length)] ?? 'mascote', pelo: PELOS[r(PELOS.length)].cor, roupa: tecido(), cabeca, cabecaCor: cabeca && tecido(), pescoco, pescocoCor: pescoco && tecido(), rosto, rostoCor: rosto && tecido() });
   }
 
   const { base, tipo, veste } = partesDoCorpo(receita.corpo);
@@ -243,11 +250,11 @@ export function CriadorDoCoelho({ eu, avatarAtual }: { eu: Membro | undefined; a
         <Cores rotulo={`${t('Roupa')} · ${t(nomeDaRoupa(receita.corpo))}`} lista={TECIDOS} valor={receita.roupa} mudar={(roupa) => mexer({ roupa })} />
         <LinhaDoPersonagem
           rotulo={t('Cabeça')}
-          valor={receita.cabeca ? t('Boné') : t('Nenhum')}
-          anterior={() => mexer({ cabeca: receita.cabeca ? null : 'bone' })}
-          proximo={() => mexer({ cabeca: receita.cabeca ? null : 'bone' })}
+          valor={receita.cabeca ? t(NOME_DA_CABECA[receita.cabeca]) : t('Nenhum')}
+          anterior={() => mexer({ cabeca: vizinhaDaCabeca(receita.cabeca, -1) })}
+          proximo={() => mexer({ cabeca: vizinhaDaCabeca(receita.cabeca, 1) })}
         />
-        {receita.cabeca && <Cores rotulo={t('Boné')} lista={TECIDOS} valor={receita.cabecaCor} mudar={(cabecaCor) => mexer({ cabecaCor })} />}
+        {receita.cabeca && <Cores rotulo={t(NOME_DA_CABECA[receita.cabeca])} lista={TECIDOS} valor={receita.cabecaCor} mudar={(cabecaCor) => mexer({ cabecaCor })} />}
         <LinhaDoPersonagem
           rotulo={t('Pescoço')}
           valor={receita.pescoco ? t('Bandana') : t('Nenhum')}
@@ -255,6 +262,13 @@ export function CriadorDoCoelho({ eu, avatarAtual }: { eu: Membro | undefined; a
           proximo={() => mexer({ pescoco: receita.pescoco ? null : 'bandana' })}
         />
         {receita.pescoco && <Cores rotulo={t('Bandana')} lista={TECIDOS} valor={receita.pescocoCor} mudar={(pescocoCor) => mexer({ pescocoCor })} />}
+        <LinhaDoPersonagem
+          rotulo={t('Rosto')}
+          valor={receita.rosto ? t('Óculos') : t('Nenhum')}
+          anterior={() => mexer({ rosto: receita.rosto ? null : 'oculos' })}
+          proximo={() => mexer({ rosto: receita.rosto ? null : 'oculos' })}
+        />
+        {receita.rosto && <Cores rotulo={t('Óculos')} lista={TECIDOS} valor={receita.rostoCor} mudar={(rostoCor) => mexer({ rostoCor })} />}
 
         <div className="criador-acoes">
           <button type="button" className="btn-secondary" onClick={sortear}>

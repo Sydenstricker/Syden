@@ -1,14 +1,17 @@
 {
   "background_job_ids": [
-    "8e75cb6d-8d4d-43df-bad6-b7109518b046",
-    "41ef78ef-9cb5-45fe-8b20-e9769127eb9f"
+    "065d5fa7-8c24-475f-8564-73d629f8314d",
+    "c8c3e411-d00a-47e3-a3bc-da82c8c7d3a8",
+    "700aefe6-03c0-4cfe-acd0-c219d81d986f"
   ],
   "directions": [
-    "south-east",
-    "south-west"
+    "south",
+    "east",
+    "west"
   ],
   "animation_group_id": "c51e0751-ef23-49b5-8db2-ca21f32c116f",
   "status": "processing",
   "enhanced_prompt": null,
-  "enhance_usage": null
+  "enhance_usage": null,
+  "note": null
 }

@@ -44,10 +44,12 @@ export function partesDoCorpo(c: Corpo): { base: Base; tipo: Tipo; veste: Veste 
 export function corpoDe(base: Base, tipo: Tipo, veste: Veste): Corpo | null {
   return (CORPOS.find((c) => PARTES[c].base === base && PARTES[c].tipo === tipo && PARTES[c].veste === veste) as Corpo | undefined) ?? null;
 }
-export const CABECAS = ['bone'] as const;
+export const CABECAS = ['bone', 'fone', 'gorro'] as const;
 export const PESCOCOS = ['bandana'] as const;
+export const ROSTOS = ['oculos'] as const;
 export type Cabeca = (typeof CABECAS)[number];
 export type Pescoco = (typeof PESCOCOS)[number];
+export type Rosto = (typeof ROSTOS)[number];
 
 /** Uma cor "#rrggbb", ou null para a cor ORIGINAL do desenho. */
 export type Cor = string | null;
@@ -60,9 +62,11 @@ export interface Receita {
   cabecaCor: Cor;
   pescoco: Pescoco | null;
   pescocoCor: Cor;
+  rosto: Rosto | null;
+  rostoCor: Cor;
 }
 
-export const RECEITA_DO_MASCOTE: Receita = { corpo: 'mascote', pelo: null, roupa: null, cabeca: null, cabecaCor: null, pescoco: null, pescocoCor: null };
+export const RECEITA_DO_MASCOTE: Receita = { corpo: 'mascote', pelo: null, roupa: null, cabeca: null, cabecaCor: null, pescoco: null, pescocoCor: null, rosto: null, rostoCor: null };
 
 const COR = /^#[0-9a-f]{6}$/;
 
@@ -85,6 +89,10 @@ export function codigo(r: Receita): string {
     c.n = r.pescoco;
     if (r.pescocoCor) c.nc = r.pescocoCor;
   }
+  if (r.rosto) {
+    c.f = r.rosto;
+    if (r.rostoCor) c.fc = r.rostoCor;
+  }
   return 'SYD1-' + btoa(JSON.stringify(c)).replace(/=+$/, '');
 }
 
@@ -103,6 +111,7 @@ export function lerCodigo(texto: unknown): Receita | null {
   if (!c || typeof c !== 'object' || !(CORPOS as readonly unknown[]).includes(c.c)) return null;
   const cabeca = (CABECAS as readonly unknown[]).includes(c.h) ? (c.h as Cabeca) : null;
   const pescoco = (PESCOCOS as readonly unknown[]).includes(c.n) ? (c.n as Pescoco) : null;
+  const rosto = (ROSTOS as readonly unknown[]).includes(c.f) ? (c.f as Rosto) : null;
   return {
     corpo: c.c as Corpo,
     pelo: cor(c.p),
@@ -111,6 +120,8 @@ export function lerCodigo(texto: unknown): Receita | null {
     cabecaCor: cabeca ? cor(c.hc) : null,
     pescoco,
     pescocoCor: pescoco ? cor(c.nc) : null,
+    rosto,
+    rostoCor: rosto ? cor(c.fc) : null,
   };
 }
 
@@ -123,26 +134,27 @@ export function mesmaReceita(a: Receita, b: Receita): boolean {
  * OS 16 COELHOS PRONTOS COMO SUGESTÕES (decisão dele, 10/11/2026: "usar os 16 avatares como sugestões; futuramente criar os
  * assets no PixelLab e gerar maior variação"). Cada um é a receita MAIS PERTO dele com as peças que existem hoje: o corpo
  * (orelha caída no 02, 03 e 14), a cor do pelo e a da roupa (as de web/src/corrida/coresDosAvatares.ts, medidas no desenho)
- * e o boné ou a bandana de quem usa algo parecido. Fones, óculos, gorros, o VR, o cachecol e as roupas que não são o
+ * e o boné, o fone, o gorro, a bandana ou os óculos de quem usa algo parecido (o fone, o gorro e os óculos desde 09/12/2026;
+ * os óculos são os redondos, também no lugar dos escuros e dos de estrela). O VR, o cachecol e as roupas que não são o
  * moletom ainda não existem como camada: quando existirem, entram aqui.
  */
 export const PRESETS: Record<number, Receita> = {
-  1: { ...RECEITA_DO_MASCOTE, pelo: '#f9eac6', roupa: '#deb27e' },
+  1: { ...RECEITA_DO_MASCOTE, pelo: '#f9eac6', roupa: '#deb27e', cabeca: 'fone', cabecaCor: '#3b2a32' },
   2: { ...RECEITA_DO_MASCOTE, corpo: 'orelha-caida', pelo: '#faf1d4', roupa: '#842c33', cabeca: 'bone', cabecaCor: '#9b2d36' },
-  3: { ...RECEITA_DO_MASCOTE, corpo: 'orelha-caida', pelo: '#fbecc8', roupa: '#395f6a' },
-  4: { ...RECEITA_DO_MASCOTE, pelo: '#f9e4c7', roupa: '#35445b' },
-  5: { ...RECEITA_DO_MASCOTE, pelo: '#fcedc8', roupa: '#d9ba9a' },
+  3: { ...RECEITA_DO_MASCOTE, corpo: 'orelha-caida', pelo: '#fbecc8', roupa: '#395f6a', cabeca: 'gorro', cabecaCor: '#d9772e' },
+  4: { ...RECEITA_DO_MASCOTE, pelo: '#f9e4c7', roupa: '#35445b', rosto: 'oculos', rostoCor: '#3a3540' },
+  5: { ...RECEITA_DO_MASCOTE, pelo: '#fcedc8', roupa: '#d9ba9a', rosto: 'oculos', rostoCor: '#f0b030' },
   6: { ...RECEITA_DO_MASCOTE, pelo: '#faebc7', roupa: '#85453b' },
   7: { ...RECEITA_DO_MASCOTE, pelo: '#faf1d4', roupa: '#3d5d6e' },
-  8: { ...RECEITA_DO_MASCOTE, pelo: '#f8e9c4', roupa: '#92e6ae' },
-  9: { ...RECEITA_DO_MASCOTE, pelo: '#fbebc6', roupa: '#771d1d' },
-  10: { ...RECEITA_DO_MASCOTE, pelo: '#faf1d4', roupa: '#2f557d' },
+  8: { ...RECEITA_DO_MASCOTE, pelo: '#f8e9c4', roupa: '#92e6ae', cabeca: 'fone', cabecaCor: '#8fd8b8', rosto: 'oculos', rostoCor: '#3a3540' },
+  9: { ...RECEITA_DO_MASCOTE, pelo: '#fbebc6', roupa: '#771d1d', cabeca: 'gorro', cabecaCor: '#7a4fb0' },
+  10: { ...RECEITA_DO_MASCOTE, pelo: '#faf1d4', roupa: '#2f557d', rosto: 'oculos', rostoCor: '#1e1b22' },
   11: { ...RECEITA_DO_MASCOTE, pelo: '#faf1d4', roupa: '#2d2731', cabeca: 'bone', cabecaCor: '#3f6e80' },
-  12: { ...RECEITA_DO_MASCOTE, pelo: '#faf1d4', roupa: '#384962', pescoco: 'bandana', pescocoCor: '#d0a060' },
-  13: { ...RECEITA_DO_MASCOTE, pelo: '#fbebc5', roupa: '#2e638b' },
-  14: { ...RECEITA_DO_MASCOTE, corpo: 'orelha-caida', pelo: '#faf1d4', roupa: '#2d2839' },
-  15: { ...RECEITA_DO_MASCOTE, pelo: '#faf1d4', roupa: '#969181', cabeca: 'bone', cabecaCor: '#8e8b8f' },
-  16: { ...RECEITA_DO_MASCOTE, pelo: '#faf1d4', roupa: '#fe6413', pescoco: 'bandana', pescocoCor: '#c9472b' },
+  12: { ...RECEITA_DO_MASCOTE, pelo: '#faf1d4', roupa: '#384962', pescoco: 'bandana', pescocoCor: '#d0a060', cabeca: 'fone', cabecaCor: '#3a3540' },
+  13: { ...RECEITA_DO_MASCOTE, pelo: '#fbebc5', roupa: '#2e638b', rosto: 'oculos', rostoCor: '#3a3540' },
+  14: { ...RECEITA_DO_MASCOTE, corpo: 'orelha-caida', pelo: '#faf1d4', roupa: '#2d2839', cabeca: 'fone', cabecaCor: '#2d2839' },
+  15: { ...RECEITA_DO_MASCOTE, pelo: '#faf1d4', roupa: '#969181', cabeca: 'bone', cabecaCor: '#8e8b8f', rosto: 'oculos', rostoCor: '#3a3540' },
+  16: { ...RECEITA_DO_MASCOTE, pelo: '#faf1d4', roupa: '#fe6413', pescoco: 'bandana', pescocoCor: '#c9472b', cabeca: 'fone', cabecaCor: '#e8641e' },
 };
 
 /** O coelho de uma pessoa na cena: a receita dela; sem receita, a do coelho pronto que ela usa; sem nada, o mascote. */

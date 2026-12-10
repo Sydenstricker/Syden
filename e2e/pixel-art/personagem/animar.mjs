@@ -42,8 +42,15 @@ const grupoAntigo = fs.existsSync(arqGrupo) ? fs.readFileSync(arqGrupo, 'utf8').
 const corpo0 = modelo.startsWith('texto:')
   ? { character_id: PERSONAGEM, mode: 'v3', action_description: modelo.slice(6), animation_name: nome, frame_count: 8, directions: direcoes.split(','), keep_first_frame: process.env.PRIMEIRO !== '0' }
   : { character_id: PERSONAGEM, mode: 'template', template_animation_id: modelo, animation_name: nome, directions: direcoes.split(',') };
+// REFAZER=1: as direções pedidas já existem no grupo (o PixelLab recusa com 409); apagam-se lá antes de pedir de novo
+if (grupoAntigo && process.env.REFAZER === '1') for (const d of direcoes.split(',')) {
+  const rd = await fetch(`${API}/characters/${PERSONAGEM}/animations?animation_group_id=${grupoAntigo}&direction=${d}`, { method: 'DELETE', headers: cab });
+  if (!rd.ok && rd.status !== 404) throw new Error('apagar ' + d + ': ' + rd.status + ' ' + (await rd.text()).slice(0, 300));
+}
 const corpo = { ...corpo0, ...(grupoAntigo && { animation_group_id: grupoAntigo }) };
-const r = await fetch(API + '/characters/animations', { method: 'POST', headers: cab, body: JSON.stringify(corpo) });
+let r = await fetch(API + '/characters/animations', { method: 'POST', headers: cab, body: JSON.stringify(corpo) });
+// apagadas todas as direções do grupo, o grupo some: pede-se sem ele (nasce outro)
+if (r.status === 404 && process.env.REFAZER === '1') r = await fetch(API + '/characters/animations', { method: 'POST', headers: cab, body: JSON.stringify(corpo0) });
 const t = await r.text();
 if (!r.ok) throw new Error(r.status + ': ' + t.slice(0, 600));
 const resposta = JSON.parse(t);
@@ -71,7 +78,10 @@ for (let i = 0; ; i++) {
 }
 fs.writeFileSync(path.join(pasta, 'animacao.json'), JSON.stringify(anim, null, 2));
 let n = 0;
-for (const d of anim) for (let k = 0; k < d.frames.length; k++) {
+// Só as direções PEDIDAS são gravadas (09/12/2026, as retas da Arena): baixar o grupo inteiro de novo sobrescrevia as diagonais
+// já limpas à mão (limpar-soltos, limpar-cinzas, a sola pintada). TODAS=1 baixa todas, como antes.
+const gravar = process.env.TODAS === '1' ? anim : anim.filter((d) => pedidas.includes(d.direction));
+for (const d of gravar) for (let k = 0; k < d.frames.length; k++) {
   // O endereço do quadro às vezes responde um erro em JSON no lugar da imagem (09/11/2026: um 500 que se repetia): sem
   // PNG, tenta de novo, e desiste avisando (o quadro some da sequência; renumerar à mão).
   let b;

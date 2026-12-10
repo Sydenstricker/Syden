@@ -22,8 +22,8 @@ from classes_de_cor import cls, referencias  # noqa: E402
 
 LADO = 144
 CORPOS = ['mascote', 'orelha-caida', 'musculoso', 'mascote-f-moletom', 'musculoso-f-curta', 'mascote-f', 'orelha-caida-f-moletom', 'musculoso-f']
-DIRS = ['south-east', 'south-west', 'north-east', 'north-west']
-ACESSORIOS = ['bone', 'bandana']
+DIRS = ['south-east', 'south-west', 'north-east', 'north-west', 'south', 'east', 'north', 'west']  # as retas desde 10/12/2026 (a arena)
+ACESSORIOS = ['bone', 'bandana', 'fone', 'gorro', 'oculos']
 # o que o app usa hoje: o palco da Aparência (parado e o aceno ao clicar) e a ARENA DOS BICHOS (17/11/2026: parado, andando e
 # o aceno, que vira o golpe, nas direções que o desenho tiver; a que falta, o jogo troca pela mais perto). As poses do quarto e
 # do salão são do irmão deste, coelho-cena.py (para a página da cena, montar.mjs).

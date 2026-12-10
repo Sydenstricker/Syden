@@ -35,7 +35,7 @@ from PIL import Image
 AQUI = os.path.dirname(os.path.abspath(__file__))
 SAIDA = os.path.join(AQUI, 'camadas')
 CORPOS = ['mascote', 'orelha-caida', 'musculoso', 'mascote-f-moletom', 'musculoso-f-curta', 'mascote-f', 'orelha-caida-f-moletom', 'musculoso-f']
-ACESSORIOS = ['bone', 'bandana']
+ACESSORIOS = ['bone', 'bandana', 'fone', 'gorro', 'oculos']
 ANIMS = ['parado', 'andando', 'falando', 'acenando']
 # a pasta de cada animação, quando o corpo não usa a de nome igual (o mascote anda pela v3: a "andando" é a caminhada antiga,
 # por esqueleto, noutra escala e fora do quarto)
@@ -52,7 +52,7 @@ POSES = ([(a, os.path.join('baixa-120', 'animacoes', a)) for a in ANIMS_DA_CENA]
          + [(f'transicoes/{t}', os.path.join('transicoes', t)) for t in TRANSICOES])
 # deitado: sem acessório, sempre (o deitar começa sentado, mas a cabeça vai deitando quadro a quadro)
 DEITADAS = {'estados/lendo-deitado', 'estados/dormindo', 'estados/dormindo-largado', 'transicoes/deitar-fluido', 'transicoes/deitar-lendo-fluido'}
-DIRS = ['south-east', 'south-west', 'north-east', 'north-west']
+DIRS = ['south-east', 'south-west', 'north-east', 'north-west', 'south', 'east', 'north', 'west']  # as retas desde 10/12/2026 (a arena)
 BUSCA = 14          # px que a cabeça pode andar entre a referência e o quadro
 LIMITE = 40         # custo médio (0–255) acima do qual o quadro é marcado
 # nas poses da cena, em cadeia (ver abaixo), o custo soma o rosto que muda (olhos abertos no sofá, a boca do riso) e a cabeça
@@ -133,7 +133,8 @@ def caixa_da(camada, acc):
     ys, xs = np.nonzero(camada[..., 3] > 20)
     if not len(ys): return None
     h, w = camada.shape[:2]
-    cima, baixo = (2, 25) if acc == 'bone' else (8, 9)
+    # o fone e o gorro são de cabeça como o boné: a cabeça manda (no fone as conchas já descem até os olhos, então menos abaixo)
+    cima, baixo = {'bone': (2, 25), 'gorro': (2, 25), 'fone': (2, 12), 'oculos': (12, 10)}.get(acc, (8, 9))
     return (max(0, ys.min() - cima), min(h, ys.max() + baixo), max(0, xs.min() - 8), min(w, xs.max() + 9))
 
 def bloco(a, E=3, Q=120):
@@ -183,6 +184,15 @@ for corpo in CORPOS:
                 if not fs: continue
                 imgs = [ler(f) for f in fs]
                 if chave in DEITADAS:
+                    # O DEITADO COM ACESSÓRIO (10/12/2026, relato dele: "quando deita some o boné"): a pose deitada tem a SUA
+                    # camada, do tamanho do quadro, em <acessório>/estado-<pose>/<direção>-0.png (pintada por acessorio.mjs com
+                    # MASCARA, ou girada/espelhada da do parado). Onde ela existe, vai sem deslocamento e com o nome dela; onde
+                    # não, a pose fica sem o acessório, como antes. As passagens para deitar continuam sem.
+                    propria = os.path.join(AQUI, corpo, 'acessorios', acc, 'estado-' + chave.split('/')[-1], f'{d}-0.png')
+                    if chave.startswith('estados/') and len(fs) == 1 and os.path.exists(propria):
+                        cam = ler(propria); m, _ = montar(imgs[0], imgs[0], cam, (0, 0))
+                        relatorio[f'{corpo}/{acc}/{chave}/{d}'] = [{'quadro': os.path.basename(fs[0]), 'desloc': [0, 0], 'custo': None, 'na_frente': 0, 'marcado': False, 'camada': 'estado-' + chave.split('/')[-1] + '/' + d}]
+                        linhas_cena.append([m]); continue
                     relatorio[f'{corpo}/{acc}/{chave}/{d}'] = [{'quadro': os.path.basename(f), 'desloc': [0, 0], 'custo': None, 'na_frente': 0, 'marcado': False, 'sem': True} for f in fs]
                     linhas_cena.append(imgs); continue
                 # EM CADEIA: o quadro 0 da pose contra o parado (onde a cabeça foi parar), e cada quadro contra o quadro 0 da

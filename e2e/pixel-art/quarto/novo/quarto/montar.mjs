@@ -439,7 +439,8 @@ const RECEITAS_NA_CENA = PASTA_DO_MASCOTE === 'mascote', CORPOS_DA_CENA = {}, TI
       });
     }
     const camadas = {};
-    for (const [acc, dirs] of Object.entries(C.camadas)) { camadas[acc] = {}; for (const d of dirs) camadas[acc][d] = pngAParte(corpo, path.join(raiz, 'acessorios', acc, 'parado', d + '-0.png')); }
+    // a camada de cada direção é a do parado; "estado-<pose>/<direção>" é a própria de uma pose deitada (o boné deitado)
+    for (const [acc, dirs] of Object.entries(C.camadas)) { camadas[acc] = {}; for (const d of dirs) camadas[acc][d] = pngAParte(corpo, d.includes('/') ? path.join(raiz, 'acessorios', acc, d + '-0.png') : path.join(raiz, 'acessorios', acc, 'parado', d + '-0.png')); }
     CORPOS_DA_CENA[corpo] = { quadros, animacoes, camadas };
   } }
 // OS OBJETOS DE CIMA (../../../objetos/, escolhidos.json: a opção escolhida de cada um): 4 vistas do mesmo objeto, ou a
@@ -2681,11 +2682,11 @@ if (CENA === 'salao') document.body.classList.add('salao');
     if (!RECEITAS_NA_CENA || !r || typeof r !== 'object' || !CORPOS_DA_CENA[r.corpo]) return null;
     const cor = (c) => (typeof c === 'string' && COR_DA_RECEITA.test(c.toLowerCase()) ? c.toLowerCase() : null);
     const acc = (a) => (typeof a === 'string' && CORPOS_DA_CENA[r.corpo].camadas[a] ? a : null);
-    const cabeca = acc(r.cabeca), pescoco = acc(r.pescoco);
-    return { corpo: r.corpo, pelo: cor(r.pelo), roupa: cor(r.roupa), cabeca, cabecaCor: cabeca ? cor(r.cabecaCor) : null, pescoco, pescocoCor: pescoco ? cor(r.pescocoCor) : null };
+    const cabeca = acc(r.cabeca), pescoco = acc(r.pescoco), rosto = acc(r.rosto);
+    return { corpo: r.corpo, pelo: cor(r.pelo), roupa: cor(r.roupa), cabeca, cabecaCor: cabeca ? cor(r.cabecaCor) : null, pescoco, pescocoCor: pescoco ? cor(r.pescocoCor) : null, rosto, rostoCor: rosto ? cor(r.rostoCor) : null };
   }
-  const chaveDaReceita = (r) => (r ? [r.corpo, r.pelo, r.roupa, r.cabeca, r.cabecaCor, r.pescoco, r.pescocoCor].join('|') : '');
-  const ehOMascote = (r) => !r || (r.corpo === 'mascote' && !r.pelo && !r.roupa && !r.cabeca && !r.pescoco);
+  const chaveDaReceita = (r) => (r ? [r.corpo, r.pelo, r.roupa, r.cabeca, r.cabecaCor, r.pescoco, r.pescocoCor, r.rosto, r.rostoCor].join('|') : '');
+  const ehOMascote = (r) => !r || (r.corpo === 'mascote' && !r.pelo && !r.roupa && !r.cabeca && !r.pescoco && !r.rosto);
   const DIRS_DOS_DADOS = ['south-east', 'south-west', 'north-east', 'north-west', 'south', 'west', 'north', 'east'];
   const tirasDeMapa = [], corposDaCena = new Map();
   // Um corpo: as animações (pela mesma montarAnim do mascote: a mesma âncora), o que cada quadro precisa e as camadas.
@@ -2758,9 +2759,10 @@ if (CENA === 'salao') document.body.classList.add('salao');
     if (r.pelo) recolorir(px, classe(1), r.pelo, m[3]);
     if (r.roupa) recolorir(px, classe(2), r.roupa, m[4]);
     // a bandana antes do boné (o boné fica por cima, como no criador); "por cima" como o drawImage do criador
-    for (const [acc, cor] of [[r.pescoco, r.pescocoCor], [r.cabeca, r.cabecaCor]]) {
+    for (const [acc, cor] of [[r.pescoco, r.pescocoCor], [r.rosto, r.rostoCor], [r.cabeca, r.cabecaCor]]) {
       const onde = acc && m[5] ? m[5][acc] : null;
-      const cam = onde && camadaPintada(base, r.corpo, acc, DIRS_DOS_DADOS[m[6]], cor);
+      // [dx, dy] com a camada do parado daquela direção, ou [dx, dy, "estado-<pose>/<direção>"] com a da pose deitada
+      const cam = onde && camadaPintada(base, r.corpo, acc, onde[2] ?? DIRS_DOS_DADOS[m[6]], cor);
       if (!cam) continue;
       for (let y = 0; y < cam.h; y++) {
         const Y = y + onde[1]; if (Y < 0 || Y >= q.h) continue;
@@ -2785,7 +2787,7 @@ if (CENA === 'salao') document.body.classList.add('salao');
   // boné sumiria por um quadro a cada virada. Ali, a diagonal mais perto.
   const VIRADA_COM_ACESSORIO = { sul: 'sudeste', oeste: 'sudoeste', norte: 'noroeste', leste: 'nordeste' };
   function animPintado(base, r) {
-    const comAcc = !!(r.cabeca || r.pescoco), feitos = new Map(), out = {};
+    const comAcc = !!(r.cabeca || r.pescoco || r.rosto), feitos = new Map(), out = {};
     for (const [nome, porDir] of Object.entries(base.anim)) out[nome] = new Proxy(porDir, { get(t, d) {
       if (typeof d !== 'string' || !(d in t)) return t[d];
       const diag = VIRADA_COM_ACESSORIO[d], semAcc = !base.meta[nome]?.[d]?.[0]?.[5];

@@ -116,7 +116,9 @@ try {
   // 5. personalizar: o pelo rosa, o boné azul; vira "Personalizado" e o canto passa ao busto montado
   await page.locator('.criador-cores[aria-label="Pelo"] .criador-cor[aria-label="Rosa"]').click();
   (await texto()) === 'Personalizado' ? ok('mexer no pelo vira "Personalizado"') : falhou('depois do pelo: ' + (await texto()));
-  await page.locator('.personagem-linha[aria-label="Cabeça"] .personagem-seta').nth(1).click();
+  // a roda da cabeça (nada, boné, fone, gorro; 09/12/2026): a 3 já vem de gorro, então gira até o boné
+  const cabeca = page.locator('.personagem-linha[aria-label="Cabeça"]');
+  for (let i = 0; i < 4 && (await cabeca.locator('strong').textContent()) !== 'Boné'; i++) await cabeca.locator('.personagem-seta').nth(1).click();
   await page.locator('.criador-cores[aria-label="Boné"] .criador-cor[aria-label="Azul"]').click();
   await canto().locator('img.avatar-coelho-montado').waitFor({ timeout: 10_000 }).then(
     () => ok('o avatar do canto é o busto do coelho montado'),

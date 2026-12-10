@@ -14,8 +14,12 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 VARIANTE = os.environ.get('MODELO', '')
 SAIDA = os.path.join(AQUI, VARIANTE, 'saida') if VARIANTE else os.path.join(AQUI, 'saida')
 os.makedirs(SAIDA, exist_ok=True)
-MODELO = os.path.normpath(os.path.join(AQUI, '..', '..', '..', '..', '3D', 'Personagens',
-                                       f'mascote-{VARIANTE}.glb' if VARIANTE else 'mascote.glb'))
+# os corpos da Meshy de 09–10/12/2026 moram pelo nome do corpo (MODELO=orelha-caida → orelha-caida.glb; o musculoso e a
+# forte de short, de 10/11, são os de braços abertos, <corpo>-t.glb); as variantes do mascote, mascote-<v>.glb
+PERSONAGENS = os.path.normpath(os.path.join(AQUI, '..', '..', '..', '..', '3D', 'Personagens'))
+MODELO = next((os.path.join(PERSONAGENS, f) for f in ([f'{VARIANTE}.glb', f'{VARIANTE}-t.glb', f'mascote-{VARIANTE}.glb']
+                                                       if VARIANTE else ['mascote.glb'])
+               if os.path.exists(os.path.join(PERSONAGENS, f))), os.path.join(PERSONAGENS, f'mascote-{VARIANTE}.glb'))
 ESCALA = 4
 
 # AS MEDIDAS de cada malha, na altura 8,4 (tiradas fatiando a malha; ver o README):
@@ -33,6 +37,45 @@ MEDIDAS = {
               # as DUAS mãos (pedido dele, 30/10/2026: "com um braço só é inviável"): o cabo na frente do PEITO, onde o
               # corpo é mais estreito que a barriga, quase em pé; o tronco se inclina 12° e o braço estica 5 a 20%
               pegada=(0.15, -1.95, 3.0), pe_vassoura=(-0.45, -2.45, 0.0), duas_maos=True),
+    # MODELO=n (09/12/2026): o mascote que a Meshy fez da foto do mascote SENTADO (veio de pé, em A, com a calça e os pés à
+    # mostra, que a malha em T esconde no moletom): para sentar pelo esqueleto. Medido fatiando a malha (os braços descem
+    # ~45° do ombro à mão; a cabeça de 3,35 a 6,1; as orelhas de 6,1 a 8,4, a da esquerda mais aberta).
+    'n': dict(pescoco=3.35, cintura=1.6, ombro=(1.45, -0.2, 3.0), cotovelo=(2.05, -0.2, 2.45), mao=(2.55, -0.2, 1.8),
+              orelha_base=((0.7, 0.05, 6.1), (-0.95, 0.05, 6.1)), orelha_ponta=((0.7, 0.1, 8.3), (-1.2, 0.05, 8.2)),
+              corte_orelha=(6.0, 6.3), corte_braco=(1.45, 1.5, 3.2), corte_perna=0.85, perna=(0.75, 0.85), baixar=30,
+              pegada=(0.15, -1.95, 2.6), pe_vassoura=(-0.45, -2.45, 0.0), duas_maos=True),
+    # OS CORPOS DA MEADA DE 09–10/12/2026 (os oito do criador, para o quarto 3D), medidos por medir.py: a grade de frente e
+    # as larguras por fatia. Braços em A; a vassoura é a do 'n' (só o mascote varre).
+    'mascote-f': dict(pescoco=4.3, cintura=2.0, ombro=(1.25, 0.0, 3.85), cotovelo=(1.65, 0.0, 3.0), mao=(2.1, 0.0, 2.2),
+                      orelha_base=((0.6, 0.0, 6.2), (-0.75, 0.0, 6.2)), orelha_ponta=((0.64, 0.0, 8.4), (-0.9, 0.0, 8.2)),
+                      corte_orelha=(6.1, 6.4), corte_braco=(1.35, 1.9, 4.0), corte_perna=1.45, perna=(0.6, 1.45), baixar=15,
+                      pegada=(0.15, -1.95, 2.6), pe_vassoura=(-0.45, -2.45, 0.0), duas_maos=True),
+    'orelha-caida': dict(pescoco=5.0, cintura=2.3, ombro=(1.7, 0.0, 4.3), cotovelo=(3.0, 0.0, 3.4), mao=(3.85, 0.0, 2.7),
+                         orelha_base=((2.0, 0.5, 7.4), (-2.0, 0.5, 7.4)), orelha_ponta=((3.0, 0.8, 3.4), (-3.0, 0.8, 3.4)),
+                         corte_orelha=(9, 9), corte_braco=(1.75, 2.2, 4.8), corte_perna=1.0, perna=(0.95, 1.0), baixar=12,
+                         orelha_forca=0.35, orelha_caixas=(((2.15, 4.4), (0.3, 2.4), (3.0, 5.0)), ((2.15, 4.4), (0.0, 2.4), (5.0, 8.0))),
+                         pegada=(0.15, -2.6, 3.0), pe_vassoura=(-0.45, -3.0, 0.0), duas_maos=True),
+    'mascote-f-moletom': dict(pescoco=4.3, cintura=1.6, ombro=(1.3, 0.0, 3.9), cotovelo=(2.0, 0.0, 3.2), mao=(2.45, 0.0, 2.6),
+                              orelha_base=((0.95, 0.1, 6.3), (-0.95, 0.1, 6.3)), orelha_ponta=((1.4, 0.4, 8.3), (-1.4, 0.4, 8.3)),
+                              corte_orelha=(6.2, 6.5), corte_braco=(1.4, 2.0, 4.4), corte_perna=1.0, perna=(0.7, 1.0), baixar=30,
+                              pegada=(0.15, -1.95, 2.6), pe_vassoura=(-0.45, -2.45, 0.0), duas_maos=True),
+    'orelha-caida-f-moletom': dict(pescoco=5.1, cintura=2.0, ombro=(1.75, 0.0, 4.2), cotovelo=(2.35, 0.0, 3.4), mao=(2.7, 0.0, 2.5),
+                                   orelha_base=((2.0, 0.5, 7.6), (-2.0, 0.5, 7.6)), orelha_ponta=((2.8, 0.8, 3.2), (-2.8, 0.8, 3.2)),
+                                   corte_orelha=(9, 9), corte_braco=(1.85, 2.0, 4.8), corte_perna=1.4, perna=(1.0, 1.4), baixar=15,
+                                   orelha_forca=0.35, orelha_caixas=(((2.2, 3.7), (0.3, 2.4), (2.8, 5.2)), ((2.2, 3.7), (0.0, 2.4), (5.2, 8.0))),
+                                   pegada=(0.15, -2.4, 3.0), pe_vassoura=(-0.45, -2.9, 0.0), duas_maos=True),
+    'musculoso': dict(pescoco=4.0, cintura=1.8, ombro=(1.55, 0.0, 4.2), cotovelo=(2.9, 0.0, 3.9), mao=(4.3, 0.0, 3.6),
+                      orelha_base=((0.7, 0.0, 6.4), (-0.8, 0.0, 6.4)), orelha_ponta=((0.75, 0.0, 8.3), (-0.9, 0.0, 8.2)),
+                      corte_orelha=(6.3, 6.6), corte_braco=(1.6, 3.0, 5.2), corte_perna=1.0, perna=(0.8, 1.0), baixar=62,
+                      pegada=(0.15, -2.2, 3.0), pe_vassoura=(-0.45, -2.7, 0.0), duas_maos=True),
+    'musculoso-f': dict(pescoco=4.4, cintura=1.9, ombro=(1.65, 0.0, 3.9), cotovelo=(2.5, 0.0, 2.9), mao=(2.95, 0.0, 2.0),
+                        orelha_base=((0.6, 0.0, 6.3), (-0.8, 0.0, 6.3)), orelha_ponta=((0.75, 0.0, 8.4), (-0.9, 0.0, 8.0)),
+                        corte_orelha=(6.2, 6.5), corte_braco=(1.5, 1.1, 4.4), corte_perna=1.0, perna=(0.75, 1.0), baixar=30,
+                        pegada=(0.15, -2.0, 2.8), pe_vassoura=(-0.45, -2.5, 0.0), duas_maos=True),
+    'musculoso-f-curta': dict(pescoco=4.2, cintura=2.3, ombro=(1.15, 0.0, 3.75), cotovelo=(2.1, 0.0, 3.7), mao=(3.1, 0.0, 3.65),
+                              orelha_base=((0.7, 0.0, 6.5), (-0.9, 0.0, 6.5)), orelha_ponta=((0.7, 0.0, 8.3), (-1.1, 0.0, 8.1)),
+                              corte_orelha=(6.4, 6.7), corte_braco=(1.25, 3.2, 4.3), corte_perna=1.5, perna=(0.7, 1.5), baixar=74,
+                              pegada=(0.15, -1.95, 2.8), pe_vassoura=(-0.45, -2.45, 0.0), duas_maos=True),
 }[VARIANTE]
 LOG = open(os.path.join(SAIDA, 'log.txt'), 'w', encoding='utf-8')
 sys.stdout = LOG
@@ -197,6 +240,16 @@ try:
             # perna só abaixo da barra
             if co.z > M['corte_perna']:
                 grupos[f'perna.{lado}'].remove([v.index])
+    # AS ORELHAS CAÍDAS (10/12/2026): penduradas dos lados da cabeça, atrás dos braços e na mesma altura, não se separam
+    # por "acima da testa". Caixas (do lado +X, espelhadas no −X): o que cai nelas é só da orelha, e nada do braço.
+    for v in MESH.data.vertices:
+        co = v.co
+        for lado, s in (('L', 1), ('R', -1)):
+            if any(a0 <= s * co.x <= a1 and b0 <= co.y <= b1 and c0 <= co.z <= c1
+                   for (a0, a1), (b0, b1), (c0, c1) in M.get('orelha_caixas', ())):
+                for g in grupos.values():
+                    g.remove([v.index])
+                grupos[f'orelha.{lado}'].add([v.index], 1.0, 'REPLACE')
     print('sem peso antes', sem_peso)
     # quem ficou sem peso nenhum (o corte acima pode zerar) vai para o osso mais perto entre tronco, quadril e cabeça
     for v in MESH.data.vertices:
@@ -302,8 +355,9 @@ try:
     def orelhas(p, forca=1.0):
         # atrasadas em relação à cabeça, balançando no ritmo do corpo
         for lado, s in (('L', 1), ('R', -1)):
-            gira(pbs[f'orelha.{lado}'], ((0, 1, 0), -s * 4 * forca * math.sin(p - 1.2)),
-                 ((1, 0, 0), 6 * forca * math.cos(2 * p - 1.0)))
+            forca_ = forca * M.get('orelha_forca', 1.0)   # a orelha caída é comprida: o mesmo ângulo a abanava
+            gira(pbs[f'orelha.{lado}'], ((0, 1, 0), -s * 4 * forca_ * math.sin(p - 1.2)),
+                 ((1, 0, 0), 6 * forca_ * math.cos(2 * p - 1.0)))
 
     BRACOS_SOLTOS = 18   # graus: o braço afasta um pouco do corpo, para não sumir no moletom
 

@@ -1,0 +1,3 @@
+// A PALETA DO QUARTO 2D (gerada por e2e/acabamento-3d-paleta.py a partir das fotos do quarto de pixel art, de dia e de
+// noite; não editar à mão). O acabamento do 3D (acabamento3d.ts) leva cada pixel à cor mais perto daqui.
+export const PALETA_DO_QUARTO: readonly string[] = ['#f4e5ce', '#8d5138', '#484959', '#a46544', '#423c4a', '#232d49', '#2d1a1c', '#231419', '#e7d0b5', '#000000', '#8b8866', '#383234', '#13131e', '#030304', '#332228', '#4c565d', '#645c60', '#cb8858', '#150c15', '#bc754d', '#322c3c', '#733f2f', '#0a0812', '#d6a58e', '#40292c', '#dfa065', '#1f1e26', '#66342b', '#af9587', '#b06d48', '#323b4e', '#513232', '#cdc2af', '#6c4b44', '#a48172', '#95624b', '#f9c6a7', '#fcf5ca', '#72866a', '#fee5c6'];

@@ -9,6 +9,12 @@
 # outra pelo mesmo caminho (crossFade). O ritmo é o do desenho (12 por segundo); o three.js interpola entre os quadros.
 
 DESTINO = os.path.normpath(os.path.join(AQUI, '..', '..', '..', '..', '..', 'web', 'public', 'cidades3d', 'coelho-animado.glb'))
+# os oito corpos do quarto 3D da Meshy (10/12/2026): GLB_CORPO=<corpo> manda para quarto3d/meshy/coelhos/<corpo>.glb, e o de sempre
+# (o dos jogos, com a troca de cor) fica como está
+if os.environ.get('GLB_CORPO'):
+    DESTINO = os.path.normpath(os.path.join(AQUI, '..', '..', '..', '..', '..', 'web', 'public', 'quarto3d', 'meshy', 'coelhos',
+                                            os.environ['GLB_CORPO'] + '.glb'))
+    os.makedirs(os.path.dirname(DESTINO), exist_ok=True)
 
 # 1) a cor de volta ao normal: a textura do Meshy num material comum (o de emissão em degraus é só do render em pixel art)
 nt = MAT_COR.node_tree

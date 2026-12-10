@@ -23,7 +23,7 @@ sys.path.insert(0, P)
 from classes_de_cor import cls, referencias  # noqa: E402
 
 CORPOS = ['mascote', 'orelha-caida', 'musculoso', 'mascote-f-moletom', 'musculoso-f-curta', 'mascote-f', 'orelha-caida-f-moletom', 'musculoso-f']
-ACESSORIOS = ['bone', 'bandana']
+ACESSORIOS = ['bone', 'bandana', 'fone', 'gorro', 'oculos']
 DIRS = ['south-east', 'south-west', 'north-east', 'north-west', 'south', 'west', 'north', 'east']
 NOME = re.compile(r'^(' + '|'.join(sorted(DIRS, key=len, reverse=True)) + r')(?:-(\d+))?\.png$')
 
@@ -65,6 +65,13 @@ for c in CORPOS:
     for acc in ACESSORIOS:
         for d in DIRS:
             if os.path.exists(os.path.join(P, c, 'acessorios', acc, 'parado', f'{d}-0.png')): corpo['camadas'].setdefault(acc, []).append(d)
+        # as camadas próprias das poses deitadas (acessorio-camadas.py: "estado-<pose>/<direção>"), pelo nome
+        pasta_acc = os.path.join(P, c, 'acessorios', acc)
+        if os.path.isdir(pasta_acc):
+            for e in sorted(os.listdir(pasta_acc)):
+                if not e.startswith('estado-'): continue
+                for d in DIRS:
+                    if os.path.exists(os.path.join(pasta_acc, e, f'{d}-0.png')): corpo['camadas'].setdefault(acc, []).append(f'{e}/{d}')
     for pasta in pastas_de(c):
         dirp = os.path.join(P, c, *pasta.split('/'))
         arquivos = []
@@ -122,7 +129,7 @@ for c in CORPOS:
                 lista = rel.get(f'{c}/{acc}/{chave}/{d}') if chave else None
                 if not lista or d not in corpo['camadas'].get(acc, []): continue
                 for q in lista:
-                    lugares[q['quadro']] = None if q.get('sem') else q['desloc']
+                    lugares[q['quadro']] = None if q.get('sem') else (q['desloc'] + [q['camada']] if q.get('camada') else q['desloc'])
             if lugares: entrada['acc'][acc] = lugares
         # a pose que acessorio-camadas.py ainda não viu (nenhuma chave dela no relatório): o montar.mjs a deixa de fora, com um
         # aviso, até ele rodar; senão o boné sumiria nela (e piscaria, numa animação de reação)

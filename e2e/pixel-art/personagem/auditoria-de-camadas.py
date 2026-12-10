@@ -56,9 +56,15 @@ SAIDA = os.path.join(AQUI, 'camadas')
 CORPOS = ['mascote', 'orelha-caida', 'musculoso', 'mascote-f-moletom', 'musculoso-f-curta', 'mascote-f', 'orelha-caida-f-moletom', 'musculoso-f']
 ANIMS = ['parado', 'andando', 'falando', 'acenando']
 PASTAS = {('mascote', 'andando'): ['andando-v3', 'andando-v3b']}
-DIRS = ['south-east', 'south-west', 'north-east', 'north-west']
+DIRS = ['south-east', 'south-west', 'north-east', 'north-west', 'south', 'east', 'north', 'west']  # as retas desde 10/12/2026 (a arena)
 PELO, ROUPA = (255, 120, 190), (220, 40, 50)
-CORES_ACC = {'bone': (40, 90, 230), 'bandana': (60, 190, 80)}
+CORES_ACC = {'bone': (40, 90, 230), 'bandana': (60, 190, 80), 'fone': (230, 60, 200), 'gorro': (240, 140, 20), 'oculos': (250, 220, 30)}
+# os de cabeça ocupam o mesmo lugar: a folha de estresse põe a bandana e UM deles (CABECA=fone|gorro; de fábrica, o boné),
+# e as folhas dos outros ganham o nome dele no fim (estresse-<corpo>-fone.png). As marcas olham as camadas de todos.
+CABECA = os.environ.get('CABECA', 'bone')
+SUFIXO = '' if CABECA == 'bone' else '-' + CABECA
+# o acessório CINZA (o fone): os claros sem cor são dele, e não sobra do pelo
+NEUTROS = {'fone'}
 Q = 176  # as poses da cena têm quadros de até 172 (o deitar-lendo da forte feminina)
 rel = json.load(open(os.path.join(SAIDA, 'relatorio.json'), encoding='utf-8'))
 
@@ -124,13 +130,14 @@ for corpo in CORPOS:
             rgb = L[..., :3].astype(float); mx, mn = rgb.max(-1), rgb.min(-1)
             sat = (mx - mn) / np.maximum(mx, 1); clara = lum(L) > 70
             sem_cor = op & clara & (sat < 0.18)
-            if sem_cor.sum() > 2: marcas.append(f'{corpo}/{acc}/{d}: {int(sem_cor.sum())} px claros sem a cor do acessório')
+            if acc not in NEUTROS and sem_cor.sum() > 2: marcas.append(f'{corpo}/{acc}/{d}: {int(sem_cor.sum())} px claros sem a cor do acessório')
             Lc = L.copy()
-            Lc = recolorir(Lc, op & clara, CORES_ACC[acc], float(np.median(lum(L)[op & clara])) if (op & clara).any() else 1)
+            pinta = op & (lum(L) > 30) if acc in NEUTROS else op & clara
+            Lc = recolorir(Lc, pinta, CORES_ACC[acc], float(np.median(lum(L)[pinta])) if pinta.any() else 1)
             camadas[(acc, d)] = Lc
     linhas = {'base': [], 'cena': []}
     for chave, tipo, qual, ler_dir in poses(corpo):
-        dirs = DIRS + (['east', 'west'] if chave in DEITADAS and tipo == 'estado' else [])
+        dirs = DIRS
         for d in dirs:
             fs = ler_dir(d)
             if not fs: continue
@@ -174,7 +181,7 @@ for corpo in CORPOS:
                 b = recolorir(a, m == 1, PELO, ref[1]); b = recolorir(b, m == 2, ROUPA, ref[2])
                 tela = np.zeros((Q, Q, 4), np.uint8); pad = (Q - a.shape[0]) // 2; padx = (Q - a.shape[1]) // 2
                 tela[pad:pad + a.shape[0], padx:padx + a.shape[1]] = b
-                for acc in ('bandana', 'bone'):
+                for acc in ('bandana', 'oculos', CABECA):
                     chave_rel = f'{corpo}/{acc}/{chave}/{d}'
                     if (acc, d) not in camadas or chave_rel not in rel or k >= len(rel[chave_rel]) or rel[chave_rel][k].get('sem'): continue
                     dx, dy = rel[chave_rel][k]['desloc']; Lc = camadas[(acc, d)]
@@ -191,7 +198,7 @@ for corpo in CORPOS:
             for j, t in enumerate(l):
                 blk = np.where(t[..., 3:4] > 20, t[..., :3], (34, 30, 52)).astype(np.uint8)
                 f[i * Q * E:(i + 1) * Q * E, j * Q * E:(j + 1) * Q * E] = np.kron(blk, np.ones((E, E, 1), np.uint8))
-        Image.fromarray(f).save(os.path.join(SAIDA, f'estresse-{corpo}.png' if qual == 'base' else f'estresse-{corpo}-cena.png'))
+        Image.fromarray(f).save(os.path.join(SAIDA, f'estresse-{corpo}{SUFIXO}.png' if qual == 'base' else f'estresse-{corpo}-cena{SUFIXO}.png'))
 
 json.dump(marcas, open(os.path.join(SAIDA, 'auditoria.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(f'{len(marcas)} marcas')

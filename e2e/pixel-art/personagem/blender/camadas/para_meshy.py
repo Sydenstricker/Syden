@@ -33,7 +33,8 @@ def preparar(im, destino, so_acessorio=False):
     print('ok', destino, fundo.size, f'{k}x')
 
 
-for corpo in ('orelha-caida', 'musculoso'):
+# 09/12/2026: os corpos femininos (os 7 corpos do criador; o mascote e o musculoso já têm malha)
+for corpo in ('orelha-caida', 'musculoso', 'mascote-f-moletom', 'mascote-f', 'orelha-caida-f-moletom', 'musculoso-f'):
     f = os.path.join(PERS, corpo, 'baixa-120', 'south.png')
     if os.path.exists(f):
         preparar(Image.open(f), f'corpo-{corpo}.png')
@@ -43,3 +44,9 @@ for corpo in ('orelha-caida', 'musculoso'):
 for ac, corpo in (('bone', 'orelha-caida'), ('bandana', 'mascote')):
     f = os.path.join(PERS, corpo, 'acessorios', ac, 'parado', 'south-east-0.png')
     preparar(Image.open(f), f'{ac}.png', so_acessorio=True)
+
+# 09/12/2026: o gato do quarto DE PÉ (de frente e de lado; sentado ele não serve ao esqueleto do andar, para o Meshy ter as duas vistas) e o mascote SENTADO (falta a malha
+# sentada: hoje, sentado, ele é o desenho do PixelLab)
+for origem, destino in (('gato/estados/em-pe/south.png', 'gato-frente.png'), ('gato/estados/em-pe/east.png', 'gato-lado.png'),
+                        ('mascote/estados/sentado-2/south.png', 'mascote-sentado.png')):
+    preparar(Image.open(os.path.join(PERS, *origem.split('/'))), destino)

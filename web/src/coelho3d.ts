@@ -4,6 +4,7 @@ import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { api, loadToken } from './api';
 import { MOLETOM_DO_MASCOTE } from './corrida/coresDosAvatares';
 import { coresDoJogador, type AvatarDoJogo } from './coelho/cores';
+import { lerCodigo, PRESETS, type Corpo } from './coelho/receita';
 import type { User } from './types';
 import { novoCarregador } from './carregadorDeModelos';
 
@@ -104,6 +105,65 @@ export function minhasCoresDoCoelho(): Promise<CoresDoCoelho> {
       },
     );
   return minhas;
+}
+
+/**
+ * OS OITO CORPOS DO QUARTO 3D DA MESHY (10/12/2026): cada corpo do criador num GLB próprio, com o NOSSO esqueleto e as mesmas
+ * animações do de sempre (glb.py com GLB_CORPO=<corpo>, em quarto3d/meshy/coelhos/). Com a pintura original do modelo: a troca
+ * de cor do de sempre lê as alturas da malha do mascote, e as dos outros corpos são outras. Sem o arquivo, o de sempre.
+ */
+const doCorpo = new Map<string, Promise<GLTF>>();
+export function carregarCoelhoDoCorpo(corpo: string): Promise<GLTF> {
+  let p = doCorpo.get(corpo);
+  if (!p) {
+    p = novoCarregador()
+      .loadAsync(`${import.meta.env.BASE_URL}quarto3d/meshy/coelhos/${corpo}.glb`)
+      .catch(() => (corpo === 'mascote' ? carregarCoelho() : carregarCoelhoDoCorpo('mascote')));
+    doCorpo.set(corpo, p);
+  }
+  return p;
+}
+
+/** O corpo do coelho de um avatar (a receita, ou o pronto pela sugestão dele); sem nada, o mascote. */
+export function corpoDoAvatar(avatar: AvatarDoJogo): Corpo {
+  if (typeof avatar === 'string') return lerCodigo(avatar)?.corpo ?? 'mascote';
+  if (typeof avatar === 'number') return PRESETS[avatar]?.corpo ?? 'mascote';
+  return 'mascote';
+}
+
+let meuCorpo: Promise<Corpo> | null = null;
+/** O corpo do MEU coelho (uma pergunta por página; sem sessão, o mascote). */
+export function meuCorpoDoCoelho(): Promise<Corpo> {
+  const teste = import.meta.env.DEV ? (window as { coelhoAvatarDoTeste?: number | string }).coelhoAvatarDoTeste : undefined;
+  if (teste !== undefined) return Promise.resolve(corpoDoAvatar(teste));
+  if (!loadToken()) return Promise.resolve('mascote');
+  if (!meuCorpo)
+    meuCorpo = api<User>('/api/me').then(
+      (u) => corpoDoAvatar(u.coelho ?? u.avatarPronto),
+      () => {
+        meuCorpo = null;
+        return 'mascote' as Corpo;
+      },
+    );
+  return meuCorpo;
+}
+
+/** O material de quem tem a pintura própria (os corpos da Meshy): a textura como veio, com a luz de ambiente; não troca cor. */
+function materialOriginal(base: THREE.MeshStandardMaterial): MaterialDoCoelho {
+  const m = base.clone();
+  m.roughness = 0.85;
+  m.metalness = 0;
+  m.envMap = ambienteDoCoelho();
+  m.envMapIntensity = 0.55;
+  const uOpaco = { value: 1 };
+  m.transparent = true;
+  m.onBeforeCompile = (s) => {
+    s.uniforms.uOpaco = uOpaco;
+    s.fragmentShader = s.fragmentShader
+      .replace('#include <common>', '#include <common>\nuniform float uOpaco;')
+      .replace('#include <alphatest_fragment>', '#include <alphatest_fragment>\ndiffuseColor.a *= uOpaco;');
+  };
+  return { m, uPelo: { value: new THREE.Color() }, uTrocaPelo: { value: 0 }, uRoupa: { value: new THREE.Color() }, uOpaco, pintar: () => undefined };
 }
 
 export interface MaterialDoCoelho {
@@ -306,7 +366,13 @@ export interface CoelhoCopiado {
  */
 export function copiarCoelho(
   g: GLTF,
-  { altura, sombras = false, cores = CORES_DO_MASCOTE, contorno = true }: { altura: number; sombras?: boolean; cores?: CoresDoCoelho; contorno?: boolean },
+  {
+    altura,
+    sombras = false,
+    cores = CORES_DO_MASCOTE,
+    contorno = true,
+    original = false,
+  }: { altura: number; sombras?: boolean; cores?: CoresDoCoelho; contorno?: boolean; original?: boolean },
 ): CoelhoCopiado {
   const corpo = SkeletonUtils.clone(g.scene);
   const caixa = new THREE.Box3().setFromObject(corpo);
@@ -322,7 +388,7 @@ export function copiarCoelho(
       if (!base) base = m.material as THREE.MeshStandardMaterial;
     }
   });
-  const material = materialDoCoelho(base ?? new THREE.MeshStandardMaterial(), cores);
+  const material = original ? materialOriginal(base ?? new THREE.MeshStandardMaterial()) : materialDoCoelho(base ?? new THREE.MeshStandardMaterial(), cores);
   const doContorno = contorno ? materialDoContorno(material.uOpaco) : null;
   for (const m of malhas) {
     m.material = material.m;

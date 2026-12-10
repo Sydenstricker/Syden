@@ -93,6 +93,7 @@ export function Quarto3D({
           },
           agora.current.avatar !== undefined ? m.coresDoAvatar(agora.current.avatar) : undefined,
           tema,
+          agora.current.avatar !== undefined ? m.corpoDoAvatar(agora.current.avatar) : undefined,
         );
         criada.definirNoite(agora.current.noite);
         criada.definirEstado(agora.current.estado);

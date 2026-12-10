@@ -59,7 +59,7 @@ export function QuartoComEstilo({
     window.addEventListener('syden:quarto3d-tema', ouvir);
     return () => window.removeEventListener('syden:quarto3d-tema', ouvir);
   }, []);
-  const NOMES_DOS_TEMAS: Record<string, string> = { classico: t('Clássico'), colorido: t('Colorido') };
+  const NOMES_DOS_TEMAS: Record<string, string> = { classico: t('Clássico'), colorido: t('Colorido'), meshy: 'Meshy' };
   const nomeDoTema = `${t('Móveis')}: ${NOMES_DOS_TEMAS[tema] ?? tema}`;
   const proximoTema = () => escolherTema(ORDEM_DOS_TEMAS[(ORDEM_DOS_TEMAS.indexOf(tema as (typeof ORDEM_DOS_TEMAS)[number]) + 1) % ORDEM_DOS_TEMAS.length]);
   return (

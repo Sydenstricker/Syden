@@ -12,6 +12,7 @@ from PIL import Image
 from scipy import ndimage
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
+NEUTROS = {'fone'}
 acc = sys.argv[1]; corpos = sys.argv[2:] or ['mascote', 'orelha-caida', 'musculoso', 'mascote-f-moletom', 'musculoso-f-curta']
 
 def matiz_sat_lum(a):
@@ -33,6 +34,19 @@ for corpo in corpos:
         op = a[..., 3] > 20
         if not op.any(): continue
         h, s, l = matiz_sat_lum(a)
+        if acc in NEUTROS:
+            # O ACESSÓRIO CINZA (o fone, 09/12/2026): não há matiz dominante. Fica o que é cinza ou escuro (o plástico, o
+            # contorno) e não é pelo (claro) nem pele/orelha (rosado saturado), nos pedaços de 6 px ou mais.
+            cinza = op & (s < 0.3) & (l < 0.8)
+            rot, n = ndimage.label(cinza, structure=np.ones((3, 3)))
+            tam = np.bincount(rot.ravel()); tam[0] = 0
+            fica = np.isin(rot, [k for k in range(1, n + 1) if tam[k] >= 6])
+            sai = op & ~fica
+            if sai.any():
+                a[sai] = 0
+                Image.fromarray(a).save(f)
+                print(os.path.relpath(f, AQUI), int(sai.sum()), 'px fora do acessório')
+            continue
         colorido = op & (s > 0.25) & (l > 0.12) & (h >= 0)
         if not colorido.any(): continue
         # o matiz dominante, pela média circular dos pixels coloridos

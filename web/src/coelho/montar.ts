@@ -130,9 +130,10 @@ async function montar(receita: Receita, anim: Animacao, dir: Direcao, k: number)
   c.width = c.height = L;
   const g = c.getContext('2d')!;
   g.putImageData(quadro, 0, 0);
-  // a bandana antes do boné (o boné fica por cima, como no criador)
+  // a bandana, os óculos e por cima o da cabeça (a aba do boné e as conchas do fone cobrem a haste)
   for (const [acc, cor] of [
     [receita.pescoco, receita.pescocoCor],
+    [receita.rosto, receita.rostoCor],
     [receita.cabeca, receita.cabecaCor],
   ] as const) {
     if (!acc) continue;

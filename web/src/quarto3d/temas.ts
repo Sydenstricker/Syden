@@ -86,6 +86,8 @@ export interface Tema {
      */
     vao?: { cortina: number; folhas: number };
     cortina?: Parte;
+    /** A janela é um OBJETO na frente da parede inteira (o tema meshy: o modelo da Meshy), e não uma peça de parede com vão. */
+    janelaObjeto?: string;
     /** A cor média do reboco, contra a qual a cor do Cômodo é tirada. */
     base: [number, number, number];
     topo: string;
@@ -320,7 +322,61 @@ export const TEMAS: Record<string, Tema> = {
   },
 };
 
-export const ORDEM_DOS_TEMAS = ['classico', 'colorido'] as const;
+/**
+ * O TEMA DA MESHY (piloto de 09/12/2026, "o 3D tem de ser uma extensão do 2D"): os móveis e os objetos da parede gerados na
+ * Meshy A PARTIR DOS SPRITES do quarto 2D (as fotos de entrada saem de para_meshy_moveis.py; o tamanho e a textura, de
+ * meshy_para_o_quarto.py, os dois em e2e/pixel-art/personagem/blender/camadas/). O que ainda não tem modelo (o tapete, a
+ * caminha do gato, a pintura, a janela, as paredes e o chão) fica o do clássico.
+ */
+const M = 'meshy/';
+const CLASSICO = TEMAS.classico;
+// medido nas fotos (e2e/acabamento-3d.mjs com MESHY=1): na altura "de verdade" as peças saíam menores que as do clássico
+const E = 1.3;
+TEMAS.meshy = {
+  ...CLASSICO,
+  id: 'meshy',
+  // a parede do quarto 2D (o reboco creme, o rodapé e a cornija escura), feita por parede_do_quarto.py, sem as luzinhas
+  parede: { ...CLASSICO.parede, reta: M + 'parede', base: [236, 222, 196], topo: '#5c3c2c', janelaObjeto: M + 'janela' },
+  luzinhas: false,
+  moveis: {
+    ...CLASSICO.moveis,
+    cama: { arquivo: M + 'cama', encostar: true, cabe: 'encher' },
+    // os outros já vêm na altura do quarto (meshy_para_o_quarto.py) e ficam como são ('livre'): encaixados à força no pé do
+    // pixel, a mesa e o abajur saíam pequenos (o pé deles no 2D é mais raso que o modelo) e o guarda-roupa, alto demais
+    'guarda-roupa': { arquivo: M + 'guarda-roupa', encostar: true, cabe: 'livre', escala: 1.15 },
+    // a lâmpada é parte do modelo: a luz do abajur nasce no alto dele (uma parte vazia, só com a luz)
+    abajur: { arquivo: M + 'abajur', encostar: true, cabe: 'livre', escala: E, partes: [{ arquivo: 'codigo:luz', dy: 1.05, luz: true }] },
+    mesa: { arquivo: M + 'mesa', encostar: true, cabe: 'livre', escala: E, tampo: 0.56 },
+    poltrona: { arquivo: M + 'poltrona', cabe: 'livre', escala: E, pose: 'poltrona', assento: 0.36, avanco: 0.08 },
+    pufe: { arquivo: M + 'pufe', cabe: 'livre', escala: E, pose: 'sentado', assento: 0.95 },
+    'planta-alta': { arquivo: M + 'planta-alta', cabe: 'livre', escala: E },
+    'planta-baixa': { arquivo: M + 'planta-baixa', cabe: 'livre', escala: E },
+    ventilador: { arquivo: M + 'ventilador', cabe: 'livre', escala: E },
+  },
+  cadeira: { arquivo: M + 'cadeira', escala: E, pose: 'computador', assento: 0.4, avanco: 0.02 },
+  naParede: {
+    ...CLASSICO.naParede,
+    quadro: { arquivo: M + 'quadro' },
+    fone: { arquivo: M + 'fone' },
+    cortica: { arquivo: M + 'cortica' },
+    prateleira: { arquivo: M + 'prateleira' },
+    trofeus: { arquivo: M + 'trofeus' },
+    relogio: { arquivo: M + 'relogio' },
+    violao: { arquivo: M + 'violao' },
+    neon: { arquivo: M + 'neon' },
+    porta: { arquivo: M + 'porta' },
+    'prateleira-bar': { arquivo: M + 'prateleira-bar' },
+    'prateleira-snacks': { arquivo: M + 'prateleira-snacks' },
+  },
+  deCima: {
+    ...CLASSICO.deCima,
+    pipoca: { arquivo: M + 'pipoca', alto: 0.32 },
+    salgadinho: { arquivo: M + 'salgadinho', alto: 0.3 },
+    videogame: { arquivo: M + 'videogame', alto: 0.2 },
+  },
+};
+
+export const ORDEM_DOS_TEMAS = ['classico', 'colorido', 'meshy'] as const;
 const CHAVE = 'syden:quarto3d-tema';
 
 /** O tema escolhido NESTE aparelho (por enquanto: a arrumação mora no servidor, o tema ainda não). */

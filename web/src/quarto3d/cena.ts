@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { carregarCoelho, CORES_DO_MASCOTE, copiarCoelho, type CoelhoCopiado, type CoresDoCoelho } from '../coelho3d';
+import { AcabamentoSyden, acabamentoLigado, lerAcabamento } from '../acabamento3d';
+import { carregarCoelho, carregarCoelhoDoCorpo, CORES_DO_MASCOTE, copiarCoelho, meuCorpoDoCoelho, type CoelhoCopiado, type CoresDoCoelho } from '../coelho3d';
 import { FUNCAO_DA_PAREDE, FUNCAO_DO_MOVEL, N, noMundo, type ArrumacaoDoPixel, type NaParedeNoMundo, type QuartoNoMundo } from './arrumacao';
 import { TEMAS, type Parte, type PecaDaParede, type PecaDoTema, type Tema } from './temas';
 import { cenaPodeDesenhar, esperarParaDesenhar } from '../CenaGuardada';
@@ -49,7 +50,8 @@ const PALETA_KENNEY: Record<string, string> = {
 };
 const ehKenney = (nome: string) => nome.startsWith('kenney/');
 const ehNosso = (nome: string) => nome.startsWith('feitos/');
-const ehGlb = (nome: string) => nome.startsWith('kenney/') || nome.startsWith('comida/') || ehNosso(nome);
+const ehMeshy = (nome: string) => nome.startsWith('meshy/');
+const ehGlb = (nome: string) => nome.startsWith('kenney/') || nome.startsWith('comida/') || ehNosso(nome) || ehMeshy(nome);
 /**
  * OS MODELOS NOSSOS (24/11/2026), feitos por script no Blender (web/scripts/modelos/salao-quarto/), em quarto3d/feitos/: o que
  * antes era feito por código aqui (o fone, a cortiça, o troféu, o violão, o relógio, o ventilador com a hélice que gira, a
@@ -147,6 +149,8 @@ interface Alvo {
 
 export class CenaDoQuarto3D {
   private renderer: THREE.WebGLRenderer;
+  /** o acabamento do Syden (o piloto de 09/12/2026: degraus, contorno, pixel e paleta do 2D), ou null */
+  private acabamento: AcabamentoSyden | null = null;
   private cena = new THREE.Scene();
   private camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
   private ceu = new THREE.HemisphereLight('#fffaf0', '#c9a88a', 1.7);
@@ -200,6 +204,8 @@ export class CenaDoQuarto3D {
     private opcoes: OpcoesDoQuarto3D,
     private cores: CoresDoCoelho = CORES_DO_MASCOTE,
     tema = 'classico',
+    /** O corpo do coelho (na visita, o de quem mora); sem ele, o meu. Só o tema da Meshy tem um modelo por corpo. */
+    private corpo?: string,
   ) {
     this.tema = TEMAS[tema] ?? TEMAS.classico;
     this.renderer = new THREE.WebGLRenderer({
@@ -215,6 +221,8 @@ export class CenaDoQuarto3D {
     this.calmo = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     this.renderer.shadowMap.enabled = this.sombras;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    const acabamento = lerAcabamento();
+    if (acabamentoLigado(acabamento)) this.acabamento = new AcabamentoSyden(this.renderer, acabamento);
     const canvas = this.renderer.domElement;
     canvas.className = 'quarto3d-tela';
     caixa.appendChild(canvas);
@@ -265,7 +273,7 @@ export class CenaDoQuarto3D {
     for (const n of [...nomes]) if (n.startsWith('codigo:')) nomes.delete(n);
     const nossos = [...NOSSOS.map((n) => 'feitos/' + n), ...NOSSOS_DO_TEMA.map((n) => `feitos/${n}-${tema.id}`)];
     const [g] = await Promise.all([
-      carregarCoelho(),
+      this.tema.id === 'meshy' ? (this.corpo ? Promise.resolve(this.corpo) : meuCorpoDoCoelho()).then(carregarCoelhoDoCorpo) : carregarCoelho(),
       ...[...nomes].map(modelo),
       ...nossos.map((n) =>
         modelo(n).then(
@@ -398,7 +406,8 @@ export class CenaDoQuarto3D {
   private medir() {
     const w = Math.max(1, this.caixa.clientWidth);
     const h = Math.max(1, this.caixa.clientHeight);
-    this.renderer.setSize(w, h, false);
+    if (this.acabamento) this.acabamento.medir(w, h);
+    else this.renderer.setSize(w, h, false);
     const a = w / h;
     // o quarto inteiro (o chão e as duas paredes) cabendo na caixa quadrada da home
     const meia = a >= 1 ? 6.1 : 6.1 / a;
@@ -529,7 +538,7 @@ export class CenaDoQuarto3D {
 
   /** O tamanho de base de um arquivo: o do Kenney é outro. */
   private escalaDe(nome: string) {
-    return ehNosso(nome) ? 1 : ehGlb(nome) ? K : this.tema.escala;
+    return ehNosso(nome) || ehMeshy(nome) ? 1 : ehGlb(nome) ? K : this.tema.escala;
   }
 
   /** A peça no tamanho do pacote, centrada na própria pegada e com a base em y = 0 (ou um objeto feito por código). */
@@ -694,7 +703,11 @@ export class CenaDoQuarto3D {
     const tema = this.tema;
     const j = this.mundo.janela;
     // a janela em arco, redonda ou com floreira: o modelo nosso na frente da parede inteira (o vão do pacote é retangular)
-    const nossa = JANELAS_NOSSAS.includes(j.tipo) ? this.feitos.get(`feitos/janela-${j.tipo}-${tema.id}`) : undefined;
+    const nossa = tema.parede.janelaObjeto
+      ? await modelo(tema.parede.janelaObjeto).catch(() => undefined)
+      : JANELAS_NOSSAS.includes(j.tipo)
+        ? this.feitos.get(`feitos/janela-${j.tipo}-${tema.id}`)
+        : undefined;
     for (const t of this.mundo.trechos) {
       const temJanela = j.parede === t.parede && Math.abs(j.recuo - t.recuo) < 0.01 && j.a > t.de && j.a < t.ate;
       if (temJanela && nossa) {
@@ -792,7 +805,10 @@ export class CenaDoQuarto3D {
     });
     const caixa = new THREE.Box3().setFromObject(o);
     const largura = caixa.max.x - caixa.min.x;
-    o.scale.setScalar(Math.min(1.3, (j.largura * 0.9) / largura));
+    // o modelo da Meshy vem com a base em y = 0 e as costas no meio: centrado na altura, encostado na parede
+    const esc = Math.min(1.3, (j.largura * 0.9) / largura);
+    if (this.tema.parede.janelaObjeto) o.position.set(0, (-(caixa.min.y + caixa.max.y) / 2) * esc, -caixa.min.z * esc);
+    o.scale.setScalar(esc);
     const jan = new THREE.Group().add(o);
     this.porNaParede(jan, j.parede, j.a, j.recuo + 0.24, ALTURA_DA_JANELA);
     jan.userData.funcao = 'janela';
@@ -1288,7 +1304,7 @@ export class CenaDoQuarto3D {
   }
 
   private montarCoelho(g: GLTF) {
-    const copia = copiarCoelho(g, { altura: ALTURA_DO_COELHO, sombras: true, cores: this.cores });
+    const copia = copiarCoelho(g, { altura: ALTURA_DO_COELHO, sombras: true, cores: this.cores, original: this.tema.id === 'meshy' });
     const corpo = new THREE.Group().add(copia.corpo);
     const raiz = new THREE.Group().add(corpo);
     const casa = this.livreMaisPerto(N / 2 + 0.5, N / 2 + 1.5, this.ocupadas()) ?? [4, 5];
@@ -1779,7 +1795,8 @@ export class CenaDoQuarto3D {
         if (h.oscila && h.cabeca) h.cabeca.rotation.y = Math.sin(this.tempoDaHelice * 0.7) * 0.6;
       }
     }
-    this.renderer.render(this.cena, this.camera);
+    if (this.acabamento) this.acabamento.render(this.cena, this.camera);
+    else this.renderer.render(this.cena, this.camera);
     this.desenhados++;
     this.tempos.push(performance.now() - agora);
     if (this.tempos.length > 60) this.tempos.shift();
@@ -1795,4 +1812,4 @@ function lerSombras(): boolean {
 }
 
 // O que a caixa React (Quarto3D.tsx) pede desta parte: as cores vêm junto do three.js, no mesmo pedaço.
-export { coresDoAvatar, minhasCoresDoCoelho } from '../coelho3d';
+export { coresDoAvatar, corpoDoAvatar, minhasCoresDoCoelho } from '../coelho3d';
