@@ -3249,7 +3249,9 @@ qual — o sinal de que havia escolha demais. O que saiu, e por quê:
   `web/src/sondaDoCodificador.ts` (carregado só aí) mede no próprio computador, numa ligação de vídeo que não sai da página,
   cada combinação do H.264 (high, main, baseline e baseline restrito em 720p; high em 1080p; high com duas versões ao mesmo
   tempo), ~2,5 s cada, e manda ao diário "sonda do H.264 (<placa pelo WebGL>): high 720 N q/s placa · …" e os nomes dos
-  codificadores. Medido na RTX 3070: tudo pela placa, menos o baseline restrito (processador). Com a resposta de uma AMD,
+  codificadores. Medido na RTX 3070: tudo pela placa, menos o baseline restrito (processador). **Desde 11/12/2026 a sonda roda depois de QUALQUER troca para VP8** (também a pedida por quem
+  assiste, que no caso do Mateus chegou antes e a sonda nunca rodou) e quando a tela já nasce em VP8 pela lembrança, uma vez por
+  semana por aparelho (`sondaPendente` em trocaDoCodec.ts); se falhar, o diário diz por quê. Com a resposta de uma AMD,
   decidir se ela pede outro perfil (o main, uma versão só) ou fica no VP8. Não
   conferido: o "parar compartilhamento" da barra do navegador depois de uma troca, e a troca com o filtro de HDR ligado.
 - **O RETRATO E A RECONEXÃO (30/11/2026, o mesmo caso).** Aos 60 s e aos 5 min de cada transmissão, o diário ganha um

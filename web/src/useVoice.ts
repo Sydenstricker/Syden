@@ -281,7 +281,7 @@ function erroDaTransmissao(error: unknown) {
 import { criarVigiaDePicote } from './vigiaDePicote';
 import { definirPing, pingDoRelatorio } from './ping';
 import { preferirH264DaPlaca } from './perfilDoH264';
-import { codecDaProximaTela, lembrarPlacaSemQuadros, lembrarSoVp8, pedidoValido, TOPICO_DA_TROCA } from './trocaDoCodec';
+import { codecDaProximaTela, lembrarPlacaSemQuadros, lembrarSoVp8, pedidoValido, sondaPendente, TOPICO_DA_TROCA } from './trocaDoCodec';
 
 // O H.264 baseline sai pelo processador; com main ou high, a placa codifica (ver perfilDoH264.ts).
 preferirH264DaPlaca();
@@ -297,6 +297,24 @@ function reportProblem(
 ) {
   const onde = ondeRoda(navigator.userAgent, desktopBridge !== undefined);
   void api('/api/client-errors', { method: 'POST', body: { kind, message, onde } }).catch(() => {});
+}
+
+/**
+ * A SONDA DO H.264 (sondaDoCodificador.ts), carregada só aqui: ~4 s depois, com a placa já livre, mede o que funciona NESTE
+ * computador e conta ao diário. Uma vez por semana por aparelho (sondaPendente). Se falhar, o diário diz por quê.
+ */
+function sondarSeFaltar() {
+  if (!sondaPendente(Date.now())) return;
+  setTimeout(() => {
+    void import('./sondaDoCodificador')
+      .then(async ({ linhasDaSonda, nomeDaPlaca, sondarCodificador }) => {
+        const placa = nomeDaPlaca();
+        for (const linha of linhasDaSonda(placa, await sondarCodificador())) reportProblem('transmissão', linha);
+      })
+      .catch((erro: unknown) => {
+        reportProblem('transmissão', `sonda do H.264 falhou: ${erro instanceof Error ? erro.message : String(erro)}`.slice(0, 200));
+      });
+  }, 4000);
 }
 
 /**
@@ -1911,6 +1929,8 @@ export function useVoice(socket: Socket | null) {
           // Alguém desta sessão não abriu o H.264 há pouco (trocaDoCodec.ts): a tela já sai em VP8, sem os 12 s pretos.
           const codec = codecDaProximaTela(escolhido, Date.now());
           codecDaTelaRef.current = codec;
+          // Nasceu em VP8 pela lembrança (a placa que não entregou quadro, ou quem assistia que não abria): a sonda mede o H.264.
+          if (codec === 'vp8' && escolhido !== 'vp8') sondarSeFaltar();
           const opcoes = {
             // valem só para a faixa de SOM da tela (a de imagem não as lê)
             ...SOM_DA_TELA,
@@ -2036,6 +2056,7 @@ export function useVoice(socket: Socket | null) {
             });
           }
           reportProblem('transmissão', `tela trocada de ${antes ?? '?'} para VP8: ${porque} · ${onde()}`.slice(0, 200));
+          sondarSeFaltar();
         } catch (erro) {
           reportProblem('transmissão', `a troca para VP8 falhou: ${erro instanceof Error ? erro.message : String(erro)} · ${onde()}`.slice(0, 200));
         } finally {
@@ -2364,16 +2385,6 @@ export function useVoice(socket: Socket | null) {
             const codificador = [...codecs.values()].join('/') || codecDaTelaRef.current || '?';
             if (trocarTelaParaVp8Ref.current(`o codificador (${codificador}) não entregou nenhum quadro em ${Math.round(decorrido)} s`)) {
               lembrarPlacaSemQuadros(Date.now());
-              // A SONDA (sondaDoCodificador.ts): com a placa já livre, mede o que funciona NESTE computador e conta ao diário,
-              // para o próximo caso de placa AMD (ou outra) chegar com a resposta. Carregada só aqui.
-              setTimeout(() => {
-                void import('./sondaDoCodificador')
-                  .then(async ({ linhasDaSonda, nomeDaPlaca, sondarCodificador }) => {
-                    const placa = nomeDaPlaca();
-                    for (const linha of linhasDaSonda(placa, await sondarCodificador())) reportProblem('transmissão', linha);
-                  })
-                  .catch(() => {});
-              }, 4000);
             }
           }
         }

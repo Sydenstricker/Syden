@@ -11,6 +11,8 @@ import {
   pedidoValido,
   PLACA_SEM_QUADROS_MS,
   SO_VP8_MS,
+  SONDA_A_CADA_MS,
+  sondaPendente,
   valeAPenaPedir,
 } from '../src/trocaDoCodec.js';
 
@@ -65,5 +67,18 @@ describe('a troca do codec da tela', () => {
     assert.equal(codecDaProximaTela('h264', 1000 + PLACA_SEM_QUADROS_MS + 1), 'h264');
     delete (globalThis as { localStorage?: unknown }).localStorage;
     assert.equal(codecDaProximaTela('h264', 2000), 'h264', 'sem localStorage, nada lembrado');
+  });
+  // A SONDA (11/12/2026): depois de qualquer troca, uma vez por semana por aparelho; sem localStorage, nunca (não repetiria a cada tela).
+  it('a sonda roda uma vez por semana em cada aparelho', () => {
+    const guardado = new Map<string, string>();
+    (globalThis as { localStorage?: unknown }).localStorage = {
+      getItem: (k: string) => guardado.get(k) ?? null,
+      setItem: (k: string, v: string) => void guardado.set(k, v),
+    };
+    assert.equal(sondaPendente(1000), true);
+    assert.equal(sondaPendente(2000), false, 'a segunda troca seguida não roda de novo');
+    assert.equal(sondaPendente(1000 + SONDA_A_CADA_MS + 1), true);
+    delete (globalThis as { localStorage?: unknown }).localStorage;
+    assert.equal(sondaPendente(Date.now()), false);
   });
 });

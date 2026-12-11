@@ -72,6 +72,26 @@ function placaSemQuadros(agora: number): boolean {
 }
 
 /**
+ * A SONDA DO H.264 (sondaDoCodificador.ts) roda uma vez por semana em cada aparelho, depois de QUALQUER troca para VP8 (a da
+ * placa que não entrega quadro E a pedida por quem assiste) e quando a tela já nasce em VP8 pela lembrança. Até 11/12/2026 ela
+ * só rodava na primeira: no caso do Mateus, quem assistia pediu a troca antes, e a sonda nunca rodou.
+ */
+const CHAVE_DA_SONDA = 'syden.sondaH264';
+export const SONDA_A_CADA_MS = 7 * 24 * 60 * 60_000;
+
+/** Se a sonda deve rodar agora (e, se sim, já marca: duas trocas seguidas não a rodam duas vezes). */
+export function sondaPendente(agora: number): boolean {
+  try {
+    const quando = Number(localStorage.getItem(CHAVE_DA_SONDA));
+    if (quando > 0 && agora - quando < SONDA_A_CADA_MS) return false;
+    localStorage.setItem(CHAVE_DA_SONDA, String(agora));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * O codec com que a próxima tela sai: o escolhido, ou VP8 se alguém da sala já não abriu o H.264, ou se a placa deste
  * aparelho já não entregou quadro nenhum.
  */
