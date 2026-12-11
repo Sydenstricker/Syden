@@ -233,6 +233,11 @@ export function varrerTextos(raiz = 'web/src') {
       const linhas = texto.split('\n');
       const linhaDe = (indice) => texto.slice(0, indice).split('\n').length;
 
+      // Onde há comentário de bloco (`/* … */` e o `{/* … */}` do JSX): a citação de um relato dentro de um comentário de várias
+      // linhas não vai para a tela, e só a primeira linha começava com a marca (11/12/2026).
+      const comentarios = [...texto.matchAll(/\/\*[\s\S]*?\*\//g)].map((c) => [c.index, c.index + c[0].length]);
+      const emComentario = (i) => comentarios.some(([a, b]) => i >= a && i < b);
+
       const vistos = new Set();
       for (const [regex, tipo] of [
         [ATRIBUTOS, 'atributo'],
@@ -284,6 +289,7 @@ export function varrerTextos(raiz = 'web/src') {
           if (/^(?:Record|Promise|Map|Set|Array|Partial|Readonly|ReturnType)$/.test(conteudo)) continue;
           // Rótulo só de símbolos e números (`⛳ ✓`, `★ 100 m ★`): sem duas letras seguidas, não há palavra para traduzir.
           if (!/[A-Za-zÀ-ú]{2}/.test(conteudo)) continue;
+          if (emComentario(m.index)) continue;
           const linha = linhaDe(m.index);
           const bruta = linhas[linha - 1] ?? '';
           // Comentário não vai para a tela.
