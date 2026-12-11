@@ -141,9 +141,10 @@ const PARECE_FRASE = /\s|[áàâãéêíóôõúüçÁÀÂÃÉÊÍÓÔÕÚÜÇ]|
  *
  * `className=`, `id=`, `href=` e companhia vão para a folha de estilo ou para a rede, não para o olho.
  * Depois de `===` é comparação. Depois de `.`, `[`, `(` ou `,` costuma ser argumento ou chave.
+ * E o nome de classe escolhido num `?:` (`className={jogando ? 'dialog modo-lan jogando' : …}`, 11/12/2026).
  */
 const CONTEXTO_DE_CODIGO =
-  /(?:className|class|id|htmlFor|key|name|type|role|href|src|rel|target|autoComplete|inputMode|accept|method|action|data-[\w-]+|aria-(?:controls|labelledby|describedby|live|hidden))\s*=\s*\{?\s*$|(?:===|!==|==|!=|\bcase\b|\?\?|\|\||&&)\s*$|[.[(,]\s*$|\bvar\(\s*$/;
+  /(?:className|class|id|htmlFor|key|name|type|role|href|src|rel|target|autoComplete|inputMode|accept|method|action|data-[\w-]+|aria-(?:controls|labelledby|describedby|live|hidden))\s*=\s*\{?\s*$|(?:===|!==|==|!=|\bcase\b|\?\?|\|\||&&)\s*$|[.[(,]\s*$|\bvar\(\s*$|className=\{[^{}]*[?:]\s*$/;
 
 /**
  * A forma do literal denuncia: nome-de-classe, chave.com.ponto, endereço, pedaço de template.
@@ -187,7 +188,7 @@ const PEDACO_DE_CLASSE = /^\s+[a-z-]+\s*$|^\s*[a-z-]+\s+$/;
 const PALAVRA_SOLTA = />\s*([A-ZÀ-Ú][A-Za-zÀ-ú]{2,30})\s*</g;
 
 /** O que NÃO se traduz: o nome do produto, e palavras que são as mesmas em toda língua. */
-const NAO_TRADUZ = new Set(['Syden', 'Discord', 'Windows', 'Minecraft', 'GIF', 'PNG', 'JPG', 'WEBP', 'Emojis', 'Soundboard', 'Kalah', 'Oware']);
+const NAO_TRADUZ = new Set(['Syden', 'Discord', 'Windows', 'Minecraft', 'GIF', 'PNG', 'JPG', 'WEBP', 'Emojis', 'Soundboard', 'Kalah', 'Oware', 'Meshy']);
 
 /** Linha de TypeScript, e não de tela: `Promise<T>` casa com a busca de palavra solta, e não é texto. */
 const PARECE_TIPO = /\b(Promise|Array|Record|Map|Set|Partial|Pick|Omit)\s*</;
@@ -286,7 +287,8 @@ export function varrerTextos(raiz = 'web/src') {
           const linha = linhaDe(m.index);
           const bruta = linhas[linha - 1] ?? '';
           // Comentário não vai para a tela.
-          if (/^\s*(\/\/|\*|\/\*)/.test(bruta)) continue;
+          // Comentário de JSX também: `{/* … */}` (11/12/2026).
+          if (/^\s*(\/\/|\*|\/\*|\{\/\*)/.test(bruta)) continue;
           if (tipo === 'palavra' && PARECE_TIPO.test(bruta)) continue;
           // A busca de frase e a de palavra se sobrepõem num texto de uma palavra só; contar duas
           // vezes inflaria a dívida e faria a catraca pedir para baixar um número que nunca desce.
