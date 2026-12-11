@@ -85,7 +85,19 @@ def soltos(a):
     if n <= 1: return 0
     tam = np.bincount(rot.ravel()); tam[0] = 0
     tam = tam.copy(); tam[tam >= 40] = 0; tam[np.argmax(np.bincount(rot.ravel())[1:]) + 1] = 0
-    return int(tam.sum())  # (pedaço solto de 40 px ou mais é do corpo, com um vão: o tênis do musculoso; ver limpar-soltos.py)
+    return tam[rot] > 0  # (pedaço solto de 40 px ou mais é do corpo, com um vão: o tênis do musculoso; ver limpar-soltos.py)
+
+# O QUE SE REPETE É DESENHO (11/12/2026): a sujeira do PixelLab muda de lugar de um quadro para outro; a sola do tênis no pé
+# esticado do sofá, a ponta do contorno da orelha e o detalhe pequeno da roupa ficam no mesmo lugar o quadro inteiro. Quadro a
+# quadro, a auditoria marcava os dois iguais (285 marcas, quase todas assim; a limpeza teria tirado o tênis). Numa direção com
+# vários quadros, o pixel marcado só conta se NÃO aparece marcado, no mesmo lugar com 1 px de folga, em metade ou mais dos
+# outros quadros. Pose de um quadro só (os estados) continua quadro a quadro.
+def so_o_que_muda(mascaras):
+    n = len(mascaras)
+    if n < 3 or len({m.shape for m in mascaras}) > 1: return mascaras
+    perto = [ndimage.binary_dilation(m, structure=np.ones((3, 3), bool)) for m in mascaras]
+    soma = np.sum(perto, axis=0)
+    return [m & ((soma - p) < (n - 1) / 2) for m, p in zip(mascaras, perto)]
 
 def ler_pasta(pasta, d):
     if not os.path.isdir(pasta): return []
@@ -147,9 +159,13 @@ for corpo in CORPOS:
             H = max(a.shape[0] for a in fs)
             topo = [int(np.nonzero((a[..., 3] > 0).any(1))[0].min()) + (H - a.shape[0]) // 2 for a in fs]
             linha = []
+            # as marcas de sujeira de cada quadro, e só o que muda de lugar entre os quadros (so_o_que_muda)
+            m_soltos = so_o_que_muda([soltos(a) | fora_do_contorno(a) for a in fs])
+            m_toco = so_o_que_muda([toco_por_fora(a) for a in fs])
+            m_cinza = so_o_que_muda([cinza_no_pelo(a) for a in fs])
             for k, (a, m) in enumerate(zip(fs, mapas)):
                 nome = f'{corpo}/{chave}/{d}-{k}' if tipo != 'estado' else f'{corpo}/{chave}/{d}'
-                s = soltos(a) + int(fora_do_contorno(a).sum())
+                s = int(m_soltos[k].sum())
                 r_, g_, b_ = a[..., 0].astype(int), a[..., 1].astype(int), a[..., 2].astype(int)
                 yy = np.nonzero((a[..., 3] > 20).any(1))[0]; metade = np.zeros(a.shape[:2], bool); metade[:yy.min() + (yy.max() - yy.min()) // 2] = True
                 bri = (a[..., 3] > 20) & (((g_ > r_ + 3) & (0.299 * r_ + 0.587 * g_ + 0.114 * b_ > 140)) | ((r_ > 200) & (g_ > 170) & (b_ < 140)) | ((r_ > 238) & (g_ > 238) & (b_ > 238) & metade))
@@ -158,7 +174,7 @@ for corpo in CORPOS:
                 if bri.sum() and (corpo != 'mascote' or qual == 'cena'): marcas.append(f'{nome}: {int(bri.sum())} px com cor de brilho (efeito do PixelLab)')
                 if s: marcas.append(f'{nome}: {s} px soltos')
                 # 6. o toco de qualquer tom por fora do traço e o cinza neutro sozinho no pelo (tocos.py; o mascote também)
-                t_ = int(toco_por_fora(a).sum()); c_ = int(cinza_no_pelo(a).sum())
+                t_ = int(m_toco[k].sum()); c_ = int(m_cinza[k].sum())
                 if t_: marcas.append(f'{nome}: {t_} px de toco por fora do contorno')
                 if c_: marcas.append(f'{nome}: {c_} px de cinza neutro no pelo')
                 viz = [topo[j] for j in (k - 1, k + 1) if 0 <= j < len(fs)]
