@@ -92,6 +92,8 @@ def soltos(a):
 # quadro, a auditoria marcava os dois iguais (285 marcas, quase todas assim; a limpeza teria tirado o tênis). Numa direção com
 # vários quadros, o pixel marcado só conta se NÃO aparece marcado, no mesmo lugar com 1 px de folga, em metade ou mais dos
 # outros quadros. Pose de um quadro só (os estados) continua quadro a quadro.
+MINIMO_PX = 3
+
 def so_o_que_muda(mascaras):
     n = len(mascaras)
     if n < 3 or len({m.shape for m in mascaras}) > 1: return mascaras
@@ -172,11 +174,12 @@ for corpo in CORPOS:
                 bri = brilho_de_verdade(a, bri)  # o brilho do olho aberto e a página do livro são do desenho (tocos.py)
                 # (o mascote fica de fora dos brilhos nas 4 de sempre, aprovadas)
                 if bri.sum() and (corpo != 'mascote' or qual == 'cena'): marcas.append(f'{nome}: {int(bri.sum())} px com cor de brilho (efeito do PixelLab)')
-                if s: marcas.append(f'{nome}: {s} px soltos')
+                # (11/12/2026, decisão dele: 1 e 2 px são ruído que não vale olhar; as marcas começam em MINIMO_PX)
+                if s >= MINIMO_PX: marcas.append(f'{nome}: {s} px soltos')
                 # 6. o toco de qualquer tom por fora do traço e o cinza neutro sozinho no pelo (tocos.py; o mascote também)
                 t_ = int(m_toco[k].sum()); c_ = int(m_cinza[k].sum())
-                if t_: marcas.append(f'{nome}: {t_} px de toco por fora do contorno')
-                if c_: marcas.append(f'{nome}: {c_} px de cinza neutro no pelo')
+                if t_ >= MINIMO_PX: marcas.append(f'{nome}: {t_} px de toco por fora do contorno')
+                if c_ >= MINIMO_PX: marcas.append(f'{nome}: {c_} px de cinza neutro no pelo')
                 viz = [topo[j] for j in (k - 1, k + 1) if 0 <= j < len(fs)]
                 if len(viz) == 2 and topo[k] <= min(viz) - 5 and tipo == 'anim': marcas.append(f'{nome}: pico de {min(viz) - topo[k]} px acima dos vizinhos')
                 bracos_para_cima = any(x in chave for x in ('acenando', 'aplaudindo', 'empolgado', 'surpreso'))
