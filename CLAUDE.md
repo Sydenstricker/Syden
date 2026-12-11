@@ -2031,9 +2031,15 @@ ficou combinado:
   montar.mjs): o leque dos aparelhos, saindo da mão, girado pela varrida; com a ILUMINAÇÃO DINÂMICA ligada, também uma lâmpada no
   meio do facho, com o relevo dos móveis (`lampadaDaLanterna`). De noite à toa ele vai para a cama, então a lanterna aparece
   quando ele anda pelo quarto (indo dormir, indo a um móvel clicado) e nos 8 s parado depois de usar uma função. **Têm as poses
-  o mascote, a orelha caída e a forte feminina de regata** (`musculoso-f`; as duas em 10/12/2026, ~100 gerações com as
-  refeitas): corpo sem elas não pega a lanterna (sem CAIR, de propósito: a luz saindo da mão vazia mentiria); os outros pedem
-  ~40 a 50 gerações cada. Nos dois novos, a pose parada parte do PRÓPRIO corpo (estado.mjs com COELHO, sem ORIGEM), e o
+  os 8 corpos**: a orelha caída e a forte feminina de regata em 10/12/2026 (~100 gerações com as refeitas), os outros cinco em
+  11/12/2026 (~250). Corpo novo sem elas não pega a lanterna (sem CAIR, de propósito: a luz saindo da mão vazia mentiria).
+  **AS COSTAS SÃO O PONTO FRACO** (11/12/2026): o nordeste falhou em 5 de 5 corpos (virava de lado, rosto de panda, facho e
+  clarão desenhados); o que deu certo foi refazer SÓ ele com "Seen from BEHIND: the back of the head and the back of the body
+  stay toward the viewer in every frame, the bunny keeps facing away the whole time and never turns around", sem frase de
+  olhos, e no procurando o texto de girar o tronco ("slowly turning the upper body to the left and to the right while holding
+  the small dark flashlight in front of the chest"), sem falar em varrer. Direção boa vira a vizinha espelhada (o andando
+  nordeste de três corpos é o noroeste espelhado; o procurando sudoeste da mascote de moletom comprido, o sudeste). Os ruins
+  ficam em `falhas/costas-11-12*`. Nos corpos novos, a pose parada parte do PRÓPRIO corpo (estado.mjs com COELHO, sem ORIGEM), e o
   procurando de costas-esquerda (noroeste) é o nordeste espelhado: gerado, ele se virava de frente ou desenhava o facho. Na
   orelha caída, o procurando sudeste ficou com 4 quadros (o resto veio com um clarão branco). O PixelLab desenhou efeitos
   inventados na orelha caída (mão vermelha, rabiscos, facho): conferir a folha de cada direção antes de aceitar. A lanterna é cinza NEUTRO e fica fora da troca de paleta do coelho de receita (`coelho-cena.py`). Sem
