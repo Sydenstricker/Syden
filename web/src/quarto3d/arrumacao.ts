@@ -88,10 +88,10 @@ export const ITENS_DA_PAREDE: Record<string, { ocupa: [number, number]; alto: [n
  *  até as pontas da parede (0,04 a 8): o 3D usa só o vão do vidro dela, de 1,4 a 5. */
 export const JANELAS: Record<string, { ocupa: [number, number]; vidro?: [number, number] }> = {
   original: { ocupa: [0.26, 8], vidro: [1.4, 5] },
-  arco: { ocupa: [3.3, 5.3] },
+  arco: { ocupa: [3.37, 5.26] },
   redonda: { ocupa: [3.41, 5.3] },
   floreira: { ocupa: [3.33, 5.3] },
-  cortinas: { ocupa: [2.7, 5.89] },
+  cortinas: { ocupa: [2.56, 6.04] },
 };
 
 /** A altura da parede do pixel art (do chão à cornija, ~190 px) é a do 3D: 1 px vale isto em unidades do 3D. */

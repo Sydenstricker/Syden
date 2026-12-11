@@ -20,7 +20,7 @@ test('a receita: ida e volta, e o que não é coelho não passa', () => {
   assert.equal(lerCodigo('SYD1-' + btoa(JSON.stringify({ c: 'dragao' }))), null, 'corpo que não existe');
   // cor inválida vira a original; acessório que não existe some
   const estranho = lerCodigo('SYD1-' + btoa(JSON.stringify({ c: 'mascote', p: 'red', h: 'coroa', n: 'bandana', nc: '#ABCDEF' })).replace(/=+$/, ''));
-  assert.deepEqual(estranho, { corpo: 'mascote', pelo: null, roupa: null, cabeca: null, cabecaCor: null, pescoco: 'bandana', pescocoCor: '#abcdef' });
+  assert.deepEqual(estranho, { corpo: 'mascote', pelo: null, roupa: null, cabeca: null, cabecaCor: null, pescoco: 'bandana', pescocoCor: '#abcdef', rosto: null, rostoCor: null });
 });
 
 test('guardar o coelho: canônico, com e sem a sugestão, e a foto vai para os anteriores', async () => {

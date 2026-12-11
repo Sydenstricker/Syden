@@ -22308,7 +22308,7 @@ body.arrastando-barra {
   letter-spacing: 0.05em;
   padding: 2px 6px;
   border-radius: 4px;
-  background: var(--bg-tertiary, rgba(127, 127, 127, 0.2));
+  background: var(--bg-raised);
   opacity: 0.85;
 }
 .modo-lan-nota {
@@ -22332,11 +22332,11 @@ body.arrastando-barra {
 }
 .modo-lan-bom {
   font-weight: 600;
-  color: var(--verde, #3ba55c);
+  color: var(--green);
 }
 .modo-lan-ruim {
   font-weight: 600;
-  color: var(--vermelho, #ed4245);
+  color: var(--red);
 }
 .modo-lan-numeros {
   display: grid;

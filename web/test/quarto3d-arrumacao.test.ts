@@ -35,7 +35,7 @@ test('os modelos dos temas existem em web/public/quarto3d/', () => {
     for (const o of Object.values(tema.deCima)) arquivos.add(o.arquivo);
     for (const a of arquivos) {
       if (a.startsWith('codigo:')) continue;
-      const ext = a.startsWith('kenney/') || a.startsWith('comida/') ? '.glb' : '.gltf';
+      const ext = a.startsWith('kenney/') || a.startsWith('comida/') || a.startsWith('meshy/') ? '.glb' : '.gltf';
       assert.doesNotThrow(() => readFileSync(new URL(a + ext, pasta)), `${tema.id}: falta ${a}${ext}`);
     }
   }
