@@ -3,11 +3,14 @@ import { describe, it } from 'node:test';
 import {
   anotarPedido,
   codecDaProximaTela,
+  desmarcarSonda,
   esquecerSoVp8,
   jaPediu,
   lembrarPlacaSemQuadros,
   lembrarSoVp8,
+  motivoDoVp8,
   pedidoAtendido,
+  pedidoEParaMim,
   pedidoValido,
   PLACA_SEM_QUADROS_MS,
   SO_VP8_MS,
@@ -19,12 +22,19 @@ import {
 // A TELA QUE NÃO ABRE EM QUEM ASSISTE (01/12/2026): quem assiste pede VP8, quem transmite troca e lembra.
 describe('a troca do codec da tela', () => {
   it('o pedido só aceita VP8, e limpa o que vem de fora', () => {
-    assert.deepEqual(pedidoValido({ pede: 'vp8', codec: 'H264 64001f', onde: 'Firefox 155' }), { pede: 'vp8', codec: 'H264 64001f', onde: 'Firefox 155' });
+    assert.deepEqual(pedidoValido({ pede: 'vp8', codec: 'H264 64001f', onde: 'Firefox 155' }), { pede: 'vp8', codec: 'H264 64001f', onde: 'Firefox 155', para: null });
     assert.equal(pedidoValido({ pede: 'av1' }), null);
     assert.equal(pedidoValido('vp8'), null);
     assert.equal(pedidoValido(null), null);
     assert.equal(pedidoValido({ pede: 'vp8', codec: '<script>'.repeat(10), onde: 7 })?.onde, '?');
     assert.ok((pedidoValido({ pede: 'vp8', codec: 'x'.repeat(100) })?.codec ?? '').length <= 24);
+  });
+  // Em 20/12/2026 o pedido para UMA tela trocou a de três pessoas: a cifra esconde o destinatário do servidor.
+  it('o pedido só vale para quem transmite a tela que não abriu', () => {
+    const pedido = pedidoValido({ pede: 'vp8', codec: null, onde: 'Chrome 159', para: '42' })!;
+    assert.equal(pedidoEParaMim(pedido, '42'), true);
+    assert.equal(pedidoEParaMim(pedido, '43'), false);
+    assert.equal(pedidoEParaMim(pedidoValido({ pede: 'vp8' })!, '43'), true, 'a página antiga não diz a quem');
   });
   it('não há para onde ir quando a imagem já é VP8', () => {
     assert.equal(valeAPenaPedir('VP8'), false);
@@ -57,10 +67,18 @@ describe('a troca do codec da tela', () => {
     (globalThis as { localStorage?: unknown }).localStorage = {
       getItem: (k: string) => guardado.get(k) ?? null,
       setItem: (k: string, v: string) => void guardado.set(k, v),
+      removeItem: (k: string) => void guardado.delete(k),
     };
     esquecerSoVp8();
     assert.equal(codecDaProximaTela('h264', 1000), 'h264');
+    assert.equal(motivoDoVp8('h264', 'placa', 1000), null);
+    assert.match(motivoDoVp8('vp8', 'processador', 1000) ?? '', /não codifica/);
+    assert.match(motivoDoVp8('vp8', 'nao-deu-para-perguntar', 1000) ?? '', /perguntar/);
+    lembrarSoVp8(1000);
+    assert.match(motivoDoVp8('h264', 'placa', 2000) ?? '', /não abriu/);
+    esquecerSoVp8();
     lembrarPlacaSemQuadros(1000);
+    assert.match(motivoDoVp8('h264', 'placa', 2000) ?? '', /não entregou/);
     assert.equal(codecDaProximaTela('h264', 2000), 'vp8');
     assert.equal(codecDaProximaTela('vp9', 2000), 'vp8');
     assert.equal(codecDaProximaTela('vp8', 2000), 'vp8');
@@ -74,10 +92,13 @@ describe('a troca do codec da tela', () => {
     (globalThis as { localStorage?: unknown }).localStorage = {
       getItem: (k: string) => guardado.get(k) ?? null,
       setItem: (k: string, v: string) => void guardado.set(k, v),
+      removeItem: (k: string) => void guardado.delete(k),
     };
     assert.equal(sondaPendente(1000), true);
     assert.equal(sondaPendente(2000), false, 'a segunda troca seguida não roda de novo');
     assert.equal(sondaPendente(1000 + SONDA_A_CADA_MS + 1), true);
+    desmarcarSonda();
+    assert.equal(sondaPendente(1000 + SONDA_A_CADA_MS + 2), true, 'a que não terminou pode rodar de novo');
     delete (globalThis as { localStorage?: unknown }).localStorage;
     assert.equal(sondaPendente(Date.now()), false);
   });

@@ -1026,7 +1026,7 @@ function ScreenTile({ trackRef, membro, plateia }: { trackRef: TrackReferenceOrP
   const identidade = trackRef.participant.identity;
   const pedirTroca = useCallback(
     (codec: string | null) => {
-      const pedido: PedidoDeTroca = { pede: 'vp8', codec, onde: ondeRoda(navigator.userAgent, desktopBridge !== undefined) };
+      const pedido: PedidoDeTroca = { pede: 'vp8', codec, onde: ondeRoda(navigator.userAgent, desktopBridge !== undefined), para: identidade };
       void sala.localParticipant
         .publishData(new TextEncoder().encode(JSON.stringify(pedido)), { reliable: true, topic: TOPICO_DA_TROCA, destinationIdentities: [identidade] })
         .catch(() => {});

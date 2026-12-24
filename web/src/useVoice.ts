@@ -281,7 +281,17 @@ function erroDaTransmissao(error: unknown) {
 import { criarVigiaDePicote } from './vigiaDePicote';
 import { definirPing, pingDoRelatorio } from './ping';
 import { preferirH264DaPlaca } from './perfilDoH264';
-import { codecDaProximaTela, lembrarPlacaSemQuadros, lembrarSoVp8, pedidoValido, sondaPendente, TOPICO_DA_TROCA } from './trocaDoCodec';
+import {
+  codecDaProximaTela,
+  desmarcarSonda,
+  lembrarPlacaSemQuadros,
+  lembrarSoVp8,
+  motivoDoVp8,
+  pedidoEParaMim,
+  pedidoValido,
+  sondaPendente,
+  TOPICO_DA_TROCA,
+} from './trocaDoCodec';
 
 // O H.264 baseline sai pelo processador; com main ou high, a placa codifica (ver perfilDoH264.ts).
 preferirH264DaPlaca();
@@ -302,19 +312,37 @@ function reportProblem(
 /**
  * A SONDA DO H.264 (sondaDoCodificador.ts), carregada só aqui: ~4 s depois, com a placa já livre, mede o que funciona NESTE
  * computador e conta ao diário. Uma vez por semana por aparelho (sondaPendente). Se falhar, o diário diz por quê.
+ * Só mede com a aba à vista: escondida no meio, a medida é jogada fora e recomeça quando ela voltar (no máximo 3 vezes).
  */
 function sondarSeFaltar() {
   if (!sondaPendente(Date.now())) return;
   setTimeout(() => {
     void import('./sondaDoCodificador')
-      .then(async ({ linhasDaSonda, nomeDaPlaca, sondarCodificador }) => {
+      .then(async ({ abaAVista, linhasDaSonda, nomeDaPlaca, sondarCodificador }) => {
         const placa = nomeDaPlaca();
-        for (const linha of linhasDaSonda(placa, await sondarCodificador())) reportProblem('transmissão', linha);
+        for (let tentativa = 0; tentativa < 3; tentativa++) {
+          await abaAVista();
+          const resultados = await sondarCodificador();
+          if (!resultados) continue;
+          for (const linha of linhasDaSonda(placa, resultados)) reportProblem('transmissão', linha);
+          return;
+        }
+        desmarcarSonda();
       })
       .catch((erro: unknown) => {
         reportProblem('transmissão', `sonda do H.264 falhou: ${erro instanceof Error ? erro.message : String(erro)}`.slice(0, 200));
       });
   }, 4000);
+}
+
+/** A tela saiu em VP8: o diário diz por quê e qual é a placa, uma vez por motivo enquanto a página está aberta. */
+const motivosContados = new Set<string>();
+function contarMotivoDoVp8(motivo: string | null) {
+  if (!motivo || motivosContados.has(motivo)) return;
+  motivosContados.add(motivo);
+  void import('./sondaDoCodificador')
+    .then(({ nomeDaPlaca }) => reportProblem('transmissão', `a tela saiu em VP8: ${motivo} · ${nomeDaPlaca() ?? 'placa ?'}`.slice(0, 200)))
+    .catch(() => {});
 }
 
 /**
@@ -1925,10 +1953,11 @@ export function useVoice(socket: Socket | null) {
           const pedido = lp.createScreenTracks(captura);
           const codecPedido = escolherCodecDaTela(preset.width, preset.height, preset.encoding.maxFramerate ?? 30);
           const faixas = await pedido;
-          const { codec: escolhido } = await codecPedido.catch(() => ({ codec: 'vp8' as const }));
+          const { codec: escolhido, motivo } = await codecPedido.catch(() => ({ codec: 'vp8' as const, motivo: 'nao-deu-para-perguntar' as const }));
           // Alguém desta sessão não abriu o H.264 há pouco (trocaDoCodec.ts): a tela já sai em VP8, sem os 12 s pretos.
           const codec = codecDaProximaTela(escolhido, Date.now());
           codecDaTelaRef.current = codec;
+          contarMotivoDoVp8(motivoDoVp8(escolhido, motivo, Date.now()));
           // Nasceu em VP8 pela lembrança (a placa que não entregou quadro, ou quem assistia que não abria): a sonda mede o H.264.
           if (codec === 'vp8' && escolhido !== 'vp8') sondarSeFaltar();
           const opcoes = {
@@ -2074,7 +2103,7 @@ export function useVoice(socket: Socket | null) {
       } catch {
         return;
       }
-      if (!pedido) return;
+      if (!pedido || !pedidoEParaMim(pedido, room.localParticipant.identity)) return;
       trocarTelaParaVp8Ref.current(`${participante.name || participante.identity} (${pedido.onde}) não abria ${pedido.codec ?? 'a imagem'}`);
     };
     room.on(RoomEvent.DataReceived, aoReceber);

@@ -23,6 +23,8 @@ export interface PedidoDeTroca {
   codec: string | null;
   /** o navegador de quem pediu ("Firefox 155") */
   onde: string;
+  /** a quem o pedido vai (a identidade de quem transmite); null no pedido de uma página antiga */
+  para: string | null;
 }
 
 export function pedidoValido(dado: unknown): PedidoDeTroca | null {
@@ -30,7 +32,16 @@ export function pedidoValido(dado: unknown): PedidoDeTroca | null {
   const d = dado as Record<string, unknown>;
   if (d.pede !== 'vp8') return null;
   const limpo = (v: unknown) => (typeof v === 'string' ? v.replace(/[^\w .-]/g, '').slice(0, 24) : null);
-  return { pede: 'vp8', codec: limpo(d.codec), onde: limpo(d.onde) ?? '?' };
+  return { pede: 'vp8', codec: limpo(d.codec), onde: limpo(d.onde) ?? '?', para: typeof d.para === 'string' ? d.para.slice(0, 64) : null };
+}
+
+/**
+ * O pedido é para mim? O destinatário vai DENTRO do pedido porque, com a cifra de ponta a ponta, o LiveKit cifra o pacote
+ * inteiro, o `destinationIdentities` junto: o servidor não o vê e entrega a todos. Em 20/12/2026 uma pessoa não abria a tela
+ * de UMA outra, e três que transmitiam passaram para VP8. Página antiga não diz a quem: continua valendo para quem receber.
+ */
+export function pedidoEParaMim(pedido: PedidoDeTroca, minhaIdentidade: string): boolean {
+  return pedido.para === null || pedido.para === minhaIdentidade;
 }
 
 /** Pedir troca só faz sentido quando a imagem não é VP8 (VP8 é o que todo navegador abre; não há para onde ir). */
@@ -89,6 +100,28 @@ export function sondaPendente(agora: number): boolean {
   } catch {
     return false;
   }
+}
+
+/** A sonda não terminou (a aba foi escondida no meio): a próxima tentativa pode rodar. */
+export function desmarcarSonda() {
+  try {
+    localStorage.removeItem(CHAVE_DA_SONDA);
+  } catch {
+    // sem localStorage, a sonda nem roda
+  }
+}
+
+/**
+ * Por que a tela saiu em VP8, para o diário (24/12/2026: o Mateus passou dias em VP8 pelo processador, com uma placa que
+ * codifica H.264, e nada dizia o motivo). null quando ela não saiu em VP8.
+ */
+export function motivoDoVp8(escolhido: string, motivoDaEscolha: string, agora: number): string | null {
+  if (codecDaProximaTela(escolhido, agora) !== 'vp8') return null;
+  if (escolhido === 'vp8') {
+    return motivoDaEscolha === 'processador' ? 'o navegador diz que a placa não codifica VP9 nem H.264' : 'não deu para perguntar à placa';
+  }
+  if (placaSemQuadros(agora)) return 'a placa deste aparelho não entregou quadro há menos de uma semana';
+  return 'alguém não abriu o H.264 há menos de 3 horas';
 }
 
 /**

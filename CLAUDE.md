@@ -3257,8 +3257,13 @@ qual — o sinal de que havia escolha demais. O que saiu, e por quê:
   tempo), ~2,5 s cada, e manda ao diário "sonda do H.264 (<placa pelo WebGL>): high 720 N q/s placa · …" e os nomes dos
   codificadores. Medido na RTX 3070: tudo pela placa, menos o baseline restrito (processador). **Desde 11/12/2026 a sonda roda depois de QUALQUER troca para VP8** (também a pedida por quem
   assiste, que no caso do Mateus chegou antes e a sonda nunca rodou) e quando a tela já nasce em VP8 pela lembrança, uma vez por
-  semana por aparelho (`sondaPendente` em trocaDoCodec.ts); se falhar, o diário diz por quê. Com a resposta de uma AMD,
-  decidir se ela pede outro perfil (o main, uma versão só) ou fica no VP8. Não
+  semana por aparelho (`sondaPendente` em trocaDoCodec.ts); se falhar, o diário diz por quê. **A resposta (diário lido em
+  24/12/2026): a RX 9070 XT do Mateus codifica todos os perfis a 30 pela placa; AMD não pede regra própria.** Três consertos
+  saíram dessa leitura: (1) **com a cifra, o `destinationIdentities` do `publishData` vai DENTRO do pacote cifrado, e o servidor
+  entrega a todos**: um pedido de VP8 trocava a tela da sala inteira; agora o pedido leva `para`, e quem não é ele ignora
+  (mensagem nova para uma pessoa só: pôr o destinatário no conteúdo); (2) a sonda só mede com a aba à vista (escondida, o
+  navegador segura o relógio e ela dava "1 q/s" em tudo); (3) a tela que sai em VP8 deixa no diário o motivo e a placa
+  (`motivoDoVp8`): o Mateus está em VP8 desde 21/12 sem explicação. O teste da sala com três: `e2e/tela-preta-conserto.mjs`. Não
   conferido: o "parar compartilhamento" da barra do navegador depois de uma troca, e a troca com o filtro de HDR ligado.
 - **O RETRATO E A RECONEXÃO (30/11/2026, o mesmo caso).** Aos 60 s e aos 5 min de cada transmissão, o diário ganha um
   "retrato": quantos quadros a CAPTURA entrega, quantos cada versão codifica, o limite, a estimativa, o modo e se o jogo foi

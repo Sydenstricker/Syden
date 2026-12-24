@@ -130,12 +130,44 @@ async function medirCaso(caso: CasoDaSonda): Promise<ResultadoDoCaso> {
   }
 }
 
-/** Mede os casos, um de cada vez (cada um abre e fecha os seus codificadores). */
-export async function sondarCodificador(casos: CasoDaSonda[] = CASOS_DA_SONDA): Promise<ResultadoDoCaso[]> {
+/**
+ * Mede os casos, um de cada vez (cada um abre e fecha os seus codificadores). SÓ COM A ABA À VISTA: escondida, o navegador
+ * segura o relógio da página em um passo por segundo, e a sonda media isso, não a placa (24/12/2026: dois computadores com AMD
+ * deram "1 q/s" em tudo, até no perfil do processador, transmitindo a 30). Se ela for escondida no meio, devolve null.
+ */
+export async function sondarCodificador(
+  casos: CasoDaSonda[] = CASOS_DA_SONDA,
+  medir: (caso: CasoDaSonda) => Promise<ResultadoDoCaso> = medirCaso,
+): Promise<ResultadoDoCaso[] | null> {
   if (typeof RTCPeerConnection === 'undefined' || typeof RTCRtpSender?.getCapabilities !== 'function') return [];
-  const resultados: ResultadoDoCaso[] = [];
-  for (const caso of casos) resultados.push(await medirCaso(caso));
-  return resultados;
+  let escondida = document.hidden;
+  const olhar = () => {
+    if (document.hidden) escondida = true;
+  };
+  document.addEventListener('visibilitychange', olhar);
+  try {
+    const resultados: ResultadoDoCaso[] = [];
+    for (const caso of casos) {
+      if (escondida) return null;
+      resultados.push(await medir(caso));
+    }
+    return escondida ? null : resultados;
+  } finally {
+    document.removeEventListener('visibilitychange', olhar);
+  }
+}
+
+/** Espera a aba ficar à vista (já está: segue na hora). */
+export function abaAVista(): Promise<void> {
+  if (!document.hidden) return Promise.resolve();
+  return new Promise((ok) => {
+    const olhar = () => {
+      if (document.hidden) return;
+      document.removeEventListener('visibilitychange', olhar);
+      ok();
+    };
+    document.addEventListener('visibilitychange', olhar);
+  });
 }
 
 /** Um caso numa palavra para o diário: "high 720 0 q/s placa", "main 720 30 q/s placa", "cbase 720 —". */

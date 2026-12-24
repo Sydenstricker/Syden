@@ -6,7 +6,9 @@
 // - a Bia assiste num Firefox com o decodificador do sistema desligado (o OpenH264): a imagem não abre;
 // - em ~12 s a Bia pede VP8, a Ana republica, e a imagem APARECE para a Bia, sem ninguém clicar em nada;
 // - o diário ganha as três linhas: o pedido, a troca e "voltou a aparecer";
-// - a transmissão seguinte da Ana já sai em VP8.
+// - a transmissão seguinte da Ana já sai em VP8;
+// - a Cris, que transmite na mesma sala e a quem a Bia não assiste, continua em H.264: o pedido é só para a Ana (24/12/2026:
+//   com a cifra, o pedido chegava a todos, e uma tela que não abria trocava a de três pessoas).
 //
 // PRECISA DE UMA PLACA QUE CODIFIQUE H.264 HIGH e do Firefox do Playwright (npx playwright-core install firefox).
 //   API de teste na 3099 (banco server/teste.db), site na 5174 e o LiveKit local
@@ -127,6 +129,12 @@ try {
 
     await ana.locator('.stage-controls button[aria-label="Compartilhar tela"]').click();
     await ana.locator('.screenshare-option').first().click();
+
+    const cris = await entrar('cris' + s, browser);
+    await cris.locator('.stage-controls button[aria-label="Compartilhar tela"]').click();
+    await cris.locator('.screenshare-option').first().click();
+    // a Ana assiste à Cris: sem ninguém assistindo, a tela dela nem seria codificada
+    await ana.locator('.stream-invite', { hasText: 'cris' + s }).getByRole('button', { name: 'Assistir' }).click();
     await bia.locator('.stream-invite', { hasText: 'ana' + s }).getByRole('button', { name: 'Assistir' }).click();
     await bia.locator('.stage-main video').first().waitFor({ timeout: 20000 });
     await ana.waitForTimeout(3000);
@@ -143,6 +151,10 @@ try {
     brilho >= 20 ? ok(`a imagem aparece para a Bia sozinha, em ~${segundos} s (brilho ${brilho.toFixed(0)})`) : falhou('a imagem não apareceu para a Bia em 45 s');
     const depois = await codecSaindo(ana);
     /VP8/.test(depois ?? '') ? ok(`a Ana passou a transmitir em ${depois}`) : falhou('a Ana não trocou de codec: ' + depois);
+
+    const daCris = await codecSaindo(cris);
+    /H264 64/.test(daCris ?? '') ? ok(`a Cris, a quem ninguém pediu nada, continua em ${daCris}`) : falhou('a tela da Cris mudou: ' + daCris);
+    linhaDoDiario(`cris${s}%tela trocada%`) ? falhou('a Cris trocou com um pedido que não era para ela') : ok('e o diário não tem troca nenhuma da Cris');
 
     await bia.waitForTimeout(5000);
     const pedido = linhaDoDiario(`bia${s}%pedi VP8%`);
