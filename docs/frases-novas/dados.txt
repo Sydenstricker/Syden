@@ -3,7 +3,8 @@ Crítico!
 Falha crítica
 com vantagem
 com desvantagem
-Cara
+Deu cara!
+Deu coroa!
 de {min} a {max}
 Time {n}
 Cara ou coroa

@@ -191,7 +191,7 @@ function CartaoDeMoeda({ resultado, encenar }: { resultado: 'cara' | 'coroa'; en
         <span>{girando ? '🪙' : resultado === 'cara' ? '🙂' : '👑'}</span>
       </div>
       <div className="dado-total" aria-live="polite">
-        {!girando && <span className="dado-total-numero palavra">{resultado === 'cara' ? t('Cara') : t('Coroa')}</span>}
+        {!girando && <span className="dado-total-numero palavra">{resultado === 'cara' ? t('Deu cara!') : t('Deu coroa!')}</span>}
       </div>
     </div>
   );
@@ -319,12 +319,12 @@ function titulo(dado: DadoSorteado, t: ReturnType<typeof useT>): string {
 }
 
 /** O texto que um leitor de tela lê: o resultado, sem a encenação. */
-function falado(dado: DadoSorteado): string {
+function falado(dado: DadoSorteado, t: ReturnType<typeof useT>): string {
   switch (dado.tipo) {
     case 'dados':
       return `${dado.expressao}: ${dado.total}`;
     case 'moeda':
-      return dado.resultado === 'cara' ? 'Cara' : 'Coroa';
+      return dado.resultado === 'cara' ? t('Deu cara!') : t('Deu coroa!');
     case 'numero':
       return String(dado.valor);
     case 'escolha':
@@ -332,7 +332,7 @@ function falado(dado: DadoSorteado): string {
     case 'ordem':
       return dado.itens.join(', ');
     case 'times':
-      return dado.times.map((x, i) => `Time ${i + 1}: ${x.join(', ')}`).join('. ');
+      return dado.times.map((x, i) => `${t('Time {n}', { n: i + 1 })}: ${x.join(', ')}`).join('. ');
     case 'iniciativa':
       return dado.entradas.map((e) => `${e.nome} ${e.total}`).join(', ');
   }
@@ -386,7 +386,7 @@ export function DadoCard({ messageId, createdAt, info, ehMeu }: { messageId: num
   }
 
   return (
-    <div className={`dado-cartao tipo-${dado.tipo}${info.secreta && !info.revelada ? ' secreta' : ''}`} role="group" aria-label={falado(dado)}>
+    <div className={`dado-cartao tipo-${dado.tipo}${info.secreta && !info.revelada ? ' secreta' : ''}`} role="group" aria-label={falado(dado, t)}>
       <div className="dado-cabeca">
         <span className="dado-titulo">{titulo(dado, t)}</span>
         {info.rotulo && <span className="dado-rotulo">{info.rotulo}</span>}
