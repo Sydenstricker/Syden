@@ -187,7 +187,7 @@ export function ModoLan({ socket, eu, pedido, aoFechar }: { socket: Socket; eu: 
 
         <p className="modo-lan-nota">{t('Para ver os endereços de verdade, o navegador pede o microfone. Nada é gravado.')}</p>
         <div className="dialog-actions">
-          <button type="button" onClick={aoFechar}>
+          <button type="button" className="link-button" onClick={aoFechar}>
             {t('Fechar')}
           </button>
         </div>
@@ -221,7 +221,7 @@ function VistaDoLugar({ estado, papel }: { estado: EstadoDoLan; papel: 'dono' | 
           <p>{t('Mande este link a um amigo. Quando ele abrir, a medida começa sozinha.')}</p>
           <div className="modo-lan-link">
             <input readOnly value={estado.link} aria-label={t('Link do Modo LAN')} onFocus={(e) => e.currentTarget.select()} />
-            <button type="button" onClick={() => copiar(estado.link, 'link')}>
+            <button type="button" className="btn-secondary" onClick={() => copiar(estado.link, 'link')}>
               <Copy size={14} aria-hidden="true" /> {copiado === 'link' ? t('Copiado') : t('Copiar')}
             </button>
           </div>
@@ -260,7 +260,7 @@ function VistaDoLugar({ estado, papel }: { estado: EstadoDoLan; papel: 'dono' | 
             <dt>{t('Envio de quem abriu')}</dt>
             <dd>{estado.resultado.envio === null ? '—' : t('pelo menos {n} Mbps', { n: estado.resultado.envio.toFixed(1) })}</dd>
           </dl>
-          <button type="button" onClick={() => copiar(resultadoEmTexto(estado.outro, estado.resultado, estado.minhaRede), 'resultado')}>
+          <button type="button" className="btn-secondary" onClick={() => copiar(resultadoEmTexto(estado.outro, estado.resultado, estado.minhaRede), 'resultado')}>
             <Copy size={14} aria-hidden="true" /> {copiado === 'resultado' ? t('Copiado') : t('Copiar o resultado')}
           </button>
         </>

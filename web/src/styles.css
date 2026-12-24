@@ -3091,6 +3091,7 @@ textarea {
 }
 
 .mic-test-row {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -3098,6 +3099,7 @@ textarea {
 
 .mic-test-row button {
   flex-shrink: 0;
+  max-width: 100%;
 }
 
 /* A prévia ao vivo do Syden Broadcast (PreviaDaCamera, em SettingsModal.tsx): 16:9, do tamanho da coluna. */
@@ -22000,6 +22002,7 @@ body.arrastando-barra {
 
 .dado-secreta-aviso {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -22287,6 +22290,9 @@ body.arrastando-barra {
 /* O MODO LAN (modoLan.ts): por enquanto, o teste da ligação direta entre dois amigos. */
 .dialog.modo-lan {
   max-width: 440px;
+  /* Em escrita alta (birmanês, tâmil) o texto passa da tela do celular: a janela rola, e o Fechar continua ao alcance. */
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
 }
 /* Fora do jogo, o fundo deixa o clique passar: o resto do Syden continua usável com a janela aberta. */
 .dialog-backdrop.modo-lan-fundo {
@@ -22355,8 +22361,8 @@ body.arrastando-barra {
 }
 /* O teste de jogar junto: a janela abre larga para a Corrida (no anfitrião) e para o vídeo (no convidado). */
 .dialog.modo-lan.jogando {
-  max-width: min(780px, 96vw);
-  width: min(780px, 96vw);
+  max-width: 780px;
+  width: min(780px, 100%);
 }
 .modo-lan-jogar {
   display: inline-flex;
