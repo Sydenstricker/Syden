@@ -3339,6 +3339,8 @@ textarea {
   .settings-nav-inner {
     width: 100%;
     padding: 16px;
+    /* o lugar do botão de fechar, que fica por cima do canto: sem isto ele cobria a aba do fim da linha */
+    padding-inline-end: 68px;
     flex-direction: row;
     flex-wrap: wrap;
   }
@@ -3355,7 +3357,7 @@ textarea {
   .settings-close {
     position: fixed;
     top: 12px;
-    right: 12px;
+    inset-inline-end: 12px;
     margin: 0;
   }
 }
