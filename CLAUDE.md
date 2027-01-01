@@ -986,6 +986,24 @@ a mesma página na chamada (pelo canal do traço do Desenha e adivinha) e pendur
 frases novas só em português (`docs/frases-novas/colorir.txt`). Testes: `web/test/colorir.test.ts` (o balde e o contador) e
 `e2e/colorir.mjs` (pelo computador do quarto, os dois temas e o celular; passou). Ninguém jogou com gente.
 
+**O COLORIR, A SEGUNDA RODADA (25/12/2026, os seis pedidos dele ao jogar):** a pintura deixou de ser uma imagem e virou "ÁREA → TINTA"
+(`web/src/colorir/folha.ts`: as áreas do desenho são numeradas sempre igual); a guardada no jeito antigo é convertida ao abrir. (1) **Zoom** até
+8× (roda, pinça, botões; arrastar move, o toque parado pinta ao soltar). (2) **Áreas pequenas:** o toque em cima do traço vale a área mais perto
+(folga maior no dedo), a pequena acende com o mouse em cima, e as lasquinhas (menos de 20 px) seguem a vizinha grande, em vez de sobrar branco.
+(3) **Baixar** (PNG de 1632) e **Compartilhar** (a folha do sistema com o arquivo; no app e onde ela não existe, a imagem vai para a área de
+transferência). (4) **Pintar junto por link** (`#colorir=<id>`, `server/src/colorir-juntos.ts`): até 8, só na memória, vale um dia depois do último
+traço e sobrevive ao reinício (quem abriu refaz a mesa com o mesmo id). O link basta, sem precisar ser amigo, porque só passam números de área e
+nomes de cor; precisa de conta, e bloqueio e barreira valem. O Desfazer de cada um desfaz só o que é dele. O amigo não grava por cima da pintura
+dele. (5) **30 cores, "Outra cor" e 12 tintas mágicas** (metais, purpurina, arco-íris, noite; `tintas.ts`), que se mexem só com foco e sem "menos
+movimento". Página ou tinta nova: a linha no site E no servidor (o teste cobra). As frases só em português em
+`docs/frases-novas/colorir-25-12.txt`. Testes: `web/test/colorir.test.ts`, `server/test/colorir-juntos.test.ts`, `e2e/colorir.mjs` (três cenas juntas).
+Ninguém testou num celular de verdade.
+
+**OS QUE VOCÊ MAIS JOGA (25/12/2026, relato dele: "tem que clicar muitos botões e procurar na lista grande"):** a área de trabalho do computador do
+quarto mostra até 8 jogos da pessoa, com as capas, a um clique (`web/src/jogosMaisJogados.ts`). Soma o que o servidor já guardava (partidas na sala e
+recordes, `GET /api/me/mais-jogados`) com as partidas do Solo contadas NO APARELHO; vale metade a cada 21 dias. Só os que abrem no Solo; quem nunca
+jogou não vê a seção.
+
 **A PALAVRA SECRETA, O MODO JUNTOS (27/11/2026, pedido dele: "o coletivo similar ao individual, apenas colaborativo"):** na largada da
 sala, ao lado da corrida (`corpo.juntos`; no Solo não existe): a turma inteira num QUADRO SÓ, como o Termo individual. Qualquer um
 escreve e aperta Enter, o chute vale para todos, as letras aparecem para a turma inteira e cada linha diz quem a deu. São os mesmos 6 chutes

@@ -8156,9 +8156,12 @@ textarea {
     #2f7a78;
   background-blend-mode: soft-light, normal;
   box-shadow: inset 0 0 calc(10 * var(--px)) rgba(0, 0, 0, 0.35);
-  overflow: hidden;
+  overflow: hidden auto;
+  display: flex;
+  align-items: flex-start;
 }
 .area-de-trabalho-icones {
+  flex: none;
   list-style: none;
   margin: 0;
   padding: 12px 8px;
@@ -8198,6 +8201,26 @@ textarea {
 .area-de-trabalho-icones button:hover svg,
 .area-de-trabalho-icones button:focus-visible svg {
   filter: drop-shadow(0 0 0 #1f3f8f) brightness(0.85);
+}
+
+/* a marca do fundo fica só na mesa vazia: atrás das capas ela sujava os nomes */
+.area-de-trabalho-fundo.com-jogos { background: #2f7a78; }
+/* os jogos que a pessoa mais joga (25/12/2026): as capas da estante, a um clique */
+.area-de-trabalho-jogos { flex: 1; min-width: 0; padding: 14px 14px 14px 6px; }
+.area-de-trabalho-jogos h3 { margin: 0 0 8px; font-size: 1em; font-weight: 600; color: #fff; text-shadow: 1px 1px 0 #000; }
+.area-de-trabalho-jogos ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 10px; }
+.area-de-trabalho-jogos button { width: 100%; padding: 4px; display: flex; flex-direction: column; align-items: center; gap: 5px; border: 1px dotted transparent; background: none; color: #fff; font: inherit; cursor: pointer; }
+.area-de-trabalho-jogos button svg { display: block; width: 100%; height: auto; border: 2px solid var(--retro-escuro); box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4); }
+.area-de-trabalho-jogos button span { padding: 0 3px; text-align: center; line-height: 1.25; text-shadow: 1px 1px 0 #000; overflow-wrap: anywhere; }
+.area-de-trabalho-jogos button:hover span,
+.area-de-trabalho-jogos button:focus-visible span { background: #1f3f8f; text-shadow: none; }
+.area-de-trabalho-jogos button:focus-visible { outline: none; border-color: #fff; }
+/* na tela estreita, os ícones do sistema ficam em cima, lado a lado, e sobra a largura para os jogos */
+@media (max-width: 640px) {
+  .area-de-trabalho-fundo { flex-direction: column; }
+  .area-de-trabalho-icones { flex-direction: row; padding-bottom: 0; }
+  .area-de-trabalho-jogos { flex: none; width: 100%; box-sizing: border-box; padding: 6px 10px 12px; }
+  .area-de-trabalho-jogos ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 /* o relevo de época: claro em cima e à esquerda, escuro embaixo e à direita (e o contrário quando afundado) */
@@ -22437,24 +22460,46 @@ body.arrastando-barra {
 /* O COLORIR DA TOCA (07/12/2026, JogoColorir.tsx): a folha de papel grande com os pixels nítidos e o estojo ao lado; na tela
    estreita, o estojo embaixo. A folha é sempre clara (é papel), nos dois temas. */
 .minijogo.jogando-colorir {
-  width: min(760px, 94vw);
+  width: min(860px, 94vw);
 }
 .colorir { display: flex; flex-direction: column; gap: 10px; }
 .colorir-topo { display: flex; align-items: center; justify-content: center; gap: 10px; }
 .colorir-nome { font-weight: 700; min-width: 0; text-align: center; }
-.colorir-mesa { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 12px; align-items: start; }
+.colorir-mesa { display: grid; grid-template-columns: minmax(0, 1fr) 236px; gap: 14px; align-items: start; }
+/* a folha cabe inteira na altura da tela, com as ferramentas embaixo dela */
+.colorir-quadro { width: 100%; max-width: max(260px, calc(100vh - 300px)); margin-inline: auto; display: flex; flex-direction: column; gap: 8px; }
 .colorir-folha { background: #fffdf7; border-radius: 8px; padding: 8px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25); }
-.colorir-folha canvas { display: block; width: 100%; aspect-ratio: 1; image-rendering: pixelated; cursor: crosshair; touch-action: manipulation; }
-.colorir-estojo { display: flex; flex-direction: column; gap: 10px; }
+.colorir-janela { overflow: hidden; aspect-ratio: 1; cursor: crosshair; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.colorir-janela.de-perto { touch-action: none; }
+.colorir-janela canvas { display: block; width: 100%; aspect-ratio: 1; image-rendering: pixelated; transform-origin: 0 0; pointer-events: none; }
+.colorir-ferramentas { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.colorir-ferramentas button { min-width: 40px; min-height: 40px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; }
+.colorir-separa { width: 1px; background: var(--border); margin-inline: 4px; }
+.colorir-estojo { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .colorir-cores { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
-.colorir-cores button { aspect-ratio: 1; min-height: 26px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); cursor: pointer; padding: 0; }
+.colorir-cores button { aspect-ratio: 1; min-width: 0; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); cursor: pointer; padding: 0; touch-action: manipulation; }
 .colorir-cores button[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--text, #222); transform: scale(1.08); }
+.colorir-cores.magicas button { background-size: cover; image-rendering: pixelated; }
+.colorir-outra { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; cursor: pointer; }
+.colorir-outra.ativa { border-color: var(--text); }
+.colorir-outra span { flex: 1; min-width: 0; }
+.colorir-outra input { width: 40px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
 .colorir-progresso { font-size: 13px; opacity: 0.85; }
 .colorir-barra { height: 6px; border-radius: 99px; background: rgba(127, 127, 127, 0.3); overflow: hidden; margin-top: 4px; }
 .colorir-barra b { display: block; height: 100%; background: #8cc48a; transition: width 0.3s; }
-@media (max-width: 560px) {
-  .colorir-mesa { grid-template-columns: 1fr; }
-  .colorir-cores { grid-template-columns: repeat(9, 1fr); }
+.colorir-saidas { display: flex; flex-direction: column; gap: 6px; }
+.colorir-saidas button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; }
+.colorir-aviso { margin: 0; font-size: 13px; overflow-wrap: anywhere; user-select: text; }
+.colorir-gente { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.colorir-gente span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.colorir-gente svg { flex: none; }
+.colorir-recado { text-align: center; padding: 40px 12px; margin: 0; }
+@media (max-width: 640px) {
+  .colorir-mesa { grid-template-columns: minmax(0, 1fr); }
+  .colorir-quadro { max-width: none; }
+  .colorir-cores { grid-template-columns: repeat(8, 1fr); gap: 8px; }
+  .colorir-cores.magicas { grid-template-columns: repeat(6, 1fr); }
+  .colorir-cores.magicas button { aspect-ratio: 1.3; border-radius: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .colorir-barra b { transition: none; }

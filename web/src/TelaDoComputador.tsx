@@ -1,6 +1,9 @@
 import { type CSSProperties, useEffect, useState, type ReactNode } from 'react';
 import { Power, X } from 'lucide-react';
+import { CapaDoJogo } from './CapasDosJogos';
 import { useT, idiomaAtual } from './i18n';
+import { useMaisJogados } from './jogosMaisJogados';
+import { type IdDoJogo, nomeDoJogo } from './minijogos';
 
 // A TELA DO COMPUTADOR DO QUARTO (11/11/2026, pedido dele: "uma tela como a do Windows 95, em que o usuário clique num ícone
 // Mini-games e gere a tela atual"). Uma área de trabalho retrô, NOSSA: sem logo, sem "Iniciar" e sem nada copiado de sistema
@@ -84,17 +87,23 @@ export function TelaDoComputador({
   aoDesligar,
   aoAbrirTrofeus,
   escutarEsc,
+  eu,
+  aoJogar,
   children,
 }: {
   aoDesligar: () => void;
   aoAbrirTrofeus: () => void;
   /** Falso enquanto outra coisa aberta por cima (o site de parceiro) é dona do Esc. */
   escutarEsc: boolean;
+  eu: number;
+  /** Abre um jogo do Solo direto, sem passar pela lista. */
+  aoJogar: (jogo: IdDoJogo) => void;
   /** O conteúdo da janela dos Mini-games. */
   children: ReactNode;
 }) {
   const t = useT();
   const hora = useRelogio();
+  const maisJogados = useMaisJogados(eu);
   const [janelaAberta, setJanelaAberta] = useState(false);
 
   useEffect(() => {
@@ -110,7 +119,7 @@ export function TelaDoComputador({
 
   return (
     <div className="area-de-trabalho">
-      <div className="area-de-trabalho-fundo" style={{ '--marca-do-syden': `url(${import.meta.env.BASE_URL}syden-icon.svg)` } as CSSProperties}>
+      <div className={`area-de-trabalho-fundo${maisJogados.length ? ' com-jogos' : ''}`} style={{ '--marca-do-syden': `url(${import.meta.env.BASE_URL}syden-icon.svg)` } as CSSProperties}>
         <ul className="area-de-trabalho-icones">
           <li>
             <button type="button" data-icone="mini-games" onClick={() => setJanelaAberta(true)}>
@@ -125,6 +134,22 @@ export function TelaDoComputador({
             </button>
           </li>
         </ul>
+        {/* Os que a pessoa mais joga (25/12/2026), a um clique. Quem ainda não jogou nada não vê a seção. */}
+        {maisJogados.length > 0 && (
+          <section className="area-de-trabalho-jogos" aria-label={t('Os que você mais joga')}>
+            <h3>{t('Os que você mais joga')}</h3>
+            <ul>
+              {maisJogados.map((jogo) => (
+                <li key={jogo}>
+                  <button type="button" data-jogo={jogo} onClick={() => aoJogar(jogo)}>
+                    <CapaDoJogo jogo={jogo} />
+                    <span>{t(nomeDoJogo(jogo))}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         {janelaAberta && (
           <section className="janela-retro" aria-label={t('Mini-games')}>
             <header className="janela-retro-titulo">

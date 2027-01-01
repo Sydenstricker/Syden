@@ -449,6 +449,9 @@ export function registerMinijogosRoutes(app: FastifyInstance, io: IOServer) {
       recordes: Object.fromEntries(db.pontesDe(request.user.id).map((r) => [r.fase, r.custo])),
     }));
 
+    // Os jogos que a pessoa mais joga, para o computador do quarto. É dela e só ela vê.
+    authed.get('/api/me/mais-jogados', async (request) => ({ jogos: db.maisJogadosDe(request.user.id) }));
+
     // ---- A PARTIDA SOLO (ver JOGOS_SOLO): da pessoa, sem sala. ----
     authed.get('/api/minijogo-solo', async (request) => {
       const p = solos.get(request.user.id);

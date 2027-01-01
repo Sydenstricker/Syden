@@ -52,6 +52,7 @@ import { EscolhaDaPonte, JogoPonte, type EstadoPonte } from './JogoPonte';
 import { JogoLobisomem } from './JogoLobisomem';
 import { JogoPalavra } from './JogoPalavra';
 import { JogoColorir } from './JogoColorir';
+import { anotarJogada } from './jogosMaisJogados';
 import { EscolhaDaFase, JogoPlataforma, JogoPlataformaNaSala, type EstadoPlataforma } from './JogoPlataforma';
 import { EscolhaDoQuiz, JogoQuiz } from './JogoQuiz';
 import { EscolhaDosJogosDePalavras, JOGOS_COM_ESCOLHA_DE_PALAVRAS } from './EscolhasDasPalavras';
@@ -204,6 +205,17 @@ export function PainelDoMinijogo({
   const [pintando, setPintando] = useState(false);
   const sozinho = correndo || pulando || pintando;
   const partida = sozinho ? null : partidaDaSala;
+  // cada partida do Solo que começa conta para "os que você mais joga" do computador do quarto (jogosMaisJogados.ts)
+  const soloDeAgora = correndo ? 'corrida' : pulando ? 'plataforma' : pintando ? 'colorir' : partida?.solo ? partida.jogo : null;
+  const vezDoSolo = partida?.solo ? partida.partidaId : null;
+  const anotada = useRef<string | null>(null);
+  useEffect(() => {
+    if (!soloDeAgora) return void (anotada.current = null);
+    const qual = `${soloDeAgora}:${vezDoSolo}`;
+    if (anotada.current === qual) return;
+    anotada.current = qual;
+    anotarJogada(eu, soloDeAgora);
+  }, [soloDeAgora, vezDoSolo, eu]);
   // O CANAL AO VIVO DA FESTA (os microjogos de empurrar e de equipe, desde 05/11/2026): o socket da sala, ou o do Solo.
   const festaSolo = partida?.solo === true;
   useEffect(() => {
@@ -565,7 +577,7 @@ export function PainelDoMinijogo({
       )}
       {!partida && correndo && <JogoCorrida eu={eu} aoVoltar={() => setCorrendo(false)} />}
       {!partida && pulando && <JogoPlataforma eu={eu} aoVoltar={() => setPulando(false)} />}
-      {!partida && pintando && <JogoColorir aoVoltar={() => setPintando(false)} />}
+      {!partida && pintando && <JogoColorir socket={socket} eu={eu} aoVoltar={() => setPintando(false)} />}
       {!partida && !escolhendoCategoria && !sozinho && (
         <FicharioDeGeneros jogos={JOGOS.filter((jogo) => jogo.abas.includes(aba)).map((j) => j.id)} ficha={ficha} aoEscolher={setFicha} />
       )}

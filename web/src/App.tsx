@@ -18,6 +18,10 @@ import { avisarBarreira, guardarFaixaDaConta, useBarreira } from './protecao';
 import { TelaDaBarreira } from './TelaDaBarreira';
 import { enviarIdadeDoWindows } from './idadeDoWindows';
 import { AvisoDoResponsavel } from './AvisoDoResponsavel';
+import { guardarColorirDoEndereco } from './colorir/juntos';
+
+// O link de pintar junto espera na sessão enquanto a pessoa entra na conta (ver colorir/juntos.ts).
+guardarColorirDoEndereco();
 
 type Session = { status: 'loading' } | { status: 'anonymous' } | { status: 'ready'; token: string; user: User };
 

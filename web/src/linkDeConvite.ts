@@ -4,6 +4,8 @@
  * mas o link numa mensagem abria uma aba nova, e no app jogava a pessoa para o navegador. Agora o clique fica aqui: o
  * Syden mostra a comunidade e pergunta, e quem já participa vai direto para ela (ou para a sala do link).
  */
+import { colorirDoEndereco } from './colorir/juntos';
+
 export type ConviteDoLink = { code: string; canal: number | null };
 
 export const EVENTO_DO_CONVITE = 'syden:convite';
@@ -25,9 +27,26 @@ export function conviteDoLink(href: string, origem = window.location.origin, bas
   return { code, canal: Number.isInteger(canal) && canal > 0 ? canal : null };
 }
 
+/** A folha do Colorir de um link do PRÓPRIO Syden ('#colorir=<id>'), ou null. */
+export function folhaDoLink(href: string, origem = window.location.origin): string | null {
+  try {
+    const url = new URL(href, origem);
+    return url.origin === origem ? colorirDoEndereco(url.hash) : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Para o clique de um link: se for convite do Syden, abre a pergunta aqui mesmo em vez de uma aba nova. */
 export function abrirConviteNoSyden(evento: { preventDefault(): void; ctrlKey?: boolean; metaKey?: boolean; shiftKey?: boolean }, href: string) {
   if (evento.ctrlKey || evento.metaKey || evento.shiftKey) return;
+  // o link de pintar junto no Colorir também abre aqui: a Shell ouve o endereço mudar
+  const folha = folhaDoLink(href);
+  if (folha) {
+    evento.preventDefault();
+    window.location.hash = '#colorir=' + folha;
+    return;
+  }
   const convite = conviteDoLink(href);
   if (!convite) return;
   evento.preventDefault();
@@ -45,8 +64,12 @@ export function enderecoDoConvite(code: string): string {
  * tela de toque, abre a folha de compartilhar do próprio sistema (WhatsApp, Telegram…), que é o que se faz com um link no
  * celular; no computador, ou onde ela não existe, copia. 'cancelado' é a pessoa fechando a folha: não é erro.
  */
-export async function mandarConvite(code: string, nome: string): Promise<'compartilhado' | 'copiado' | 'cancelado' | 'falhou'> {
-  const url = enderecoDoConvite(code);
+export function mandarConvite(code: string, nome: string) {
+  return mandarLink(enderecoDoConvite(code), nome);
+}
+
+/** O mesmo, para qualquer link do Syden (o de pintar junto no Colorir). */
+export async function mandarLink(url: string, nome: string): Promise<'compartilhado' | 'copiado' | 'cancelado' | 'falhou'> {
   const toque = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
   if (toque && typeof navigator.share === 'function') {
     try {

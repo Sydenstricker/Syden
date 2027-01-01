@@ -186,6 +186,14 @@ export function Home({
   const solo = usarMinijogoSolo(socket);
   const [soloAberto, setSoloAberto] = useState(false);
   const [soloCom, setSoloCom] = useState<IdDoJogo | null>(null);
+  /** Do computador do quarto: fecha a tela dele e abre o jogo. Escolher outro troca a partida solo de antes (é uma só por pessoa). */
+  const jogarSozinho = (jogo: IdDoJogo) => {
+    setJogosAbertos(false);
+    void (solo.partida ? solo.encerrar() : Promise.resolve()).finally(() => {
+      setSoloCom(jogo);
+      setSoloAberto(true);
+    });
+  };
   // O QUARTO NOVO, para todo mundo desde 16/10/2026; o antigo só se a página do novo não puder abrir (cenaNova.ts).
   const quarto = usarCenaNova(ENDERECO_DO_QUARTO);
   /** O jogo de parceiro aberto aqui dentro (SiteEmbutido.tsx). */
@@ -318,6 +326,8 @@ export function Home({
                 setTrofeusAbertos(true);
               }}
               escutarEsc={!siteAberto}
+              eu={eu}
+              aoJogar={jogarSozinho}
             >
             {/* Sozinho, aqui mesmo: a partida é só sua, e não precisa de sala nem de chamada. */}
             <section className="jogos-do-syden jogos-solo">
@@ -330,14 +340,7 @@ export function Home({
                   <li key={jogo.id}>
                     <button
                       title={t(jogo.dica)}
-                      onClick={() => {
-                        setJogosAbertos(false);
-                        // Escolher outro jogo troca a partida solo de antes (é uma só por pessoa).
-                        void (solo.partida ? solo.encerrar() : Promise.resolve()).finally(() => {
-                          setSoloCom(jogo.id);
-                          setSoloAberto(true);
-                        });
-                      }}
+                      onClick={() => jogarSozinho(jogo.id)}
                     >
                       <Gamepad2 size={14} aria-hidden="true" />
                       <span className="vila-sala-nome">{t(jogo.nome)}</span>

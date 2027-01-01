@@ -8570,6 +8570,36 @@ export function jogosDiferentesComGente(userId: number): number {
   return linha.n;
 }
 
+/** Com que nome cada recorde ou partida aparece na estante, quando não é o próprio id do jogo. */
+const NA_ESTANTE: Record<string, string> = {
+  arena: 'bichos', 'bichos-arena': 'bichos', 'festa-relampago': 'festa', 'cozinha-paciencia': 'cozinha', 'pulo-cenouras': 'plataforma', 'pulo-dourada': 'plataforma', golfe: 'golfe3d',
+};
+/**
+ * OS MINI-GAMES QUE A PESSOA MAIS JOGA (25/12/2026, para o computador do quarto): um peso por jogo, das partidas em que ela
+ * estava e dos recordes dela, valendo metade a cada 21 dias. Só lê o que já era guardado; o Solo sem recorde não passa por
+ * aqui, e quem o conta é o aparelho dela (web/src/jogosMaisJogados.ts).
+ */
+export function maisJogadosDe(userId: number, agora = Date.now()): Record<string, number> {
+  const recordes = [
+    ['corrida', 'corrida_recordes'], ['plataforma', 'plataforma_recordes'], ['caca', 'caca_recordes'], ['skate', 'skate_recordes_1min'],
+    ['transito', 'transito_recordes'], ['ringue', 'ringue_recordes'], ['ponte', 'ponte_recordes'], ['nave', 'nave_recordes'],
+    ['estelar', 'estelar_recordes'], ['jato', 'jato_recordes'], ['barco', 'barco_recordes'], ['torre', 'torre_recordes'], ['pinball', 'pinball_recordes'],
+  ].map(([jogo, tabela]) => `UNION ALL SELECT '${jogo}', em FROM ${tabela} WHERE user_id = @eu`);
+  const linhas = db
+    .prepare(
+      `SELECT p.jogo AS jogo, p.comecou_em AS em FROM minijogo_jogadores j JOIN minijogo_partidas p ON p.id = j.partida_id WHERE j.user_id = @eu
+       UNION ALL SELECT jogo, em FROM solo_recordes WHERE user_id = @eu ${recordes.join(' ')}`,
+    )
+    .all({ eu: userId }) as { jogo: string; em: string }[];
+  const pesos: Record<string, number> = {};
+  for (const l of linhas) {
+    const jogo = NA_ESTANTE[l.jogo] ?? l.jogo;
+    const idade = Math.max(0, agora - Date.parse(l.em));
+    pesos[jogo] = (pesos[jogo] ?? 0) + 0.5 ** ((Number.isFinite(idade) ? idade : 0) / (21 * 86_400_000));
+  }
+  return pesos;
+}
+
 /** Quem estava numa partida da sala (para entregar as insígnias do fliperama no fim dela). */
 export function jogadoresDaPartida(partidaId: number): number[] {
   return (db.prepare('SELECT user_id AS id FROM minijogo_jogadores WHERE partida_id = ? AND user_id > 0').all(partidaId) as { id: number }[]).map(

@@ -10,6 +10,7 @@ import { barreiraDe, hojeEmBrasilia, podeConversarNoParticular, podeVerVideo, re
 import { motivoDoSilencio } from './silencio-do-jogo.js';
 import { eventosDaCameraDoCelular, ligarCameraDoCelular } from './camera-do-celular.js';
 import { eventosDoModoLan, ligarModoLan } from './modo-lan.js';
+import { eventosDoColorirJuntos, ligarColorirJuntos } from './colorir-juntos.js';
 import { ligarStun } from './stun.js';
 import { definirStatusDaSala, esquecerStatusDaSala, statusDaComunidade } from './status-da-sala.js';
 
@@ -572,12 +573,15 @@ export function setupRealtime(io: IOServer) {
   ligarCameraDoCelular(io);
   // O Modo LAN (modo-lan.ts) e o STUN nosso, que diz a cada computador o seu endereço na internet (stun.ts).
   ligarModoLan(io);
+  // Pintar a mesma folha do Colorir com amigos (colorir-juntos.ts).
+  ligarColorirJuntos(io);
   ligarStun();
 
   io.on('connection', (socket: Socket) => {
     const user = socket.data.user as db.User;
     eventosDaCameraDoCelular(socket, user.id);
     eventosDoModoLan(socket, user.id);
+    eventosDoColorirJuntos(socket, user.id);
 
     // Nova aba de quem já estava online mantém o status escolhido; a primeira conexão começa "online".
     const online = onlineSockets.get(user.id) ?? { username: user.username, sockets: new Set<string>(), status: 'online' as PresenceStatus };

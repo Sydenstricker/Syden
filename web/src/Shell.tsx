@@ -1,6 +1,8 @@
 import { RoomAudioRenderer, RoomContext } from '@livekit/components-react';
 import { JanelaCelularComoCamera } from './CelularComoCamera';
 import { ModoLan } from './JanelaDoModoLan';
+import { ColorirPeloLink } from './ColorirPeloLink';
+import { colorirDoEndereco, pegarConviteDoColorir } from './colorir/juntos';
 import { EVENTO_DO_LAN, EVENTO_DO_LUGAR, lanDoEndereco, type PedidoDoLan } from './modoLan';
 import { ConviteParaLan, type ConviteDeLan } from './ConviteParaLan';
 import { UserX, Users } from 'lucide-react';
@@ -215,6 +217,18 @@ export function Shell({
   // Qual conversa está aberta agora, para o aviso de mensagem nova não marcar a bolinha nela.
   const openRef = useRef<number | null>(null);
   const voice = useVoice(socket);
+  // A folha do Colorir que um amigo mandou por link ('#colorir=<id>'; ver colorir/juntos.ts).
+  const [folhaDoAmigo, setFolhaDoAmigo] = useState<string | null>(null);
+  useEffect(() => {
+    const conferir = () => {
+      const id = pegarConviteDoColorir();
+      if (id) setFolhaDoAmigo(id);
+    };
+    conferir();
+    const aoMudar = () => colorirDoEndereco() && conferir();
+    window.addEventListener('hashchange', aoMudar);
+    return () => window.removeEventListener('hashchange', aoMudar);
+  }, []);
   // O Modo LAN abre pelo endereço ('#modo-lan' ou o link '#lan=<id>' que um amigo mandou; ver modoLan.ts).
   // Desde 04/12/2026, também pelo botão da sala de voz (o convite direto, EVENTO_DO_LAN) e pelo cartão do convite.
   const [pedidoLan, setPedidoLan] = useState<PedidoDoLan | null>(() => lanDoEndereco());
@@ -1713,6 +1727,7 @@ export function Shell({
           }}
         />
       )}
+      {socket && folhaDoAmigo && <ColorirPeloLink key={folhaDoAmigo} socket={socket} eu={user.id} convite={folhaDoAmigo} aoFechar={() => setFolhaDoAmigo(null)} />}
       {socket && pedidoLan && <ModoLan key={vezDoLan} socket={socket} eu={user.id} pedido={pedidoLan} aoFechar={fecharLan} />}
       {settingsOpen !== null && (
         <SettingsModal
