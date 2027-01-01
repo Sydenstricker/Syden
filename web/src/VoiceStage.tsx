@@ -83,6 +83,7 @@ import { VoiceEffectButton } from './VoiceEffectButton';
 import { updateSettings, useSettings } from './settings';
 import { describeStats, useStreamStats } from './streamStats';
 import { useRegistroDaTelaPreta, useRegistroDoQueChega } from './oQueChega';
+import { useRegistroDoTravamento } from './travandoAoAssistir';
 import { prepareSound } from './upload';
 
 import { alternarMudoDaTela, setScreenVolume, TETO_DA_TRANSMISSAO, useVolumeDaTela } from './voiceVolumes';
@@ -1038,6 +1039,12 @@ function ScreenTile({ trackRef, membro, plateia }: { trackRef: TrackReferenceOrP
     isTrackReference(trackRef) && !trackRef.participant.isLocal,
     { identidade, nome: membro?.username ?? trackRef.participant.name ?? null },
     pedirTroca,
+  );
+  // E a que trava, com o ponto em que os quadros se perdem (travandoAoAssistir.ts).
+  useRegistroDoTravamento(
+    trackRef.publication,
+    isTrackReference(trackRef) && !trackRef.participant.isLocal,
+    membro?.username ?? trackRef.participant.name ?? null,
   );
   return (
     <ParticipantTile trackRef={trackRef}>

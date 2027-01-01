@@ -22,6 +22,9 @@ export const MAX_ATTACHMENT_BYTES = 8 * MB;
 export const MAX_RECADO_BYTES = 90 * MB;
 export const DIAS_DO_RECADO = 7;
 export const MAX_RECADO_SEGUNDOS = 10 * 60;
+/** Mensagem de áudio: cinco minutos, com folga para o navegador que grava em taxa maior. */
+const MAX_AUDIO_MS = 5 * 60_000;
+const MAX_AUDIO_BYTES = 6 * MB;
 const MAX_FILES_PER_MESSAGE = 5;
 // base64 ocupa ~33% a mais que o arquivo, e ainda cabe o texto e os nomes.
 const UPLOAD_BODY_LIMIT = Math.round(MAX_FILES_PER_MESSAGE * MAX_ATTACHMENT_BYTES * 1.4);
@@ -140,6 +143,40 @@ export function registerChatRoutes(app: FastifyInstance, io: IOServer) {
           }),
         );
         void segundos;
+        return publish(where.channel, message);
+      },
+    );
+
+    // ---------- Mensagem de áudio (01/01/2027, pedido dele) ----------
+    //
+    // Chega como arquivo cru, como o recado em vídeo, mas fica: cinco minutos de voz são uns 2 MB. A duração e a onda vêm de
+    // quem gravou (o arquivo do navegador não as traz) e só servem ao desenho. Não passa pelo Shield, que é de imagem.
+
+    authed.post<{ Params: { id: string }; Querystring: { ms?: string; onda?: string; threadId?: string; replyTo?: string } }>(
+      '/api/channels/:id/audio',
+      { bodyLimit: MAX_AUDIO_BYTES + 1024 },
+      async (request, reply) => {
+        if (cotaEsgotada(request, reply)) return reply;
+        const where = destination(request, reply, request.query.threadId);
+        if (!where) return reply;
+        const data = request.body as Buffer;
+        const ms = Math.round(Number(request.query.ms));
+        const onda = String(request.query.onda ?? '');
+        if (!Buffer.isBuffer(data) || !(ms >= 300 && ms <= MAX_AUDIO_MS + 2000) || !/^[0-9a-z]{1,64}$/.test(onda)) {
+          return reply.code(400).send({ error: 'Áudio inválido.' });
+        }
+        // o navegador grava voz nos mesmos dois formatos do vídeo; aqui ela é servida como áudio, e a tela só a toca
+        const formato = { 'video/webm': ['audio/webm', 'webm'], 'video/mp4': ['audio/mp4', 'm4a'] }[sniffAttachmentMime(data)];
+        if (!formato) return reply.code(400).send({ error: 'Áudio inválido.' });
+        const barrada = barrarMensagem(where.channel, request.user.id, '');
+        if (barrada) return reply.code(400).send({ error: barrada });
+        const replyTo = request.query.replyTo === undefined ? null : Number(request.query.replyTo);
+        if (replyTo !== null && (!Number.isInteger(replyTo) || !db.podeResponderA(replyTo, where.channel.id, where.threadId, request.user.id))) {
+          return reply.code(400).send({ error: 'A mensagem que você está respondendo não existe mais.' });
+        }
+        const message = db.createMessage(where.channel.id, request.user.id, '', where.threadId, replyTo);
+        message.attachments.push(db.anexarAudio(message.id, { name: `audio.${formato[1]}`, mime: formato[0], data, width: null, height: null }, ms, onda));
+        if (where.channel.communityId !== null) pontuarMensagem(io, where.channel.communityId, request.user.id);
         return publish(where.channel, message);
       },
     );

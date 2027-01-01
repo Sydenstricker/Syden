@@ -31,7 +31,7 @@ async function entrar(nome, url) {
 
 try {
   const dona = await entrar('dona' + s);
-  await dona.getByRole('button', { name: 'Adicionar comunidade' }).click();
+  await dona.getByRole('button', { name: 'Adicionar comunidade' }).first().click();
   await dona.locator('.community-choice-option').first().click();
   await dona.locator('form.dialog input').first().fill('Avisos ' + s);
   await dona.locator('form.dialog .btn-primary').click();

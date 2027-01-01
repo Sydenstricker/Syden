@@ -14,7 +14,7 @@ import { resumoDaMensagem } from './MessageItem';
 function previaDaConversa(c: DirectChannel, t: ReturnType<typeof useT>): string {
   if (c.lastMessageId === null) return '';
   if (c.lastMessageFigurinha && !c.lastMessage) return t('Figurinha');
-  return resumoDaMensagem({ content: c.lastMessage ?? '', anexos: c.lastMessageAnexos ?? 0, enquete: c.lastMessageEnquete ?? null }, t);
+  return resumoDaMensagem({ content: c.lastMessage ?? '', anexos: c.lastMessageAnexos ?? 0, audio: c.lastMessageAudio, enquete: c.lastMessageEnquete ?? null }, t);
 }
 
 /**

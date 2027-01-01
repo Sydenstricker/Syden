@@ -1,0 +1,34 @@
+Avisar com o Syden fechado
+Convites abertos
+Convites em pausa
+Descartar a gravação
+Este navegador não conseguiu ligar o aviso. Tente de novo.
+Gravar mensagem de áudio
+Mandar mensagem de áudio
+Mensagem de áudio
+Mensagens privadas, menções, respostas e ligações chegam neste aparelho mesmo com o Syden fechado. No computador, o navegador precisa estar aberto.
+Muita gente entrou em {comunidade} em poucos minutos.
+Ninguém entra por convite até você reabrir.
+Ninguém entra por convite até {hora}.
+Não deu para tocar este áudio aqui. Baixe para ouvir.
+O Syden não conseguiu usar o microfone. Confira a permissão dele.
+O Syden pôs os convites em pausa: {nome} pessoas em 10 minutos
+Para receber avisos no iPhone e no iPad, adicione o Syden à Tela de Início: no Safari, toque em Compartilhar e escolha a Tela de Início. Depois abra por lá e volte aqui.
+Parar e ouvir antes de mandar
+Pausar até eu reabrir
+Pausar o áudio
+Pausar por 1 dia
+Pausar por 1 hora
+Pausar sozinho por 1 hora quando entrar muita gente
+Posição do áudio
+Quem tem um link de convite entra.
+Reabrir os convites
+Solte para mandar. Deslize para descartar.
+Tocar o áudio
+{n} pessoas em 10 minutos
+{n} pessoas entraram em {comunidade} em 10 minutos. Os convites estão em pausa até {hora}; dá para reabrir em Configurações → Membros.
+{quem} ligou para você
+{quem} pôs os convites em pausa
+{quem} reabriu os convites
+Os convites desta comunidade estão em pausa. Tente mais tarde.
+Áudio inválido.

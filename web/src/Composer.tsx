@@ -17,6 +17,8 @@ import { api } from './api';
 import { podeGravarTela, ScreenMessage } from './ScreenMessage';
 import { EmojiPicker } from './EmojiPicker';
 import { GifPicker } from './GifPicker';
+import { GravadorDeAudio } from './GravadorDeAudio';
+import { podeGravarAudio } from './mensagemDeAudio';
 import { mandarFigurinha, type Figurinha } from './figurinhas';
 import { SeletorDeFigurinhas } from './SeletorDeFigurinhas';
 import { type Gif, gifsDisponiveis } from './gifs';
@@ -26,7 +28,7 @@ import { comandoDeRolar } from './dadosNotacao';
 import { MAX_ATTACHMENT_BYTES, formatBytes, prepareAttachment, type PreparedFile } from './upload';
 import type { Message } from './types';
 import { nomeDe } from './directory';
-import { resumoDaMensagem } from './MessageItem';
+import { eAudio, resumoDaMensagem } from './MessageItem';
 import { useT, idiomaAtual } from './i18n';
 
 /** O limite do servidor (realtime.ts e chat-routes.ts): o que passa vai como arquivo de texto. */
@@ -80,6 +82,8 @@ export const Composer = forwardRef<ComposerHandle, {
   const [menuOpen, setMenuOpen] = useState(false);
   // Recado em vídeo de tela: aparece acima da caixa enquanto está sendo gravado.
   const [gravandoTela, setGravandoTela] = useState(false);
+  // Mensagem de áudio: gravando ou ouvindo antes de mandar, o gravador ocupa a caixa (o texto escrito espera nela).
+  const [gravandoAudio, setGravandoAudio] = useState(false);
   const [pollOpen, setPollOpen] = useState(false);
   const [dadosOpen, setDadosOpen] = useState(false);
   const [sending, setSending] = useState(false);
@@ -351,7 +355,7 @@ export const Composer = forwardRef<ComposerHandle, {
           <Reply size={14} aria-hidden="true" />
           <span className="composer-resposta-quem">{t('Respondendo a {nome}', { nome: respondendo.author.app ? 'Syden' : nomeDe(respondendo.author) })}</span>
           <span className="composer-resposta-texto">
-            {resumoDaMensagem({ content: respondendo.content, anexos: respondendo.attachments.length, enquete: respondendo.poll?.question ?? null }, t)}
+            {resumoDaMensagem({ content: respondendo.content, anexos: respondendo.attachments.length, audio: eAudio(respondendo), enquete: respondendo.poll?.question ?? null }, t)}
           </span>
           <button type="button" className="icon-plain" title={t('Cancelar resposta')} aria-label={t('Cancelar resposta')} onClick={aoCancelarResposta}>
             <X size={14} />
@@ -359,7 +363,7 @@ export const Composer = forwardRef<ComposerHandle, {
         </div>
       )}
 
-      <div className="composer-box">
+      <div className={`composer-box${gravandoAudio ? ' gravando' : ''}`}>
         <div className="composer-plus">
           <button
             className={`icon-plain composer-plus-button${menuOpen ? ' active' : ''}`}
@@ -486,6 +490,21 @@ export const Composer = forwardRef<ComposerHandle, {
           </button>
           {pickerOpen && <EmojiPicker onPick={insertAtCursor} onClose={() => setPickerOpen(false)} />}
         </div>
+
+        {podeGravarAudio() && (
+          <GravadorDeAudio
+            channelId={channelId}
+            threadId={threadId}
+            replyTo={replyTo}
+            aoMudar={setGravandoAudio}
+            aoErro={setError}
+            aoMandar={() => {
+              setError(null);
+              respondida();
+              onSent?.();
+            }}
+          />
+        )}
       </div>
 
       <p className="composer-hint">

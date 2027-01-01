@@ -210,6 +210,7 @@ export interface DirectChannel {
   /** O que a última mensagem traz fora do texto (para a prévia não dizer "Sem mensagens" de uma figurinha). */
   lastMessageAnexos?: number;
   lastMessageFigurinha?: boolean;
+  lastMessageAudio?: boolean;
   lastMessageEnquete?: string | null;
 }
 
@@ -227,6 +228,9 @@ export interface Attachment {
   expiresAt?: string | null;
   /** 1 quando é uma figurinha (figurinhas.ts): aparece grande, sem moldura, e dá para salvar. */
   figurinha?: number;
+  /** Mensagem de áudio: quanto dura, em ms, e a onda em letras (mensagemDeAudio.ts). Null nos outros anexos. */
+  audioMs?: number | null;
+  onda?: string | null;
 }
 
 export interface PollOption {
@@ -334,6 +338,7 @@ export interface Citacao {
   author: UserRef | null;
   content: string;
   anexos: number;
+  audio?: boolean;
   enquete: string | null;
 }
 

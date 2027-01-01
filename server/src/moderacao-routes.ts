@@ -245,6 +245,8 @@ export function registerModeracaoRoutes(app: FastifyInstance, io: IOServer) {
           // o que a pessoa rolou no chat (dados, moedas, sorteios) e os atalhos de rolagem que guardou (ver dados.ts)
           rolagensDoChat: db.rolagensDe(eu.id),
           atalhosDeDados: db.atalhosDeDados(eu.id),
+          // os aparelhos que recebem aviso com o Syden fechado (push.ts)
+          avisosComOSydenFechado: db.aparelhosParaLevar(eu.id),
           // quem entra no quarto, os convidados (ids) e o destaque da estante de troféus (ver trofeus-routes.ts)
           // (com a arrumação: a política diz que ela é guardada, e faltava aqui — auditoria de 03/11/2026)
           quarto: {

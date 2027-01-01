@@ -19,6 +19,7 @@ import { TelaDaBarreira } from './TelaDaBarreira';
 import { enviarIdadeDoWindows } from './idadeDoWindows';
 import { AvisoDoResponsavel } from './AvisoDoResponsavel';
 import { guardarColorirDoEndereco } from './colorir/juntos';
+import { esquecerAparelho } from './push';
 
 // O link de pintar junto espera na sessão enquanto a pessoa entra na conta (ver colorir/juntos.ts).
 guardarColorirDoEndereco();
@@ -212,7 +213,10 @@ export function App() {
           },
           (error): Session => {
             // Só descarta o token se o servidor recusou; se estiver fora do ar, tenta de novo ao recarregar.
-            if (error instanceof ApiError && error.status === 401) saveToken(null);
+            if (error instanceof ApiError && error.status === 401) {
+              saveToken(null);
+              void esquecerAparelho().catch(() => {});
+            }
             // Fora do ar: a tela da queda cobre a de entrada (que diria, sem ser verdade, que a pessoa saiu da conta)
             // e, quando o servidor voltar, recarrega para entrar na sessão guardada.
             else if (!(error instanceof ApiError) || error.status === 0 || error.status >= 500) recarregarQuandoOServidorVoltar();
@@ -304,6 +308,7 @@ export function App() {
               setSession({ status: 'ready', token: session.token, user });
             }}
             aoSair={() => {
+              void esquecerAparelho(session.token).catch(() => {});
               avisarBarreira(null);
               saveToken(null);
               setSession({ status: 'anonymous' });
@@ -323,6 +328,7 @@ export function App() {
               setLinkDaAula(null);
             }}
             onLogout={() => {
+              void esquecerAparelho(session.token).catch(() => {});
               avisarBarreira(null);
               saveToken(null);
               setSession({ status: 'anonymous' });

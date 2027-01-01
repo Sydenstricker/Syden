@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom';
 import { api } from './api';
 import { idiomaAtual, useT } from './i18n';
 import { mandarConvite } from './linkDeConvite';
+import { PausaDosConvites } from './PausaDosConvites';
 
 /**
  * CONVITES COM PRAZO E LIMITE DE USOS (23/11/2026; ver server/src/convites-routes.ts). O link de sempre da comunidade
@@ -127,6 +128,7 @@ export function ConvitesDaComunidade({ communityId }: { communityId: number }) {
   return (
     <>
       <h3>{t('Convites')}</h3>
+      <PausaDosConvites communityId={communityId} />
       <ListaDeConvites communityId={communityId} todos />
     </>
   );

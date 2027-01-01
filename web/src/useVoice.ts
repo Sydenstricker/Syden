@@ -2492,7 +2492,7 @@ export function useVoice(socket: Socket | null) {
           if (parada.nitida) return; // parada, os degraus de tamanho ficam quietos
         }
 
-        const next = nextQuality(quality, { fps, limitedBy: motivo });
+        const next = nextQuality(quality, { fps, limitedBy: motivo, captura: fonteNoIntervalo });
         if (next.step !== quality.step) {
           const parameters = sender.getParameters();
           // Guarda a proporção original de cada camada: com simulcast elas já nascem em tamanhos diferentes.

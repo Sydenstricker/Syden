@@ -183,6 +183,18 @@ describe('a banda que é o teto', () => {
     assert.equal(q.step, 0, 'três medições boas com o teto e a imagem volta');
     assert.equal(nextQuality({ step: 0, comfortable: 0 }, { fps: 15, limitedBy: 'bandwidth' }).step, 1, 'a internet de verdade ainda encolhe');
   });
+  it('a folga se mede contra a captura: o jogo de 22 quadros também recupera o tamanho', () => {
+    const volta = (fps: number, captura: number | null) => {
+      let q = { step: 3, comfortable: 0 };
+      for (let i = 0; i < 9; i++) q = nextQuality(q, { fps, limitedBy: 'none', captura });
+      return q.step;
+    };
+    assert.equal(volta(22, 22), 0);
+    assert.equal(volta(29, 30), 0);
+    assert.equal(volta(22, 30), 3, 'a captura entrega 30 e só saem 22: ainda falta');
+    assert.equal(volta(22, null), 3, 'sem a medida da captura, a regra de antes');
+    assert.equal(nextQuality({ step: 1, comfortable: 2 }, { fps: 22, captura: 22, limitedBy: 'bandwidth' }).step, 1, 'apertada, não volta');
+  });
   it('o diário diz "pelo teto da versão", e é um motivo à parte', () => {
     const linha = resumoDoAperto({ motivo: 'teto', segundos: 12, largura: 427, altura: 240, fps: 29, kbps: 816, estimativaKbps: 26034, codec: 'VP8', naPlaca: false, modo: 'Padrão' });
     assert.ok(linha.startsWith('apertada há 12 s pelo teto da versão · sai 427×240'), linha);

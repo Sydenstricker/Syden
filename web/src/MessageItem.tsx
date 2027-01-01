@@ -20,6 +20,7 @@ import type { Attachment, Citacao, Message, Poll, Reaction, ThreadSummary } from
 import { salvarFigurinha } from './figurinhas';
 import { chave, idiomaAtual, t as traduzir, useT } from './i18n';
 import { nomeDeEmoji } from './nomeDoEmoji';
+import { TocarAudio } from './TocarAudio';
 import { gifDaMensagem } from './gifs';
 
 /** Caixa máxima de uma imagem no chat; o resto encolhe proporcionalmente. */
@@ -151,6 +152,7 @@ function Attachments({ files }: { files: Attachment[] }) {
             </div>
           );
         }
+        if (file.audioMs != null && file.onda) return <TocarAudio key={file.id} src={url} ms={file.audioMs} onda={file.onda} />;
         if (file.mime.startsWith('audio/')) {
           return (
             <div key={file.id} className="attachment-audio">
@@ -306,10 +308,14 @@ function ThreadChip({ thread, onOpen }: { thread: ThreadSummary; onOpen: () => v
   );
 }
 
+/** É uma mensagem de áudio gravada aqui (mensagemDeAudio.ts), e não um arquivo de som anexado? */
+export const eAudio = (m: Pick<Message, 'attachments'>) => m.attachments.some((a) => a.audioMs != null);
+
 /** O resumo de uma mensagem numa linha: o texto, ou o que ela traz quando não tem texto. */
-export function resumoDaMensagem(c: { content: string; anexos: number; enquete: string | null }, t: ReturnType<typeof useT>): string {
+export function resumoDaMensagem(c: { content: string; anexos: number; audio?: boolean; enquete: string | null }, t: ReturnType<typeof useT>): string {
   if (c.content) return gifDaMensagem(c.content) ? t('GIF') : c.content;
   if (c.enquete) return c.enquete;
+  if (c.audio) return t('Mensagem de áudio');
   if (c.anexos > 0) return t('Anexo');
   return '';
 }
@@ -391,7 +397,7 @@ export function MessageItem({
   const [editando, setEditando] = useState(false);
   const [historicoAberto, setHistoricoAberto] = useState(false);
   const podeEditar =
-    meuId !== undefined && message.author.id === meuId && !message.author.app && !message.poll && !message.dado && !message.attachments.some((a) => a.figurinha);
+    meuId !== undefined && message.author.id === meuId && !message.author.app && !message.poll && !message.dado && !message.attachments.some((a) => a.figurinha) && !eAudio(message);
   const podeDenunciar = meuId !== undefined && message.author.id !== meuId && !message.author.app;
   async function reactWith(emoji: string) {
     try {

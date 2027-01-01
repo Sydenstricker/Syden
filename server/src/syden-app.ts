@@ -1,6 +1,6 @@
 import type { Server as IOServer } from 'socket.io';
 import * as db from './db.js';
-import { channelRoom } from './realtime.js';
+import { publicarMensagem } from './realtime.js';
 
 /**
  * PUBLICAR COMO O SYDEN: a mensagem automática que a comunidade configurou (comando, agendada,
@@ -9,7 +9,7 @@ import { channelRoom } from './realtime.js';
  */
 export function publicarComoSyden(io: IOServer, channel: db.Channel, content: string, threadId: number | null = null): db.Message {
   const message = db.mensagemDoSyden(channel.id, content, threadId);
-  io.to(channelRoom(channel)).emit('message:new', { ...message, communityId: channel.communityId });
+  publicarMensagem(io, channel, message);
   return message;
 }
 

@@ -2,6 +2,7 @@ import {
   ArchiveRestore,
   Ban,
   Bot,
+  CirclePause,
   Hash,
   Link,
   Megaphone,
@@ -73,6 +74,9 @@ const ACOES: Record<string, { icone: LucideIcon; frase: string }> = {
   'canal.avisos-desligado': { icone: Megaphone, frase: chave('{quem} tirou o canal de avisos de {canal}') },
   'automod.regras': { icone: Bot, frase: chave('{quem} mudou as regras da moderação automática') },
   'convite.trocado': { icone: Link, frase: chave('{quem} trocou o código do convite') },
+  'convites.pausados': { icone: CirclePause, frase: chave('{quem} pôs os convites em pausa') },
+  'convites.pausa-automatica': { icone: CirclePause, frase: chave('O Syden pôs os convites em pausa: {nome} pessoas em 10 minutos') },
+  'convites.reabertos': { icone: Link, frase: chave('{quem} reabriu os convites') },
 };
 const DESLIGOU_O_MODO_LENTO = chave('{quem} desligou o modo lento de {canal}');
 

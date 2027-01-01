@@ -176,6 +176,7 @@ export interface DirectChannel {
   /** O que a última mensagem traz fora do texto: quantos anexos, se é figurinha, a pergunta da enquete. */
   lastMessageAnexos: number;
   lastMessageFigurinha: boolean;
+  lastMessageAudio: boolean;
   lastMessageEnquete: string | null;
 }
 
@@ -193,6 +194,9 @@ export interface Attachment {
   expiresAt?: string | null;
   /** 1 quando é uma figurinha (aparece grande, sem moldura, e dá para salvar na coleção). */
   figurinha?: number;
+  /** Mensagem de áudio: quanto dura, em ms, e a onda desenhada no balão (uma letra de 0 a z por barra). */
+  audioMs?: number | null;
+  onda?: string | null;
 }
 
 export interface PollOption {
@@ -267,6 +271,8 @@ export interface Citacao {
   author: UserRef | null;
   content: string;
   anexos: number;
+  /** A original é uma mensagem de áudio. */
+  audio?: boolean;
   enquete: string | null;
 }
 
@@ -2131,6 +2137,9 @@ export const ACOES_DO_REGISTRO: Record<string, 'pessoa' | 'canal' | 'nada'> = {
   'canal.avisos-desligado': 'canal',
   'automod.regras': 'nada',
   'convite.trocado': 'nada',
+  'convites.pausados': 'nada',
+  'convites.pausa-automatica': 'nada',
+  'convites.reabertos': 'nada',
 };
 
 /** Quantas entradas o registro manda por vez. */
@@ -2158,7 +2167,7 @@ export interface EntradaDoRegistro {
 }
 
 const ACOES_DE_MENSAGEM = ['mensagem.apagada', 'mensagem.fixada', 'mensagem.desafixada'];
-const ACOES_COM_DETALHE = ['canal.renomeado', 'canal.modo-lento', 'membro.silenciado', 'cargo.dado', 'cargo.tirado'];
+const ACOES_COM_DETALHE = ['convites.pausa-automatica', 'canal.renomeado', 'canal.modo-lento', 'membro.silenciado', 'cargo.dado', 'cargo.tirado'];
 
 /** As ações de moderação desta comunidade, da mais nova para a mais antiga; `antes` pagina pelo id. */
 export function registroDaComunidade(communityId: number, antes?: number): EntradaDoRegistro[] {
@@ -2185,7 +2194,7 @@ export function registroDaComunidade(communityId: number, antes?: number): Entra
   const pessoa = (id: number | null) => (id === null ? null : ((porId.get(id) as PessoaDoRegistro | undefined) ?? null));
   return linhas.map((l) => {
     const tipo = ACOES_DO_REGISTRO[l.action];
-    const peloSyden = l.action === 'moderacao.mensagem';
+    const peloSyden = l.action === 'moderacao.mensagem' || l.action === 'convites.pausa-automatica';
     let alvo: PessoaDoRegistro | null = null;
     if (tipo === 'pessoa') {
       if (l.targetId !== null) alvo = pessoa(l.targetId);
@@ -3223,6 +3232,8 @@ export function bumpSessionVersion(userId: number): number {
   const row = db
     .prepare('UPDATE users SET session_version = session_version + 1 WHERE id = ? RETURNING session_version AS v')
     .get(userId) as { v: number } | undefined;
+  // os avisos com o Syden fechado param junto: o aparelho que continuar ligado se registra de novo ao abrir
+  db.prepare('DELETE FROM push_aparelhos WHERE user_id = ?').run(userId);
   return row?.v ?? 1;
 }
 
@@ -3606,16 +3617,16 @@ export function listDirectChannels(userId: number): DirectChannel[] {
   // "Sem mensagens ainda"): a figurinha, o anexo e a enquete moram fora de `content`, que vem vazio. A lista resume com
   // o mesmo resumo da citação de resposta (resumoDaMensagem, no site).
   const ultimas = rows.map((r) => r.lastMessageId).filter((id): id is number => id !== null);
-  const traz = new Map<number, { anexos: number; figurinha: boolean; enquete: string | null }>();
+  const traz = new Map<number, { anexos: number; figurinha: boolean; audio: boolean; enquete: string | null }>();
   if (ultimas.length) {
     for (const a of db
-      .prepare(`SELECT message_id AS id, COUNT(*) AS n, MAX(figurinha) AS f FROM attachments WHERE message_id IN (${idList(ultimas)}) GROUP BY message_id`)
-      .all() as unknown as { id: number; n: number; f: number }[])
-      traz.set(a.id, { anexos: a.n, figurinha: a.f === 1, enquete: null });
+      .prepare(`SELECT message_id AS id, COUNT(*) AS n, MAX(figurinha) AS f, MAX(audio_ms IS NOT NULL) AS a FROM attachments WHERE message_id IN (${idList(ultimas)}) GROUP BY message_id`)
+      .all() as unknown as { id: number; n: number; f: number; a: number }[])
+      traz.set(a.id, { anexos: a.n, figurinha: a.f === 1, audio: a.a === 1, enquete: null });
     for (const p of db
       .prepare(`SELECT message_id AS id, question FROM polls WHERE message_id IN (${idList(ultimas)})`)
       .all() as unknown as { id: number; question: string }[])
-      traz.set(p.id, { ...(traz.get(p.id) ?? { anexos: 0, figurinha: false }), enquete: p.question });
+      traz.set(p.id, { ...(traz.get(p.id) ?? { anexos: 0, figurinha: false, audio: false }), enquete: p.question });
   }
   return rows.map((row) => {
     const t = row.lastMessageId !== null ? traz.get(row.lastMessageId) : undefined;
@@ -3623,6 +3634,7 @@ export function listDirectChannels(userId: number): DirectChannel[] {
       ...row,
       lastMessageAnexos: t?.anexos ?? 0,
       lastMessageFigurinha: t?.figurinha ?? false,
+      lastMessageAudio: t?.audio ?? false,
       lastMessageEnquete: t?.enquete ?? null,
       members: byChannel.get(row.id) ?? [],
     };
@@ -3682,6 +3694,7 @@ function citacoes(ids: number[], viewerId: number): Map<number, Citacao> {
       `SELECT r.message_id AS messageId, a.id AS alvoId, a.content, u.id AS userId, u.username,
               u.nome_exibicao AS nomeDeExibicao, u.sistema,
               (SELECT COUNT(*) FROM attachments f WHERE f.message_id = a.id) AS anexos,
+              EXISTS (SELECT 1 FROM attachments f WHERE f.message_id = a.id AND f.audio_ms IS NOT NULL) AS audio,
               (SELECT p.question FROM polls p WHERE p.message_id = a.id) AS enquete,
               a.created_at > COALESCE((SELECT cm.apagada_em FROM channel_members cm WHERE cm.channel_id = a.channel_id AND cm.user_id = ?), '') AS visivel
        FROM respostas r
@@ -3698,6 +3711,7 @@ function citacoes(ids: number[], viewerId: number): Map<number, Citacao> {
     nomeDeExibicao: string | null;
     sistema: number | null;
     anexos: number;
+    audio: number;
     enquete: string | null;
     visivel: number | null;
   }[];
@@ -3711,6 +3725,7 @@ function citacoes(ids: number[], viewerId: number): Map<number, Citacao> {
       author: l.sistema === 1 ? { id: l.userId, username: 'Syden', app: true } : { id: l.userId, username: l.username ?? '', nomeDeExibicao: l.nomeDeExibicao },
       content: (l.content ?? '').slice(0, CITACAO_MAX),
       anexos: l.anexos,
+      audio: l.audio === 1,
       enquete: l.enquete,
     });
   }
@@ -3778,7 +3793,7 @@ function hydrate(messages: Message[], viewerId: number): Message[] {
 
   const files = db
     .prepare(
-      `SELECT id, message_id AS messageId, key, name, mime, size, width, height, expires_at AS expiresAt, figurinha
+      `SELECT id, message_id AS messageId, key, name, mime, size, width, height, expires_at AS expiresAt, figurinha, audio_ms AS audioMs, onda
        FROM attachments WHERE message_id IN (${ids}) ORDER BY id`,
     )
     .all() as unknown as (Attachment & { messageId: number })[];
@@ -8797,7 +8812,7 @@ export function oQueAMensagemTem(id: number) {
   return db
     .prepare(
       `SELECT (SELECT COUNT(*) FROM attachments a WHERE a.message_id = m.id) AS anexos,
-              (SELECT COUNT(*) FROM attachments a WHERE a.message_id = m.id AND a.figurinha = 1) AS figurinhas,
+              (SELECT COUNT(*) FROM attachments a WHERE a.message_id = m.id AND (a.figurinha = 1 OR a.audio_ms IS NOT NULL)) AS figurinhas,
               (SELECT COUNT(*) FROM polls p WHERE p.message_id = m.id) AS enquetes,
               (SELECT COUNT(*) FROM rolagens r WHERE r.message_id = m.id) AS dados
        FROM messages m WHERE m.id = ?`,
@@ -8889,16 +8904,17 @@ export function acharConvite(code: string): Convite | undefined {
  */
 export function comunidadeDoConvite(
   code: string,
-): { community: Community; convite?: Convite } | { motivo: 'expirou' | 'esgotou' } | undefined {
+): { community: Community; convite?: Convite } | { motivo: 'expirou' | 'esgotou' | 'pausa' } | undefined {
   const codigo = code.trim();
   if (!codigo) return undefined;
   const daComunidade = findCommunityByInvite(codigo);
-  if (daComunidade) return { community: daComunidade };
+  if (daComunidade) return pausaDosConvites(daComunidade.id).ate ? { motivo: 'pausa' } : { community: daComunidade };
   const convite = acharConvite(codigo);
   if (!convite) return undefined;
   if (convite.expiraEm !== null && Date.parse(convite.expiraEm) <= Date.now()) return { motivo: 'expirou' };
   if (convite.usosMax !== null && convite.usos >= convite.usosMax) return { motivo: 'esgotou' };
   const community = findCommunity(convite.communityId);
+  if (community && pausaDosConvites(community.id).ate) return { motivo: 'pausa' };
   return community ? { community, convite } : undefined;
 }
 
@@ -9121,4 +9137,98 @@ export function relatoriosDoLan(limite = 40) {
 
 export function limparRelatoriosDoLan(antesDe: string) {
   db.prepare('DELETE FROM lan_relatorios WHERE atualizado_em < ?').run(antesDe);
+}
+
+/* ===================================================================================================================
+ * A MENSAGEM DE ÁUDIO (01/01/2027, pedido dele). É um anexo marcado, como a figurinha: herda a chave no endereço, a
+ * caixa-preta, a cota e a vassoura de órfãos. A duração e a onda vêm de quem gravou, porque o arquivo do navegador não as traz.
+ * =================================================================================================================== */
+addColumnIfMissing('attachments', 'audio_ms', 'INTEGER');
+addColumnIfMissing('attachments', 'onda', 'TEXT');
+
+export function anexarAudio(messageId: number, file: NewAttachment, audioMs: number, onda: string): Attachment {
+  const anexo = addAttachment(messageId, file);
+  db.prepare('UPDATE attachments SET audio_ms = ?, onda = ? WHERE id = ?').run(audioMs, onda, anexo.id);
+  return { ...anexo, audioMs, onda };
+}
+
+/* ===================================================================================================================
+ * OS APARELHOS QUE RECEBEM AVISO COM O SYDEN FECHADO (01/01/2027; push.ts). Um endereço é de UM aparelho: se outra conta
+ * entra nele, o endereço passa para ela. Some com a conta, ao sair, ao derrubar as sessões e quando o serviço diz que acabou.
+ * =================================================================================================================== */
+db.exec(`
+  CREATE TABLE IF NOT EXISTS push_aparelhos (
+    endpoint  TEXT PRIMARY KEY,
+    user_id   INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    p256dh    TEXT NOT NULL,
+    auth      TEXT NOT NULL,
+    criado_em TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+  );
+  CREATE INDEX IF NOT EXISTS idx_push_aparelhos_user ON push_aparelhos(user_id);
+`);
+/** Mais aparelhos que isto, o mais antigo sai. */
+const APARELHOS_POR_PESSOA = 10;
+
+export function guardarAparelho(userId: number, a: { endpoint: string; p256dh: string; auth: string }) {
+  db.prepare(
+    `INSERT INTO push_aparelhos (endpoint, user_id, p256dh, auth) VALUES (?, ?, ?, ?)
+     ON CONFLICT(endpoint) DO UPDATE SET user_id = excluded.user_id, p256dh = excluded.p256dh, auth = excluded.auth,
+       criado_em = strftime('%Y-%m-%dT%H:%M:%fZ','now')`,
+  ).run(a.endpoint, userId, a.p256dh, a.auth);
+  db.prepare(
+    'DELETE FROM push_aparelhos WHERE user_id = ? AND endpoint NOT IN (SELECT endpoint FROM push_aparelhos WHERE user_id = ? ORDER BY criado_em DESC, rowid DESC LIMIT ?)',
+  ).run(userId, userId, APARELHOS_POR_PESSOA);
+}
+
+/** Para o "Levar seus dados": quando cada aparelho foi ligado e por qual serviço (o endereço inteiro é uma chave, e não sai). */
+export function aparelhosParaLevar(userId: number) {
+  const linhas = db.prepare('SELECT endpoint, criado_em AS ligadoEm FROM push_aparelhos WHERE user_id = ?').all(userId) as { endpoint: string; ligadoEm: string }[];
+  return linhas.map((l) => ({ servico: new URL(l.endpoint).hostname, ligadoEm: l.ligadoEm }));
+}
+
+export function tirarAparelho(endpoint: string, userId?: number) {
+  if (userId === undefined) db.prepare('DELETE FROM push_aparelhos WHERE endpoint = ?').run(endpoint);
+  else db.prepare('DELETE FROM push_aparelhos WHERE endpoint = ? AND user_id = ?').run(endpoint, userId);
+}
+
+export function aparelhosDe(userId: number) {
+  return db.prepare('SELECT endpoint, p256dh, auth FROM push_aparelhos WHERE user_id = ?').all(userId) as unknown as { endpoint: string; p256dh: string; auth: string }[];
+}
+
+/** Quem, na conversa ou na comunidade, tem algum aparelho ligado. */
+export function comAparelho(onde: { canal: number } | { comunidade: number }) {
+  const [tabela, coluna, id] = 'canal' in onde ? ['channel_members', 'channel_id', onde.canal] : ['community_members', 'community_id', onde.comunidade];
+  return db
+    .prepare(`SELECT u.id, u.username FROM ${tabela} m JOIN users u ON u.id = m.user_id WHERE m.${coluna} = ? AND EXISTS (SELECT 1 FROM push_aparelhos p WHERE p.user_id = u.id)`)
+    .all(id) as unknown as { id: number; username: string }[];
+}
+
+/* ===================================================================================================================
+ * A PAUSA DOS CONVITES (01/01/2027, pedido dele: "pausa de convites em entrada em massa"; as regras em pausa-dos-convites.ts).
+ * `convites_pausados_ate` no futuro: nenhum convite da comunidade deixa entrar (o link de aula é outro caminho, e continua).
+ * `entrada_em_massa`: quantas pessoas em 10 minutos fazem o Syden pausar sozinho; 0 desliga. `sem_pausa_ate`: quem
+ * administra reabriu, e o automático espera um dia antes de pausar de novo.
+ * =================================================================================================================== */
+addColumnIfMissing('communities', 'convites_pausados_ate', 'TEXT');
+addColumnIfMissing('communities', 'entrada_em_massa', 'INTEGER NOT NULL DEFAULT 20');
+addColumnIfMissing('communities', 'sem_pausa_ate', 'TEXT');
+
+export function pausaDosConvites(communityId: number, agora = Date.now()): { ate: string | null; limite: number; semPausaAte: string | null } {
+  const c = db.prepare('SELECT convites_pausados_ate AS ate, entrada_em_massa AS limite, sem_pausa_ate AS semPausaAte FROM communities WHERE id = ?').get(communityId) as
+    | { ate: string | null; limite: number; semPausaAte: string | null }
+    | undefined;
+  const vale = (quando: string | null | undefined) => (quando && Date.parse(quando) > agora ? quando : null);
+  return { ate: vale(c?.ate), limite: c?.limite ?? 0, semPausaAte: vale(c?.semPausaAte) };
+}
+
+export function pausarConvites(communityId: number, ate: string | null, semPausaAte: string | null = null) {
+  db.prepare('UPDATE communities SET convites_pausados_ate = ?, sem_pausa_ate = ? WHERE id = ?').run(ate, semPausaAte, communityId);
+}
+
+export function definirEntradaEmMassa(communityId: number, limite: number) {
+  db.prepare('UPDATE communities SET entrada_em_massa = ? WHERE id = ?').run(limite, communityId);
+}
+
+export function quemAdministra(communityId: number) {
+  return (db.prepare("SELECT user_id AS id FROM community_members WHERE community_id = ? AND role IN ('owner', 'admin')").all(communityId) as { id: number }[]).map((l) => l.id);
 }

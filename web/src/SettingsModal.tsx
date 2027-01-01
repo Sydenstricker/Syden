@@ -70,6 +70,7 @@ import { AJUSTE_PADRAO, type AjusteDaCamera, ajusteAtivo, arrastar, entradaDaCam
 import { FamiliaSection } from './Familia';
 import { procurarRepetidos } from './somParecido';
 import { CatalogoDeInsignias } from './CatalogoDeInsignias';
+import { desligarAvisoFechado, faltaATelaDeInicio, ligarAvisoFechado, podeAvisarFechado, querAvisoFechado } from './push';
 import { getSettings, type ScreenQuality, updateSettings, useSettings } from './settings';
 import { type Recomendacao, recomendarParaEsteComputador } from './recomendarModo';
 import { Avatar } from './Avatar';
@@ -292,7 +293,7 @@ export function SettingsModal({
             />
           )}
           {section === 'voice' && <VoiceSection voice={voice} />}
-          {section === 'sounds' && <SoundsSection />}
+          {section === 'sounds' && <SoundsSection userId={user.id} />}
           {section === 'acessibilidade' && <AcessibilidadeSection />}
           {section === 'idioma' && <IdiomaSection />}
           {community && section === 'community' && (
@@ -3269,11 +3270,27 @@ function VoiceEffectPicker({ voice }: { voice: Voice }) {
 
 // ---------- Sons ----------
 
-function SoundsSection() {
+function SoundsSection({ userId }: { userId: number }) {
   const t = useT();
   const settings = useSettings();
   const supported = typeof Notification !== 'undefined';
   const [permission, setPermission] = useState(supported ? Notification.permission : 'denied');
+  const [fechado, setFechado] = useState(() => supported && querAvisoFechado(userId) && Notification.permission === 'granted');
+  const [erroDoFechado, setErroDoFechado] = useState<string | null>(null);
+
+  async function mudarFechado(value: boolean) {
+    setErroDoFechado(null);
+    setFechado(value);
+    try {
+      if (value) setFechado(await ligarAvisoFechado(userId));
+      else await desligarAvisoFechado(userId);
+    } catch (e) {
+      console.error(e);
+      setFechado(!value);
+      setErroDoFechado(t('Este navegador não conseguiu ligar o aviso. Tente de novo.'));
+    }
+    if (supported) setPermission(Notification.permission);
+  }
 
   async function toggleNotifications(value: boolean) {
     updateSettings({ notifications: value });
@@ -3290,7 +3307,22 @@ function SoundsSection() {
         checked={settings.notifications && permission !== 'denied'}
         onChange={(value) => void toggleNotifications(value)}
       />
-      {permission === 'denied' && (
+      {podeAvisarFechado() && (
+        <Toggle
+          label={t('Avisar com o Syden fechado')}
+          description={t('Mensagens privadas, menções, respostas e ligações chegam neste aparelho mesmo com o Syden fechado. No computador, o navegador precisa estar aberto.')}
+          nota={erroDoFechado ?? undefined}
+          notaDeAlerta
+          checked={fechado && permission === 'granted'}
+          onChange={(value) => void mudarFechado(value)}
+        />
+      )}
+      {faltaATelaDeInicio() && (
+        <p className="settings-hint">
+          {t('Para receber avisos no iPhone e no iPad, adicione o Syden à Tela de Início: no Safari, toque em Compartilhar e escolha a Tela de Início. Depois abra por lá e volte aqui.')}
+        </p>
+      )}
+      {supported && permission === 'denied' && (
         <p className="settings-hint">
           {t('O navegador bloqueou as notificações deste site. Libere no cadeado ao lado do endereço e recarregue a página.')}
         </p>

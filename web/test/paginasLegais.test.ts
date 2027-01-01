@@ -31,9 +31,9 @@ const PAGINAS = [
   },
   {
     arquivo: 'privacidade.html',
-    data: '4 de dezembro de 2026',
-    resumo: 'd059970958edc3cb',
-    traducao: { arquivo: 'en/privacy.html', data: 'December 4, 2026', resumo: 'a03bf84dac97ec20' },
+    data: '1º de janeiro de 2027',
+    resumo: 'c7f170cbc7640c81',
+    traducao: { arquivo: 'en/privacy.html', data: 'January 1, 2027', resumo: '854b22bae411cc3f' },
   },
 ];
 

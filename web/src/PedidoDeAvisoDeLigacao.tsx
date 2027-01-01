@@ -1,6 +1,7 @@
 import { BellRing } from 'lucide-react';
 import { desktopBridge } from './desktop';
 import { useT } from './i18n';
+import { ligarAvisoFechado, podeAvisarFechado } from './push';
 import { getSettings } from './settings';
 
 /**
@@ -32,7 +33,7 @@ export function oferecerAvisoDeLigacao(): boolean {
   return true;
 }
 
-export function PedidoDeAvisoDeLigacao({ aoFechar }: { aoFechar: () => void }) {
+export function PedidoDeAvisoDeLigacao({ userId, aoFechar }: { userId: number; aoFechar: () => void }) {
   const t = useT();
   return (
     <div className="convite-voz pedido-de-aviso" role="dialog" aria-label={t('Avisar das ligações com o Syden em segundo plano?')}>
@@ -46,7 +47,8 @@ export function PedidoDeAvisoDeLigacao({ aoFechar }: { aoFechar: () => void }) {
             className="btn-primary"
             onClick={() => {
               aoFechar();
-              void Notification.requestPermission().catch(() => {});
+              // onde dá, já liga o aviso com o Syden fechado: a pergunta é uma só, e é para isto
+              void (podeAvisarFechado() ? ligarAvisoFechado(userId) : Notification.requestPermission()).catch(console.error);
             }}
           >
             {t('Permitir notificações')}

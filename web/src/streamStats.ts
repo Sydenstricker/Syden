@@ -196,15 +196,20 @@ export interface AutoQuality {
  *
  * O aperto pelo TETO da versão (motivoDoAperto) não é falta de máquina nem de internet: não encolhe, e não segura a
  * volta. Quem encolhe dentro do teto é o próprio codificador, e ele mesmo desfaz quando a imagem acalma.
+ *
+ * A FOLGA SE MEDE CONTRA A CAPTURA (01/01/2027, o caso do momond): um jogo que entrega 22 quadros por segundo nunca chegava
+ * aos 27, e a imagem que encolheu num minuto de internet ruim ficava em 360p até o fim. Se sai quase tudo o que a captura
+ * entrega, não falta nada à transmissão.
  */
-export function nextQuality(current: AutoQuality, sample: { fps: number; limitedBy: MotivoDoAperto }): AutoQuality {
+export function nextQuality(current: AutoQuality, sample: { fps: number; limitedBy: MotivoDoAperto; captura?: number | null }): AutoQuality {
   if (sample.fps <= 0) return current; // ainda medindo, ou ninguém assistindo
   const struggling = sample.fps < FPS_FLOOR && (sample.limitedBy === 'cpu' || sample.limitedBy === 'bandwidth');
 
   if (struggling) {
     return { step: Math.min(current.step + 1, SCALE_STEPS.length - 1), comfortable: 0 };
   }
-  if (current.step > 0 && sample.fps >= FPS_COMFORT && (sample.limitedBy === 'none' || sample.limitedBy === 'teto')) {
+  const comodo = sample.captura ? Math.min(FPS_COMFORT, sample.captura * 0.85) : FPS_COMFORT;
+  if (current.step > 0 && sample.fps >= comodo && (sample.limitedBy === 'none' || sample.limitedBy === 'teto')) {
     const comfortable = current.comfortable + 1;
     return comfortable >= PATIENCE ? { step: current.step - 1, comfortable: 0 } : { step: current.step, comfortable };
   }

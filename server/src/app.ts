@@ -51,6 +51,8 @@ import { registerSorteiosRoutes } from './sorteios-routes.js';
 import { registerDestaquesRoutes } from './destaques-routes.js';
 import { registerSalasTemporariasRoutes } from './salas-temporarias.js';
 import { registerContadoresRoutes } from './contadores-routes.js';
+import { registerPausaDosConvites } from './pausa-dos-convites.js';
+import { registerPushRoutes } from './push.js';
 import { registerMinijogosRoutes } from './minijogos-routes.js';
 import { iniciarAgendador } from './agendador.js';
 import { iniciarReconferencia } from './reconferencia.js';
@@ -124,6 +126,8 @@ export async function buildApp({ background = true } = {}): Promise<{ app: Fasti
   registerDestaquesRoutes(app);
   registerSalasTemporariasRoutes(app, io);
   registerContadoresRoutes(app, io);
+  registerPushRoutes(app);
+  registerPausaDosConvites(app);
   registerMinijogosRoutes(app, io);
   // No modo rascunho, o e-mail inteiro (com o link) vai para o registro do servidor.
   ondeAnotar((linha) => app.log.info(linha));

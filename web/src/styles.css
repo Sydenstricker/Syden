@@ -22935,3 +22935,41 @@ body.arrastando-barra {
 @media (prefers-reduced-motion: reduce) {
   .colorir-barra b { transition: none; }
 }
+
+/* ---------- A mensagem de áudio (GravadorDeAudio.tsx e TocarAudio.tsx) ---------- */
+.gravador-de-audio { display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 0; }
+.gravador-de-audio.aberto { flex: 1; min-width: 0; padding-inline-start: 12px; }
+.composer-box.gravando > :not(.gravador-de-audio) { display: none; }
+.gravador-botao { color: var(--text-muted); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.gravador-botao:hover { color: #faa61a; }
+.gravador-botao.mandar { color: var(--accent); }
+.gravador-ponto { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--text-muted); }
+.gravador-ponto.ligado { background: var(--red); animation: gravador-pisca 1.2s ease-in-out infinite; }
+@keyframes gravador-pisca { 50% { opacity: 0.3; } }
+.gravador-tempo, .tocar-audio-tempo { flex: none; min-width: 34px; font-variant-numeric: tabular-nums; font-size: calc(13px * var(--escala-do-texto)); color: var(--text-muted); }
+.gravador-dica { flex: 1; min-width: 0; font-size: calc(13px * var(--escala-do-texto)); color: var(--text-muted); overflow-wrap: anywhere; }
+.gravador-onda { flex: 1; min-width: 0; height: 24px; display: flex; align-items: center; justify-content: flex-end; gap: 2px; overflow: hidden; }
+.gravador-onda i { flex: none; width: 3px; border-radius: 2px; background: var(--text-muted); }
+.gravador-de-audio .tocar-audio { flex: 1; width: auto; max-width: none; padding: 0; background: none; }
+.tocar-audio { display: flex; align-items: center; gap: 10px; width: 340px; max-width: 100%; min-width: 0; padding: 8px 12px; background: var(--bg-input); border-radius: 20px; }
+.tocar-audio-botao, .tocar-audio-velocidade { border: 0; }
+.tocar-audio-botao { flex: none; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 50%; background: var(--accent); color: var(--accent-texto); }
+.tocar-audio-botao:hover { background: var(--accent-hover); }
+.tocar-audio-onda { position: relative; flex: 1; min-width: 0; height: 30px; display: flex; align-items: center; gap: 1px; border-radius: 4px; }
+.tocar-audio-onda i { flex: 1 1 0; min-width: 1px; max-width: 4px; border-radius: 2px; background: var(--text-muted); opacity: 0.5; }
+.tocar-audio-onda i.ouvida { background: var(--accent); opacity: 1; }
+.tocar-audio-onda input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.tocar-audio-onda:focus-within:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tocar-audio-velocidade { flex: none; min-width: 40px; padding: 3px 6px; border-radius: 10px; background: var(--bg-raised); color: var(--text); font-size: 12px; }
+/* no celular sobra pouca largura: metade das barras, para a onda continuar se lendo */
+@media (max-width: 640px) { .tocar-audio-onda i:nth-child(even) { display: none; } }
+.tocar-audio-falhou { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .gravador-ponto.ligado { animation: none; } }
+
+/* ---------- A pausa dos convites (PausaDosConvites.tsx) ---------- */
+.pausa-dos-convites { display: flex; flex-direction: column; gap: 12px; margin: 8px 0 14px; padding: 14px 16px; background: var(--bg-sidebar); border-radius: var(--radius); border-inline-start: 3px solid transparent; }
+.pausa-dos-convites.pausada { border-inline-start-color: var(--accent); }
+.pausa-dos-convites p { margin: 0; line-height: 1.5; }
+.pausa-dos-convites-botoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.pausa-dos-convites label { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.pausa-dos-convites select { width: auto; max-width: 100%; padding: 8px 10px; border: 0; border-radius: 4px; background: var(--bg-darkest); color: var(--text); font: inherit; }

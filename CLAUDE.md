@@ -2741,6 +2741,33 @@ não virar um jeito de baixar arquivo de ninguém. A vassoura de órfãos e a re
 tela, com o resto desfocado atrás, e fechado fica a faixa (clicar nela reabre). "Uma vez" é por aparelho (`syden.avisoVisto`, a marca
 texto|sha): voltar a cada abertura seria insistir. É a exceção escolhida por ele ao "não interrompa", e só para o recado de quem cuida do Syden.
 
+## Mensagem de áudio, aviso com o Syden fechado e pausa dos convites
+
+**Feitos em 01/01/2027, pedidos dele, depois da pesquisa dos similares.**
+
+- **A mensagem de áudio, como a do WhatsApp** (`GravadorDeAudio.tsx`, `TocarAudio.tsx`, `mensagemDeAudio.ts`), em conversa privada,
+  canal e tópico. Tocar no microfone grava solto (dá para ouvir antes); segurar e soltar manda; deslizar segurando, a lixeira e Esc
+  descartam. Até 5 minutos. É um ANEXO com a duração e a onda (`attachments.audio_ms`, `onda`: 48 letras que viajam com a mensagem,
+  para desenhar sem baixar), e por isso herda a caixa-preta, a cota e a vassoura. O botão de gravar e o de mandar são o MESMO elemento:
+  o dedo que segura não pode perder o botão embaixo dele. Não é de ponta a ponta. Um iPhone anterior ao iOS 17.4 não toca o que o
+  Chrome grava (webm): o balão oferece baixar.
+- **O aviso com o Syden fechado** (Web Push; `server/src/push.ts`, `web/src/push.ts`, `web/public/sw.js`), ligado POR APARELHO em
+  Configurações → Notificações, desligado de fábrica. Chegam a conversa privada, a menção, a resposta, a ligação e a pausa dos
+  convites; a mensagem comum de canal, não. **Não toca em quem está diante do Syden em qualquer aparelho** (foco e uso nos últimos 5
+  minutos), em chamada, ocupado ou bloqueado. Sem dependência nova: a cifra (RFC 8291) e a assinatura são feitas à mão, e o servidor manda
+  DADOS; quem escreve a frase é o sw.js, na língua do aparelho. A ligação diz "ligou", e não "está ligando", que viraria mentira na tela.
+  Só vai a endereços dos quatro serviços conhecidos. Sair da conta tira o aparelho. No iPhone, só com o Syden na Tela de Início (regra
+  da Apple); no app de desktop não existe. **A página nunca usa `new Notification` direto: é `notificar` (push.ts)**, porque no Android
+  ela estoura.
+- **A pausa dos convites** (`pausa-dos-convites.ts`, `PausaDosConvites.tsx`), em Configurações → Membros: 1 hora, 1 dia ou até reabrir,
+  e SOZINHA por 1 hora quando entram 20 pessoas em 10 minutos (10, 20, 50 ou desligado), avisando quem administra. Quem já entrou fica.
+  Reaberta à mão, a automática espera um dia. O link de aula não é afetado. Tudo no registro de moderação.
+- **Achado no caminho:** quem tinha hífen no nome perdia todo aviso de mensagem (a expressão de `mencoes.ts` estourava).
+
+As frases novas, só em português, em `docs/frases-novas/audio-push-pausa.txt`. Testes: `server/test/audio-push-pausa.test.ts`,
+`web/test/mensagemDeAudio.test.ts` e `e2e/audio-push-pausa.mjs`. **Ninguém testou num celular de verdade**, e o e2e simula a inscrição no
+serviço de avisos (a entrega pelo Google e pela Apple só se prova no ar).
+
 ## As permissões do Discord: o mapa, e o que já entrou
 
 **Mapeado em 23/11/2026, a pedido dele** (as 52 permissões da documentação do Discord contra as funções do Syden; o relatório
@@ -3324,6 +3351,13 @@ qual — o sinal de que havia escolha demais. O que saiu, e por quê:
   reconhecido. Foi ele que mostrou o resto do caso do saibot: a captura do LoL entregava 4 q/s (0 pela janela) com o jogo a
   60 e a internet folgada; o porquê está pendente. E a reconexão não recomeça do máximo: o Fluido que caiu para 30 e o
   degrau de tamanho ficam guardados por 10 minutos (`lembrancaValida`), e a transmissão seguinte no mesmo modo começa dali.
+- **QUEM ASSISTE E VÊ TRAVAR (01/01/2027, relato: o crono vê travar o Mateus e o naomerobe, e não o KaNgUrUh).** O diário não
+  tinha nada do lado de quem assiste. Agora (`travandoAoAssistir.ts`) há o retrato "assistindo" aos 60 s, para comparar a que
+  vai bem com a que trava, e "trava ao assistir" (3 medidas ruins em 5, no máximo 3 vezes por transmissão), com o ponto: perde
+  pacotes, chega e não abre, abre e não aparece, ou chega aos trancos; e a linha do aparelho (placa, decodificador, tela, foco).
+  Ainda sem causa provada: o KaNgUrUh e o naomerobe mandam o mesmo formato (H.264 pela placa, ~1080p a 30). **A volta do
+  tamanho se mede contra a CAPTURA** (`nextQuality`): com 27 quadros fixos, o jogo que entrega 22 ficava em 360p até o fim
+  depois de um minuto de internet ruim (o momond, 21/12). Teste: `e2e/trava-ao-assistir.mjs`.
 - **PENDÊNCIAS DO CASO SAIBOT (30/11/2026, para evoluir outro dia):**
   1. **A captura do LoL a 4 q/s** (0 capturando a janela), com o jogo a 60, a placa codificando e a internet folgada. O
      "sem bordas" no LoL não mudou nada. Próximo passo, sem incomodar o saibot: o dono transmitir o LoL no app pela tela

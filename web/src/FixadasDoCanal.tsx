@@ -4,7 +4,7 @@ import type { Socket } from 'socket.io-client';
 import { api } from './api';
 import { nomeDe } from './directory';
 import { useT } from './i18n';
-import { formatTime, MessageText, resumoDaMensagem } from './MessageItem';
+import { eAudio, formatTime, MessageText, resumoDaMensagem } from './MessageItem';
 import type { Message } from './types';
 
 /**
@@ -77,7 +77,7 @@ export function FixadasDoCanal({ channelId, socket, podeFixar }: { channelId: nu
                   <strong>{m.author.app ? 'Syden' : nomeDe(m.author)}</strong>
                   <time dateTime={m.createdAt}>{formatTime(m.createdAt)}</time>
                 </div>
-                {m.content ? <MessageText content={m.content} /> : <p className="fixada-resumo">{resumoDaMensagem({ content: '', anexos: m.attachments.length, enquete: m.poll?.question ?? null }, t)}</p>}
+                {m.content ? <MessageText content={m.content} /> : <p className="fixada-resumo">{resumoDaMensagem({ content: '', anexos: m.attachments.length, audio: eAudio(m), enquete: m.poll?.question ?? null }, t)}</p>}
                 <div className="fixada-acoes">
                   {document.querySelector(`[data-mensagem="${m.id}"]`) && (
                     <button type="button" className="link-button" onClick={() => irAte(m.id)}>

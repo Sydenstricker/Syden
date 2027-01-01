@@ -6,6 +6,7 @@ import type { Server as IOServer } from 'socket.io';
 import { hashPassword, signSession, verifyPassword, verifySession } from './auth.js';
 import { config } from './config.js';
 import * as db from './db.js';
+import { contarEntrada } from './pausa-dos-convites.js';
 import { barreiraDe, dataValida, faixaDaConta, faixaDe, regrasDe } from './protecao.js';
 import { Freio } from './freio.js';
 import { seedExpressions } from './expressions.js';
@@ -190,6 +191,7 @@ export const manages = (role: db.Role | undefined) => role === 'owner' || role =
 /** A frase de um código que não abre nada: o convite a mais diz se expirou ou se acabaram os usos (convites-routes.ts). */
 function erroDoConvite(achado: ReturnType<typeof db.comunidadeDoConvite>): string {
   if (achado && 'motivo' in achado) {
+    if (achado.motivo === 'pausa') return 'Os convites desta comunidade estão em pausa. Tente mais tarde.';
     return achado.motivo === 'expirou' ? 'Este convite expirou.' : 'Este convite já foi usado o máximo de vezes.';
   }
   return 'Código de convite inválido.';
@@ -481,6 +483,7 @@ export function registerRoutes(app: FastifyInstance, io: IOServer) {
       } else if (temEspaco) {
         db.addMember(convidadoPara.id, user.id);
         if (conviteUsado) db.usarConvite(conviteUsado.code);
+        contarEntrada(io, convidadoPara.id, user.id);
         io.to(communityRoom(convidadoPara.id)).emit('member:updated', {
           communityId: convidadoPara.id,
           member: { ...user, role: 'member' },
@@ -1061,6 +1064,7 @@ export function registerRoutes(app: FastifyInstance, io: IOServer) {
       db.addMember(community.id, request.user.id);
       // O uso só conta para quem entrou de verdade: quem foi barrado acima não gasta o convite.
       if (convite) db.usarConvite(convite.code);
+      contarEntrada(io, community.id, request.user.id);
       // Os cargos de entrada (pacote MEE6) chegam antes do aviso: a comunidade já vê a pessoa com eles.
       db.entregarCargosDeEntrada(community.id, request.user.id);
       joinCommunityRoom(io, request.user.id, community.id);

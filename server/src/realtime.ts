@@ -11,6 +11,7 @@ import { motivoDoSilencio } from './silencio-do-jogo.js';
 import { eventosDaCameraDoCelular, ligarCameraDoCelular } from './camera-do-celular.js';
 import { eventosDoModoLan, ligarModoLan } from './modo-lan.js';
 import { eventosDoColorirJuntos, ligarColorirJuntos } from './colorir-juntos.js';
+import { avisarDaMensagem, avisarPessoa, eventosDoPush } from './push.js';
 import { ligarStun } from './stun.js';
 import { definirStatusDaSala, esquecerStatusDaSala, statusDaComunidade } from './status-da-sala.js';
 
@@ -40,6 +41,12 @@ export const channelRoom = (channel: { id: number; communityId: number | null })
  * citação do jeito que a vê, porque quem apagou a conversa não pode receber de volta o texto que apagou.
  */
 export function publicarMensagem(io: IOServer, channel: { id: number; communityId: number | null }, message: db.Message) {
+  // quem está com o Syden fechado (push.ts); um erro ali não pode segurar a mensagem
+  try {
+    avisarDaMensagem(io, channel, message, ocupada);
+  } catch (erro) {
+    console.error('[push]', erro);
+  }
   const evento = { ...message, communityId: channel.communityId };
   if (channel.communityId === null && message.replyTo?.id != null) {
     for (const userId of db.channelMemberIds(channel.id)) {
@@ -285,8 +292,10 @@ function tocarParaQuemPode(io: IOServer, quemLiga: number, channelId: number): n
   const de = { id: eu.id, username: eu.username, nomeDeExibicao: eu.nomeDeExibicao ?? null };
   let tocou = 0;
   for (const outro of db.channelMemberIds(channelId)) {
-    if (outro === quemLiga || !estaOnline(outro)) continue;
+    if (outro === quemLiga) continue;
     if (db.haBloqueio(quemLiga, outro) || !podeConversarNoParticular(quemLiga, outro)) continue;
+    avisarPessoa(io, outro, { t: 'ligacao', quem: eu.nomeDeExibicao ?? eu.username, communityId: null, channelId }, ocupada(outro));
+    if (!estaOnline(outro)) continue;
     io.to(salaDaPessoa(outro)).emit('chamada:tocando', { channelId, de });
     tocou++;
   }
@@ -348,6 +357,11 @@ export function leaveDirectRoom(io: IOServer, userId: number, channelId: number)
 
 /** Manda um aviso só para as abas de uma pessoa (ex.: "você foi movido para outra sala"). */
 /** A pessoa tem alguma aba conectada agora? */
+/** Numa chamada (está no computador, e o Syden já avisa) ou em "Não perturbe": o aviso com o Syden fechado não sai. */
+export function ocupada(userId: number): boolean {
+  return voiceMembers.has(userId) || onlineSockets.get(userId)?.status === 'ocupado';
+}
+
 export function estaOnline(userId: number): boolean {
   return (onlineSockets.get(userId)?.sockets.size ?? 0) > 0;
 }
@@ -582,6 +596,7 @@ export function setupRealtime(io: IOServer) {
     eventosDaCameraDoCelular(socket, user.id);
     eventosDoModoLan(socket, user.id);
     eventosDoColorirJuntos(socket, user.id);
+    eventosDoPush(socket);
 
     // Nova aba de quem já estava online mantém o status escolhido; a primeira conexão começa "online".
     const online = onlineSockets.get(user.id) ?? { username: user.username, sockets: new Set<string>(), status: 'online' as PresenceStatus };

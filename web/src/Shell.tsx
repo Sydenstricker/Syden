@@ -26,6 +26,8 @@ import { CommunityDialog, CommunityRail } from './CommunityRail';
 import { isolar, nomeDeCanal } from './bidi';
 import { desktopBridge } from './desktop';
 import { oferecerAvisoDeLigacao, PedidoDeAvisoDeLigacao } from './PedidoDeAvisoDeLigacao';
+import { aoClicarNoAviso, contarSeEstouAqui, type Destino, notificar, renovarAvisoFechado } from './push';
+import { eAudio } from './MessageItem';
 import { sounds } from './sounds';
 import { definirPessoasNaSala } from './pessoasNaSala';
 import { aplicarComunidade, buscarComunidade, clearDirectory, loadDirectory, nomeDe, syncDirectory, useDirectory } from './directory';
@@ -460,6 +462,37 @@ export function Shell({
     setMobileChannels(false);
   }
 
+  /** O clique numa notificação (da página ou do sw.js): a conversa privada, o canal, ou só a comunidade (channelId null). */
+  async function abrirDestino({ communityId: id, channelId }: Destino) {
+    setShowUsage(false);
+    setPainel(null);
+    try {
+      if (id === null) {
+        let conversa = directsRef.current.find((c) => c.id === channelId);
+        if (!conversa) {
+          const lista = await api<DirectChannel[]>('/api/direct');
+          setDirects(lista);
+          conversa = lista.find((c) => c.id === channelId);
+        }
+        if (conversa) openConversation(conversa);
+        return;
+      }
+      // pode não ser mais membro de lá (o aviso ficou na tela): aí não vai a lugar nenhum
+      if (!(await reloadCommunities()).some((c) => c.id === id)) return;
+      if (channelId !== null) return setIrParaCanal({ communityId: id, channelId });
+      setView('community');
+      setCommunityId(id);
+    } catch (e) {
+      console.error(e);
+    }
+  }
+  const abrirDestinoRef = useRef(abrirDestino);
+  abrirDestinoRef.current = abrirDestino;
+  useEffect(() => aoClicarNoAviso((d) => void abrirDestinoRef.current(d)), []);
+  // O aviso com o Syden fechado (push.ts): renova a inscrição deste aparelho e conta ao servidor quando a pessoa está aqui.
+  useEffect(() => void renovarAvisoFechado(loggedUser.id).catch(console.error), [loggedUser.id]);
+  useEffect(() => (socket ? contarSeEstouAqui(socket) : undefined), [socket]);
+
   /** "Enviar mensagem" no menu de alguém: abre a conversa que já existe, ou começa uma. */
   async function startConversation(userId: number) {
     try {
@@ -609,6 +642,7 @@ export function Shell({
           // o que ela traz fora do texto, para a prévia da lista (previaDaConversa, em DirectList.tsx)
           lastMessageAnexos: message.attachments.length,
           lastMessageFigurinha: message.attachments.some((a) => a.figurinha === 1),
+          lastMessageAudio: eAudio(message),
           lastMessageEnquete: message.poll?.question ?? null,
         };
         if (openRef.current === message.channelId) markRead(message.channelId, message.id);
@@ -671,18 +705,7 @@ export function Shell({
     s.on('lembrete', ({ autor, trecho, channelId, communityId }: { autor: string; trecho: string; channelId: number; communityId: number | null }) => {
       const texto = t('Lembrete — {autor}: {trecho}', { autor, trecho });
       setNotice(texto);
-      if (document.hasFocus() || !getSettings().notifications || !('Notification' in window) || Notification.permission !== 'granted') return;
-      const aviso = new Notification(t('Lembrete'), { body: `${autor}: ${trecho}`, tag: `lembrete-${channelId}` });
-      aviso.onclick = () => {
-        desktopBridge?.focus();
-        window.focus();
-        if (communityId !== null) {
-          setView('community');
-          setCommunityId(communityId);
-        }
-        setSelectedId(channelId);
-        aviso.close();
-      };
+      if (!document.hasFocus()) notificar(t('Lembrete'), { body: `${autor}: ${trecho}`, tag: `lembrete-${channelId}` }, () => abrirDestinoRef.current({ communityId, channelId }));
     });
     // Chamaram você para a voz: o cartão no canto e, com o Syden atrás de outra janela, a notificação do sistema — que só
     // traz o Syden para a frente; entrar é no botão do cartão, de propósito (a voz precisa do clique para tocar o som).
@@ -698,17 +721,8 @@ export function Shell({
     });
     s.on('voice:convite', (convite: ConviteRecebido) => {
       setConviteVoz(convite);
-      if (document.hasFocus() || loadMyStatus() === 'ocupado' || !getSettings().notifications) return;
-      if (!('Notification' in window) || Notification.permission !== 'granted') return;
-      const aviso = new Notification(t('{quem} chama você para a voz', { quem: isolar(nomeDe(convite.de)) }), {
-        body: `${convite.sala} · ${convite.comunidade}`,
-        tag: `voz-${convite.channelId}`,
-      });
-      aviso.onclick = () => {
-        desktopBridge?.focus();
-        window.focus();
-        aviso.close();
-      };
+      if (document.hasFocus() || loadMyStatus() === 'ocupado') return;
+      notificar(t('{quem} chama você para a voz', { quem: isolar(nomeDe(convite.de)) }), { body: `${convite.sala} · ${convite.comunidade}`, tag: `voz-${convite.channelId}` }, () => {});
     });
     // A LIGAÇÃO NA CONVERSA PRIVADA (02/11/2026). Quem está em cada chamada; o toque (menos para quem já está nela); e a
     // recusa: a minha, vinda de outra aba, para o toque daqui; a do outro lado, numa conversa de duas pessoas, vira aviso.
@@ -718,15 +732,8 @@ export function Shell({
     s.on('chamada:tocando', (chamada: ChamadaTocando) => {
       if (voiceRef.current.channelId === chamada.channelId) return;
       setTocando(chamada);
-      if (document.hasFocus() || loadMyStatus() === 'ocupado' || !getSettings().notifications) return;
-      if (!('Notification' in window) || Notification.permission !== 'granted') return;
-      const aviso = new Notification(t('{quem} está ligando', { quem: isolar(nomeDe(chamada.de)) }), { tag: `chamada-${chamada.channelId}` });
-      avisoDoToqueRef.current = aviso;
-      aviso.onclick = () => {
-        desktopBridge?.focus();
-        window.focus();
-        aviso.close();
-      };
+      if (document.hasFocus() || loadMyStatus() === 'ocupado') return;
+      avisoDoToqueRef.current = notificar(t('{quem} está ligando', { quem: isolar(nomeDe(chamada.de)) }), { tag: `chamada-${chamada.channelId}` }, () => {});
     });
     s.on('chamada:recusada', ({ channelId, userId }: { channelId: number; userId: number }) => {
       if (userId === loggedUser.id) return setTocando((agora) => (agora?.channelId === channelId ? null : agora));
@@ -741,6 +748,16 @@ export function Shell({
     s.on('chamada:chamando', ({ channelId }: { channelId: number }) => {
       if (voiceRef.current.channelId === channelId) setChamandoEm(channelId);
     });
+    // Entrou gente demais pelos convites, e o Syden os pausou: quem administra fica sabendo (server/src/pausa-dos-convites.ts).
+    s.on('convites:pausados', ({ comunidade, ate, quantos }: { communityId: number; comunidade: string; ate: string; quantos: number }) =>
+      setNotice(
+        t('{n} pessoas entraram em {comunidade} em 10 minutos. Os convites estão em pausa até {hora}; dá para reabrir em Configurações → Membros.', {
+          n: quantos,
+          comunidade,
+          hora: new Date(ate).toLocaleTimeString(idiomaAtual(), { hour: '2-digit', minute: '2-digit' }),
+        }),
+      ),
+    );
     // Subiu de nível: o aviso é só seu, na faixa de avisos, e não na conversa dos outros (ver niveis.ts).
     s.on('nivel:subiu', ({ nivel }: { communityId: number; nivel: number }) =>
       setNotice(t('Você chegou ao nível {nivel}!', { nivel })),
@@ -833,7 +850,7 @@ export function Shell({
   selectedIdRef.current = selectedId;
   useEffect(() => {
     if (!socket) return;
-    const onMessage = (message: Message & { communityId: number }) => {
+    const onMessage = (message: Message & { communityId: number | null }) => {
       if (message.author.id === loggedUser.id) return;
 
       // Menção ao seu nome (ou @todos) num canal que você não está olhando: acende o número no ícone.
@@ -845,10 +862,10 @@ export function Shell({
 
       notifyMessage(message);
     };
-    const notifyMessage = (message: Message & { communityId: number }) => {
-      if (!getSettings().notifications || typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
-      const here = isOpenCommunity(message.communityId);
-      const lookingAtIt = here && document.hasFocus() && !document.hidden && selectedIdRef.current === message.channelId;
+    const notifyMessage = (message: Message & { communityId: number | null }) => {
+      const here = message.communityId !== null && isOpenCommunity(message.communityId);
+      const aberta = message.communityId === null ? openRef.current : here ? selectedIdRef.current : null;
+      const lookingAtIt = document.hasFocus() && !document.hidden && aberta === message.channelId;
       if (lookingAtIt) return;
       const channel = here ? channelsRef.current.find((c) => c.id === message.channelId) : undefined;
       // Mensagem sem texto (só arquivo ou enquete) precisa de uma descrição na notificação.
@@ -856,30 +873,25 @@ export function Shell({
         message.content ||
         (message.poll
           ? t('Enquete: {pergunta}', { pergunta: message.poll.question })
+          : eAudio(message)
+            ? t('Mensagem de áudio')
           : message.attachments.length > 0
             ? t('Mandou um arquivo')
             : '');
       // O NOME DO CANAL PASSA POR nomeDeCanal(), e isso vale até aqui. A notificação do Windows é
       // desenhada pelo sistema, com o idioma do Syden dentro dela: em árabe, `#` solto antes de um
       // nome latino ia para o outro lado e o título dizia `combinados#`. Ver web/src/bidi.ts.
-      const titulo = t('{quem} em {canal}', {
-        quem: isolar(nomeDe(message.author)),
-        canal: channel ? nomeDeCanal(channel.name, channel.type === 'text') : t('um canal'),
-      });
-      const notification = new Notification(titulo, {
-        body: text.length > 140 ? `${text.slice(0, 140)}…` : text,
-        tag: `channel-${message.channelId}`, // várias mensagens seguidas do mesmo canal viram uma notificação só
-      });
-      notification.onclick = () => {
-        desktopBridge?.focus();
-        window.focus();
-        setShowUsage(false);
-        setPainel(null);
-        setMobileChannels(false);
-        setCommunityId(message.communityId);
-        setSelectedId(message.channelId);
-        notification.close();
-      };
+      const titulo =
+        message.communityId === null
+          ? nomeDe(message.author)
+          : t('{quem} em {canal}', {
+              quem: isolar(nomeDe(message.author)),
+              canal: channel ? nomeDeCanal(channel.name, channel.type === 'text') : t('um canal'),
+            });
+      // a tag: várias mensagens seguidas do mesmo canal viram uma notificação só
+      notificar(titulo, { body: text.length > 140 ? `${text.slice(0, 140)}…` : text, tag: `channel-${message.channelId}` }, () =>
+        abrirDestinoRef.current({ communityId: message.communityId, channelId: message.channelId }),
+      );
     };
     socket.on('message:new', onMessage);
     return () => {
@@ -1688,7 +1700,7 @@ export function Shell({
           aoRecusar={() => recusarChamada(tocando)}
         />
       )}
-      {pedirAviso && !tocando && <PedidoDeAvisoDeLigacao aoFechar={() => setPedirAviso(false)} />}
+      {pedirAviso && !tocando && <PedidoDeAvisoDeLigacao userId={loggedUser.id} aoFechar={() => setPedirAviso(false)} />}
       {comemorar[0] && <Comemoracao ideia={comemorar[0].content} aoFechar={() => fecharComemoracao(comemorar[0].id)} />}
       {/*
         Um anúncio de cada vez, e nesta ordem: primeiro a festa da ideia acolhida (a notícia), depois a

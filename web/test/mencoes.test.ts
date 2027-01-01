@@ -16,6 +16,11 @@ describe('a mensagem fala comigo?', () => {
     assert.equal(mencionaVoce('@ana.paula vem cá', 'ana'), false);
   });
 
+  it('nome com hífen não estoura (01/01/2027: a pessoa perdia todo aviso de mensagem)', () => {
+    assert.ok(mencionaVoce('oi @ana-bia, vem', 'ana-bia'));
+    assert.equal(mencionaVoce('oi @ana', 'ana-bia'), false);
+  });
+
   it('não liga para maiúsculas', () => {
     assert.ok(mencionaVoce('@ANA olha', 'Ana'));
     assert.ok(mencionaVoce('@Ana olha', 'ana'));
