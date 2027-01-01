@@ -68,6 +68,37 @@
   width: min(100%, 640px, 78vh);
   margin: 0 auto;
 }
+/* No celular em pé (01/01/2027), a cena tem a altura livre da tela e passa da largura: a caixa desliza para os lados, sem barra. Ela
+   nunca é menor que a largura (num aparelho baixo, fica como antes). */
+@media (max-width: 640px) and (orientation: portrait) {
+  .quarto-com-estilo {
+    --lado-do-quarto: max(100%, min(60vh, 560px));
+    width: 100%;
+  }
+  .quarto-rolagem {
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .quarto-rolagem::-webkit-scrollbar {
+    display: none;
+  }
+  .quarto-rolagem > * {
+    width: var(--lado-do-quarto);
+  }
+  .quarto-rolagem .quarto3d,
+  .quarto-rolagem .quarto-novo {
+    width: var(--lado-do-quarto);
+    max-width: none;
+  }
+  .quarto-rolagem > * .quarto-novo {
+    width: 100%;
+  }
+  .quarto-rolagem > .editando .quarto-novo {
+    width: auto;
+  }
+}
 .quarto-estilo-botao,
 .quarto-tema-botao {
   position: absolute;

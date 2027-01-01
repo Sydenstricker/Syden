@@ -2128,6 +2128,13 @@ ficou combinado:
 - Saldo em 08/10/2026: PixelLab 493 de 2.000 gerações restando (plano Tier 1, US$ 12/mês; a repintura nova
   `inpaint-v3` exige o Tier 2), Retro Diffusion US$ 3,28.
 
+**O QUARTO E O COMPUTADOR NO CELULAR (01/01/2027, relatos dele num iPhone: "fica compactada demais", "muito pequeno"):** no celular em pé a
+cena do quarto, 2D e 3D, tem a altura livre da tela (60vh) e passa da largura: a caixa (`.quarto-rolagem`, QuartoComEstilo.tsx) desliza para os
+lados e começa no meio. Para isso a página do quarto deixa o navegador rolar com o dedo fora do Editar (`touch-action: pan-x pan-y`; no
+Editar, arrastar continua sendo mover o móvel), e por isso arrastar a cadeira com o dedo só no Editar. O **computador do quarto** vira a tela inteira abaixo de
+640 px, com as abas numa linha que desliza; e a lista do Solo mostra a **capa** de cada jogo, no celular e no computador. Teste:
+`e2e/quarto-no-celular.mjs`.
+
 ## A caixa de correio das novidades: pendente, depois do quarto e do salão
 
 **Decidido em 15/10/2026, pelo Sydenstricker. Fica para DEPOIS de terminar o quarto e o hub da comunidade, e sem conjunto

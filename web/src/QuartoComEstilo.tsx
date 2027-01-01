@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { escolherEstiloVisual, useEstiloDoQuarto } from './Graficos';
 import { useT } from './i18n';
 import type { AcoesDoQuarto } from './Quarto';
@@ -62,9 +62,34 @@ export function QuartoComEstilo({
   const NOMES_DOS_TEMAS: Record<string, string> = { classico: t('Clássico'), colorido: t('Colorido'), meshy: 'Meshy' };
   const nomeDoTema = `${t('Móveis')}: ${NOMES_DOS_TEMAS[tema] ?? tema}`;
   const proximoTema = () => escolherTema(ORDEM_DOS_TEMAS[(ORDEM_DOS_TEMAS.indexOf(tema as (typeof ORDEM_DOS_TEMAS)[number]) + 1) % ORDEM_DOS_TEMAS.length]);
+  // NO CELULAR O QUARTO É MAIOR QUE A TELA (01/01/2027, relato dele: "o quarto 2D e 3D fica muito pequeno no celular"): ele ocupa a
+  // altura livre, e a caixa desliza para os lados com o dedo. Começa no meio, até a pessoa deslizar.
+  const rolagem = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const caixa = rolagem.current;
+    if (!caixa) return;
+    let mexeu = false;
+    const centrar = () => {
+      if (!mexeu) caixa.scrollLeft = (caixa.scrollWidth - caixa.clientWidth) / 2;
+    };
+    const aoMexer = () => (mexeu = true);
+    centrar();
+    const observador = new ResizeObserver(centrar);
+    observador.observe(caixa);
+    if (caixa.firstElementChild) observador.observe(caixa.firstElementChild);
+    caixa.addEventListener('touchmove', aoMexer, { passive: true });
+    caixa.addEventListener('wheel', aoMexer, { passive: true });
+    return () => {
+      observador.disconnect();
+      caixa.removeEventListener('touchmove', aoMexer);
+      caixa.removeEventListener('wheel', aoMexer);
+    };
+  }, [em3d]);
   return (
     <div className="quarto-com-estilo">
+      <div className="quarto-rolagem" ref={rolagem}>
       {em3d ? <Quarto3D noite={noite} acoes={acoes} estado={estado} avatar={avatar} titulo={titulo} dono={dono} tema={tema} aoFalhar={() => setFalhou(true)} /> : children}
+      </div>
       {em3d && (
         <button type="button" className="quarto-tema-botao" aria-label={nomeDoTema} title={nomeDoTema} onClick={proximoTema}>
           {ORDEM_DOS_TEMAS.map((id) => (

@@ -506,6 +506,8 @@ const html = `<!doctype html>
   figcaption { color: var(--suave); font-size: 13px; margin-top: 4px; }
   canvas, .lado img { width: 100%; aspect-ratio: 1; image-rendering: pixelated; display: block; }
   canvas { cursor: grab; touch-action: none; }
+  /* no app, fora do Editar, o dedo desliza a caixa do quarto e a página (QuartoComEstilo.tsx, 01/01/2027); no salão, a câmera é dele */
+  html.app:not(.arrumando) body:not(.salao) canvas { touch-action: pan-x pan-y; }
   .com-rotulo { position: relative; }
   /* NO APP (?app, dentro do QuartoNovo.tsx): só o quarto, sem nada da página de teste, sobre o fundo do app. */
   /* O mesmo esquema de cor do iframe (styles.css): diferentes, o navegador pinta um fundo branco atrás do quarto. */
@@ -7513,7 +7515,7 @@ void main() {
       if (d.funcoes) FUNCOES = d.funcoes;
       if (d.fecharGuardaRoupa && guardaRoupaAberto) { guardaRoupaAberto = false; gavetasPedidas = false; }
       if ('editando' in d) {
-        const antes = EDITANDO; EDITANDO = !!d.editando; rotulo.hidden = true; realcar(null); if (EDITANDO) sairDoBanheiro();
+        const antes = EDITANDO; EDITANDO = !!d.editando; document.documentElement.classList.toggle('arrumando', EDITANDO); rotulo.hidden = true; realcar(null); if (EDITANDO) sairDoBanheiro();
         if (EDITANDO && !antes) comecarRascunho();
         // sair do Editar sem dizer como (o app fechou a barra): o que estava pendente vale, como no Aplicar
         if (!EDITANDO) { selecionar(null); pararDeMover(); if (rascunho !== null) aplicarRascunho(); }

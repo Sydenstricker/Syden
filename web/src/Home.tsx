@@ -18,6 +18,7 @@ import { Trofeus } from './Trofeus';
 import { CorticaDeAvisos } from './CorticaDeAvisos';
 import { usarCenaNova } from './cenaNova';
 import { ENDERECO_DO_QUARTO, type EstadoNoQuarto, QuartoNovo } from './QuartoNovo';
+import { CapaDoJogo } from './CapasDosJogos';
 import { QuartoComEstilo } from './QuartoComEstilo';
 import { loadMyStatus } from './presenceStatus';
 import { idiomaAtual, useT } from './i18n';
@@ -342,7 +343,7 @@ export function Home({
                       title={t(jogo.dica)}
                       onClick={() => jogarSozinho(jogo.id)}
                     >
-                      <Gamepad2 size={14} aria-hidden="true" />
+                      <CapaDoJogo jogo={jogo.id} />
                       <span className="vila-sala-nome">{t(jogo.nome)}</span>
                     </button>
                   </li>

@@ -8116,20 +8116,76 @@ textarea {
   image-rendering: pixelated;
   filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.4));
 }
-/* no deitado, a lista do Solo em três colunas */
-.monitor-do-quarto .jogos-solo ul {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-/* no celular em pé, a tela fica em pé e a moldura fina */
-@media (max-width: 480px) {
+/* NO CELULAR O COMPUTADOR É A TELA INTEIRA (01/01/2027, relato dele: "fica compactada demais"): dentro da caixa do quarto, a lista
+   dos jogos tinha a altura de três linhas. A moldura afina, e os botões ganham o tamanho do dedo. */
+@media (max-width: 640px) {
   .monitor-do-quarto {
     --px: 1px;
+    position: fixed;
+    inset: max(6px, env(safe-area-inset-top)) 6px max(6px, env(safe-area-inset-bottom));
+    transform: none;
+    z-index: 70;
+    width: auto;
+    max-height: none;
     aspect-ratio: auto;
-    height: 80%;
   }
-  .monitor-do-quarto .jogos-solo ul {
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  .monitor-do-quarto .barra-retro-desligar {
+    width: 48px;
+    height: 40px;
   }
+  .monitor-do-quarto .barra-retro-janela {
+    height: 40px;
+  }
+  .monitor-do-quarto .janela-retro-fechar {
+    width: 40px;
+    height: 34px;
+  }
+  .monitor-do-quarto .janela-retro > .jogos-painel {
+    padding: 0 10px 14px;
+  }
+  /* as abas numa linha só, que desliza, presas no alto enquanto os jogos rolam */
+  .monitor-do-quarto .jogos-solo > h4 {
+    display: none;
+  }
+  .monitor-do-quarto .fichario {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    flex-wrap: nowrap;
+    overflow: auto hidden;
+    scrollbar-width: none;
+    margin: 0 -10px 10px;
+    padding: 8px 10px 0;
+    background: var(--bg-float);
+  }
+  .monitor-do-quarto .fichario-ficha {
+    min-height: 40px;
+  }
+}
+/* a estante do computador: a capa de cada jogo, como em "Os que você mais joga" */
+.monitor-do-quarto .jogos-solo ul {
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 10px 8px;
+}
+.monitor-do-quarto .jogos-solo li button {
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  height: 100%;
+  padding: 4px;
+  text-align: center;
+}
+.monitor-do-quarto .jogos-solo li svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+.monitor-do-quarto .jogos-solo .vila-sala-nome {
+  white-space: normal;
+  line-height: 1.2;
+  font-size: calc(13px * var(--escala-do-texto));
+  overflow-wrap: anywhere;
 }
 
 /* A ÁREA DE TRABALHO RETRÔ (TelaDoComputador.tsx, 11/11/2026): o jeito dos anos 90, sem nada copiado de sistema nenhum. As cores
