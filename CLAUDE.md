@@ -1381,8 +1381,8 @@ agentes, um por frente).** Créditos nos termos, seção 10.
   uma na Regata, SÓ com a corrida rodando (`musicaDosJogos.ts`, `useMusicaDoJogo`): volume baixo, cala com o mudo dos jogos, com o
   "Desativar áudio" e sem foco. "Pure Raceway"/"Joyful Jungle" (MintoDog) ficaram de fora pela regra (conta nova e prolífica).
   Compor continua proibido; jogo de ritmo continua esperando música licenciada que sirva.
-- **Arte de cenário da Kenney (CC0), só cenário e objetos (os personagens continuam nossos):** a Caça virou barraca de tiro (Shooting
-  Gallery e Crosshair Pack, `web/public/caca/`; patos e alvos do pacote, NÃO: lembram o Duck Hunt); a Masmorra, o Tiny Dungeon
+- **Arte de cenário da Kenney (CC0), só cenário e objetos (os personagens continuam nossos):** a Caça foi barraca de tiro (Shooting
+  Gallery) até 01/01/2027, quando a revisão a trocou por arte nossa, por código; a Masmorra, o Tiny Dungeon
   (`web/public/masmorra/cenario.png`, por `web/scripts/masmorra-cenario.mjs`; o "vaso" aparece como barril, porque o pacote não tem vaso
   — a confirmar com ele); o Pulo, o Pixel Platformer (as figuras de 18 px perdem as colunas do meio para caber na grade de 16); a
   Esquadrilha, o chão, as explosões e os itens do Pixel Shmup (`nave/arte.ts`). Céus da Kenney (Skyboxes, `web/src/ceus.ts`) na Rota
@@ -1700,6 +1700,18 @@ um programa poderia mirar sozinho. Pontos: 100 o corvo, 150 o gafanhoto (menor),
 (`pista: 'caca'`); no Solo, o RECORDE da pessoa (`caca_recordes`). Tudo desenhado por código. Testes:
 `server/test/minijogos-caca.test.ts` e `e2e/caca.mjs` (passou, pelo Solo do computador do quarto, com o piloto automático
 `window.cacaPilotoAutomatico`). Conta nas conquistas da turma desde o mesmo dia (decisão dele, junto com os clássicos de mesa).
+
+**A CAÇA REVISADA, E A REVISÃO DE JOGO (01/01/2027, pedido dele: "nossos jogos parecem um projeto paralelo inacabado"; o piloto do
+processo; ele comparou as duas jogando e ficou com a nova).** O processo é a skill `.claude/skills/revisao-de-jogo/`: três revisores veem só as fotos, a
+revisão é UMA ideia, e dois juízes comparam às cegas com a ordem trocada (8 a 5 para a revisada, nos dois). Na Caça
+(`JogoCaca.tsx`, `caca/cena.ts`, `caca/bichosPixel.ts`), a ideia é **A HORTA É O PLACAR**: no último quarto do voo a praga
+arranca um legume; abatida, ele volta; fugindo, o buraco fica até o fim; na rodada bônus, cada cenoura apanhada tapa um buraco. Só
+desenho: o voo, os pontos, o servidor e os recordes não mudaram. Mais: pixel art por código a 640 × 360 (tudo passa pelo mesmo
+contorno escuro e halo creme, `assar`), o mascote de verdade no canto, a tarde virando noite a cada onda, uma cena só da largada ao fim,
+e no celular a tela cheia DEITADA, com 9 unidades de folga no toque (a joaninha também puxa). A de antes
+saiu do projeto (está no git). Pendente: as frases
+(`docs/frases-novas/caca-revisada.txt`), o coelho de cada um no lugar do mascote, e alguém jogar. Testes: `web/test/caca-horta.test.ts`
+e `e2e/revisao-caca.mjs`.
 
 **A AUDITORIA DOS 51 JOGOS (01/01/2027, pedido dele):** o relatório, com nota, ideia central e esforço de cada um, está em
 `docs/auditoria-dos-jogos-2027-01-01.md`; as fotos saem por `e2e/auditoria-de-todos.mjs` e `e2e/folhas-da-auditoria.mjs`. A causa principal é

@@ -116,7 +116,7 @@ Esforço: P = horas, M = um dia, G = vários dias. "Cel." é o conforto no celul
 | Truco | 6,5 | 6,5 | A aposta mora na mesa: os tentos crescem e o feltro esquenta | M |
 | Qual é o tamanho? | 6,5 | 6,5 | Um palco com régua, e o objeto cresce do palpite ao real | M |
 | Colorir da toca | 6,5 | 6 | Um caderno: miniaturas das páginas como você as deixou | M |
-| **Caça às pragas (revisada, sem publicar)** | **8** | 6,5 | a horta é o placar | feita |
+| **Caça às pragas (revisada)** | **8** | 6,5 | a horta é o placar | feita |
 
 **O motor dos quizzes:** o item secreto vira um cartão-silhueta no centro, que se preenche com cada coluna descoberta e vira com a
 figura no acerto. Os chutes são o histórico embaixo. Esforço M; G com figuras por tema.

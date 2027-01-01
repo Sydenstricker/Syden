@@ -14,7 +14,7 @@ import { abrirNavegador, cadastrar, dispensarPresentes, falhou, ok, resumo, vigi
 const FOTOS = process.env.FOTOS ?? path.join('e2e', 'fotos');
 fs.mkdirSync(FOTOS, { recursive: true });
 const s = Date.now().toString().slice(-5);
-const foto = (pagina, nome) => pagina.locator('.caca, .minijogo-placar').first().screenshot({ path: path.join(FOTOS, `caca-${nome}.png`) });
+const foto = (pagina, nome) => pagina.locator('.caca').first().screenshot({ path: path.join(FOTOS, `caca-${nome}.png`) });
 
 const { browser } = await abrirNavegador();
 try {
@@ -31,34 +31,39 @@ try {
   await painel.waitFor();
   await painel.screenshot({ path: path.join(FOTOS, 'caca-estante.png') });
   await painel.locator('.jogos-solo button', { hasText: 'Caça às pragas da horta' }).click();
+  await duda.locator('.corrida-pista-botao', { hasText: 'Cinco ondas' }).click(); // a escolha do modo (21/11/2026)
   await duda.locator('.caca-tela').waitFor({ timeout: 10000 });
   ok('no quarto, sem chamada, a Caça começou sozinha');
   await foto(duda, 'preparo');
 
   // a onda começa (o "prepare-se" dura 3 s), e as pragas aparecem
   await duda.waitForTimeout(4500);
-  const municaoAntes = await duda.locator('.caca-cenoura').count();
+  const municao = async () => Number(await duda.locator('.caca [data-municao]').getAttribute('data-municao'));
+  const municaoAntes = await municao();
   municaoAntes > 0 ? ok(`a munição aparece: ${municaoAntes} cenouras`) : falhou('não apareceu a munição');
   // um tiro no céu vazio, bem no alto do canto (as pragas voam mais baixo)
   const caixa = await duda.locator('.caca-tela').boundingBox();
   await duda.mouse.click(caixa.x + 4, caixa.y + 4);
   await duda.waitForTimeout(600);
-  const municaoDepois = await duda.locator('.caca-cenoura').count();
+  const municaoDepois = await municao();
   municaoDepois === municaoAntes - 1 ? ok('o tiro gastou uma cenoura') : falhou(`a munição foi de ${municaoAntes} para ${municaoDepois}`);
   await foto(duda, 'onda');
 
   // o piloto mira nas pragas
   await duda.evaluate(() => (window.cacaPilotoAutomatico = true));
-  await duda.locator('.caca-marca.abatida').first().waitFor({ timeout: 20000 });
-  ok('o piloto acertou uma praga, e a placa marcou');
+  await duda.waitForFunction(() => Number(document.querySelector('.caca [data-pontos]')?.textContent.replace(/\D/g, '')) > 0, null, { timeout: 20000 });
+  ok('o piloto acertou uma praga, e os pontos subiram');
   await foto(duda, 'acerto');
-  await duda.locator('.caca .golfe-placar').waitFor({ timeout: 40000 });
-  const pontos = Number((await duda.locator('.caca .golfe-placar tbody tr td strong').first().innerText()).replace(/\D/g, ''));
+  await duda.locator('.caca-resumo').waitFor({ timeout: 40000 });
+  const pontos = Number((await duda.locator('.caca-resumo .caca-antes').innerText()).replace(/\D/g, ''));
+  // o piloto deixa passar uma em cada quatro: a horta da placa tem de ter perdido legumes
+  const horta = (await duda.locator('.caca-resumo .caca-horta').innerText()).match(/\d+/g).map(Number);
+  horta[0] < horta[1] ? ok(`quem fugiu levou legume: ${horta[0]} de ${horta[1]}`) : falhou('nenhum legume levado');
   pontos > 0 ? ok(`no placar da onda, os pontos que o servidor contou: ${pontos}`) : falhou('o servidor não contou nenhum ponto');
   await foto(duda, 'placar');
 
   // as cinco ondas até o fim
-  await duda.locator('.minijogo-placar').waitFor({ timeout: 5 * 60_000 });
+  await duda.locator('.caca-fim').waitFor({ timeout: 5 * 60_000 });
   (await duda.getByText('Novo recorde!').count()) > 0 ? ok('no fim das cinco ondas, "Novo recorde!"') : falhou('o fim não disse o recorde');
   await foto(duda, 'fim');
 } catch (e) {

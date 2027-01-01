@@ -1,34 +1,433 @@
+import { Heart, Maximize2, Minimize2, Smartphone } from 'lucide-react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { type Animacao, type Direcao, quadroDoCoelho, quadrosDe } from './coelho/montar';
+import { RECEITA_DO_MASCOTE } from './coelho/receita';
 import { ComandosDoJogo } from './ComandosDosJogos';
-import { tocar } from './somDosJogos';
-import { useEffect, useRef, useState } from 'react';
 import { useT } from './i18n';
-import { Placar, Relogio } from './Minijogo';
+import { menosMovimentoNoSistema } from './impacto';
+import { Placar } from './Minijogo';
 import type { EstadoCaca, Partida } from './minijogos';
-import { type Arte, carregarArte, desenhar, desenharCoelhoDaMoita, ESCALA, pintarCenario, pintarFrente, type Queda } from './caca/desenho';
-import { AMIGO_PENA, ALTURA, LARGURA, ehAmigo, multiplicador, posicao, pontosDoAcerto, pragaAtingida, todasAsPragasDaOnda } from './caca/voo';
-import { Heart, HeartCrack } from 'lucide-react';
+import { tocar } from './somDosJogos';
+import { elenco } from './caca/bichosPixel';
+import { atualizarRoubos, CORES_DO_ACERTO, desenharCena, espalhar, type Estado, H, LEGUMES, memoriaNova, type Memoria, U, W } from './caca/cena';
+import { ALTURA, AMIGO_PENA, ehAmigo, ehPraga, LARGURA, multiplicador, pontosDoAcerto, posicao, pragaAtingida, RAIO } from './caca/voo';
 
 /**
- * A CAÇA ÀS PRAGAS DA HORTA (04/11/2026, server/src/minijogo-caca.ts). Corvos e gafanhotos atravessam a horta, e cada um mira
- * e atira com o mouse ou o dedo; a turma caça as MESMAS pragas, cada um a sua cópia.
+ * A CAÇA ÀS PRAGAS DA HORTA (04/11/2026, server/src/minijogo-caca.ts), REVISADA em 01/01/2027 a partir de três revisores que só viram as fotos do jogo (direção de arte, design e
+ * quem joga pela primeira vez). O que mudou, e por quê:
+ *   - A HORTA É O PLACAR: a praga que foge leva um legume, e o buraco fica até o fim. Fugir passou a doer, sem mexer em regra.
+ *   - UMA CENA SÓ, do "prepare-se" ao fim: o placar da onda e o fim acontecem em cima da horta que sobrou.
+ *   - UM ESTILO SÓ, em pixel art, com o nosso mascote em cena, e a hora do dia andando com as ondas.
+ *   - NO CELULAR, a tela cheia e deitada (os alvos ficam com o dobro do tamanho) e uma folga no toque.
+ * O voo, os pontos e o servidor são os mesmos de antes. Ele comparou as duas e ficou com esta (01/01/2027); a barraca de tiro saiu.
  *
- * O TIRO É CONFERIDO AQUI, para a praga cair na hora, e DE NOVO NO SERVIDOR, que é quem conta: os dois fazem a mesma conta do
- * voo (caca/voo.ts, igual byte a byte ao do servidor). O tiro vai com o lugar e o instante da onda em que foi dado. Se um dia
- * as duas pontas discordarem, a tela se acerta pelo servidor quando os tiros pararem de ir e vir.
- *
- * O RELÓGIO DA ONDA, neste computador, como no golfe: começa quando o "prepare-se" acaba (restanteMs) ou, para quem chega no
- * meio, pelo que o servidor diz que já passou (decorridoMs).
+ * O TIRO É CONFERIDO AQUI, para a praga cair na hora, e DE NOVO NO SERVIDOR, que é quem conta: os dois fazem a mesma conta do voo
+ * (caca/voo.ts, igual byte a byte à do servidor). O tiro vai com o lugar e o instante da onda em que foi dado; se as duas pontas
+ * discordarem, a tela se acerta pelo servidor quando os tiros param de ir e vir.
  */
-
-/** Um tiro a cada isto, no máximo (o servidor recusa mais rápido que 120 ms). */
-const INTERVALO_MS = 150;
-/** A munição da rodada bônus (20/11/2026): sem limite (o servidor manda -1). */
-const SEM_LIMITE = -1;
-/** O que o servidor manda a mais desde 20/11/2026 (a rodada bônus, as pragas abatidas sem a joaninha). */
 type Extra = { bonus?: boolean; categoria?: string; errosRestantes?: number };
-/** O modo "até errar três" (21/11/2026): a categoria que o servidor conhece, e os erros que acabam a partida. */
-const MODO_TRES_ERROS = 'tres-erros';
-const ERROS_DO_MODO = 3;
+type MeuExtra = { combo?: number; perfeita?: boolean; pragasAbatidas?: number };
+const INTERVALO_MS = 150;
+/** A folga do dedo, em unidades do voo: o toque é puxado para o bicho mais perto, a joaninha também (o risco continua). */
+const FOLGA_DO_DEDO = 9;
+/** O piloto do e2e espera isto depois de a praga aparecer, como gente, e deixa passar uma em cada quatro. */
+const REACAO_DO_PILOTO = 800;
+
+async function carregarCoelho(): Promise<NonNullable<Estado['coelho']>> {
+  const tira = async (a: Animacao, d: Direcao) => {
+    const n = await quadrosDe('mascote', a, d);
+    return Promise.all(Array.from({ length: n }, (_, k) => quadroDoCoelho(RECEITA_DO_MASCOTE, a, d, k)));
+  };
+  const [costas, frente, parado] = await Promise.all([tira('parado', 'north-east'), tira('acenando', 'south-east'), tira('parado', 'south-east')]);
+  return { costas, frente, parado };
+}
+
+/** A memória da horta sobrevive a um recarregar da página (só nesta aba). */
+const guardada = (id: string): Memoria => {
+  try {
+    const m = JSON.parse(sessionStorage.getItem('syden:caca:' + id) ?? 'null');
+    if (m) return { levados: new Set(m.levados), maiorCombo: m.maiorCombo, salvos: m.salvos };
+  } catch { /* sem armazenamento: começa inteira */ }
+  return memoriaNova();
+};
+const guardar = (id: string, m: Memoria) => {
+  try {
+    sessionStorage.setItem('syden:caca:' + id, JSON.stringify({ ...m, levados: [...m.levados] }));
+  } catch { /* idem */ }
+};
+
+const pequena = () => matchMedia('(pointer: coarse)').matches && Math.min(innerWidth, innerHeight) < 600;
+
+export function JogoCaca({ estado, eu, jogador, agir }: { estado: EstadoCaca & Partida; eu: number; jogador: boolean; agir: (corpo: Record<string, unknown>) => unknown }) {
+  const t = useT();
+  const extra = estado as Extra;
+  const bonus = extra.bonus === true;
+  const tresErros = extra.categoria === 'tres-erros';
+  const fim = estado.terminada || estado.fase === 'fim';
+  const fase = fim ? 'fim' : estado.fase;
+  const souJogador = jogador && estado.meu !== null && estado.placar.some((l) => l.userId === eu);
+  const meu = estado.meu as (EstadoCaca['meu'] & MeuExtra) | null;
+
+  const tela = useRef<HTMLCanvasElement>(null);
+  const [cheia, setCheia] = useState(pequena);
+  const [emPe, setEmPe] = useState(() => innerHeight > innerWidth);
+  useEffect(() => {
+    const medir = () => setEmPe(innerHeight > innerWidth);
+    addEventListener('resize', medir);
+    return () => removeEventListener('resize', medir);
+  }, []);
+  const naCheia = cheia && !fim;
+
+  const memoria = useRef<Memoria | null>(null);
+  memoria.current ??= guardada(estado.partidaId);
+
+  // O QUE É DA ONDA: recomeça quando ela muda
+  const chave = `${estado.onda}${bonus ? 'b' : ''}`;
+  const onda = useRef({ chave: '', inicio: null as number | null, pragas: estado.pragas, abatidas: new Set<number>(), roubos: new Map<number, number>(), fechada: false });
+  if (onda.current.chave !== chave && !fim) onda.current = { chave, inicio: null, pragas: estado.pragas, abatidas: new Set(estado.meu?.abatidas ?? []), roubos: new Map(), fechada: false };
+  const o = onda.current;
+  if (estado.pragas.length) o.pragas = estado.pragas;
+  if (o.inicio === null) {
+    if (fase === 'preparando') o.inicio = estado.recebidaEm + estado.restanteMs;
+    else if (fase === 'jogando' && estado.decorridoMs !== null) o.inicio = estado.recebidaEm - estado.decorridoMs;
+  }
+
+  // o que esta tela antecipa; o servidor corrige quando os tiros param de ir e vir
+  const conta = useRef({ pontos: meu?.pontos ?? 0, municao: meu?.municao ?? 0, combo: meu?.combo ?? 0, erros: extra.errosRestantes ?? 3, pontosEm: 0, quebra: null as Estado['quebra'] });
+  const [, redesenharTexto] = useState(0);
+  const pendentes = useRef(0);
+  const calmoDesde = useRef(0);
+  useLayoutEffect(() => {
+    if (!meu || pendentes.current > 0 || Date.now() - calmoDesde.current < 300) return;
+    onda.current.abatidas = new Set(meu.abatidas);
+    Object.assign(conta.current, { pontos: meu.pontos, municao: meu.municao, combo: meu.combo ?? conta.current.combo });
+    if (typeof extra.errosRestantes === 'number') conta.current.erros = extra.errosRestantes;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [estado.meu, chave]);
+
+  const efeitos = useRef({ abates: [] as Estado['abates'], soltas: [] as Estado['soltas'], tiros: [] as Estado['tiros'], congelaAte: 0 });
+  const mira = useRef<{ x: number; y: number } | null>(null);
+
+  // a onda fechou: o que não caiu levou o seu legume (também quando a munição acabou antes de todas passarem)
+  useEffect(() => {
+    if ((fase !== 'placar' && fase !== 'fim') || o.fechada || bonus || !souJogador) return;
+    o.fechada = true;
+    const m = memoria.current!;
+    o.pragas.forEach((p, i) => {
+      if (!ehPraga(p) || o.abatidas.has(i)) return;
+      // o terceiro erro acaba no meio da onda: quem nem apareceu não levou nada
+      if (tresErros && fase === 'fim' && Date.now() - (o.inicio ?? 0) < p.t) return;
+      const l = o.roubos.get(i) ?? LEGUMES.findIndex((_, k) => !m.levados.has(k) && ![...o.roubos.values()].includes(k));
+      if (l < 0 || m.levados.has(l)) return;
+      m.levados.add(l);
+      espalhar(efeitos.current.soltas, LEGUMES[l].x, LEGUMES[l].y - 6, CORES_DO_ACERTO.toupeira, 6, 60, Date.now());
+    });
+    o.roubos.clear();
+    guardar(estado.partidaId, m);
+    redesenharTexto((n) => n + 1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fase, chave]);
+
+  const alegre = bonus || (meu?.pragasAbatidas ?? 0) >= Math.ceil(o.pragas.filter(ehPraga).length * 0.6);
+  useEffect(() => {
+    if (fase === 'placar') tocar(meu?.perfeita ? 'torcida' : alegre ? 'medalha' : 'derrota');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fase, chave]);
+
+  const atirar = (x: number, y: number, dedo: boolean) => {
+    const ms = o.inicio === null ? null : Date.now() - o.inicio;
+    const c = conta.current;
+    if (!souJogador || fase !== 'jogando' || ms === null || ms < 0 || c.municao === 0 || (tresErros && c.erros <= 0)) return;
+    const agora = Date.now();
+    const ultimo = efeitos.current.tiros[efeitos.current.tiros.length - 1];
+    if (ultimo && agora - ultimo.em < INTERVALO_MS) return;
+    if (dedo && pragaAtingida(o.pragas, o.abatidas, x, y, ms) < 0) {
+      let menor = Infinity;
+      let alvo: { x: number; y: number } | null = null;
+      o.pragas.forEach((p, i) => {
+        const pos = o.abatidas.has(i) ? null : posicao(p, ms);
+        const d = pos ? Math.hypot(pos.x - x, pos.y - y) - RAIO[p.tipo] : Infinity;
+        if (d < FOLGA_DO_DEDO && d < menor) {
+          menor = d;
+          alvo = pos;
+        }
+      });
+      if (alvo) ({ x, y } = alvo as { x: number; y: number });
+    }
+    if (!bonus && c.municao > 0) c.municao--;
+    tocar('tiro');
+    const i = pragaAtingida(o.pragas, o.abatidas, x, y, ms);
+    const fx = efeitos.current;
+    // o e2e confere por aqui que o toque no palco deitado cai no lugar certo
+    if (import.meta.env.DEV) (window as { cacaUltimoTiro?: { x: number; y: number } }).cacaUltimoTiro = { x, y };
+    fx.tiros.push({ x: x * U, y: y * U, em: agora, acertou: i >= 0 });
+    const quebrar = () => {
+      if (c.combo > 0) c.quebra = { em: agora, de: c.combo };
+      c.combo = 0;
+      if (tresErros) c.erros--;
+    };
+    if (i >= 0) {
+      const p = o.pragas[i];
+      const pos = posicao(p, ms)!;
+      o.abatidas.add(i);
+      let pontos = pontosDoAcerto(p, ms);
+      let legume: number | null = null;
+      const m = memoria.current!;
+      if (ehAmigo(p)) {
+        quebrar();
+        tocar('dano');
+        pontos = -AMIGO_PENA;
+      } else if (bonus) {
+        // a cenoura apanhada no ar volta para a horta: cada uma tapa um buraco
+        tocar('moeda');
+        const buraco = [...m.levados][0];
+        if (buraco !== undefined) {
+          m.levados.delete(buraco);
+          legume = buraco;
+          guardar(estado.partidaId, m);
+        }
+      } else {
+        c.combo++;
+        m.maiorCombo = Math.max(m.maiorCombo, c.combo);
+        pontos *= multiplicador(c.combo);
+        legume = o.roubos.get(i) ?? null;
+        if (legume !== null) {
+          o.roubos.delete(i);
+          m.salvos++;
+        }
+        tocar(legume !== null ? 'cura' : p.dourada ? 'moeda' : c.combo === 4 || c.combo === 8 ? 'combo' : 'acerto');
+        fx.congelaAte = performance.now() + (p.dourada || c.combo === 8 ? 80 : 45);
+      }
+      c.pontos = Math.max(0, c.pontos + pontos);
+      c.pontosEm = agora;
+      fx.abates.push({ i, p, x: pos.x * U, y: pos.y * U, em: agora, pontos, legume, combo: c.combo });
+      espalhar(fx.soltas, pos.x * U, pos.y * U, CORES_DO_ACERTO[p.dourada ? 'dourada' : p.tipo], p.dourada ? 20 : 11, p.dourada ? 170 : 120, agora);
+    } else if (!bonus) {
+      quebrar();
+      tocar('erro');
+    }
+    pendentes.current++;
+    void Promise.resolve(agir({ tipo: 'tiro', x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, ms: Math.round(ms) })).finally(() => {
+      pendentes.current--;
+      calmoDesde.current = Date.now();
+    });
+  };
+  const atirarRef = useRef(atirar);
+  atirarRef.current = atirar;
+
+  // O LAÇO: um só, da primeira onda ao fim; lê sempre o estado mais novo
+  const coelho = useRef<Estado['coelho']>(null);
+  const vista = useRef({ fase, bonus, tresErros, souJogador, alegre, ondaN: estado.onda, duracao: estado.duracaoMs });
+  vista.current = { fase, bonus, tresErros, souJogador, alegre, ondaN: estado.onda, duracao: estado.duracaoMs || vista.current.duracao };
+  useEffect(() => {
+    const ctx = tela.current?.getContext('2d');
+    if (!ctx) return;
+    elenco();
+    if (!coelho.current) void carregarCoelho().then((c) => (coelho.current = c), () => undefined);
+    const baixa = document.createElement('canvas');
+    baixa.width = W;
+    baixa.height = H;
+    const g = baixa.getContext('2d')!;
+    const menosMovimento = menosMovimentoNoSistema();
+    let id = 0;
+    let pilotoEm = 0;
+    const quadro = () => {
+      id = requestAnimationFrame(quadro);
+      const piloto = import.meta.env.DEV && (window as { cacaPilotoAutomatico?: boolean }).cacaPilotoAutomatico;
+      if ((document.hidden || !document.hasFocus()) && !piloto) return;
+      const v = vista.current;
+      const w = onda.current;
+      const agora = Date.now();
+      const ms = w.inicio === null || v.fase !== 'jogando' || agora < w.inicio ? null : agora - w.inicio;
+      if (piloto && ms !== null && agora > pilotoEm) {
+        const i = w.pragas.findIndex((p, k) => !ehAmigo(p) && k % 4 !== 3 && !w.abatidas.has(k) && posicao(p, ms - REACAO_DO_PILOTO) && posicao(p, ms));
+        if (i >= 0) {
+          const pos = posicao(w.pragas[i], ms)!;
+          pilotoEm = agora + 400;
+          mira.current = pos;
+          atirarRef.current(pos.x, pos.y, false);
+        }
+      }
+      const m = memoria.current!;
+      const fx = efeitos.current;
+      if (ms !== null && v.souJogador && !v.bonus) {
+        const antes = m.levados.size;
+        for (const i of atualizarRoubos({ pragas: w.pragas, abatidas: w.abatidas, roubos: w.roubos, memoria: m }, ms)) {
+          const l = LEGUMES[w.roubos.get(i)!];
+          espalhar(fx.soltas, l.x, l.y - 4, CORES_DO_ACERTO.toupeira, 7, 70, agora);
+          tocar('queda');
+        }
+        if (m.levados.size !== antes) {
+          tocar('quebra');
+          guardar(estado.partidaId, m);
+        }
+      }
+      // a pausa no acerto: a tela fica parada no golpe (só o desenho)
+      if (performance.now() < fx.congelaAte && fx.abates.length && agora - fx.abates[fx.abates.length - 1].em > 12) return;
+      fx.abates = fx.abates.filter((a) => agora - a.em < 1700);
+      fx.soltas = fx.soltas.filter((p) => agora - p.em < p.dura);
+      fx.tiros = fx.tiros.filter((x, k) => k === fx.tiros.length - 1 || agora - x.em < 450);
+      const c = conta.current;
+      desenharCena(g, {
+        hora: v.ondaN - 1,
+        agora,
+        ms,
+        pragas: w.pragas,
+        abatidas: w.abatidas,
+        roubos: w.roubos,
+        memoria: m,
+        abates: fx.abates,
+        soltas: fx.soltas,
+        tiros: fx.tiros,
+        mira: v.souJogador && v.fase === 'jogando' && mira.current ? { x: mira.current.x * U, y: mira.current.y * U } : null,
+        combo: v.bonus ? 0 : c.combo,
+        quebra: c.quebra,
+        pontos: c.pontos,
+        pontosEm: c.pontosEm,
+        municao: v.souJogador ? c.municao : null,
+        erros: v.tresErros ? c.erros : null,
+        resta: ms === null || !v.duracao ? null : Math.max(0, 1 - ms / v.duracao),
+        humor: v.fase === 'placar' || v.fase === 'fim' ? (v.alegre ? 'alegre' : 'triste') : 'mirando',
+        coelho: coelho.current,
+        menosMovimento,
+        semPlacar: v.fase === 'placar' || v.fase === 'fim',
+      });
+      // a tela visível tem o dobro: os pixels saem iguais em qualquer tamanho de janela
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(baixa, 0, 0, W * 2, H * 2);
+    };
+    id = requestAnimationFrame(quadro);
+    return () => cancelAnimationFrame(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [naCheia]);
+
+  /** O ponteiro em unidades da horta; com o palco deitado (girado 90°), os eixos trocam. */
+  const naHorta = (e: React.PointerEvent) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    return naCheia && emPe
+      ? { x: ((e.clientY - r.top) / r.height) * LARGURA, y: ((r.right - e.clientX) / r.width) * ALTURA }
+      : { x: ((e.clientX - r.left) / r.width) * LARGURA, y: ((e.clientY - r.top) / r.height) * ALTURA };
+  };
+
+  const [agora, setAgora] = useState(Date.now());
+  useEffect(() => {
+    if (fase !== 'preparando') return;
+    const id = setInterval(() => setAgora(Date.now()), 200);
+    return () => clearInterval(id);
+  }, [fase, chave]);
+  const contagem = fase === 'preparando' && o.inicio !== null ? Math.max(1, Math.min(3, Math.ceil((o.inicio - agora) / 1000))) : null;
+  const dedo = matchMedia('(pointer: coarse)').matches;
+  const daOnda = o.pragas.filter(ehPraga).length;
+  const sobraram = LEGUMES.length - memoria.current.levados.size;
+  const horta = (
+    <span className="caca-horta">
+      <span className="caca-cenoura" aria-hidden="true" /> {t('Horta: {n} de {total}', { n: sobraram, total: LEGUMES.length })}
+    </span>
+  );
+  const turma = estado.placar.filter((l) => l.posicao !== null);
+
+  const palco = (
+    <div className={`caca caca-palco${naCheia ? ' cheia' : ''}${naCheia && emPe ? ' deitada' : ''}`} data-fase={fase}>
+      <div className="caca-quadro">
+        <canvas
+          ref={tela}
+          className={`caca-tela${souJogador && fase === 'jogando' ? ' caca-mirando' : ''}`}
+          width={W * 2}
+          height={H * 2}
+          onPointerMove={(e) => {
+            if (e.pointerType === 'mouse') mira.current = naHorta(e);
+          }}
+          onPointerLeave={() => {
+            mira.current = null;
+          }}
+          onPointerDown={(e) => {
+            if (e.button > 0) return;
+            const p = naHorta(e);
+            const toque = e.pointerType !== 'mouse';
+            if (!toque) mira.current = p;
+            atirarRef.current(p.x, p.y, toque);
+          }}
+        />
+        <span className="caca-so-leitor" data-pontos>{t('Pontos: {n}', { n: meu?.pontos ?? 0 })}</span>
+        {souJogador && !fim && (
+          <span className="caca-so-leitor" data-municao={meu?.municao}>
+            {(meu?.municao ?? 0) < 0 ? t('Sem limite de tiros') : t('Munição: {n}', { n: meu?.municao ?? 0 })}
+            {tresErros && <> {t('Erros que sobram: {n}', { n: Math.max(0, extra.errosRestantes ?? 0) })}</>}
+          </span>
+        )}
+        {tresErros && fase === 'jogando' && <span className="caca-onda">{t('Onda {n}', { n: estado.onda })}</span>}
+        {!fim && !naCheia && (
+          <button type="button" className="caca-cheia" aria-label={t('Tela cheia')} title={t('Tela cheia')} onClick={() => setCheia(true)}>
+            <Maximize2 size={16} />
+          </button>
+        )}
+        {contagem !== null && (
+          <div className="caca-letreiro">
+            {!bonus && <strong>{t('Onda {n}', { n: estado.onda })}</strong>}
+            <span key={contagem} className="caca-conta" aria-hidden="true">{contagem}</span>
+            <p>
+              {bonus
+                ? t('Rodada bônus: acerte as cenouras que sobem, sem limite de tiros.')
+                : tresErros && estado.onda === 1
+                  ? t('Tiros sem limite, mas o terceiro erro acaba a caçada.')
+                  : o.pragas.some(ehAmigo) && estado.onda === 2
+                    ? t('Não atire na joaninha: ela é amiga da horta.')
+                    : estado.onda === 1
+                      ? dedo ? t('Toque nas pragas antes que levem a sua horta. Cada tiro gasta uma cenoura.') : t('Mire e clique nas pragas antes que fujam. Cada tiro gasta uma cenoura.')
+                      : ''}
+            </p>
+          </div>
+        )}
+        {fase === 'jogando' && souJogador && conta.current.municao === 0 && <p className="caca-aviso">{t('Acabou a munição desta onda.')}</p>}
+        {fase === 'placar' && (
+          <div className="caca-resumo">
+            {meu?.perfeita && <strong className="caca-destaque">{t('Onda perfeita!')}</strong>}
+            {meu && !bonus && <strong className="caca-acertos">{meu.pragasAbatidas ?? 0}<small>/{daOnda}</small></strong>}
+            {meu && <span className="caca-ganho">{t('Nesta onda')}: +{meu.daOnda}</span>}
+            {meu && <span className="caca-antes">{t('Pontos: {n}', { n: meu.pontos })}</span>}
+            {souJogador && horta}
+            {turma.length > 1 && (
+              <ol>{turma.map((l) => <li key={l.userId} className={l.userId === eu ? 'eu' : undefined}><span>{l.username}</span><b>{l.pontos}</b></li>)}</ol>
+            )}
+          </div>
+        )}
+        {fim && meu && (
+          <div className="caca-resumo caca-fim">
+            <strong className="caca-titulo">{t('Fim de jogo!')}</strong>
+            {estado.recorde?.novo && <strong className="caca-destaque">{t('Novo recorde!')}</strong>}
+            <strong className="caca-total">{meu.pontos}</strong>
+            {estado.recorde && !estado.recorde.novo && estado.recorde.antes !== null && <span className="caca-antes">{t('Seu recorde: {n} pontos', { n: estado.recorde.antes })}</span>}
+            <span className="caca-linha">
+              {horta}
+              <span>{t('Acertos: {n}', { n: estado.placar.find((l) => l.userId === eu)?.acertos ?? 0 })}</span>
+              <span>{t('Maior combo: {n}', { n: memoria.current.maiorCombo })}</span>
+              {tresErros && <span>{t('Onda {n}', { n: estado.onda })}</span>}
+            </span>
+          </div>
+        )}
+      </div>
+      {naCheia && (
+        <button type="button" className="caca-cheia" aria-label={t('Sair da tela cheia')} title={t('Sair da tela cheia')} onClick={() => setCheia(false)}>
+          <Minimize2 size={20} />
+        </button>
+      )}
+      {/* o aviso de virar o aparelho, só na figura, na faixa de cima, até a primeira onda acabar */}
+      {naCheia && emPe && estado.onda === 1 && fase !== 'placar' && (
+        <span className="caca-gire" aria-hidden="true">
+          <Smartphone size={34} />
+        </span>
+      )}
+    </div>
+  );
+  return (
+    <>
+      {naCheia ? createPortal(palco, document.body) : palco}
+      {fim && turma.length > 1 && <Placar eu={eu} linhas={turma.map((l) => ({ ...l, valor: String(l.pontos), posicao: l.posicao ?? undefined }))} />}
+      {!fim && souJogador && !tresErros && !naCheia && estado.onda === 1 && <ComandosDoJogo itens={[{ teclas: ['mouse-clique'], toque: 'toque', rotulo: t('Atirar') }]} />}
+    </>
+  );
+}
 
 /**
  * A ESCOLHA DO MODO (21/11/2026, só no Solo): as cinco ondas de sempre, ou "até errar três" (as ondas não acabam, sem limite de
@@ -50,7 +449,7 @@ export function EscolhaDaCaca({ aoEscolher, aoVoltar }: { aoEscolher: (modo: str
           </button>
         </li>
         <li>
-          <button type="button" className="corrida-pista-botao" onClick={() => aoEscolher(MODO_TRES_ERROS)}>
+          <button type="button" className="corrida-pista-botao" onClick={() => aoEscolher('tres-erros')}>
             <span className="caca-erros" aria-hidden="true">
               {[0, 1, 2].map((k) => (
                 <Heart key={k} size={18} />
@@ -67,339 +466,4 @@ export function EscolhaDaCaca({ aoEscolher, aoVoltar }: { aoEscolher: (modo: str
       </div>
     </div>
   );
-}
-type MeuExtra = { pragasAbatidas?: number; perfeita?: boolean; combo?: number };
-
-// a arte da barraca começa a vir junto com o jogo, para chegar antes do fim do "prepare-se"
-void carregarArte();
-
-export function JogoCaca({ estado, eu, jogador, agir }: { estado: EstadoCaca & Partida; eu: number; jogador: boolean; agir: (corpo: Record<string, unknown>) => unknown }) {
-  const t = useT();
-  if (estado.terminada || estado.fase === 'fim') {
-    const ficaram = estado.placar.filter((l) => l.posicao !== null);
-    return (
-      <>
-        {estado.recorde &&
-          (estado.recorde.novo ? (
-            <p className="minijogo-situacao caca-recorde">{t('Novo recorde!')}</p>
-          ) : (
-            estado.recorde.antes !== null && <p className="minijogo-situacao">{t('Seu recorde: {tempo}', { tempo: String(estado.recorde.antes) })}</p>
-          ))}
-        <Placar eu={eu} linhas={(ficaram.length ? ficaram : estado.placar).map((l) => ({ ...l, valor: String(l.pontos), posicao: l.posicao ?? undefined }))} />
-      </>
-    );
-  }
-  if (estado.fase === 'placar') {
-    // o fim da onda: o coelho da moita (alegre com a onda boa, rindo com a ruim) e a onda perfeita; depois da rodada bônus,
-    // só o placar
-    const meu = estado.meu as (EstadoCaca['meu'] & MeuExtra) | null;
-    const bonus = (estado as Extra).bonus === true;
-    const alegre = meu && !bonus ? (meu.pragasAbatidas ?? meu.abatidas.length) >= Math.ceil(todasAsPragasDaOnda(estado.onda) * 0.6) : null;
-    return (
-      <div className="caca">
-        {meu && alegre !== null && <CoelhoDaMoita key={estado.onda} alegre={alegre} />}
-        {meu?.perfeita && <p className="minijogo-situacao caca-recorde">{t('Onda perfeita!')}</p>}
-        <table className="golfe-placar">
-          <thead>
-            <tr>
-              <th aria-hidden="true" />
-              <th aria-hidden="true" />
-              <th>{t('Nesta onda')}</th>
-              <th>{t('Total')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {estado.placar.map((l) => (
-              <tr key={l.userId} className={l.userId === eu ? 'eu' : undefined}>
-                <td className="golfe-placar-posicao">{l.posicao ?? '–'}</td>
-                <td className="minijogo-nome">{l.username}</td>
-                <td>{l.daOnda}</td>
-                <td>
-                  <strong>{l.pontos}</strong>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    );
-  }
-  // a horta é montada de novo a cada onda e a cada partida: nada da anterior fica para a próxima
-  return <Horta key={`${estado.partidaId}-${estado.onda}${(estado as Extra).bonus ? "-bonus" : ""}`} estado={estado} eu={eu} jogador={jogador} agir={agir} />;
-}
-
-function Horta({ estado, eu, jogador, agir }: { estado: EstadoCaca & Partida; eu: number; jogador: boolean; agir: (corpo: Record<string, unknown>) => unknown }) {
-  const t = useT();
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const souJogador = jogador && estado.meu !== null && estado.placar.some((l) => l.userId === eu);
-
-  // o começo da onda, neste relógio: o primeiro que se soube
-  const inicio = useRef<number | null>(null);
-  if (inicio.current === null) {
-    if (estado.fase === 'preparando') inicio.current = estado.recebidaEm + estado.restanteMs;
-    else if (estado.decorridoMs !== null) inicio.current = estado.recebidaEm - estado.decorridoMs;
-  }
-
-  const pragas = estado.pragas;
-  const bonus = (estado as Extra).bonus === true;
-  /** O "até errar três" (21/11/2026): os erros que sobram, antecipados aqui; o servidor corrige quando acalma. */
-  const tresErros = (estado as Extra).categoria === MODO_TRES_ERROS;
-  const [errosRestantes, setErrosRestantes] = useState((estado as Extra).errosRestantes ?? ERROS_DO_MODO);
-  /** O que esta tela sabe de mim: as pragas que abati, a munição e os pontos. O servidor corrige quando acalma. */
-  const abatidas = useRef(new Set<number>(estado.meu?.abatidas ?? []));
-  const [municao, setMunicao] = useState(estado.meu?.municao ?? 0);
-  const [pontos, setPontos] = useState(estado.meu?.pontos ?? 0);
-  /** O COMBO (19/11/2026): acertos seguidos sem errar; o servidor conta, e a tela antecipa. */
-  const combo = useRef((estado.meu as { combo?: number } | null)?.combo ?? 0);
-  const municaoRef = useRef(municao);
-  municaoRef.current = municao;
-  const pendentes = useRef(0);
-  const calmoDesde = useRef(0);
-  const quedas = useRef<Queda[]>([]);
-  const ultimoTiro = useRef<{ x: number; y: number; em: number } | null>(null);
-  const mira = useRef<{ x: number; y: number } | null>(null);
-  const [agora, setAgora] = useState(Date.now());
-
-  // o servidor é quem conta: parado o vai e vem dos tiros, a tela fica com o que ele diz
-  useEffect(() => {
-    const m = estado.meu;
-    if (!m || pendentes.current > 0 || Date.now() - calmoDesde.current < 300) return;
-    abatidas.current = new Set(m.abatidas);
-    combo.current = (m as { combo?: number }).combo ?? combo.current;
-    setMunicao(m.municao);
-    setPontos(m.pontos);
-    const r = (estado as Extra).errosRestantes;
-    if (typeof r === 'number') setErrosRestantes(r);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [estado.meu]);
-
-  const jogando = estado.fase === 'jogando' && !estado.terminada;
-  const msDaOnda = () => (inicio.current === null ? null : Date.now() - inicio.current);
-
-  const atirar = (x: number, y: number) => {
-    const ms = msDaOnda();
-    if (!souJogador || !jogando || ms === null || ms < 0 || municaoRef.current === 0 || (tresErros && errosRestantes <= 0)) return;
-    const agoraMs = Date.now();
-    if (ultimoTiro.current && agoraMs - ultimoTiro.current.em < INTERVALO_MS) return;
-    ultimoTiro.current = { x, y, em: agoraMs };
-    if (!bonus) setMunicao((n) => n - 1);
-    tocar('tiro');
-    const i = pragaAtingida(pragas, abatidas.current, x, y, ms);
-    if (i >= 0 && ehAmigo(pragas[i])) {
-      // a joaninha (20/11/2026): ela foge, e custa pontos e o combo
-      abatidas.current.add(i);
-      combo.current = 0;
-      tocar('dano');
-      const p = pragas[i];
-      const pos = posicao(p, ms)!;
-      quedas.current.push({ x: pos.x, y: pos.y, tipo: p.tipo, dir: p.vx >= 0 ? 1 : -1, em: agoraMs, pontos: -AMIGO_PENA });
-      setPontos((n) => Math.max(0, n - AMIGO_PENA));
-      if (tresErros) setErrosRestantes((n) => n - 1);
-    } else if (i >= 0 && bonus) {
-      // a cenoura da rodada bônus: os pontos dela, sem combo
-      abatidas.current.add(i);
-      tocar('moeda');
-      const p = pragas[i];
-      const pos = posicao(p, ms)!;
-      const ganhou = pontosDoAcerto(p, ms);
-      quedas.current.push({ x: pos.x, y: pos.y, tipo: p.tipo, dir: 1, em: agoraMs, pontos: ganhou });
-      setPontos((n) => n + ganhou);
-    } else if (bonus) {
-      // errar no bônus não custa nada
-    } else if (i >= 0) {
-      abatidas.current.add(i);
-      const p = pragas[i];
-      combo.current++;
-      tocar(p.dourada ? 'moeda' : multiplicador(combo.current) > 1 ? 'combo' : 'acerto');
-      const pos = posicao(p, ms)!;
-      const ganhou = pontosDoAcerto(p, ms) * multiplicador(combo.current);
-      quedas.current.push({ x: pos.x, y: pos.y, tipo: p.tipo, dir: p.vx >= 0 ? 1 : -1, em: agoraMs, pontos: ganhou, dourada: p.dourada });
-      setPontos((n) => n + ganhou);
-    } else {
-      combo.current = 0;
-      tocar('erro');
-      if (tresErros) setErrosRestantes((n) => n - 1);
-    }
-    pendentes.current++;
-    void Promise.resolve(agir({ tipo: 'tiro', x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, ms: Math.round(ms) })).finally(() => {
-      pendentes.current--;
-      calmoDesde.current = Date.now();
-    });
-  };
-  const atirarRef = useRef(atirar);
-  atirarRef.current = atirar;
-
-  // O LAÇO: as pragas andam no relógio da onda, e a tela é desenhada a cada quadro
-  useEffect(() => {
-    const tela = canvas.current;
-    const ctx = tela?.getContext('2d');
-    if (!tela || !ctx) return;
-    // o cenário de código fica até a arte da barraca chegar (caca/desenho.ts)
-    let cenario = pintarCenario();
-    let frente: HTMLCanvasElement | null = null;
-    let arte: Arte | null = null;
-    let vivo = true;
-    void carregarArte().then((a) => {
-      if (!vivo || !a) return;
-      arte = a;
-      cenario = pintarCenario(a);
-      frente = pintarFrente(a);
-    });
-    let id = 0;
-    let ultimoRelogio = 0;
-    let pilotoEm = 0;
-    const quadro = () => {
-      const agoraMs = Date.now();
-      const ms = msDaOnda();
-      quedas.current = quedas.current.filter((q) => agoraMs - q.em < 1300);
-      // o piloto automático do e2e (só no site de desenvolvimento): mira na primeira praga na tela
-      if (import.meta.env.DEV && (window as { cacaPilotoAutomatico?: boolean }).cacaPilotoAutomatico && ms !== null && ms >= 0 && agoraMs > pilotoEm) {
-        const i = pragas.findIndex((p, k) => !ehAmigo(p) && !abatidas.current.has(k) && posicao(p, ms + 200) && posicao(p, ms));
-        if (i >= 0) {
-          const pos = posicao(pragas[i], ms)!;
-          pilotoEm = agoraMs + 400;
-          atirarRef.current(pos.x, pos.y);
-        }
-      }
-      // SEM FOCO, NADA SE DESENHA (auditoria de 12/11/2026): as pragas voam pelo relógio da onda, e a tela que volta as
-      // mostra onde estão. O piloto automático do e2e desenha sempre, para o teste não depender do foco da janela.
-      if ((document.hidden || !document.hasFocus()) && !(import.meta.env.DEV && (window as { cacaPilotoAutomatico?: boolean }).cacaPilotoAutomatico)) {
-        id = requestAnimationFrame(quadro);
-        return;
-      }
-      desenhar(ctx, {
-        cenario,
-        frente,
-        arte,
-        ms: ms !== null && ms >= 0 ? ms : null,
-        pragas,
-        abatidas: abatidas.current,
-        quedas: quedas.current,
-        agora: agoraMs,
-        mira: souJogador ? mira.current : null,
-        tiro: ultimoTiro.current,
-        multiplicador: bonus ? 1 : multiplicador(combo.current),
-      });
-      if (agoraMs - ultimoRelogio > 250) {
-        ultimoRelogio = agoraMs;
-        setAgora(agoraMs);
-      }
-      id = requestAnimationFrame(quadro);
-    };
-    id = requestAnimationFrame(quadro);
-    return () => {
-      vivo = false;
-      cancelAnimationFrame(id);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pragas, souJogador]);
-
-  /** O ponteiro em unidades da horta. */
-  const naHorta = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    return { x: ((e.clientX - r.left) * LARGURA) / r.width, y: ((e.clientY - r.top) * ALTURA) / r.height };
-  };
-
-  const restante = inicio.current === null || estado.fase === 'preparando' ? estado.duracaoMs : Math.max(0, estado.duracaoMs - (agora - inicio.current));
-  const contagem = estado.fase === 'preparando' && inicio.current !== null ? Math.max(1, Math.ceil((inicio.current - agora) / 1000)) : null;
-  const ms = inicio.current === null ? null : agora - inicio.current;
-
-  return (
-    <div className="caca">
-      <div className="golfe-topo">
-        {souJogador && (
-          <>
-            {municao === SEM_LIMITE ? (
-              <span className="caca-municao" aria-label={t('Sem limite de tiros')}>
-                <span className="caca-cenoura" aria-hidden="true" />
-                <strong aria-hidden="true">∞</strong>
-              </span>
-            ) : (
-              <span className="caca-municao" aria-label={t('Munição: {n}', { n: municao })}>
-                {Array.from({ length: Math.max(0, municao) }, (_, k) => (
-                  <span key={k} className="caca-cenoura" aria-hidden="true" />
-                ))}
-              </span>
-            )}
-            {/* o modo de três erros (21/11/2026): um coração por erro que sobra, os perdidos rachados */}
-            {tresErros && (
-              <span className="caca-erros" aria-label={t('Erros que sobram: {n}', { n: Math.max(0, errosRestantes) })}>
-                {Array.from({ length: ERROS_DO_MODO }, (_, k) =>
-                  k < errosRestantes ? <Heart key={k} size={16} aria-hidden="true" /> : <HeartCrack key={k} size={16} className="perdido" aria-hidden="true" />,
-                )}
-              </span>
-            )}
-            {tresErros && <span className="golfe-tacadas">{t('Onda {n}', { n: estado.onda })}</span>}
-            <span className="golfe-tacadas">{t('Pontos: {n}', { n: pontos })}</span>
-          </>
-        )}
-        {estado.fase === 'jogando' && <Relogio restante={restante} total={estado.duracaoMs} />}
-      </div>
-      <div className="golfe-moldura">
-        <canvas
-          ref={canvas}
-          className={`golfe-tela caca-tela${souJogador ? ' caca-mirando' : ''}`}
-          width={LARGURA * ESCALA}
-          height={ALTURA * ESCALA}
-          // a arte da barraca é vetorial: sem o "pixelated" dos outros jogos, e na proporção da horta (16:9)
-          style={{ imageRendering: 'auto', aspectRatio: `${LARGURA} / ${ALTURA}` }}
-          onPointerMove={(e) => {
-            mira.current = naHorta(e);
-          }}
-          onPointerLeave={() => {
-            mira.current = null;
-          }}
-          onPointerDown={(e) => {
-            if (e.button > 0) return;
-            const p = naHorta(e);
-            mira.current = p;
-            atirarRef.current(p.x, p.y);
-          }}
-        />
-        {contagem !== null && (
-          <span className="golfe-contagem" aria-hidden="true">
-            {contagem}
-          </span>
-        )}
-      </div>
-      {/* a contagem da onda, como nos fliperamas: cada praga, abatida, fugida ou ainda por vir */}
-      <div className="caca-placa" aria-hidden="true">
-        {pragas.map((p, i) => ehAmigo(p) ? null : (
-          <span
-            key={i}
-            className={`caca-marca ${p.tipo}${abatidas.current.has(i) ? ' abatida' : ms !== null && ms > p.t + p.vida ? ' fugiu' : ''}`}
-          />
-        ))}
-      </div>
-      {souJogador && estado.fase === 'preparando' && !bonus && !tresErros && <p className="minijogo-situacao">{t('Mire e clique nas pragas antes que fujam. Cada tiro gasta uma cenoura.')}</p>}
-      {souJogador && estado.fase === 'preparando' && tresErros && estado.onda === 1 && <p className="minijogo-situacao">{t('Tiros sem limite, mas o terceiro erro acaba a caçada.')}</p>}
-      {/* a rodada bônus e a joaninha (20/11/2026): a dica no "prepare-se" */}
-      {souJogador && estado.fase === 'preparando' && bonus && <p className="minijogo-situacao caca-recorde">{t('Rodada bônus: acerte as cenouras que sobem, sem limite de tiros.')}</p>}
-      {souJogador && estado.fase === 'preparando' && !bonus && pragas.some(ehAmigo) && <p className="minijogo-situacao">{t('Não atire na joaninha: ela é amiga da horta.')}</p>}
-      {souJogador && jogando && municao === 0 && <p className="minijogo-situacao">{t('Acabou a munição desta onda.')}</p>}
-      {souJogador && <ComandosDoJogo itens={[{ teclas: ['mouse-clique'], toque: 'toque', rotulo: t('Atirar') }]} />}
-    </div>
-  );
-}
-
-/** O coelho que sobe da moita no fim da onda (caca/desenho.ts); com "menos movimento", parado já em cima. */
-function CoelhoDaMoita({ alegre }: { alegre: boolean }) {
-  const ref = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const ctx = ref.current?.getContext('2d');
-    if (!ctx) return;
-    const parado = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const inicio = performance.now();
-    let id = 0;
-    const quadro = () => {
-      const s = parado ? 2000 : performance.now() - inicio;
-      if (!document.hidden && document.hasFocus()) desenharCoelhoDaMoita(ctx, 96, 64, alegre, s);
-      if (!parado && s < 4000) id = requestAnimationFrame(quadro);
-    };
-    tocar(alegre ? 'medalha' : 'erro');
-    id = requestAnimationFrame(quadro);
-    if (parado) desenharCoelhoDaMoita(ctx, 96, 64, alegre, 2000);
-    return () => cancelAnimationFrame(id);
-  }, [alegre]);
-  return <canvas ref={ref} width={96} height={64} className="caca-moita" aria-hidden="true" style={{ display: 'block', margin: '0 auto', width: 192, height: 128, imageRendering: 'pixelated' }} />;
 }

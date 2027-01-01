@@ -1,0 +1,3 @@
+Horta: {n} de {total}
+Maior combo: {n}
+Toque nas pragas antes que levem a sua horta. Cada tiro gasta uma cenoura.

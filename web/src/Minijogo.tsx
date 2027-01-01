@@ -353,7 +353,8 @@ export function PainelDoMinijogo({
             ))}
           </div>
         )}
-        {rodada && <span className="minijogo-rodada">{t('Rodada {n} de {total}', { n: rodada.rodada, total: rodada.rodadas })}</span>}
+        {/* o jogo sem fim não manda o total (a Caça até errar três mostrava "{n} de {total}" cru, 01/01/2027) */}
+        {rodada && typeof rodada.rodadas === 'number' && <span className="minijogo-rodada">{t('Rodada {n} de {total}', { n: rodada.rodada, total: rodada.rodadas })}</span>}
         <button type="button" className="icon-plain" aria-label={t('Silenciar')} aria-pressed={mudo} title={t('Silenciar')} onClick={() => silenciarJogos(!mudo)}>
           {mudo ? <VolumeX size={16} /> : <Volume2 size={16} />}
         </button>
