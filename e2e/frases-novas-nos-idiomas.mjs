@@ -3,7 +3,7 @@
 // cada um: a direção do documento, texto que passa da caixa dele ou da caixa da tela, e frase nova sobrando em português.
 // O que já estoura em português não conta (é da tela, não da tradução).
 //
-//   PARTE=lan|dados|config|colorir node e2e/frases-novas-nos-idiomas.mjs   (sem PARTE, as quatro; API na 3099, site na 5174)
+//   PARTE=lan|dados|config|colorir|audio|pausa node e2e/frases-novas-nos-idiomas.mjs   (sem PARTE, todas; API na 3099, site na 5174)
 //   IDIOMAS=de,ar  FOTOS_DE=de,ar,ta   (as fotos vão para e2e/fotos/frases-novas/)
 import fs from 'node:fs';
 import { abrirNavegador, cadastrar, dispensarPresentes, falhou, ok, resumo, vigiar } from './ajuda.mjs';
@@ -16,7 +16,7 @@ const TODOS = fs.readdirSync('web/src/i18n').map((f) => f.match(/^([a-z]{2,3}(?:
 const IDIOMAS = ['pt-BR', ...(process.env.IDIOMAS ? process.env.IDIOMAS.split(',') : TODOS)];
 const RTL = new Set(['ar', 'he', 'fa', 'ur', 'dv']);
 // As frases novas compridas o bastante para não serem a mesma palavra noutra língua.
-const NOVAS = fs.readdirSync('docs/frases-novas').flatMap((f) => fs.readFileSync('docs/frases-novas/' + f, 'utf8').split('\n')).map((x) => x.trim()).filter((x) => x.length > 14 && !x.includes('{'));
+const NOVAS = fs.readdirSync('docs/frases-novas').flatMap((f) => fs.readFileSync('docs/frases-novas/' + f, 'utf8').split('\n')).map((x) => x.trim()).filter((x) => (x.length > 14 || x === 'Compartilhar') && !x.includes('{'));
 const s = Date.now().toString().slice(-5);
 const { browser } = await abrirNavegador();
 const total = { telas: 0 };
@@ -196,7 +196,53 @@ const PARTES = {
     await p.locator('[data-icone="mini-games"]').click();
     await p.locator('.jogos-solo li button', { hasText: 'Colorir da toca' }).click();
     await p.locator('.colorir canvas').waitFor();
+    await p.getByRole('button', { name: 'Livre', exact: true }).click();
     await medir(p, '.colorir', 'colorir');
+    await p.getByRole('button', { name: 'Guiado', exact: true }).click();
+    await medir(p, '.colorir', 'colorir-guiado');
+  },
+  /** O gravador no compositor: o botão segurado (a dica), gravando solto e parado para ouvir. */
+  async audio() {
+    const a = await entrar('fna2'), b = await entrar('fnb2');
+    await api(a, 'POST', '/api/amigos', { username: 'fnb2' + s });
+    const pedidos = await api(b, 'GET', '/api/amigos');
+    const daAna = (pedidos.amigos ?? pedidos.pedidos ?? pedidos).find((x) => x.username === 'fna2' + s);
+    await api(b, 'POST', `/api/amigos/${daAna.id ?? daAna.userId}/aceitar`);
+    const eu = await api(b, 'GET', '/api/me');
+    const conversa = await api(a, 'POST', '/api/direct', { userIds: [eu.id ?? eu.user?.id] });
+    await a.goto(a.url().split('#')[0] + '#abrir=dm:' + conversa.id);
+    await a.reload();
+    await a.locator('.composer textarea').first().waitFor({ timeout: 30000 });
+    const botao = a.locator('.gravador-botao');
+    await botao.hover();
+    await a.mouse.down();
+    await a.locator('.gravador-dica').waitFor({ timeout: 8000 });
+    await medir(a, '.composer', 'audio-1-segurando', { larguras: [1400] });
+    await a.keyboard.press('Escape');
+    await a.mouse.up();
+    await a.waitForTimeout(400);
+    await botao.click();
+    await a.locator('.gravador-ponto.ligado').waitFor({ timeout: 8000 });
+    await medir(a, '.composer', 'audio-2-gravando');
+  },
+  /** A pausa dos convites (aberta e em pausa) e o aviso com o Syden fechado, nas Configurações. */
+  async pausa() {
+    const p = await entrar('fnq');
+    await api(p, 'POST', '/api/communities', { name: 'Comunidade ' + s });
+    await p.reload();
+    await p.locator('.rail-item', { hasText: /^C/ }).first().click();
+    await p.locator('.channel-name').first().waitFor();
+    await p.getByRole('button', { name: 'Configurações' }).first().click();
+    await p.locator('.settings-tab', { hasText: 'Membros' }).first().click();
+    const cartao = p.locator('.pausa-dos-convites');
+    await cartao.waitFor();
+    await medir(p, '.pausa-dos-convites', 'pausa-1-aberta');
+    await cartao.getByRole('button', { name: 'Pausar por 1 hora' }).click();
+    await p.locator('.pausa-dos-convites.pausada').waitFor();
+    await medir(p, '.pausa-dos-convites', 'pausa-2-em-pausa');
+    await p.locator('.settings-tab', { hasText: 'Notificações' }).first().click();
+    await p.locator('.toggle-row', { hasText: 'Avisar com o Syden fechado' }).waitFor();
+    await medir(p, '.toggle-row', 'pausa-3-aviso');
   },
 };
 try {

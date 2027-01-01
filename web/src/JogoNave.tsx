@@ -1,4 +1,6 @@
 import { ComandosDoJogo } from './ComandosDosJogos';
+import { MolduraDoJogo, pontoNaCena } from './MolduraDoJogo';
+import { TeclaDesenhada } from './TeclaDesenhada';
 import { criarImpacto } from './impacto';
 import { tocar } from './somDosJogos';
 import { useEffect, useRef, useState } from 'react';
@@ -217,7 +219,6 @@ function Ceu({ estado, eu, jogador, socket, channelId }: { estado: EstadoNave & 
     loop: false,
   });
   const toque = useRef<Toque | null>(null);
-  const [eToque, setEToque] = useState(false);
 
   // OS OUTROS chegam pelo socket, já com quem mandou (o servidor carimba)
   useEffect(() => {
@@ -473,12 +474,9 @@ function Ceu({ estado, eu, jogador, socket, channelId }: { estado: EstadoNave & 
   }, [socket, channelId, souJogador, estado.solo, eu]);
 
   /** O dedo (ou o mouse arrastando) em unidades do céu: a nave acompanha o arraste, e atira sozinha enquanto há toque. */
-  const noCeu = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    return {
-      x: ((e.clientX - r.left) * LARGURA) / r.width,
-      y: ((e.clientY - r.top) * ALTURA) / r.height,
-    };
+  const noCeu = (e: React.PointerEvent) => {
+    const p = pontoNaCena(canvas.current!, e.clientX, e.clientY);
+    return { x: p.x * LARGURA, y: p.y * ALTURA };
   };
 
   const ms = hud.passo < 0 ? 0 : (hud.passo * 1000) / PASSOS_POR_S;
@@ -486,132 +484,136 @@ function Ceu({ estado, eu, jogador, socket, channelId }: { estado: EstadoNave & 
   const contagem = estado.fase === 'preparando' && inicio.current !== null ? Math.max(1, Math.ceil((inicio.current - Date.now()) / 1000)) : null;
   const pilotando = souJogador && !hud.acabou;
 
+  const dica =
+    !souJogador ? null
+    : (estado.faseDaNave ?? 'horta') === 'horta' ? t('Desvie das sementes e derrube a praga. O espantalho vem no fim.')
+    : t('Desvie das sementes e derrube a praga. O chefe vem no fim.');
+  const ponteiro: React.HTMLAttributes<HTMLDivElement> = {
+    onPointerDown: (e) => {
+      if (!pilotando || (e.pointerType === 'mouse' && e.button > 0)) return;
+      e.currentTarget.setPointerCapture(e.pointerId);
+      const p = noCeu(e);
+      const m = mundo.current!;
+      toque.current = {
+        id: e.pointerId,
+        dedoX: p.x,
+        dedoY: p.y,
+        naveX: m.nave.x,
+        naveY: m.nave.y,
+        ultimoX: p.x,
+        ultimoY: p.y,
+        alvo: { x: m.nave.x, y: m.nave.y },
+      };
+    },
+    onPointerMove: (e) => {
+      const d = toque.current;
+      if (!d || d.id !== e.pointerId) return;
+      const p = noCeu(e);
+      d.ultimoX = p.x;
+      d.ultimoY = p.y;
+      d.alvo = {
+        x: d.naveX + (p.x - d.dedoX) * 1.4,
+        y: d.naveY + (p.y - d.dedoY) * 1.4,
+      };
+    },
+    onPointerUp: (e) => {
+      if (toque.current?.id === e.pointerId) toque.current = null;
+    },
+    onPointerCancel: () => {
+      toque.current = null;
+    },
+  };
+
   return (
-    <div className="nave">
-      <div className="nave-topo">
-        {souJogador && (
-          <>
-            <span className="nave-vidas" aria-label={t('Vidas: {n}', { n: hud.vidas })}>
-              {Array.from({ length: Math.max(0, hud.vidas) }, (_, k) => (
-                <span key={k} className="nave-vida" aria-hidden="true" />
-              ))}
-            </span>
-            <span className="nave-bombas" aria-label={t('Bombas: {n}', { n: hud.bombas })}>
-              {Array.from({ length: hud.bombas }, (_, k) => (
-                <span key={k} className="nave-bomba-icone" aria-hidden="true" />
-              ))}
-            </span>
-            {hud.arma > 0 && (
-              <span className="nave-nivel" title={t('Nível da arma: {n}', { n: hud.nivel })}>
-                {'▲'.repeat(hud.nivel)}
-              </span>
+    <MolduraDoJogo
+      proporcao={LARGURA / ALTURA}
+      dica={dica}
+      area={ponteiro}
+      placar={
+        <>
+          <ul>
+            {souJogador && (
+              <li className="moldura-ficha">
+                <span className="nave-vidas" aria-label={t('Vidas: {n}', { n: hud.vidas })}>
+                  {Array.from({ length: Math.max(0, hud.vidas) }, (_, k) => (
+                    <span key={k} className="nave-vida" aria-hidden="true" />
+                  ))}
+                </span>
+                <span className="nave-bombas" aria-label={t('Bombas: {n}', { n: hud.bombas })}>
+                  {Array.from({ length: hud.bombas }, (_, k) => (
+                    <span key={k} className="nave-bomba-icone" aria-hidden="true" />
+                  ))}
+                </span>
+                {hud.arma > 0 && (
+                  <span className="nave-nivel" title={t('Nível da arma: {n}', { n: hud.nivel })}>
+                    {'▲'.repeat(hud.nivel)}
+                  </span>
+                )}
+                <span className={`nave-loop${hud.loop ? ' pronto' : ''}`} title={t('Loop')} aria-hidden="true">
+                  ↻
+                </span>
+              </li>
             )}
-            <span className={`nave-loop${hud.loop ? ' pronto' : ''}`} title={t('Loop')} aria-hidden="true">
-              ↻
-            </span>
-            <span className="golfe-tacadas">{t('Pontos: {n}', { n: hud.pontos })}</span>
-          </>
-        )}
-        {!estado.solo && <span className="nave-esquadrilha">{t('Esquadrilha: {n}', { n: hud.esquadrilha })}</span>}
-        {estado.fase === 'jogando' && <Relogio restante={restante} total={estado.duracaoMs} />}
-      </div>
-      <div className="nave-moldura">
-        <canvas
-          ref={canvas}
-          className="nave-tela"
-          width={LARGURA}
-          height={ALTURA}
-          onPointerDown={(e) => {
-            if (!pilotando || (e.pointerType === 'mouse' && e.button > 0)) return;
-            if (e.pointerType !== 'mouse') setEToque(true);
-            e.currentTarget.setPointerCapture(e.pointerId);
-            const p = noCeu(e);
-            const m = mundo.current!;
-            toque.current = {
-              id: e.pointerId,
-              dedoX: p.x,
-              dedoY: p.y,
-              naveX: m.nave.x,
-              naveY: m.nave.y,
-              ultimoX: p.x,
-              ultimoY: p.y,
-              alvo: { x: m.nave.x, y: m.nave.y },
-            };
-          }}
-          onPointerMove={(e) => {
-            const d = toque.current;
-            if (!d || d.id !== e.pointerId) return;
-            const p = noCeu(e);
-            d.ultimoX = p.x;
-            d.ultimoY = p.y;
-            d.alvo = {
-              x: d.naveX + (p.x - d.dedoX) * 1.4,
-              y: d.naveY + (p.y - d.dedoY) * 1.4,
-            };
-          }}
-          onPointerUp={(e) => {
-            if (toque.current?.id === e.pointerId) toque.current = null;
-          }}
-          onPointerCancel={() => {
-            toque.current = null;
-          }}
-        />
-        {contagem !== null && (
-          <span className="golfe-contagem" aria-hidden="true">
-            {contagem}
+          </ul>
+          <ul>
+            {souJogador && <li className="moldura-ficha">{t('Pontos: {n}', { n: hud.pontos })}</li>}
+            {!estado.solo && <li className="moldura-ficha">{t('Esquadrilha: {n}', { n: hud.esquadrilha })}</li>}
+          </ul>
+          {/* quanto falta da missão: uma linha fina na beira de cima */}
+          {estado.fase === 'jogando' && <Relogio restante={restante} total={estado.duracaoMs} />}
+        </>
+      }
+      controles={
+        pilotando && (
+          <>
+          <span className="nave-dedo" aria-hidden="true">
+            <TeclaDesenhada f="toque-arrastar" />
           </span>
-        )}
-        {/* a campanha (21/11/2026): o nome da fase que começa, no meio do céu, por um instante */}
-        {letreiro && Date.now() < letreiro.ate && <span className="nave-letreiro">{t(NOME_DA_FASE[letreiro.fase])}</span>}
-        {pilotando && eToque && hud.bombas > 0 && (
-          <button
-            type="button"
-            className="nave-botao-bomba"
-            aria-label={t('Bomba')}
-            onPointerDown={(e) => {
-              e.stopPropagation();
-              teclas.current.bomba = true;
-            }}
-          >
-            <span className="nave-bomba-icone" aria-hidden="true" />
-          </button>
-        )}
-        {/* O LOOP NO TOQUE (20/11/2026): ao lado da bomba, com o anel da recarga enchendo até ficar pronto */}
-        {pilotando && eToque && (
-          <button
-            type="button"
-            className={`nave-botao-loop${hud.loop ? ' pronto' : ''}`}
-            aria-label={t('Loop')}
-            aria-disabled={!hud.loop}
-            style={{ '--carga': `${Math.round(hud.loopCarga * 360)}deg` } as React.CSSProperties}
-            onPointerDown={(e) => {
-              e.stopPropagation();
-              if (hud.loop) teclas.current.loop = true;
-            }}
-          >
-            <span aria-hidden="true">↻</span>
-          </button>
-        )}
-      </div>
-      {souJogador && estado.fase === 'preparando' && (
-        <p className="minijogo-situacao">
-          {(estado.faseDaNave ?? 'horta') === 'horta'
-            ? t('Desvie das sementes e derrube a praga. O espantalho vem no fim.')
-            : t('Desvie das sementes e derrube a praga. O chefe vem no fim.')}
-        </p>
+          <div className="moldura-acoes nave-acoes" onPointerDown={(e) => e.stopPropagation()}>
+            {/* O LOOP (20/11/2026), com o anel da recarga enchendo até ficar pronto */}
+            <button
+              type="button"
+              className={`nave-botao-loop${hud.loop ? ' pronto' : ''}`}
+              aria-label={t('Loop')}
+              aria-disabled={!hud.loop}
+              style={{ '--carga': `${Math.round(hud.loopCarga * 360)}deg` } as React.CSSProperties}
+              onPointerDown={() => {
+                if (hud.loop) teclas.current.loop = true;
+              }}
+            >
+              <span aria-hidden="true">↻</span>
+            </button>
+            <button type="button" className="maior" aria-label={t('Bomba')} aria-disabled={hud.bombas === 0} onPointerDown={() => (teclas.current.bomba = true)}>
+              <span className="nave-bomba-icone" aria-hidden="true" />
+            </button>
+          </div>
+          </>
+        )
+      }
+      comandos={
+        pilotando && (
+          <ComandosDoJogo
+            itens={[
+              { teclas: ['setas'], rotulo: t('Voar') },
+              { teclas: ['z', 'espaco'], rotulo: t('Atirar') },
+              { teclas: ['x'], rotulo: t('Bomba') },
+              { teclas: ['c'], rotulo: t('Loop') },
+            ]}
+          />
+        )
+      }
+    >
+      {/* no painel, o arraste vale em cima do céu; na tela cheia, na tela inteira (a `area` da moldura) */}
+      <canvas ref={canvas} className="nave-tela" width={LARGURA} height={ALTURA} {...(ponteiro as unknown as React.HTMLAttributes<HTMLCanvasElement>)} />
+      {contagem !== null && (
+        <span className="golfe-contagem" aria-hidden="true">
+          {contagem}
+        </span>
       )}
-      {souJogador && hud.acabou && hud.vidas <= 0 && <p className="minijogo-situacao">{t('Sem vidas: agora é torcer pela esquadrilha.')}</p>}
-      {!pilotando && hud.seguindo && <p className="minijogo-situacao">{t('Assistindo: {nome}', { nome: hud.seguindo })}</p>}
-      {pilotando && (
-        <ComandosDoJogo
-          itens={[
-            { teclas: ['setas'], toque: 'toque-arrastar', rotulo: t('Voar') },
-            { teclas: ['z', 'espaco'], rotulo: t('Atirar') },
-            { teclas: ['x'], toque: 'toque', rotulo: t('Bomba') },
-            { teclas: ['c'], toque: 'toque', rotulo: t('Loop') },
-          ]}
-        />
-      )}
-    </div>
+      {/* a campanha (21/11/2026): o nome da fase que começa, no meio do céu, por um instante */}
+      {letreiro && Date.now() < letreiro.ate && <span className="nave-letreiro">{t(NOME_DA_FASE[letreiro.fase])}</span>}
+      {souJogador && hud.acabou && hud.vidas <= 0 && <p className="briga-aviso">{t('Sem vidas: agora é torcer pela esquadrilha.')}</p>}
+      {!pilotando && hud.seguindo && <p className="nave-seguindo">{t('Assistindo: {nome}', { nome: hud.seguindo })}</p>}
+    </MolduraDoJogo>
   );
 }

@@ -1,0 +1,388 @@
+/* A moldura comum dos jogos de ação (MolduraDoJogo.tsx). */
+
+.moldura-lugar {
+  width: 100%;
+}
+
+.moldura {
+  width: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.moldura-palco {
+  position: relative;
+  container-type: inline-size;
+  color: #fff4dc;
+}
+
+.moldura-cena {
+  position: relative;
+  aspect-ratio: var(--proporcao);
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #2b1d33;
+}
+
+.moldura-cena > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  touch-action: none;
+}
+
+/* a cena alta (a Esquadrilha) não passa da altura da janela */
+.moldura.alta .moldura-area {
+  width: min(100%, 420px, calc((100vh - 200px) * var(--proporcao)));
+  min-width: 180px;
+  margin-inline: auto;
+}
+
+/* ---------- o placar: fichas em cima da cena, à esquerda e à direita ---------- */
+
+.moldura-placar {
+  position: absolute;
+  inset: 8px 8px auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+  font-weight: 700;
+  font-size: clamp(12px, 2.1cqw, 17px);
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 0 #2b1d33, 0 0 4px #2b1d33;
+}
+
+.moldura-placar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.moldura-ficha {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgb(43 29 51 / 0.62);
+}
+
+.moldura-ficha.eu {
+  box-shadow: inset 3px 0 0 #ffd23a;
+}
+
+.moldura-ficha.fora {
+  opacity: 0.55;
+}
+
+/* ---------- a dica do começo ---------- */
+
+.moldura-dica {
+  position: absolute;
+  left: 50%;
+  top: 16%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 78%;
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: rgb(43 29 51 / 0.82);
+  font-size: clamp(13px, 2cqw, 17px);
+  font-weight: 600;
+  text-align: center;
+  pointer-events: none;
+  animation: moldura-dica 7s linear both;
+}
+
+@keyframes moldura-dica {
+  0%, 92% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ---------- os botões da moldura ---------- */
+
+.moldura-botao {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: rgb(43 29 51 / 0.55);
+  color: #fff4dc;
+  cursor: pointer;
+}
+
+.moldura-botao:focus-visible {
+  outline: 2px solid #ffd23a;
+  outline-offset: 2px;
+}
+
+.moldura-abrir {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+}
+
+/* ---------- a tela cheia ---------- */
+
+.moldura.cheia {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: #2b1d33;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+.moldura.cheia .moldura-area {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  container-type: size;
+}
+
+.moldura.cheia .moldura-palco {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100cqw;
+  height: 100cqh;
+  transform: translate(-50%, -50%);
+  container-type: size;
+  touch-action: none;
+}
+
+/* o celular em pé: o palco deita, e quem joga vira o aparelho */
+.moldura.cheia.deitada .moldura-palco {
+  width: 100cqh;
+  height: 100cqw;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.moldura.cheia .moldura-cena {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(100cqw, calc(100cqh * var(--proporcao)));
+  transform: translate(-50%, -50%);
+  border-radius: 0;
+}
+
+/* em pé, a cena encosta em cima e o resto da tela fica para o dedo */
+.moldura.cheia.alta .moldura-cena {
+  top: 0;
+  transform: translate(-50%, 0);
+}
+
+.moldura.cheia .moldura-placar {
+  /* dentro da cena, sem passar por baixo dos botões do canto */
+  left: max(8px, calc((100cqw - 100cqh * var(--proporcao)) / 2 + 8px));
+  right: max(60px, calc((100cqw - 100cqh * var(--proporcao)) / 2 + 8px));
+}
+
+.moldura-cantos {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.moldura-cantos .moldura-botao {
+  width: 44px;
+  height: 44px;
+  background: rgb(43 29 51 / 0.5);
+  border: 1px solid rgb(255 244 220 / 0.25);
+}
+
+/* na cena alta, os botões descem para a faixa do dedo */
+.moldura.cheia.alta .moldura-placar {
+  right: 8px;
+}
+
+.moldura.cheia.alta .moldura-cantos {
+  inset: auto auto 12px 12px;
+}
+
+.moldura-gire {
+  position: absolute;
+  left: 50%;
+  top: max(20px, env(safe-area-inset-top));
+  margin-left: -17px;
+  color: #ffd86a;
+  pointer-events: none;
+  animation: moldura-gire 2s ease-in-out infinite;
+}
+
+@keyframes moldura-gire {
+  0%, 25% { transform: none; }
+  60%, 100% { transform: rotate(-90deg); }
+}
+
+/* ---------- os botões de toque ---------- */
+
+.moldura-controles {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+}
+
+.moldura.cheia .moldura-controles {
+  position: absolute;
+  inset: auto 14px 14px;
+  padding: 0;
+  pointer-events: none;
+}
+
+.moldura-controles > * {
+  pointer-events: auto;
+}
+
+.moldura-acoes {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.moldura-acoes button {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  padding: 0;
+  border: 2px solid rgb(251 243 228 / 0.6);
+  border-radius: 50%;
+  background: rgb(30 24 34 / 0.5);
+  color: #fbf3e4;
+  font-size: 24px;
+}
+
+.moldura-acoes button.maior {
+  width: 76px;
+  height: 76px;
+  background: rgb(200 96 42 / 0.7);
+}
+
+.moldura-acoes button:disabled,
+.moldura-acoes button[aria-disabled='true'] {
+  opacity: 0.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moldura-gire,
+  .moldura-dica {
+    animation: none;
+  }
+}
+
+/* ---------- o que é de cada jogo ---------- */
+
+/* três ações: a principal no canto, as outras em volta dela (em fila, elas entravam na cena) */
+.chefe-acoes {
+  display: grid;
+  grid-template: 'nada bomba' 'pa atirar' / auto auto;
+  place-items: center;
+  gap: 8px;
+}
+
+.chefe-acoes [data-toque='bomba'] {
+  grid-area: bomba;
+}
+
+.chefe-acoes [data-toque='pa'] {
+  grid-area: pa;
+}
+
+.chefe-acoes [data-toque='atirar'] {
+  grid-area: atirar;
+}
+
+/* a linha da distância do Pulo é desenhada na beira de cima da cena */
+.pulo-ficha {
+  margin-top: 8px;
+}
+
+/* a faixa do dedo embaixo do céu: o gesto, apagado */
+.nave-dedo {
+  position: absolute;
+  left: 50%;
+  bottom: 120px;
+  transform: translateX(-50%) scale(2);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.moldura:not(.cheia) .nave-dedo {
+  display: none;
+}
+
+.pulo-botoes {
+  flex: 1;
+  justify-content: space-between;
+}
+
+.chefe-nome {
+  max-width: 12ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nave-acoes {
+  margin-inline-start: auto;
+}
+
+.nave-acoes .nave-botao-loop {
+  position: static;
+  place-items: stretch;
+  place-content: stretch;
+  border: 0;
+  padding: 4px;
+  background: conic-gradient(#9fd8ff var(--carga, 360deg), rgb(43 38 51 / 0.55) 0);
+}
+
+.nave-acoes .nave-bomba-icone {
+  width: 26px;
+  height: 26px;
+}
+
+.moldura-placar .minijogo-tempo {
+  position: absolute;
+  inset: -6px 0 auto;
+  height: 3px;
+}
+
+.nave-seguindo {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: rgb(43 29 51 / 0.7);
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.moldura-cena > canvas:focus {
+  outline: none;
+}

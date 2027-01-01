@@ -1,4 +1,5 @@
 import { ComandosDoJogo } from './ComandosDosJogos';
+import { MolduraDoJogo } from './MolduraDoJogo';
 import { Trophy } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
@@ -121,8 +122,8 @@ function BotoesDeToque({ controles }: { controles: ReturnType<typeof useControle
     controles.tocar('pula', s.has('pula'));
   });
   return (
-    <div className="pulo-toque" {...grupo}>
-      <div>
+    <div className="moldura-acoes pulo-botoes" {...grupo}>
+      <div className="moldura-acoes">
         <button type="button" data-toque="esquerda" aria-label={t('Para a esquerda')}>
           ◀
         </button>
@@ -130,7 +131,7 @@ function BotoesDeToque({ controles }: { controles: ReturnType<typeof useControle
           ▶
         </button>
       </div>
-      <button type="button" className="pulo-toque-pular" data-toque="pula" aria-label={t('Pular')}>
+      <button type="button" className="maior" data-toque="pula" aria-label={t('Pular')}>
         ⤒
       </button>
     </div>
@@ -157,7 +158,7 @@ function Cenouras({ n, total, dourada }: { n: number; total: number; dourada: bo
 /** O placar de cima: o relógio, quantas vezes caiu e as cenouras. */
 function Placar({ placar, total }: { placar: { ms: number; quedas: number; cenouras: number; dourada: boolean }; total: number }) {
   return (
-    <div className="pulo-placar" aria-live="off">
+    <div className="moldura-ficha pulo-ficha" aria-live="off">
       <span className="corrida-relogio">{tempoLegivel(placar.ms)}</span>
       {placar.quedas > 0 && <span aria-hidden="true">✖ {placar.quedas}</span>}
       <Cenouras n={placar.cenouras} total={total} dourada={placar.dourada} />
@@ -270,10 +271,10 @@ export function JogoPlataforma({ eu, aoVoltar }: { eu: number; aoVoltar: () => v
   const [placar, setPlacar] = usePlacar();
   const [vendoTrofeus, setVendoTrofeus] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const tela = useRef<HTMLDivElement>(null);
+
   const controles = useControles(fase === 'correndo');
   // ESC pausa (só aqui, no Solo: na sala o relógio é o de todos)
-  const { pausa, pausado, continuar } = usePausaComEsc(fase === 'correndo');
+  const { pausa, pausado, continuar, pausar } = usePausaComEsc(fase === 'correndo');
   // a música só com a fase rodando (a da sala vem de Minijogo.tsx, pela TRILHA_DO_JOGO)
   useMusicaDoJogo(fase === 'correndo' && !pausado ? 'stage-1' : null);
   /** Cada "Jogar de novo" é uma corrida nova. */
@@ -326,7 +327,7 @@ export function JogoPlataforma({ eu, aoVoltar }: { eu: number; aoVoltar: () => v
     if (fase !== 'correndo' || !canvas.current) return;
     let vivo = true;
     let parar = () => {};
-    tela.current?.focus();
+    canvas.current?.focus({ preventScroll: true });
     void (async () => {
       const fantasmas = (
         await Promise.all([...escolhidos].map((quem) => api<{ amostras: number[] }>(`/api/plataforma/${id}/fantasma/${quem}`).catch(() => null)))
@@ -474,10 +475,18 @@ export function JogoPlataforma({ eu, aoVoltar }: { eu: number; aoVoltar: () => v
       )}
 
       {fase !== 'largada' && (
-        <div className="corrida-tela pulo-tela" ref={tela} tabIndex={-1}>
-          <canvas key={rodada} ref={canvas} width={W} height={H} />
-          {fase === 'correndo' && <Placar placar={placar} total={def.cenouras.length} />}
-          {fase === 'correndo' && <BotoesDeToque controles={controles} />}
+        <MolduraDoJogo
+          proporcao={W / H}
+          placar={fase === 'correndo' && <Placar placar={placar} total={def.cenouras.length} />}
+          controles={fase === 'correndo' && !pausado && <BotoesDeToque controles={controles} />}
+          aoPausar={fase === 'correndo' ? pausar : undefined}
+          comandos={
+            fase === 'correndo' && (
+              <ComandosDoJogo itens={[{ teclas: ['setas-lado'], rotulo: t('Correr') }, { teclas: ['espaco'], rotulo: t('Pular') }, comandoDaPausa(t)]} />
+            )
+          }
+        >
+          <canvas key={rodada} ref={canvas} tabIndex={-1} width={W} height={H} />
           {fase === 'correndo' && pausado && (
             <TelaDePausa
               aoContinuar={continuar}
@@ -525,7 +534,7 @@ export function JogoPlataforma({ eu, aoVoltar }: { eu: number; aoVoltar: () => v
               </div>
             </div>
           )}
-        </div>
+        </MolduraDoJogo>
       )}
       {vendoTrofeus && <Trofeus aoFechar={() => setVendoTrofeus(false)} />}
       {erro && <p className="form-error small">{erro}</p>}
@@ -666,7 +675,7 @@ function FaseDaSala({
 }) {
   const t = useT();
   const canvas = useRef<HTMLCanvasElement>(null);
-  const tela = useRef<HTMLDivElement>(null);
+
   const [placar, setPlacar] = usePlacar();
   const [ordem, setOrdem] = useState<LinhaDaOrdem[]>([]);
   const [chegou, setChegou] = useState(false);
@@ -728,7 +737,7 @@ function FaseDaSala({
   }, [fim]);
   useEffect(() => {
     if (fim || !canvas.current) return;
-    tela.current?.focus();
+    canvas.current?.focus({ preventScroll: true });
     const contagem = estado.fase === 'largada' ? Math.max(0, Math.round((restante * 60) / 1000)) : 0;
     const enviar = (dados: unknown) => socket?.emit('minijogo:tempo-real', { channelId, dados });
     const p = rodarFase({
@@ -772,9 +781,24 @@ function FaseDaSala({
 
   return (
     <>
-      <div className="corrida-tela pulo-tela" ref={tela} tabIndex={-1}>
-        <canvas ref={canvas} width={W} height={H} />
-        {!fim && piloto && <Placar placar={placar} total={def.cenouras.length} />}
+      <MolduraDoJogo
+        proporcao={W / H}
+        dica={piloto && !fim && !matchMedia('(pointer: coarse)').matches ? t('Setas para correr, Espaço para pular (segure para ir mais alto).') : null}
+        placar={!fim && piloto && <Placar placar={placar} total={def.cenouras.length} />}
+        controles={!fim && piloto && !chegou && <BotoesDeToque controles={controles} />}
+        comandos={
+          piloto &&
+          !fim && (
+            <ComandosDoJogo
+              itens={[
+                { teclas: ['setas-lado'], rotulo: t('Correr') },
+                { teclas: ['espaco'], rotulo: t('Pular') },
+              ]}
+            />
+          )
+        }
+      >
+        <canvas ref={canvas} tabIndex={-1} width={W} height={H} />
         {!comTempos && ordem.length > 1 && (
           <ol className="corrida-ordem" aria-live="off">
             {ordem.map((l, i) => (
@@ -784,7 +808,6 @@ function FaseDaSala({
             ))}
           </ol>
         )}
-        {!fim && piloto && !chegou && <BotoesDeToque controles={controles} />}
         {vendoAmigo && (
           <div className="pulo-assistindo">
             {assistindo.correndo.length > 1 && (
@@ -815,17 +838,8 @@ function FaseDaSala({
             </ol>
           </div>
         )}
-      </div>
+      </MolduraDoJogo>
       {inscrito && abriuNoMeio && !fim && <p className="settings-hint corrida-dica">{t('Esta fase já tinha começado quando você abriu: você assiste.')}</p>}
-      {piloto && !fim && (
-        <ComandosDoJogo
-          itens={[
-            { teclas: ['setas-lado'], rotulo: t('Correr') },
-            { teclas: ['espaco'], rotulo: t('Pular') },
-          ]}
-        />
-      )}
-      {piloto && !fim && <p className="settings-hint corrida-dica">{t('Setas para correr, Espaço para pular (segure para ir mais alto).')}</p>}
     </>
   );
 }

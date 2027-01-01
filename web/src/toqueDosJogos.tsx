@@ -29,6 +29,8 @@ export function Alavanca({ aoMudar, rotulo, className = '' }: { aoMudar: (x: num
     const raio = r.width / 2;
     let x = (cx - (r.left + raio)) / raio;
     let y = (cy - (r.top + r.height / 2)) / raio;
+    // na tela cheia deitada (MolduraDoJogo.tsx) a base está girada 90°: o que desce na tela vai para a direita no jogo
+    if (b.closest('.moldura.deitada')) [x, y] = [y, -x];
     const m = Math.hypot(x, y);
     if (m > 1) {
       x /= m;

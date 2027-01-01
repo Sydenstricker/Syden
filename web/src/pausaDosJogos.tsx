@@ -66,7 +66,9 @@ export function usePausaComEsc(ligada: boolean) {
     return () => marcarPausaDoJogo(dono, false);
   }, [pausado]);
   const continuar = useCallback(() => definir(false), [definir]);
-  return { pausa: ref.current, pausado, continuar };
+  /** O botão de pausa da tela cheia (MolduraDoJogo.tsx): o celular não tem Esc. */
+  const pausar = useCallback(() => definir(true), [definir]);
+  return { pausa: ref.current, pausado, continuar, pausar };
 }
 
 /**

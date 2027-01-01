@@ -178,6 +178,9 @@ A regra que fica: **serviço de terceiro que se paga com anúncio dentro do Syde
 quando é o mais fácil e o mais barato. Se um dia a promessa mudar, ela muda na listagem primeiro —
 não no meio de uma implementação.
 
+**O "assistir ao YouTube junto" fica FORA por isso** (decisão dele, 01/01/2027, depois da pesquisa dos similares): o tocador
+oficial passa os anúncios do YouTube dentro do Syden, e tirá-los viola os termos dele.
+
 ## Os idiomas tratam por "você"
 
 O Syden conversa, não atende. Em cada idioma isso é uma escolha concreta que se faz uma vez e vale
@@ -1729,6 +1732,14 @@ abaixo da folha no celular (o teste cobra que apareçam sem rolar a 390 × 664);
 quizzes, que no celular dividem a largura; os reis do cabeçalho do xadrez; a instrução de teclado no toque. **O quiz nunca sorteia quem tem
 GÊMEO** (`semGemeo`: 79 dos 302 monstros e 10 dos 73 dinossauros têm todas as colunas iguais às de outro, e o chute voltava todo verde e
 errado); eles continuam podendo ser chutados.
+
+**A MOLDURA COMUM DOS JOGOS (01/01/2027, o primeiro passo da auditoria; PILOTO em três: Chefe, Esquadrilha e Pulo).** `MolduraDoJogo.tsx`:
+no celular o jogo abre sozinho na tela cheia, DEITADO quando a cena é larga e o aparelho está em pé (girado por CSS: o iPhone não deixa a
+página virar a tela); o placar vira fichas DENTRO da cena, os botões de toque ficam nos cantos, e a dica some em 7 s. No computador fica no
+painel, com "Tela cheia". O jogo mora num elemento que só muda de lugar: entrar e sair não recria o canvas nem a partida. Com a cena girada, o
+dedo também gira: a `Alavanca` já desconta, e quem lê o ponteiro usa `pontoNaCena`. `usePausaComEsc` devolve `pausar`, para o botão de
+pausa no toque. Levar aos outros jogos de ação espera a comparação dele. Teste: `e2e/moldura-dos-jogos.mjs`. Ninguém jogou num celular de
+verdade, e a sala não foi testada com o LiveKit.
 
 **O TRÂNSITO DA TOCA (06/11/2026, pedido dele, com os pacotes Isometric Buildings e Isometric Vehicles da Kenney, CC0):** um minuto num
 cruzamento isométrico; os carros chegam pelas quatro pontas e param na faixa, e clicar na rua (ou Q, E, C, Z, as pontas do teclado como

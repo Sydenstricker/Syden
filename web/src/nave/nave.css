@@ -107,6 +107,8 @@
   justify-content: center;
   touch-action: none;
   user-select: none;
+  /* o miolo em 100% dos dois lados: a coluna automática do grid o deixava com a largura da seta */
+  grid-template: 100% / 100%;
 }
 .nave-botao-loop span {
   display: flex;

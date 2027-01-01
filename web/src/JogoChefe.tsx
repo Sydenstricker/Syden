@@ -1,4 +1,6 @@
 import { ComandosDoJogo } from './ComandosDosJogos';
+import { MolduraDoJogo } from './MolduraDoJogo';
+import { Alavanca, direcoesDaAlavanca, useGrupoDeToque } from './toqueDosJogos';
 import { tocar } from './somDosJogos';
 import { criarImpacto } from './impacto';
 import { useEffect, useRef, useState } from 'react';
@@ -381,84 +383,82 @@ function Palco({
           ? t('Sem vidas: agora é torcer pela turma.')
           : null;
 
+  const emTurma = hud.linhas.length > 1;
   return (
-    <div className="briga chefe">
-      <div className="chefe-topo">
-        <span>{t('Fase {n} de {total}', { n: Math.min(fases, hud.faseDoChefe), total: fases })}</span>
-        <strong>{t('Dano da turma: {n}', { n: hud.dano })}</strong>
-        {jogador && hud.meuEstado === 0 && (
-          <span className="chefe-mao" aria-live="polite">
-            {hud.segura ? t('Torrão na mão!') : ''} {hud.bomba ? t('Bomba de semente pronta') : ''}
-          </span>
-        )}
-      </div>
-      <ul className="briga-hud" aria-live="off">
-        {hud.linhas.map((l) => (
-          <li key={l.userId} className={(l.userId === eu ? 'eu' : '') + (l.estado === 2 ? ' chefe-fora' : '')}>
-            <span className="minijogo-nome">{nome(l.userId)}</span>
-            <strong>{l.pontos}</strong>
-            <span className="briga-vidas" aria-hidden="true">
-              {'♥'.repeat(Math.max(0, l.vidas))}
-            </span>
-          </li>
-        ))}
-      </ul>
-      <div className="briga-tela chefe-tela">
-        <canvas ref={canvas} width={W} height={H} />
-        {aviso && <p className="briga-aviso">{aviso}</p>}
-      </div>
-      {jogador && <Toque cmd={cmd} />}
-      {jogador && (
-        <ComandosDoJogo
-          itens={[
-            { teclas: ['setas'], rotulo: t('Andar') },
-            { teclas: ['x', 'espaco'], rotulo: t('Atirar o torrão') },
-            { teclas: ['c'], rotulo: t('Bomba de semente') },
-            { teclas: ['z'], rotulo: t('Golpe de pá') },
-          ]}
-        />
-      )}
-      {jogador && (
-        <p className="settings-hint briga-dica">
-          {t('Fuja das marcas no chão. Passe por cima de um torrão azulado para pegá-lo e atire de volta na toupeira; a bomba de semente é uma por fase.')}
-        </p>
-      )}
-    </div>
+    <MolduraDoJogo
+      proporcao={W / H}
+      dica={jogador ? t('Fuja das marcas no chão. Passe por cima de um torrão azulado para pegá-lo e atire de volta na toupeira; a bomba de semente é uma por fase.') : null}
+      placar={
+        <>
+          <ul aria-live="off">
+            {hud.linhas.map((l) => (
+              <li key={l.userId} className={`moldura-ficha${l.userId === eu && emTurma ? ' eu' : ''}${l.estado === 2 ? ' fora' : ''}`}>
+                {emTurma && <span className="chefe-nome">{nome(l.userId)}</span>}
+                <span className="briga-vidas" aria-label={t('Vidas: {n}', { n: Math.max(0, l.vidas) })}>
+                  {'♥'.repeat(Math.max(0, l.vidas))}
+                </span>
+                {emTurma && <span>{l.pontos}</span>}
+              </li>
+            ))}
+          </ul>
+          <ul>
+            <li className="moldura-ficha">{t('Dano da turma: {n}', { n: hud.dano })}</li>
+            {jogador && hud.meuEstado === 0 && hud.bomba && !hud.segura && (
+              <li className="moldura-ficha chefe-mao" title={t('Bomba de semente pronta')} aria-label={t('Bomba de semente pronta')}>
+                ✿
+              </li>
+            )}
+            {jogador && hud.meuEstado === 0 && hud.segura && (
+              <li className="moldura-ficha chefe-mao" aria-live="polite">
+                {t('Torrão na mão!')}
+              </li>
+            )}
+          </ul>
+        </>
+      }
+      controles={jogador && <Toque cmd={cmd} bomba={hud.bomba} />}
+      comandos={
+        jogador && (
+          <ComandosDoJogo
+            itens={[
+              { teclas: ['setas'], rotulo: t('Andar') },
+              { teclas: ['x', 'espaco'], rotulo: t('Atirar o torrão') },
+              { teclas: ['c'], rotulo: t('Bomba de semente') },
+              { teclas: ['z'], rotulo: t('Golpe de pá') },
+            ]}
+          />
+        )
+      }
+    >
+      <canvas ref={canvas} width={W} height={H} />
+      {aviso && <p className="briga-aviso">{aviso}</p>}
+    </MolduraDoJogo>
   );
 }
 
-/** Os botões da tela de toque: o direcional à esquerda, a pá, atirar e a bomba à direita. */
-function Toque({ cmd }: { cmd: Comandos }) {
+/** Os botões da tela de toque: a alavanca à esquerda; a bomba, a pá e atirar (o maior) à direita. */
+function Toque({ cmd, bomba }: { cmd: Comandos; bomba: boolean }) {
   const t = useT();
-  const segurar = (k: 'esquerda' | 'direita' | 'cima' | 'baixo') => ({
-    onPointerDown: (e: React.PointerEvent) => {
-      e.preventDefault();
-      cmd[k] = true;
-    },
-    onPointerUp: () => (cmd[k] = false),
-    onPointerCancel: () => (cmd[k] = false),
-    onPointerLeave: () => (cmd[k] = false),
-  });
-  const apertar = (k: 'atirar' | 'bomba' | 'pa') => ({
-    onPointerDown: (e: React.PointerEvent) => {
-      e.preventDefault();
-      cmd[k] = true;
-    },
+  const antes = useRef<ReadonlySet<string>>(new Set());
+  const grupo = useGrupoDeToque((s) => {
+    for (const k of ['atirar', 'bomba', 'pa'] as const) if (s.has(k) && !antes.current.has(k)) cmd[k] = true;
+    antes.current = s;
   });
   return (
-    <div className="briga-toque">
-      <div className="briga-direcional" role="group" aria-label={t('Andar')}>
-        <button type="button" className="briga-cima" aria-hidden="true" tabIndex={-1} {...segurar('cima')}>▲</button>
-        <button type="button" className="briga-esq" aria-hidden="true" tabIndex={-1} {...segurar('esquerda')}>◀</button>
-        <button type="button" className="briga-dir" aria-hidden="true" tabIndex={-1} {...segurar('direita')}>▶</button>
-        <button type="button" className="briga-baixo" aria-hidden="true" tabIndex={-1} {...segurar('baixo')}>▼</button>
+    <>
+      <Alavanca
+        rotulo={t('Andar')}
+        aoMudar={(x, y) => {
+          const d = direcoesDaAlavanca(x, y);
+          Object.assign(cmd, { esquerda: d.esquerda, direita: d.direita, cima: d.cima, baixo: d.baixo });
+        }}
+      />
+      <div className="moldura-acoes chefe-acoes" {...grupo}>
+        <button type="button" data-toque="bomba" aria-disabled={!bomba} aria-label={t('Bomba de semente')}>✿</button>
+        <button type="button" data-toque="pa" aria-label={t('Golpe de pá')}>⚒</button>
+        <button type="button" data-toque="atirar" className="maior" aria-label={t('Atirar o torrão')}>●</button>
       </div>
-      <div className="briga-botoes">
-        <button type="button" aria-label={t('Bomba de semente')} {...apertar('bomba')}>✿</button>
-        <button type="button" aria-label={t('Golpe de pá')} {...apertar('pa')}>⚒</button>
-        <button type="button" aria-label={t('Atirar o torrão')} {...apertar('atirar')}>●</button>
-      </div>
-    </div>
+    </>
   );
 }
 

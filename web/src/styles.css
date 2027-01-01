@@ -22872,7 +22872,7 @@ body.arrastando-barra {
 }
 .colorir { display: flex; flex-direction: column; gap: 10px; }
 .colorir-topo { display: flex; align-items: center; justify-content: center; gap: 10px; }
-.colorir-nome { font-weight: 700; min-width: 0; text-align: center; }
+.colorir-nome { font-weight: 700; min-width: min-content; overflow-wrap: normal; text-align: center; }
 .colorir-modos { display: inline-flex; flex: none; padding: 3px; gap: 2px; border: 1px solid var(--border); border-radius: 999px; margin-inline-start: 8px; }
 .colorir-modos button { border: 0; background: none; color: inherit; font: inherit; font-size: 13px; font-weight: 600; min-height: 32px; padding: 0 12px; border-radius: 999px; cursor: pointer; }
 .colorir-modos button[aria-pressed='true'] { background: var(--text); color: var(--bg-main); }
@@ -22912,7 +22912,10 @@ body.arrastando-barra {
 .colorir-recado { text-align: center; padding: 40px 12px; margin: 0; }
 @media (max-width: 640px) {
   .colorir { gap: 8px; }
-  .colorir-topo button { min-height: 40px; padding: 0 14px; }
+  /* o nome nunca quebra no meio da palavra: se não couber ao lado dos modos, eles descem uma linha */
+  .colorir-topo { flex-wrap: wrap; gap: 6px; }
+  .colorir-nome { flex: 1 1 0; }
+  .colorir-topo button { min-height: 40px; padding: 0 10px; }
   .colorir-mesa { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .colorir-quadro { max-width: none; }
   /* as sete ferramentas numa linha só */
