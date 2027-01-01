@@ -858,7 +858,7 @@ function Campo({ estado, agir, aviso }: { estado: EstadoSolo; agir: (corpo: Reco
         {estado.aprender && <EscolhaDoGolpe aprender={estado.aprender} agir={agir} />}
       </div>
       <aside className="bichos-lado">
-        <p className="bichos-dica">{t('Setas ou WASD para andar.')}</p>
+        <p className="bichos-dica so-teclado">{t('Setas ou WASD para andar.')}</p>
         <p className="bichos-cesta">
           <span title={t('Cenoura')}>🥕 {estado.cenouras}</span>
           <span title={t('Chá')}>🍵 {estado.chas}</span>

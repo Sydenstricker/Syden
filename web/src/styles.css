@@ -8360,6 +8360,7 @@ textarea {
   transform: translate(-50%, -50%);
   z-index: 60;
   max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 24px);
 }
 
 .jogos-solo ul {
@@ -15804,6 +15805,20 @@ body.arrastando-barra {
   color: #1d1d1f;
 }
 
+/* fora do tabuleiro (o rei ao lado do nome, as capturadas), o fundo é o do painel: a peça leva o contorno da cor contrária */
+.duelo-jogador .xadrez-peca {
+  -webkit-text-stroke: 0;
+  text-shadow: 1px 0 var(--fio), -1px 0 var(--fio), 0 1px var(--fio), 0 -1px var(--fio);
+}
+
+.duelo-jogador .xadrez-peca.preta {
+  --fio: #e9dcc3;
+}
+
+.duelo-jogador .xadrez-peca.branca {
+  --fio: #3a2f28;
+}
+
 .xadrez-jogadores {
   list-style: none;
   margin: 0;
@@ -16568,6 +16583,8 @@ body.arrastando-barra {
 }
 
 .quiz-tabela {
+  /* quantas colunas o tema tem (JogoQuiz.tsx diz a de cada um) */
+  --colunas: 5;
   border-collapse: separate;
   border-spacing: 4px;
   font-size: calc(12px * var(--escala-do-texto));
@@ -16630,6 +16647,84 @@ body.arrastando-barra {
 
 .quiz-resposta td {
   outline: 2px solid #fff;
+}
+
+/* o painel dos quizzes cabe a tabela inteira no computador; no celular, o nome vai em cima das colunas, que dividem a largura
+   (01/01/2027: a última saía cortada, e era preciso adivinhar que rolava de lado) */
+.minijogo:has(.quiz) {
+  width: min(700px, 94vw);
+}
+
+@media (max-width: 640px) {
+  .quiz-tabela-rolagem {
+    width: 100%;
+    overflow-x: visible;
+  }
+
+  .quiz-tabela,
+  .quiz-tabela thead,
+  .quiz-tabela tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .quiz-tabela tr {
+    display: grid;
+    grid-template-columns: repeat(var(--colunas), minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  .quiz-tabela tbody tr {
+    margin-top: 8px;
+  }
+
+  .quiz-tabela thead th:first-child {
+    display: none;
+  }
+
+  .quiz-tabela thead th,
+  .quiz-tabela td {
+    min-width: 0;
+    padding: 2px 1px;
+    /* seis colunas em 350 px: a letra encolhe para a palavra caber inteira, e só quebra a que não couber de jeito nenhum */
+    font-size: calc(10.5px * var(--escala-do-texto));
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  .quiz-tabela thead th {
+    font-size: calc(10px * var(--escala-do-texto));
+    /* um título comprido passa um fio da coluna dele, em vez de quebrar a última letra */
+    overflow-wrap: normal;
+    white-space: normal;
+    justify-self: center;
+  }
+
+  .quiz-tabela thead th {
+    align-self: end;
+  }
+
+  .quiz-tabela tbody th {
+    grid-column: 1 / -1;
+    max-width: none;
+    padding: 0;
+    text-align: start;
+  }
+
+  .quiz-tabela td {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    min-height: 40px;
+  }
+
+  .quiz-tabela .quiz-bussola {
+    margin-inline-start: 2px;
+  }
 }
 
 .quiz-mini {
@@ -18221,6 +18316,14 @@ body.arrastando-barra {
   border-radius: 50%;
 }
 
+/* com quatro ações, a fileira não cabe ao lado do direcional num celular: dois a dois (01/01/2027, o último saía cortado) */
+@media (max-width: 480px) {
+  .briga-botoes:has(> :nth-child(4)) {
+    display: grid;
+    grid-template-columns: repeat(2, 54px);
+  }
+}
+
 /* com mouse e teclado, os botões de toque ficam de fora (as teclas estão na dica) */
 @media (hover: hover) and (pointer: fine) {
   .briga-toque {
@@ -18313,6 +18416,13 @@ body.arrastando-barra {
   margin: 0;
   max-width: 260px;
   text-align: center;
+}
+
+/* a frase é das teclas: na tela de toque, os comandos desenhados bastam */
+@media (pointer: coarse) {
+  .blocos-dica {
+    display: none;
+  }
 }
 
 .blocos-modos {
@@ -22495,8 +22605,16 @@ body.arrastando-barra {
 .colorir-gente svg { flex: none; }
 .colorir-recado { text-align: center; padding: 40px 12px; margin: 0; }
 @media (max-width: 640px) {
-  .colorir-mesa { grid-template-columns: minmax(0, 1fr); }
+  .colorir { gap: 8px; }
+  .colorir-topo button { min-height: 40px; padding: 0 14px; }
+  .colorir-mesa { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .colorir-quadro { max-width: none; }
+  /* baixar, compartilhar e pintar junto logo abaixo das ferramentas, com o recado deles: no fim do painel, só rolando se
+     descobria que existiam (01/01/2027, relato dele no iPhone) */
+  .colorir-saidas { order: -3; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; }
+  .colorir-saidas button { flex-direction: column; gap: 2px; min-width: 0; min-height: 48px; padding: 4px; font-size: 12px; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
+  .colorir-aviso { order: -2; }
+  .colorir-gente { order: -1; }
   .colorir-cores { grid-template-columns: repeat(8, 1fr); gap: 8px; }
   .colorir-cores.magicas { grid-template-columns: repeat(6, 1fr); }
   .colorir-cores.magicas button { aspect-ratio: 1.3; border-radius: 12px; }

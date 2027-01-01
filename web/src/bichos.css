@@ -118,6 +118,12 @@
   opacity: 0.75;
   font-size: 12px;
 }
+/* na tela de toque quem anda são as setas desenhadas no mapa */
+@media (pointer: coarse) {
+  .bichos-dica.so-teclado {
+    display: none;
+  }
+}
 .bichos-cesta {
   display: flex;
   gap: 10px;

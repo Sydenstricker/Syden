@@ -131,6 +131,25 @@
   touch-action: none;
   user-select: none;
 }
+/* os sete botões dividem a largura do celular (01/01/2027: o último soco saía cortado) */
+@media (max-width: 480px) {
+  .ringue-botoes {
+    gap: 10px;
+  }
+  .ringue-botoes > div {
+    gap: 4px;
+    flex: 4 1 0;
+    min-width: 0;
+  }
+  .ringue-botoes > div:last-child {
+    flex-grow: 3;
+  }
+  .ringue-botao {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0;
+  }
+}
 .ringue-botao.forte {
   color: #e0a800;
 }

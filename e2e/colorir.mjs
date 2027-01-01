@@ -214,6 +214,16 @@ async function celular() {
   const depois = await p.locator('.minijogo').evaluate((e) => [e.scrollTop, e.scrollHeight - e.clientHeight]);
   conferir((await progresso(p)) === conta && (depois[1] < 5 || depois[0] > topo), `celular: arrastar um dedo rola o painel (${topo} → ${depois[0]} de ${depois[1]}) e não pinta`);
   await p.screenshot({ path: path.join(FOTOS, 'celular-rolado.png') });
+  // no iPhone com a barra do Safari à vista (390 × 664), baixar, compartilhar e pintar junto aparecem SEM ROLAR (01/01/2027)
+  await p.setViewportSize({ width: 390, height: 664 });
+  await p.locator('.minijogo').evaluate((e) => e.scrollTo(0, 0));
+  await p.waitForTimeout(300);
+  const saidas = await p.locator('.colorir-saidas button').evaluateAll((bs) => {
+    const fundo = Math.min(innerHeight, document.querySelector('.minijogo').getBoundingClientRect().bottom);
+    return bs.map((b) => { const r = b.getBoundingClientRect(); return `${b.textContent.trim()}${r.top >= 0 && r.bottom <= fundo && r.right <= innerWidth && b.scrollWidth <= b.clientWidth + 1 ? '' : ' FORA'}`; });
+  });
+  conferir(saidas.length === 3 && !saidas.some((x) => x.endsWith('FORA')), `celular: as saídas à vista sem rolar (${saidas.join(', ')})`);
+  await p.screenshot({ path: path.join(FOTOS, 'celular-safari.png') });
   await c.close();
 }
 

@@ -1701,6 +1701,15 @@ um programa poderia mirar sozinho. Pontos: 100 o corvo, 150 o gafanhoto (menor),
 `server/test/minijogos-caca.test.ts` e `e2e/caca.mjs` (passou, pelo Solo do computador do quarto, com o piloto automático
 `window.cacaPilotoAutomatico`). Conta nas conquistas da turma desde o mesmo dia (decisão dele, junto com os clássicos de mesa).
 
+**A AUDITORIA DOS 51 JOGOS (01/01/2027, pedido dele):** o relatório, com nota, ideia central e esforço de cada um, está em
+`docs/auditoria-dos-jogos-2027-01-01.md`; as fotos saem por `e2e/auditoria-de-todos.mjs` e `e2e/folhas-da-auditoria.mjs`. A causa principal é
+comum: no celular o jogo é uma tirinha, o placar fica fora da cena e as escolhas são formulários (daí a ordem: defeitos, moldura comum, tela
+de escolha comum, motor dos quizzes, e só então jogo a jogo). Consertados no mesmo dia: no Colorir, baixar, compartilhar e pintar junto logo
+abaixo da folha no celular (o teste cobra que apareçam sem rolar a 390 × 664); os botões cortados do Ringue e da Masmorra; as colunas dos
+quizzes, que no celular dividem a largura; os reis do cabeçalho do xadrez; a instrução de teclado no toque. **O quiz nunca sorteia quem tem
+GÊMEO** (`semGemeo`: 79 dos 302 monstros e 10 dos 73 dinossauros têm todas as colunas iguais às de outro, e o chute voltava todo verde e
+errado); eles continuam podendo ser chutados.
+
 **O TRÂNSITO DA TOCA (06/11/2026, pedido dele, com os pacotes Isometric Buildings e Isometric Vehicles da Kenney, CC0):** um minuto num
 cruzamento isométrico; os carros chegam pelas quatro pontas e param na faixa, e clicar na rua (ou Q, E, C, Z, as pontas do teclado como
 as do mapa) solta o primeiro da fila, que segue reto ou vira (a seta pisca). Carros de ruas diferentes que se encostam BATEM: menos 3

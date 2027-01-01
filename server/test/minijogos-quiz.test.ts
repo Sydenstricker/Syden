@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { Contexto } from '../src/minijogo-motor.js';
-import { _testeQuiz, bandeiraDaFicha, catalogo, comparar, criarQuiz, distanciaERumo, nomeDoItem, pontosDoQuiz, RODADAS_QUIZ, TEMAS } from '../src/minijogo-quiz.js';
+import { _testeQuiz, bandeiraDaFicha, catalogo, comparar, criarQuiz, distanciaERumo, itensDaCategoria, nomeDoItem, pontosDoQuiz, RODADAS_QUIZ, semGemeo, TEMAS } from '../src/minijogo-quiz.js';
 
 test('Quiz: cada tipo de coluna compara do seu jeito', () => {
   assert.deepEqual(comparar({ id: 'x', tipo: 'igual' }, 'dragon', 'dragon'), { cor: 2 });
@@ -17,6 +17,21 @@ test('Quiz: cada tipo de coluna compara do seu jeito', () => {
   assert.deepEqual(comparar({ id: 'x', tipo: 'conjunto' }, ['swim'], ['walk']), { cor: 0 });
   assert.deepEqual(comparar({ id: 'x', tipo: 'partes' }, 'lawful evil', 'chaotic evil'), { cor: 1 });
   assert.deepEqual(comparar({ id: 'x', tipo: 'partes' }, 'lawful good', 'chaotic evil'), { cor: 0 });
+});
+
+test('Quiz: a resposta sempre se deduz (quem tem todas as colunas iguais às de outro não sai), e sobra o bastante', () => {
+  for (const [id, tema] of Object.entries(TEMAS)) {
+    for (const categoria of Object.keys(tema.categorias ?? { tudo: 0 })) {
+      const lista = itensDaCategoria(tema, categoria);
+      const saem = semGemeo(tema, lista).filter(tema.sorteavel ?? (() => true));
+      for (const secreto of saem)
+        for (const chute of lista)
+          if (chute !== secreto) assert.ok(tema.colunas.some((c) => comparar(c, chute[c.id], secreto[c.id]).cor !== 2), `${id}: ${chute.id} fica todo verde contra ${secreto.id}`);
+      assert.ok(saem.length >= 10, `${id}/${categoria}: só ${saem.length} para sortear`);
+    }
+  }
+  const dinos = semGemeo(TEMAS.dinossauros, TEMAS.dinossauros.itens).length;
+  assert.equal(TEMAS.dinossauros.itens.length - dinos, 10);
 });
 
 test('Quiz: todo tema tem itens de id único, todas as colunas preenchidas, e o bastante para sortear', () => {

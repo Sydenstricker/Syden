@@ -81,6 +81,24 @@ export function itensDaCategoria(tema: Tema, categoria: unknown): ItemDoQuiz[] {
   return filtro ? tema.itens.filter(filtro) : tema.itens;
 }
 
+/**
+ * QUEM TEM GÊMEO NÃO SAI (01/01/2027): 79 dos 302 monstros e 10 dos 73 dinossauros têm todas as colunas iguais às de outro da
+ * lista. Saindo um deles, o chute no gêmeo voltava inteiro verde e errado, sem como deduzir o certo. Eles continuam na lista de
+ * chutes; só não são a resposta.
+ */
+const unicosDe = new Map<string, ItemDoQuiz[]>();
+/** Os sem gêmeo de um tema e categoria, calculados uma vez (nos monstros são ~90 mil comparações). */
+function unicos(idDoJogo: string, tema: Tema, categoria: string | null): ItemDoQuiz[] {
+  const chave = `${idDoJogo}:${categoria ?? ''}`;
+  let lista = unicosDe.get(chave);
+  if (!lista) unicosDe.set(chave, (lista = semGemeo(tema, itensDaCategoria(tema, categoria))));
+  return lista;
+}
+export function semGemeo(tema: Tema, lista: ItemDoQuiz[]): ItemDoQuiz[] {
+  const iguais = (a: ItemDoQuiz, b: ItemDoQuiz) => tema.colunas.every((c) => comparar(c, a[c.id], b[c.id]).cor === 2);
+  return lista.filter((a) => !lista.some((b) => b !== a && iguais(b, a)));
+}
+
 /** 2 = bate, 1 = bate em parte, 0 = não bate. A seta: o secreto tem MAIS (1) ou MENOS (-1). */
 export interface Veredito {
   cor: 0 | 1 | 2;
@@ -385,7 +403,7 @@ export function criarQuiz(tema: Tema): Definicao {
         });
       }
       const daPartida = new Set(itensDaCategoria(tema, categoria).map((i) => i.id));
-      const sorteio = tema.itens.filter((i) => daPartida.has(i.id)).filter(tema.sorteavel ?? (() => true));
+      const sorteio = unicos(idDoJogo, tema, categoria).filter(tema.sorteavel ?? (() => true));
       if (sorteio.length < pedidas) return 'A lista do quiz não está no servidor.';
       const secretos = (_testeQuiz.itens ?? embaralhar([...sorteio]).slice(0, pedidas).map((i) => i.id)).slice(0, pedidas).map((id) => porId.get(id)!);
       const rodadas = secretos.length;

@@ -242,7 +242,7 @@ export function JogoQuiz({
 
       {(minhas.length > 0 || estado.resposta) && (
         <div className="quiz-tabela-rolagem">
-          <table className="quiz-tabela">
+          <table className="quiz-tabela" style={{ '--colunas': colunas.length } as React.CSSProperties}>
             <thead>
               <tr>
                 <th />
