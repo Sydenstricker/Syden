@@ -1,7 +1,8 @@
-// O COLORIR DA TOCA (JogoColorir.tsx) e os MAIS JOGADOS do computador do quarto (25/12/2026). Três cenas ao mesmo tempo:
+// O COLORIR DA TOCA (JogoColorir.tsx) e os MAIS JOGADOS do computador do quarto (25/12/2026). Quatro cenas ao mesmo tempo (ou as que forem pedidas):
 //   mesa    — zoom, área pequena, tintas mágicas, Desfazer, baixar, compartilhar, o que fica no aparelho, e o ícone na área de trabalho
 //   juntos  — o link, um amigo pintando a mesma folha, quem abre o link ANTES de ter conta, e a reconexão
 //   celular — pinça, toque, o alvo dos botões e a página que rola
+//   guiado  — o modo guiado (01/01/2027): toque, arrastar, a cor que acende, a próxima área, rever, o amigo no mesmo modo, e no celular
 //   node e2e/colorir.mjs   (API de teste na 3099 e site na 5174)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -227,8 +228,90 @@ async function celular() {
   await c.close();
 }
 
+async function guiado() {
+  const c = await browser.newContext({ viewport: { width: 1400, height: 1000 }, colorScheme: 'dark', permissions: ['clipboard-read', 'clipboard-write'] });
+  const p = vigiar(await c.newPage());
+  await cadastrar(p, nomeNovo('guia'));
+  await dispensarPresentes(p);
+  await abrirOColorir(p);
+  await cor(p, 0); await tocar(p, 5, 5);
+  const livre = await progresso(p);
+  await botao(p, 'Guiado').click();
+  conferir(await ate(async () => /^0 de/.test(await progresso(p))), 'guiado: a folha guiada começa limpa, e a livre não vai para ela');
+  await foto(p, 'guiado-comeco');
+  await tocar(p, 5, 5);
+  conferir((await pixel(p, 5, 5)) === '169,205,240', 'guiado: o toque pinta o fundo na cor certa, sem escolher cor');
+  const um = await progresso(p);
+  await tocar(p, 5, 5);
+  conferir((await progresso(p)) === um, 'guiado: tocar no que já está pintado não muda nada');
+  // arrastar com a folha inteira pinta por onde passa, e é um Desfazer só
+  const [x0, y0] = await onde(p, 60, 200), [x1, y1] = await onde(p, 240, 205);
+  await p.mouse.move(x0, y0); await p.mouse.down(); await p.mouse.move(x1, y1, { steps: 12 }); await p.mouse.up();
+  const arrastado = await progresso(p);
+  conferir(parseInt(arrastado) >= parseInt(um) + 4, `guiado: arrastar pinta várias (${um} → ${arrastado})`);
+  await p.keyboard.press('Control+z');
+  conferir((await progresso(p)) === um, 'guiado: e o Desfazer tira a arrastada inteira');
+  // a cor que acende, e a mira
+  const amarela = p.locator('[data-cor="#f5c518"]');
+  const branca = await pixel(p, 145, 150);
+  await amarela.click();
+  conferir((await pixel(p, 145, 150)) !== branca && (await progresso(p)) === um, 'guiado: tocar na cor acende onde ela falta, sem pintar');
+  await p.mouse.move(10, 10);
+  await foto(p, 'guiado-acesa');
+  const faltava = parseInt(await amarela.textContent());
+  await botao(p, 'Achar a próxima área').click();
+  await p.waitForTimeout(150);
+  const zoom = Number(await p.locator('.colorir-janela').getAttribute('data-zoom'));
+  await foto(p, 'guiado-proxima');
+  await botao(p, 'Imagem inteira').click();
+  await tocar(p, 145, 150);
+  conferir(zoom > 1 && parseInt(await amarela.textContent()) === faltava - 1, `guiado: a mira aproxima (${zoom.toFixed(1)}×) e a conta da cor desce`);
+  // um amigo pelo link cai no mesmo modo
+  await botao(p, 'Pintar junto').click();
+  await p.getByText('Link copiado!').waitFor();
+  const link = await p.evaluate(() => navigator.clipboard.readText());
+  const c2 = await browser.newContext({ viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, colorScheme: 'light' });
+  const b = vigiar(await c2.newPage());
+  await cadastrar(b, nomeNovo('amig'));
+  await dispensarPresentes(b);
+  await b.evaluate((l) => { location.hash = new URL(l).hash; }, link);
+  await pronta(b);
+  conferir((await b.locator('.guiadas button').count()) >= 8 && (await b.locator('.colorir-modos').count()) === 0 && (await ate(async () => (await progresso(b)) === (await progresso(p)))), 'guiado: o amigo abre a mesma folha, no modo dela');
+  // no dedo: segurar e arrastar pinta, e o painel não rola
+  const cdp = await c2.newCDPSession(b);
+  const toque = (type, pontos) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pontos.map(([x, y], id) => ({ x, y, id })) });
+  const antes = await progresso(b), rolado = await b.locator('.minijogo').evaluate((e) => e.scrollTop);
+  const [a0, a1] = [await onde(b, 210, 190), await onde(b, 210, 234)];
+  await toque('touchStart', [a0]); await b.waitForTimeout(450);
+  for (let i = 1; i <= 12; i++) { await toque('touchMove', [[a0[0], a0[1] + ((a1[1] - a0[1]) * i) / 12]]); await b.waitForTimeout(16); }
+  await toque('touchEnd', []);
+  await b.waitForTimeout(200);
+  conferir(parseInt(await progresso(b)) >= parseInt(antes) + 3 && (await b.locator('.minijogo').evaluate((e) => e.scrollTop)) === rolado, `guiado: no celular, segurar e arrastar pinta (${antes} → ${await progresso(b)}) e o painel não rola`);
+  conferir(await ate(async () => (await progresso(b)) === (await progresso(p))), 'guiado: e a arrastada chega inteira a quem convidou');
+  await b.screenshot({ path: path.join(FOTOS, 'guiado-celular.png') });
+  await c2.close();
+  await botao(p, 'Parar').click();
+  // até o fim, pela mira: cada clique no meio da janela pode cair no vizinho, então pinta-se pela grade
+  for (let y = 2; y < 256; y += 4) { const [l, t] = await onde(p, 1, y), [r] = await onde(p, 254, y); await p.mouse.move(l, t); await p.mouse.down(); await p.mouse.move(r, t, { steps: 3 }); await p.mouse.up(); }
+  const [feitas, total] = (await progresso(p)).match(/\d+/g).map(Number);
+  conferir(feitas === total && (await p.locator('.guiadas button:disabled').count()) === (await p.locator('.guiadas button').count()), `guiado: a página termina (${feitas} de ${total})`);
+  const cheia = await p.locator('.colorir canvas').evaluate((cv) => cv.toDataURL());
+  await foto(p, 'guiado-pronta');
+  await botao(p, 'Rever a pintura').click();
+  await p.waitForTimeout(400);
+  const meio = await p.locator('.colorir canvas').evaluate((cv) => cv.toDataURL());
+  await foto(p, 'guiado-revendo');
+  conferir(meio !== cheia && (await ate(async () => (await botao(p, 'Rever a pintura').getAttribute('aria-pressed')) === 'false', 20000)) && (await p.locator('.colorir canvas').evaluate((cv) => cv.toDataURL())) === cheia, 'guiado: rever toca a pintura do começo ao fim e devolve a folha');
+  for (const pg of ['horta', 'cafe']) { await botao(p, 'Próxima').click(); await ate(async () => /^0 de/.test(await progresso(p))); await p.waitForTimeout(300); await foto(p, 'guiado-' + pg); }
+  await botao(p, 'Próxima').click();
+  await ate(async () => (await progresso(p)).startsWith(String(total)));
+  await botao(p, 'Livre').click();
+  conferir(await ate(async () => (await progresso(p)) === livre), 'guiado: a pintura livre continua como estava');
+  await c.close();
+}
+
 try {
-  const cenas = { mesa, juntos, celular };
+  const cenas = { mesa, juntos, celular, guiado };
   const quais = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(cenas);
   await Promise.all(quais.map((n) => cenas[n]().catch((e) => falhou(`${n}: parou em "${e.message.split('\n').slice(0, 3).join(' ')}" ${e.stack.match(/colorir\.mjs:\d+/)?.[0] ?? ''}`))));
 } finally {

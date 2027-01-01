@@ -1,0 +1,6 @@
+Achar a próxima área
+Cor {n}: faltam {faltam}
+Guiado
+Livre
+Rever a pintura
+Toque numa área e ela ganha a cor certa. Segure e arraste para pintar várias.

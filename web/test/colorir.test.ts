@@ -4,6 +4,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { PNG } from 'pngjs';
 import { areaDoToque, contarAreas, grande, LADO, lerFolha, mudancasDaPintura, type Tinta, tintasDaImagem } from '../src/colorir/folha';
+import { coresDoGabarito, gabaritoDe, mudancasGuiadas, progressoDasCores } from '../src/colorir/gabaritos';
 import { linkDoColorir, colorirDoEndereco } from '../src/colorir/juntos';
 import { CORES_DE_COLORIR, corDoPixel, pintarArea, TINTAS_MAGICAS, tintaValida } from '../src/colorir/tintas';
 import { comZoom, PAGINAS_DE_COLORIR } from '../src/JogoColorir';
@@ -63,6 +64,25 @@ test('toda página existe, e nela cada área pode ser pintada: ou se toca, ou se
     const tintas: Tinta[] = f.pixels.map(() => null);
     f.pixels.forEach((_, a) => { if (grande(f, a)) for (const [b, c] of mudancasDaPintura(f, tintas, a, 'ouro')) tintas[b] = c; });
     assert.ok(tintas.every((c) => c === 'ouro'), p.id);
+  }
+});
+
+test('o modo guiado: toda área grande de toda página tem uma cor, e uma só, e tocar em todas termina a página', () => {
+  for (const p of PAGINAS_DE_COLORIR) {
+    const png = PNG.sync.read(fs.readFileSync(path.join(raiz, 'public', 'colorir', p.id + '.png')));
+    const f = lerFolha(Uint8Array.from({ length: LADO * LADO }, (_, k) => (png.data[k * 4] < 128 ? 1 : 0)));
+    const noGabarito = coresDoGabarito(p.id).flatMap(([, areas]) => areas);
+    assert.equal(new Set(noGabarito).size, noGabarito.length, `${p.id}: área com duas cores`);
+    assert.ok(noGabarito.every((a) => a < f.pixels.length), p.id);
+    f.pixels.forEach((_, a) => { if (grande(f, a)) assert.ok(noGabarito.includes(a), `${p.id}: área ${a} sem cor`); });
+    const certas = gabaritoDe(p.id, f), tintas: Tinta[] = f.pixels.map(() => null);
+    assert.ok(certas.every((c) => c !== null && /^#[0-9a-f]{6}$/.test(c) && tintaValida(c)), p.id);
+    const antes = progressoDasCores(f, tintas, certas);
+    assert.equal(antes.reduce((n, c) => n + c.faltam.length, 0), contarAreas(f, tintas).total);
+    f.pixels.forEach((_, a) => { if (grande(f, a)) for (const [b, c] of mudancasGuiadas(f, tintas, certas, a)) tintas[b] = c; });
+    assert.deepEqual(tintas, certas, `${p.id}: sobrou lasca`);
+    assert.ok(progressoDasCores(f, tintas, certas).every((c) => c.faltam.length === 0 && c.total > 0));
+    assert.deepEqual(mudancasGuiadas(f, tintas, certas, 0), [], 'a já pintada não muda');
   }
 });
 

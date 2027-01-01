@@ -28,6 +28,8 @@ type Tinta = string | null;
 interface Mesa {
   pagina: string;
   dono: number;
+  /** O modo guiado (01/01/2027): cada área já tem a cor certa, e quem a sabe é o site (web/src/colorir/gabaritos.ts). */
+  guiado: boolean;
   tintas: Map<number, string>;
   /** Cada aparelho que está na mesa, e de quem é. */
   gente: Map<string, number>;
@@ -68,7 +70,7 @@ export function ligarColorirJuntos(servidor: IOServer) {
   setInterval(limparMesas, 10 * 60_000).unref();
 }
 
-type Resposta = { id: string; pagina: string; dono: number; tintas: [number, string][]; gente: { id: number; nome: string }[] } | { erro: 'barreira' | 'mesa' | 'cheia' };
+type Resposta = { id: string; pagina: string; dono: number; guiado: boolean; tintas: [number, string][]; gente: { id: number; nome: string }[] } | { erro: 'barreira' | 'mesa' | 'cheia' };
 
 export function eventosDoColorirJuntos(socket: Socket, userId: number) {
   let janela = 0, contagem = 0;
@@ -90,10 +92,10 @@ export function eventosDoColorirJuntos(socket: Socket, userId: number) {
     void socket.join(sala(id));
     const gente = quemEsta(m);
     socket.to(sala(id)).emit('colorir:gente', { id, gente });
-    return { id, pagina: m.pagina, dono: m.dono, tintas: [...m.tintas], gente };
+    return { id, pagina: m.pagina, dono: m.dono, guiado: m.guiado, tintas: [...m.tintas], gente };
   };
 
-  socket.on('colorir:abrir', (p: { pagina?: unknown; tintas?: unknown; id?: unknown } | null, ack?: (r: Resposta) => void) => {
+  socket.on('colorir:abrir', (p: { pagina?: unknown; tintas?: unknown; id?: unknown; guiado?: unknown } | null, ack?: (r: Resposta) => void) => {
     if (typeof ack !== 'function') return;
     if (!pode()) return ack({ erro: 'mesa' });
     if (barreiraDe(userId)) return ack({ erro: 'barreira' });
@@ -110,7 +112,7 @@ export function eventosDoColorirJuntos(socket: Socket, userId: number) {
     }
     if (mesas.size >= MAXIMO_DE_MESAS) return ack({ erro: 'mesa' });
     const id = pedido ?? randomBytes(12).toString('base64url');
-    const m: Mesa = { pagina: p.pagina, dono: userId, tintas: new Map(), gente: new Map(), usadaEm: Date.now() };
+    const m: Mesa = { pagina: p.pagina, dono: userId, guiado: p.guiado === true, tintas: new Map(), gente: new Map(), usadaEm: Date.now() };
     aplicar(m, mudancas);
     mesas.set(id, m);
     ack(sentar(id, m));

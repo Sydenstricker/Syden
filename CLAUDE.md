@@ -999,6 +999,14 @@ movimento". Página ou tinta nova: a linha no site E no servidor (o teste cobra)
 `docs/frases-novas/colorir-25-12.txt`. Testes: `web/test/colorir.test.ts`, `server/test/colorir-juntos.test.ts`, `e2e/colorir.mjs` (três cenas juntas).
 Ninguém testou num celular de verdade.
 
+**O COLORIR, O MODO GUIADO (01/01/2027, pedido dele: "um modo livre, como temos hoje, e um modo predefinido, em que as cores já foram colocadas e o
+usuário apenas clica"):** o botão Livre/Guiado no alto, lembrado no aparelho; cada modo guarda a sua pintura. No guiado, a cor de cada área já está
+escolhida (`web/src/colorir/gabaritos.ts`, "cor → áreas", à mão): o toque pinta a área e as lasquinhas dela, cada uma na cor certa. Segurar e
+arrastar pinta várias (um Desfazer só); cada cor diz quantas áreas faltam e, tocada, as acende listradas; a mira leva à próxima, sem limite. "Rever a
+pintura" (nos dois modos) toca as áreas na ordem em que foram pintadas, só quando se pede. Pintar junto leva o modo na mesa (`guiado`): **servidor
+primeiro, depois o site.** Dos apps do gênero, ficaram de fora o anúncio, a dica contada e a página do dia. **Página nova pede o gabarito dela** (o
+teste cobra toda área grande). As frases em `docs/frases-novas/colorir-guiado.txt`. Teste: a cena `guiado` de `e2e/colorir.mjs`.
+
 **OS QUE VOCÊ MAIS JOGA (25/12/2026, relato dele: "tem que clicar muitos botões e procurar na lista grande"):** a área de trabalho do computador do
 quarto mostra até 8 jogos da pessoa, com as capas, a um clique (`web/src/jogosMaisJogados.ts`). Soma o que o servidor já guardava (partidas na sala e
 recordes, `GET /api/me/mais-jogados`) com as partidas do Solo contadas NO APARELHO; vale metade a cada 21 dias. Só os que abrem no Solo; quem nunca

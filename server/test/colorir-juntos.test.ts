@@ -20,7 +20,7 @@ const ligar = (token: string) =>
     sockets.push(s);
     s.on('connect', () => ok(s));
   });
-type R = { id: string; pagina: string; dono: number; tintas: [number, string][]; gente: { id: number; nome: string }[]; erro?: string };
+type R = { id: string; pagina: string; dono: number; guiado: boolean; tintas: [number, string][]; gente: { id: number; nome: string }[]; erro?: string };
 const pedir = (s: Socket, evento: string, dados: unknown) => new Promise<R>((ok) => s.emit(evento, dados, ok));
 const chega = <T>(s: Socket, evento: string) => new Promise<T>((ok, erro) => { const r = setTimeout(() => erro(new Error('não chegou ' + evento)), 2000); s.once(evento, (d: T) => { clearTimeout(r); ok(d); }); });
 
@@ -43,6 +43,15 @@ test('quem abre o link recebe a folha como está, e a pintura de um chega a todo
   assert.deepEqual((await a).mudancas, [[3, null], [9, 'noite']]);
   assert.deepEqual((await b).mudancas, [[3, null], [9, 'noite']]);
   assert.deepEqual((await pedir(doCai, 'colorir:entrar', { id: mesa.id })).tintas, [[7, 'ouro'], [9, 'noite']]);
+});
+
+test('quem abre o link de uma folha guiada cai no modo guiado, e a ordem da pintura se mantém', async () => {
+  const mesa = await pedir(daAna, 'colorir:abrir', { pagina: 'cafe', guiado: true, tintas: [[9, '#f5c518'], [2, '#9fd8d0']] });
+  const r = await pedir(daBia, 'colorir:entrar', { id: mesa.id });
+  assert.equal(r.guiado, true);
+  assert.deepEqual(r.tintas, [[9, '#f5c518'], [2, '#9fd8d0']]);
+  const livre = await pedir(daAna, 'colorir:abrir', { pagina: 'cafe', guiado: 'sim', tintas: [] });
+  assert.equal((await pedir(daBia, 'colorir:entrar', { id: livre.id })).guiado, false);
 });
 
 test('quem não está na mesa não pinta, e tinta estranha é recusada com a folha certa de volta', async () => {

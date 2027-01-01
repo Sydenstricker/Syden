@@ -22873,6 +22873,9 @@ body.arrastando-barra {
 .colorir { display: flex; flex-direction: column; gap: 10px; }
 .colorir-topo { display: flex; align-items: center; justify-content: center; gap: 10px; }
 .colorir-nome { font-weight: 700; min-width: 0; text-align: center; }
+.colorir-modos { display: inline-flex; flex: none; padding: 3px; gap: 2px; border: 1px solid var(--border); border-radius: 999px; margin-inline-start: 8px; }
+.colorir-modos button { border: 0; background: none; color: inherit; font: inherit; font-size: 13px; font-weight: 600; min-height: 32px; padding: 0 12px; border-radius: 999px; cursor: pointer; }
+.colorir-modos button[aria-pressed='true'] { background: var(--text); color: var(--bg-main); }
 .colorir-mesa { display: grid; grid-template-columns: minmax(0, 1fr) 236px; gap: 14px; align-items: start; }
 /* a folha cabe inteira na altura da tela, com as ferramentas embaixo dela */
 .colorir-quadro { width: 100%; max-width: max(260px, calc(100vh - 300px)); margin-inline: auto; display: flex; flex-direction: column; gap: 8px; }
@@ -22888,6 +22891,11 @@ body.arrastando-barra {
 .colorir-cores button { aspect-ratio: 1; min-width: 0; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); cursor: pointer; padding: 0; touch-action: manipulation; }
 .colorir-cores button[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--text, #222); transform: scale(1.08); }
 .colorir-cores.magicas button { background-size: cover; image-rendering: pixelated; }
+/* no guiado, cada cor diz quantas áreas dela faltam; a que acabou fica com o certo */
+.colorir-cores.guiadas { grid-template-columns: repeat(5, 1fr); }
+.colorir-cores.guiadas button { display: grid; place-items: center; }
+.colorir-cores.guiadas button:disabled { opacity: 0.55; cursor: default; }
+.colorir-cores.guiadas span { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 99px; background: #fffdf7; color: #222; font-size: 12px; font-weight: 700; line-height: 1; }
 .colorir-outra { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; cursor: pointer; }
 .colorir-outra.ativa { border-color: var(--text); }
 .colorir-outra span { flex: 1; min-width: 0; }
@@ -22907,6 +22915,10 @@ body.arrastando-barra {
   .colorir-topo button { min-height: 40px; padding: 0 14px; }
   .colorir-mesa { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .colorir-quadro { max-width: none; }
+  /* as sete ferramentas numa linha só */
+  .colorir-ferramentas { flex-wrap: nowrap; gap: 4px; }
+  .colorir-ferramentas button { flex: 1; min-width: 0; max-width: 56px; padding: 0; }
+  .colorir-ferramentas .colorir-separa { margin-inline: 1px; }
   /* baixar, compartilhar e pintar junto logo abaixo das ferramentas, com o recado deles: no fim do painel, só rolando se
      descobria que existiam (01/01/2027, relato dele no iPhone) */
   .colorir-saidas { order: -3; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; }
@@ -22915,6 +22927,9 @@ body.arrastando-barra {
   .colorir-gente { order: -1; }
   .colorir-cores { grid-template-columns: repeat(8, 1fr); gap: 8px; }
   .colorir-cores.magicas { grid-template-columns: repeat(6, 1fr); }
+  .colorir-cores.guiadas { grid-template-columns: repeat(8, 1fr); }
+  .colorir-modos { margin-inline-start: 0; }
+  .colorir-modos button { min-height: 36px; padding: 0 10px; }
   .colorir-cores.magicas button { aspect-ratio: 1.3; border-radius: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
