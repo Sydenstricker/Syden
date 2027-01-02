@@ -103,19 +103,25 @@ async function medirCaso(caso: CasoDaSonda): Promise<ResultadoDoCaso> {
     await recebe.setRemoteDescription(envia.localDescription!);
     await recebe.setLocalDescription(await recebe.createAnswer());
     await envia.setRemoteDescription(recebe.localDescription!);
-    await esperar(1000);
     const ler = async () => {
       let quadros = 0;
+      let andando = 0;
       let placa: boolean | null = null;
       let codificador: string | null = null;
       (await envia.getStats()).forEach((e: Record<string, unknown>) => {
         if (e.type !== 'outbound-rtp' || e.kind !== 'video') return;
         quadros += Number(e.framesEncoded ?? 0);
+        if (Number(e.framesEncoded ?? 0) >= 5) andando++;
         if (typeof e.powerEfficientEncoder === 'boolean') placa = (placa ?? false) || e.powerEfficientEncoder;
         if (typeof e.encoderImplementation === 'string' && e.encoderImplementation) codificador = e.encoderImplementation;
       });
-      return { quadros, placa, codificador };
+      return { quadros, andando, placa, codificador };
     };
+    // Conta só depois de CADA versão ter aberto o codificador e soltado uns quadros (01/01/2027: com um segundo fixo, as duas
+    // versões deram 36 numa vez e 4 na outra, na mesma placa). Placa que não entrega nada: 4 s, e a medida dá zero.
+    await esperar(800);
+    for (let i = 0; i < 16 && (await ler()).andando < caso.versoes; i++) await esperar(200);
+    await esperar(300);
     const a = await ler();
     await esperar(1500);
     const b = await ler();

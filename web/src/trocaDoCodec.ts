@@ -88,13 +88,16 @@ function placaSemQuadros(agora: number): boolean {
  * só rodava na primeira: no caso do Mateus, quem assistia pediu a troca antes, e a sonda nunca rodou.
  */
 const CHAVE_DA_SONDA = 'syden.sondaH264';
+const CHAVE_DO_RESULTADO = 'syden.sondaH264Resultado';
 export const SONDA_A_CADA_MS = 7 * 24 * 60 * 60_000;
 
 /** Se a sonda deve rodar agora (e, se sim, já marca: duas trocas seguidas não a rodam duas vezes). */
 export function sondaPendente(agora: number): boolean {
   try {
     const quando = Number(localStorage.getItem(CHAVE_DA_SONDA));
-    if (quando > 0 && agora - quando < SONDA_A_CADA_MS) return false;
+    // Sem resultado guardado, a marca é de antes de 01/01/2027, quando a sonda só contava ao diário: mede de novo.
+    const temResultado = localStorage.getItem(CHAVE_DO_RESULTADO) !== null;
+    if (temResultado && quando > 0 && agora - quando < SONDA_A_CADA_MS) return false;
     localStorage.setItem(CHAVE_DA_SONDA, String(agora));
     return true;
   } catch {
@@ -108,6 +111,48 @@ export function desmarcarSonda() {
     localStorage.removeItem(CHAVE_DA_SONDA);
   } catch {
     // sem localStorage, a sonda nem roda
+  }
+}
+
+/**
+ * O TESTE DA PLACA VALE MAIS QUE A RESPOSTA DO NAVEGADOR (01/01/2027, o caso do crono vendo travar o Mateus). O navegador do
+ * Mateus diz que a RX 9070 XT não codifica H.264, e a sonda mediu que codifica, todos os perfis, a 30: a tela saía em VP8 pelo
+ * processador dele e era aberta pelo processador de quem assiste. O resultado da sonda fica guardado no aparelho, e com ele
+ * a tela sai em H.264. Se a placa não entregar quadro, a troca para VP8 de sempre vale, e a lembrança dela manda.
+ */
+export const RESULTADO_VALE_MS = 30 * 24 * 60 * 60_000;
+
+/**
+ * Os dois casos da transmissão (1080p no high, com uma e com duas versões) saíram pela placa? O de duas soma os
+ * quadros delas: 60 numa RTX 3070.
+ */
+export function placaPassouNaSonda(resultados: readonly { nome: string; qps: number | null; placa: boolean | null }[]): boolean {
+  const passou = (nome: string, minimo: number) => {
+    const r = resultados.find((x) => x.nome === nome);
+    return r?.placa === true && (r.qps ?? 0) >= minimo;
+  };
+  return passou('high 1080', 24) && passou('high 1080×2', 45);
+}
+
+export function guardarResultadoDaSonda(passou: boolean, agora: number) {
+  try {
+    localStorage.setItem(CHAVE_DO_RESULTADO, JSON.stringify({ passou, quando: agora }));
+  } catch {
+    // sem localStorage, vale a resposta do navegador
+  }
+}
+
+/**
+ * O navegador disse que a placa não codifica, mas ela passou no teste deste aparelho? Só para o que o teste mediu: até 1080p
+ * e 30 quadros. Falha mais nova (a placa que não entregou quadro) ganha.
+ */
+export function placaProvada(altura: number, quadrosPorSegundo: number, agora: number): boolean {
+  if (altura > 1080 || quadrosPorSegundo > 30 || placaSemQuadros(agora)) return false;
+  try {
+    const r = JSON.parse(localStorage.getItem(CHAVE_DO_RESULTADO) ?? 'null') as { passou?: unknown; quando?: unknown } | null;
+    return r?.passou === true && typeof r.quando === 'number' && agora - r.quando < RESULTADO_VALE_MS;
+  } catch {
+    return false;
   }
 }
 

@@ -280,13 +280,16 @@ function erroDaTransmissao(error: unknown) {
 
 import { criarVigiaDePicote } from './vigiaDePicote';
 import { definirPing, pingDoRelatorio } from './ping';
-import { preferirH264DaPlaca } from './perfilDoH264';
+import { ofereceH264DaPlaca, preferirH264DaPlaca } from './perfilDoH264';
 import {
   codecDaProximaTela,
+  guardarResultadoDaSonda,
   desmarcarSonda,
   lembrarPlacaSemQuadros,
   lembrarSoVp8,
   motivoDoVp8,
+  placaPassouNaSonda,
+  placaProvada,
   pedidoEParaMim,
   pedidoValido,
   sondaPendente,
@@ -325,6 +328,7 @@ function sondarSeFaltar() {
           const resultados = await sondarCodificador();
           if (!resultados) continue;
           for (const linha of linhasDaSonda(placa, resultados)) reportProblem('transmissão', linha);
+          guardarResultadoDaSonda(placaPassouNaSonda(resultados), Date.now());
           return;
         }
         desmarcarSonda();
@@ -1953,13 +1957,20 @@ export function useVoice(socket: Socket | null) {
           const pedido = lp.createScreenTracks(captura);
           const codecPedido = escolherCodecDaTela(preset.width, preset.height, preset.encoding.maxFramerate ?? 30);
           const faixas = await pedido;
-          const { codec: escolhido, motivo } = await codecPedido.catch(() => ({ codec: 'vp8' as const, motivo: 'nao-deu-para-perguntar' as const }));
+          const { codec: respondido, motivo } = await codecPedido.catch(() => ({ codec: 'vp8' as const, motivo: 'nao-deu-para-perguntar' as const }));
+          // O navegador diz que não, mas a placa passou no teste deste aparelho (trocaDoCodec.ts): vale o teste.
+          const provada =
+            respondido === 'vp8' &&
+            placaProvada(preset.height, preset.encoding.maxFramerate ?? 30, Date.now()) &&
+            ofereceH264DaPlaca(RTCRtpSender.getCapabilities?.('video')?.codecs ?? []);
+          const escolhido = provada ? 'h264' : respondido;
           // Alguém desta sessão não abriu o H.264 há pouco (trocaDoCodec.ts): a tela já sai em VP8, sem os 12 s pretos.
           const codec = codecDaProximaTela(escolhido, Date.now());
           codecDaTelaRef.current = codec;
           contarMotivoDoVp8(motivoDoVp8(escolhido, motivo, Date.now()));
-          // Nasceu em VP8 pela lembrança (a placa que não entregou quadro, ou quem assistia que não abria): a sonda mede o H.264.
-          if (codec === 'vp8' && escolhido !== 'vp8') sondarSeFaltar();
+          // Nasceu em VP8 (pela lembrança, ou porque o navegador diz que a placa não serve): a sonda mede o H.264, e é o
+          // resultado dela que decide as próximas.
+          if (codec === 'vp8') sondarSeFaltar();
           const opcoes = {
             // valem só para a faixa de SOM da tela (a de imagem não as lê)
             ...SOM_DA_TELA,

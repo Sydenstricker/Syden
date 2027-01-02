@@ -6,7 +6,11 @@ import {
   desmarcarSonda,
   esquecerSoVp8,
   jaPediu,
+  guardarResultadoDaSonda,
   lembrarPlacaSemQuadros,
+  placaPassouNaSonda,
+  placaProvada,
+  RESULTADO_VALE_MS,
   lembrarSoVp8,
   motivoDoVp8,
   pedidoAtendido,
@@ -86,6 +90,31 @@ describe('a troca do codec da tela', () => {
     delete (globalThis as { localStorage?: unknown }).localStorage;
     assert.equal(codecDaProximaTela('h264', 2000), 'h264', 'sem localStorage, nada lembrado');
   });
+  // O TESTE DA PLACA VALE MAIS QUE A RESPOSTA DO NAVEGADOR (01/01/2027, a RX 9070 XT do Mateus).
+  it('a placa que passou na sonda vale, só para o que foi medido, e a falha mais nova ganha', () => {
+    const caso = (qps: number | null, placa: boolean | null) => [{ nome: 'high 1080', qps: 30, placa: true }, { nome: 'high 1080×2', qps, placa }];
+    assert.equal(placaPassouNaSonda(caso(60, true)), true, 'a RTX 3070');
+    assert.equal(placaPassouNaSonda(caso(30, true)), false, 'só uma das duas versões andou');
+    assert.equal(placaPassouNaSonda(caso(1, true)), false, 'a medida da aba escondida');
+    assert.equal(placaPassouNaSonda([{ nome: 'high 1080×2', qps: 60, placa: true }]), false, 'faltou um dos casos');
+    assert.equal(placaPassouNaSonda(caso(60, false)), false, 'pelo processador não vale');
+    assert.equal(placaPassouNaSonda(caso(null, null)), false);
+    const guardado = new Map<string, string>();
+    (globalThis as { localStorage?: unknown }).localStorage = {
+      getItem: (k: string) => guardado.get(k) ?? null,
+      setItem: (k: string, v: string) => void guardado.set(k, v),
+    };
+    assert.equal(placaProvada(1080, 30, 1000), false, 'sem teste, nada');
+    guardarResultadoDaSonda(true, 1000);
+    assert.equal(placaProvada(1080, 30, 2000), true);
+    assert.equal(placaProvada(1080, 60, 2000), false);
+    assert.equal(placaProvada(2160, 30, 2000), false);
+    assert.equal(placaProvada(1080, 30, 1000 + RESULTADO_VALE_MS + 1), false);
+    lembrarPlacaSemQuadros(3000);
+    assert.equal(placaProvada(1080, 30, 4000), false, 'não entregou quadro depois: VP8');
+    delete (globalThis as { localStorage?: unknown }).localStorage;
+    assert.equal(placaProvada(1080, 30, 2000), false);
+  });
   // A SONDA (11/12/2026): depois de qualquer troca, uma vez por semana por aparelho; sem localStorage, nunca (não repetiria a cada tela).
   it('a sonda roda uma vez por semana em cada aparelho', () => {
     const guardado = new Map<string, string>();
@@ -95,10 +124,12 @@ describe('a troca do codec da tela', () => {
       removeItem: (k: string) => void guardado.delete(k),
     };
     assert.equal(sondaPendente(1000), true);
+    assert.equal(sondaPendente(1500), true, 'marca antiga, sem resultado guardado: mede de novo');
+    guardarResultadoDaSonda(false, 1600);
     assert.equal(sondaPendente(2000), false, 'a segunda troca seguida não roda de novo');
-    assert.equal(sondaPendente(1000 + SONDA_A_CADA_MS + 1), true);
+    assert.equal(sondaPendente(1500 + SONDA_A_CADA_MS + 1), true);
     desmarcarSonda();
-    assert.equal(sondaPendente(1000 + SONDA_A_CADA_MS + 2), true, 'a que não terminou pode rodar de novo');
+    assert.equal(sondaPendente(1500 + SONDA_A_CADA_MS + 2), true, 'a que não terminou pode rodar de novo');
     delete (globalThis as { localStorage?: unknown }).localStorage;
     assert.equal(sondaPendente(Date.now()), false);
   });

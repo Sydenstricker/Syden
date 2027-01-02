@@ -14,8 +14,10 @@ import { apertadoParaAssistir } from './qualidadeQueRecebo';
  *   que trava, para a mesma pessoa;
  * - "trava ao assistir": três medidas ruins em cinco (~20 s), com o PONTO em que os quadros se perdem. De novo só
  *   depois de 5 minutos, e no máximo três vezes por transmissão.
+ * - "engasgos ao assistir": as paradas CURTAS, que as três em cinco deixam passar (o crono disse que travou, e o diário não
+ *   tinha nada). Somadas a cada 5 minutos assistindo, e no fim; no máximo seis linhas por transmissão.
  *
- * Cada uma vem com o "aparelho": a placa, o foco e a tela, numa linha à parte (o servidor corta em 200 caracteres).
+ * Cada uma das duas primeiras vem com o "aparelho": a placa, o foco e a tela, numa linha à parte (o servidor corta em 200 caracteres).
  */
 const INTERVALO_MS = 4000;
 const JANELA = 5;
@@ -23,6 +25,8 @@ const RUINS_PARA_REGISTRAR = 3;
 const RETRATO_MS = 60_000;
 const ENTRE_REGISTROS_MS = 5 * 60_000;
 const MAXIMO_DE_REGISTROS = 3;
+const BALANCO_MS = 5 * 60_000;
+const MAXIMO_DE_BALANCOS = 6;
 
 /** Os contadores do navegador, desde o começo da transmissão (null: ele não dá a medida). */
 export interface ContadoresDeQuemAssiste {
@@ -105,6 +109,35 @@ export function travandoNasUltimas(ultimas: readonly (PontoDoTravamento | null)[
   return ruins.reduce((maior, p) => (vezes(p) > vezes(maior) ? p : maior));
 }
 
+/** O que se somou desde o último balanço. */
+export interface Balanco {
+  segundos: number;
+  /** medidas em que a imagem parou, ou perdeu quadros, por pouco que fosse */
+  engasgos: number;
+  parado: number;
+  /** a medida mais parada */
+  pior: MedidaDeQuemAssiste | null;
+}
+
+export const balancoVazio = (): Balanco => ({ segundos: 0, engasgos: 0, parado: 0, pior: null });
+
+/** O navegador só conta como parada a pausa bem maior que a de costume (150 ms a mais ou o triplo): qualquer uma se vê. */
+export function somarAoBalanco(b: Balanco, m: MedidaDeQuemAssiste): Balanco {
+  if (m.chegam < 10) return b; // tela quase parada: não se julga
+  const engasgou = m.parado > 0 || pontoDoTravamento(m) !== null;
+  return {
+    segundos: b.segundos + m.segundos,
+    engasgos: b.engasgos + (engasgou ? 1 : 0),
+    parado: b.parado + m.parado,
+    pior: engasgou && (!b.pior || m.parado > b.pior.parado) ? m : b.pior,
+  };
+}
+
+/** Um engasgo solto acontece com todo mundo; a linha é para três ou mais, ou um segundo parado ao todo. */
+export function balancoMereceLinha(b: Balanco): boolean {
+  return b.engasgos >= 3 || b.parado >= 1;
+}
+
 const FRASE: Record<PontoDoTravamento, string> = {
   internet: 'perde pacotes',
   abrir: 'chega e não abre',
@@ -141,6 +174,28 @@ export function resumoDeQuemAssiste(ponto: PontoDoTravamento | null, m: MedidaDe
     .slice(0, 200);
 }
 
+/** A linha das paradas curtas: quantas, quanto tempo, e a pior delas. */
+export function resumoDoBalanco(b: Balanco, d: DetalheDeQuemAssiste): string {
+  const n = (v: number | null) => (v === null ? '?' : String(Math.round(v)));
+  const p = b.pior;
+  return [
+    `engasgos ao assistir: ${b.engasgos} em ${Math.max(1, Math.round(b.segundos / 60))} min`,
+    `a de ${(d.deQuem ?? '?').slice(0, 20)}`,
+    `parou ${b.parado.toFixed(1).replace('.', ',')} s ao todo`,
+    p ? `a pior: ${p.parado.toFixed(1).replace('.', ',')} s, ${n(p.chegam)}/${n(p.abrem)}/${n(p.aparecem)} q/s, abre em ${n(p.msPorQuadro)} ms, perda ${n(p.perda * 100)}%` : null,
+    [d.codec, d.naPlaca === null ? null : d.naPlaca ? 'placa' : 'processador'].filter(Boolean).join(' '),
+    document.hasFocus() ? 'com foco' : 'sem foco',
+  ]
+    .filter(Boolean)
+    .join(' · ')
+    .slice(0, 200);
+}
+
+/** O zoom da página, pela janela (100 = normal). O `devicePixelRatio` mistura o zoom com a escala do Windows. */
+export function zoomDaPagina(largura: number, larguraDaPagina: number): number | null {
+  return largura > 0 && larguraDaPagina > 0 ? Math.round((largura / larguraDaPagina) * 100) : null;
+}
+
 function contarAoDiario(linha: string) {
   void api('/api/client-errors', {
     method: 'POST',
@@ -150,6 +205,8 @@ function contarAoDiario(linha: string) {
 
 /** A placa, o foco e a tela de quem assiste: o que separa "este computador" de "aquela transmissão". */
 async function contarOAparelho({ deQuem, decodificador }: DetalheDeQuemAssiste) {
+  // O crono apareceu com "tela 340×192": um quarto de 1360×768. Com o zoom mexido, a medida da tela engana.
+  const zoom = zoomDaPagina(window.outerWidth, window.innerWidth);
   const placa = await import('./sondaDoCodificador').then(({ nomeDaPlaca }) => nomeDaPlaca()).catch(() => null);
   contarAoDiario(
     [
@@ -157,6 +214,7 @@ async function contarOAparelho({ deQuem, decodificador }: DetalheDeQuemAssiste) 
       decodificador ? `abre com ${decodificador}` : null,
       `${navigator.hardwareConcurrency || '?'} núcleos`,
       `tela ${Math.round(screen.width * devicePixelRatio)}×${Math.round(screen.height * devicePixelRatio)}`,
+      zoom !== null && (zoom < 85 || zoom > 115) ? `zoom ${zoom}%` : null,
       document.hasFocus() ? 'com foco' : 'sem foco',
       apertadoParaAssistir() ? 'na versão menor, por aperto' : null,
     ]
@@ -178,13 +236,23 @@ export function useRegistroDoTravamento(publication: TrackPublication | undefine
     let retratoFeito = false;
     let registros = 0;
     let ultimoRegistro = -Infinity;
+    let balanco = balancoVazio();
+    let balancos = 0;
+    let ultimoDetalhe: DetalheDeQuemAssiste | null = null;
+    const fecharBalanco = () => {
+      if (ultimoDetalhe && balancos < MAXIMO_DE_BALANCOS && balancoMereceLinha(balanco)) {
+        balancos++;
+        contarAoDiario(resumoDoBalanco(balanco, ultimoDetalhe));
+      }
+      balanco = balancoVazio();
+    };
     const recomecar = () => {
       leituras = [];
       pontos = [];
     };
 
     const medir = async () => {
-      if (retratoFeito && registros >= MAXIMO_DE_REGISTROS) return;
+      if (retratoFeito && registros >= MAXIMO_DE_REGISTROS && balancos >= MAXIMO_DE_BALANCOS) return;
       const el = track.attachedElements[0] as HTMLVideoElement | undefined;
       // Escondida ou pausada, a imagem para de propósito: não é travamento.
       if (!el || document.hidden || !el.isConnected || el.paused) return recomecar();
@@ -223,6 +291,9 @@ export function useRegistroDoTravamento(publication: TrackPublication | undefine
       if (anterior && !desta) recomecar(); // a faixa foi trocada: os contadores voltaram
       leituras = [...leituras, agora].slice(-(JANELA + 1));
       if (!desta) return;
+      ultimoDetalhe = d;
+      balanco = somarAoBalanco(balanco, desta);
+      if (balanco.segundos * 1000 >= BALANCO_MS) fecharBalanco();
       pontos = [...pontos, pontoDoTravamento(desta)].slice(-JANELA);
       if (desta.chegam > 0) assistindoHa += desta.segundos * 1000;
       const daJanela = entreLeituras(leituras[0], agora) ?? desta;
@@ -243,6 +314,9 @@ export function useRegistroDoTravamento(publication: TrackPublication | undefine
     };
 
     const timer = setInterval(() => void medir(), INTERVALO_MS);
-    return () => clearInterval(timer);
+    return () => {
+      clearInterval(timer);
+      fecharBalanco();
+    };
   }, [track, ativo, deQuem]);
 }

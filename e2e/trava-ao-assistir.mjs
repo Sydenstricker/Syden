@@ -41,7 +41,7 @@ async function entrar(nome) {
   return page;
 }
 
-const banco = new DatabaseSync('server/teste.db', { readOnly: true });
+const banco = new DatabaseSync(process.env.BANCO ?? 'server/teste.db', { readOnly: true });
 const linhas = (trecho) => banco.prepare("SELECT detail FROM health_events WHERE kind = 'app:transmissão' AND detail LIKE ? ORDER BY id").all(`bia${s}%${trecho}%`).map((l) => l.detail);
 async function esperar(page, trecho, segundos) {
   for (let i = 0; i < segundos; i++) {

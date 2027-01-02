@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { entreLeituras, pontoDoTravamento, resumoDeQuemAssiste, travandoNasUltimas, type ContadoresDeQuemAssiste, type MedidaDeQuemAssiste } from '../src/travandoAoAssistir.js';
+import { balancoMereceLinha, balancoVazio, entreLeituras, resumoDoBalanco, somarAoBalanco, zoomDaPagina, pontoDoTravamento, resumoDeQuemAssiste, travandoNasUltimas, type ContadoresDeQuemAssiste, type MedidaDeQuemAssiste } from '../src/travandoAoAssistir.js';
 
 const zero: ContadoresDeQuemAssiste = { quando: 0, recebidos: 0, abertos: 0, mostrados: 0, parado: 0, abrindo: 0, pacotes: 0, perdidos: 0, espera: 0, esperados: 0 };
 const boa: MedidaDeQuemAssiste = { segundos: 4, chegam: 30, abrem: 30, aparecem: 30, parado: 0, msPorQuadro: 5, perda: 0, esperaMs: 40 };
@@ -36,6 +36,30 @@ describe('travando ao assistir', () => {
   it('uma medida ruim não basta; três em cinco, sim, com o ponto mais comum', () => {
     assert.equal(travandoNasUltimas(['abrir', null, null, null, 'abrir']), null);
     assert.equal(travandoNasUltimas(['trancos', 'abrir', null, null, 'abrir']), 'abrir');
+  });
+  // As paradas curtas (01/01/2027): o crono disse que travou, e o diário não tinha linha nenhuma.
+  it('as paradas curtas se somam, e só três delas (ou um segundo parado) viram linha', () => {
+    let b = balancoVazio();
+    for (let i = 0; i < 60; i++) b = somarAoBalanco(b, boa);
+    assert.equal(balancoMereceLinha(b), false, 'lisa, nada');
+    b = somarAoBalanco(somarAoBalanco(b, { ...boa, parado: 0.2 }), { ...boa, parado: 0.3 });
+    assert.equal(travandoNasUltimas([pontoDoTravamento({ ...boa, parado: 0.3 })]), null, 'curta demais para o travamento');
+    assert.equal(balancoMereceLinha(b), false);
+    b = somarAoBalanco(b, { ...boa, parado: 0.25 });
+    assert.equal(balancoMereceLinha(b), true);
+    assert.equal(b.pior?.parado, 0.3);
+    assert.equal(balancoMereceLinha(somarAoBalanco(balancoVazio(), { ...boa, parado: 1.2 })), true);
+    assert.equal(somarAoBalanco(balancoVazio(), { ...boa, chegam: 2, parado: 3 }).engasgos, 0, 'tela quase parada não conta');
+    (globalThis as { document?: unknown }).document = { hasFocus: () => false };
+    const linha = resumoDoBalanco({ ...b, parado: 123.4, engasgos: 75 }, { deQuem: 'n'.repeat(20), largura: 1920, altura: 1080, codec: 'VP8', naPlaca: false, decodificador: 'libvpx' });
+    delete (globalThis as { document?: unknown }).document;
+    assert.ok(linha.startsWith('engasgos ao assistir: 75 em 4 min'), linha);
+    assert.ok(linha.endsWith('VP8 processador · sem foco'), linha);
+  });
+  it('o zoom da página', () => {
+    assert.equal(zoomDaPagina(1360, 5440), 25);
+    assert.equal(zoomDaPagina(1920, 1920), 100);
+    assert.equal(zoomDaPagina(0, 1920), null);
   });
   it('a linha cabe nos 200 caracteres com nomes e números compridos', () => {
     const d = { deQuem: 'n'.repeat(20), largura: 1920, altura: 1080, codec: 'H264', naPlaca: true, decodificador: 'D3D11VideoDecoder' };

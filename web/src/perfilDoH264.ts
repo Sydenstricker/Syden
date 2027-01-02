@@ -19,13 +19,17 @@ function perfilDe(codec: RTCRtpCodec): string | null {
   return /profile-level-id=([0-9a-f]{2})/i.exec(codec.sdpFmtpLine ?? '')?.[1]?.toLowerCase() ?? null;
 }
 
+/** O navegador oferece agora o H.264 que sai pela placa (main ou high)? */
+export function ofereceH264DaPlaca(codecs: RTCRtpCodec[]): boolean {
+  return codecs.some((c) => perfilDe(c) === '64' || perfilDe(c) === '4d');
+}
+
 /**
  * Os codecs para um transceiver de vídeo que envia, sem o H.264 baseline quando há main ou high; null quando não há
  * o que mudar (sem main nem high, ou sem baseline para tirar).
  */
 export function codecsSemBaseline(codecs: RTCRtpCodec[]): RTCRtpCodec[] | null {
-  const temPerfilDaPlaca = codecs.some((c) => perfilDe(c) === '64' || perfilDe(c) === '4d');
-  if (!temPerfilDaPlaca) return null;
+  if (!ofereceH264DaPlaca(codecs)) return null;
   const filtrados = codecs.filter((c) => perfilDe(c) !== '42');
   return filtrados.length === codecs.length ? null : filtrados;
 }

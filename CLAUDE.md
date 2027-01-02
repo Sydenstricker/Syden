@@ -3369,6 +3369,13 @@ qual — o sinal de que havia escolha demais. O que saiu, e por quê:
   Ainda sem causa provada: o KaNgUrUh e o naomerobe mandam o mesmo formato (H.264 pela placa, ~1080p a 30). **A volta do
   tamanho se mede contra a CAPTURA** (`nextQuality`): com 27 quadros fixos, o jogo que entrega 22 ficava em 360p até o fim
   depois de um minuto de internet ruim (o momond, 21/12). Teste: `e2e/trava-ao-assistir.mjs`.
+- **O TESTE DA PLACA VALE MAIS QUE A RESPOSTA DO NAVEGADOR (01/01/2027, o crono viu travar de novo).** O diário não tinha travamento
+  nenhum dele; a única imagem que perdia quadros era a do Mateus, em VP8 pelo processador dos dois lados, porque o navegador diz que a
+  RX 9070 XT não codifica H.264 (a sonda mediu que codifica). Agora a tela que nasce em VP8 também roda a sonda, o resultado fica no
+  aparelho por 30 dias, e a tela SEGUINTE sai em H.264 pela placa (só até 1080p e 30 quadros, o que a sonda mede; a placa que não
+  entrega quadro continua caindo para VP8 e manda mais). A sonda espera cada codificador abrir antes de contar. E o diário de quem
+  assiste ganhou "engasgos ao assistir" (as paradas curtas, somadas a cada 5 min) e o zoom da página quando não é 100%. **A causa do
+  crono continua sem prova.** Teste: `e2e/placa-provada.mjs` (Chrome com janela).
 - **PENDÊNCIAS DO CASO SAIBOT (30/11/2026, para evoluir outro dia):**
   1. **A captura do LoL a 4 q/s** (0 capturando a janela), com o jogo a 60, a placa codificando e a internet folgada. O
      "sem bordas" no LoL não mudou nada. Próximo passo, sem incomodar o saibot: o dono transmitir o LoL no app pela tela
